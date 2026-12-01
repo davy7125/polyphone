@@ -40,7 +40,8 @@ class MidiProcessor;
 
 // Soundfont read from a file without the editor, for a plugin: sf2 and sf3 (Sf2Reader), sfz (SfzReader, the samples
 // being the files referenced) and dls (DlsReader). The files are read by the readers of the editor, the sfz and dls files
-// being converted as the editor imports them, so that a soundfont sounds the same.
+// being converted as the editor imports them, so that a soundfont sounds the same. The sfz and dls files are refused when
+// the synth core is built with SYNTH_CORE_SF2_ONLY (web player).
 // The structure is read first (open), the sample data afterwards, possibly by other threads while the soundfont is played
 // (loadNextSample): a sample is played once its data is complete (and the one of its linked sample), the notes asking for
 // it before being silent. The samples of an sf3 file are decompressed: once everything is read, nothing is read from the
@@ -80,6 +81,9 @@ public:
     // Any thread: share of the data read (1 when everything is read), true if everything is read
     float getLoadedRatio() const;
     bool isLoaded() const;
+
+    // Any thread: data read in bytes (compressed, or 2 per value), for a reading by parts
+    uint64_t getReadSize() const { return _readSize.load(std::memory_order_relaxed); }
 
     // True if the data of the samples is compressed (sf3): its decompression can be shared by several threads
     bool hasCompressedSamples() const { return _hasCompressedSamples; }
@@ -132,9 +136,11 @@ private:
     SynthSoundfontFile();
     static SynthSoundfontFile * loadAll(SynthSoundfontFile * soundfont, std::string &error);
     static SynthSoundfontFile * openSf2(std::unique_ptr<Sf2Reader::Source> source, std::string &error);
+#ifndef SYNTH_CORE_SF2_ONLY
     static SynthSoundfontFile * openSfz(const std::filesystem::path &filePath, std::string &error, int velToFilterType);
     static SynthSoundfontFile * openDls(std::unique_ptr<Sf2Reader::Source> source, const std::string &filePath,
                                         std::string &error);
+#endif
     void addElements(const std::vector<Sf2Reader::Element> &elements, bool isPreset, bool withControllers = true);
     void addControllerSources(const Sf2Reader::Zone &zone);
     void build(Builder &builder);

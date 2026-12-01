@@ -29,9 +29,11 @@
 #include <new>
 #include "midiprocessor.h"
 #include "soundfontbuilder.h"
+#ifndef SYNTH_CORE_SF2_ONLY
 #include "sfzreader.h"
 #include "dlsreader.h"
 #include "samplefilereader.h"
+#endif
 
 /// Elements of the soundfont
 
@@ -520,6 +522,7 @@ static std::string getExtension(const std::filesystem::path &filePath)
     return extension;
 }
 
+#ifndef SYNTH_CORE_SF2_ONLY
 // UTF-8 text of a path, '/' being the separator
 static std::string toText(const std::filesystem::path &path)
 {
@@ -539,6 +542,7 @@ static std::filesystem::path toPath(const std::string &text)
     return std::filesystem::u8path(text);
 #endif
 }
+#endif
 
 // Key or velocity range of a zone, defaultRange if it is not set (as the synth)
 static RangesType getRange(ISynthZone * zone, AttributeType champ, RangesType defaultRange)
@@ -549,14 +553,27 @@ static RangesType getRange(ISynthZone * zone, AttributeType champ, RangesType de
 bool SynthSoundfontFile::isSupported(const std::filesystem::path &filePath)
 {
     std::string extension = getExtension(filePath);
+#ifdef SYNTH_CORE_SF2_ONLY
+    return extension == ".sf2" || extension == ".sf3";
+#else
     return extension == ".sf2" || extension == ".sf3" || extension == ".sfz" || extension == ".dls";
+#endif
 }
 
 SynthSoundfontFile * SynthSoundfontFile::open(const std::filesystem::path &filePath, std::string &error, int velToFilterType)
 {
     std::string extension = getExtension(filePath);
+#ifdef SYNTH_CORE_SF2_ONLY
+    (void)velToFilterType;
+    if (extension == ".sfz" || extension == ".dls")
+    {
+        error = "sfz and dls files are not supported";
+        return nullptr;
+    }
+#else
     if (extension == ".sfz")
         return openSfz(filePath, error, velToFilterType);
+#endif
 
     std::unique_ptr<Sf2Reader::FileSource> source(new Sf2Reader::FileSource(filePath));
     if (!source->isOpen())
@@ -564,14 +581,25 @@ SynthSoundfontFile * SynthSoundfontFile::open(const std::filesystem::path &fileP
         error = "cannot open the file";
         return nullptr;
     }
+#ifdef SYNTH_CORE_SF2_ONLY
+    return openSf2(std::move(source), error);
+#else
     return extension == ".dls" ? openDls(std::move(source), toText(filePath), error) : openSf2(std::move(source), error);
+#endif
 }
 
 SynthSoundfontFile * SynthSoundfontFile::open(const char * data, size_t length, std::string &error)
 {
     std::unique_ptr<Sf2Reader::Source> source(new Sf2Reader::MemorySource(data, length));
     if (length >= 12 && memcmp(data, "RIFF", 4) == 0 && memcmp(data + 8, "DLS ", 4) == 0)
+    {
+#ifdef SYNTH_CORE_SF2_ONLY
+        error = "dls files are not supported";
+        return nullptr;
+#else
         return openDls(std::move(source), "", error);
+#endif
+    }
     return openSf2(std::move(source), error);
 }
 
@@ -600,6 +628,7 @@ SynthSoundfontFile * SynthSoundfontFile::loadAll(SynthSoundfontFile * soundfont,
     return soundfont;
 }
 
+#ifndef SYNTH_CORE_SF2_ONLY
 SynthSoundfontFile * SynthSoundfontFile::openSfz(const std::filesystem::path &filePath, std::string &error, int velToFilterType)
 {
     std::unique_ptr<SynthSoundfontFile> soundfont(new SynthSoundfontFile());
@@ -652,6 +681,7 @@ SynthSoundfontFile * SynthSoundfontFile::openDls(std::unique_ptr<Sf2Reader::Sour
     soundfont->prepareLoading();
     return soundfont.release();
 }
+#endif
 
 void SynthSoundfontFile::build(Builder &builder)
 {
@@ -893,6 +923,10 @@ void SynthSoundfontFile::readData(Sample &sample)
                 length = position.length;
             }
             break;
+#ifdef SYNTH_CORE_SF2_ONLY
+        case SOURCE_DLS: case SOURCE_FILES:
+            break; // Never opened
+#else
         case SOURCE_DLS: {
             // Wave of the DLS file
             std::lock_guard<std::mutex> lock(_sourceMutex);
@@ -920,6 +954,7 @@ void SynthSoundfontFile::readData(Sample &sample)
             }
             break;
         }
+#endif
         }
     }
     catch (const std::bad_alloc &)

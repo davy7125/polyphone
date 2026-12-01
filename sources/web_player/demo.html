@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- Demonstration of the web player of Polyphone (see README.md): a soundfont chosen on the computer, played with a small
+     keyboard. Served with the module and the worklet: cd build/web_player && python3 -m http.server, then
+     http://localhost:8000/demo.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polyphone web player</title>
+  <style>
+    body { font-family: sans-serif; margin: 16px; max-width: 900px; }
+    fieldset { margin-bottom: 12px; }
+    #status { font-family: monospace; white-space: pre-wrap; background: #f3f3f3; padding: 8px; min-height: 3em; }
+    #keyboard { position: relative; height: 160px; user-select: none; touch-action: none; margin-top: 12px; }
+    .key { position: absolute; top: 0; box-sizing: border-box; border: 1px solid #333; border-radius: 0 0 4px 4px; }
+    .white { background: #fff; height: 160px; z-index: 1; }
+    .black { background: #222; height: 100px; z-index: 2; }
+    .key.down { background: #8ab4f8; }
+  </style>
+</head>
+<body>
+  <h1>Polyphone web player</h1>
+  <fieldset>
+    <button id="start">Start the audio</button>
+    <input id="file" type="file" accept=".sf2,.sf3" disabled>
+    <label>Gain <input id="gain" type="range" min="-24" max="12" step="0.5" value="0" disabled> <span id="gain_value">0 dB</span></label>
+    <button id="all_off" disabled>All notes off</button>
+  </fieldset>
+  <fieldset>
+    <button id="octave_down">Octave &minus;</button>
+    <span id="octave_label"></span>
+    <button id="octave_up">Octave +</button>
+    <span>Computer keys: Q to P (and 2 to 0) from C, Z to M (and S to J) one octave below</span>
+  </fieldset>
+  <div id="keyboard"></div>
+  <p id="status">Click &ldquo;Start the audio&rdquo;, then choose an sf2 or sf3 file (its first preset is played).</p>
+
+  <script>
+    'use strict';
+    const statusElement = document.getElementById('status');
+    let context = null;
+    let node = null;
+    let loadId = 0;
+    let firstKey = 48;
+    const heldKeys = new Map(); // Source (pointer id or key code) -> key
+
+    function log(text)
+    {
+      statusElement.textContent = text + '\n' + statusElement.textContent.split('\n').slice(0, 8).join('\n');
+    }
+
+    // Audio, after a gesture of the user
+    document.getElementById('start').addEventListener('click', async () => {
+      if (context != null)
+        return;
+      if (typeof AudioWorkletNode === 'undefined')
+      {
+        log('This browser has no AudioWorklet.');
+        return;
+      }
+      context = new AudioContext();
+      try
+      {
+        await context.audioWorklet.addModule('polyphone_player_worklet.js');
+        const wasm = await (await fetch('polyphone_player.wasm')).arrayBuffer();
+        node = new AudioWorkletNode(context, 'polyphone-player',
+          {numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2]});
+        node.connect(context.destination);
+        node.port.onmessage = (event) => receive(event.data);
+        node.port.postMessage({type: 'init', wasm: wasm}, [wasm]);
+      }
+      catch (error)
+      {
+        log('Cannot start: ' + error);
+      }
+    });
+
+    function receive(message)
+    {
+      switch (message.type)
+      {
+        case 'ready':
+          log('Ready (' + context.sampleRate + ' Hz).');
+          for (const id of ['file', 'gain', 'all_off'])
+            document.getElementById(id).disabled = false;
+          break;
+        case 'progress':
+          if (message.id === loadId)
+            log('Loading: ' + Math.round(100 * message.ratio) + ' %');
+          break;
+        case 'loaded':
+          if (message.id === loadId)
+            log('Loaded in ' + message.ms + ' ms.');
+          break;
+        case 'error':
+          log('Error (' + message.stage + (message.code ? ', ' + message.code : '') + '): ' + message.message);
+          break;
+      }
+    }
+
+    // A file of the computer: the notes stop, then it replaces the current one
+    document.getElementById('file').addEventListener('change', async (event) => {
+      const file = event.target.files[0];
+      if (file == null || node == null)
+        return;
+      const data = await file.arrayBuffer();
+      releaseAll();
+      node.port.postMessage({type: 'allNotesOff'});
+      node.port.postMessage({type: 'load', id: ++loadId, data: data}, [data]);
+      log('Reading ' + file.name + ' (' + (data.byteLength / 1e6).toFixed(2) + ' MB)...');
+    });
+
+    document.getElementById('gain').addEventListener('input', (event) => {
+      document.getElementById('gain_value').textContent = event.target.value + ' dB';
+      if (node != null)
+        node.port.postMessage({type: 'gain', db: Number(event.target.value)});
+    });
+    document.getElementById('all_off').addEventListener('click', () => {
+      releaseAll();
+      if (node != null)
+        node.port.postMessage({type: 'allNotesOff'});
+    });
+
+    // Keyboard of 2 octaves
+    const keyboard = document.getElementById('keyboard');
+    function buildKeyboard()
+    {
+      keyboard.textContent = '';
+      const whiteWidth = 100 / 15;
+      let whiteIndex = 0;
+      for (let key = firstKey; key <= firstKey + 24; key++)
+      {
+        const isBlack = [1, 3, 6, 8, 10].includes(key % 12);
+        const element = document.createElement('div');
+        element.className = 'key ' + (isBlack ? 'black' : 'white');
+        element.dataset.key = key;
+        element.style.width = (isBlack ? 0.6 * whiteWidth : whiteWidth) + '%';
+        element.style.left = (isBlack ? (whiteIndex - 0.3) * whiteWidth : whiteIndex * whiteWidth) + '%';
+        if (!isBlack)
+          whiteIndex++;
+        keyboard.appendChild(element);
+      }
+      document.getElementById('octave_label').textContent = 'C' + (Math.floor(firstKey / 12) - 1) + ' to C' +
+        (Math.floor(firstKey / 12) + 1);
+    }
+
+    function press(source, key, velocity)
+    {
+      if (node == null || key < 0 || key > 127 || heldKeys.has(source))
+        return;
+      heldKeys.set(source, key);
+      node.port.postMessage({type: 'noteOn', key: key, velocity: velocity});
+      const element = keyboard.querySelector('[data-key="' + key + '"]');
+      if (element != null)
+        element.classList.add('down');
+    }
+
+    function release(source)
+    {
+      const key = heldKeys.get(source);
+      if (key === undefined)
+        return;
+      heldKeys.delete(source);
+      if (node != null)
+        node.port.postMessage({type: 'noteOff', key: key});
+      if (![...heldKeys.values()].includes(key))
+      {
+        const element = keyboard.querySelector('[data-key="' + key + '"]');
+        if (element != null)
+          element.classList.remove('down');
+      }
+    }
+
+    function releaseAll()
+    {
+      for (const source of [...heldKeys.keys()])
+        release(source);
+    }
+
+    // Mouse and touch, several fingers: the velocity depends on the height of the click on the key
+    keyboard.addEventListener('pointerdown', (event) => {
+      const element = event.target.closest('.key');
+      if (element == null)
+        return;
+      const box = element.getBoundingClientRect();
+      const velocity = Math.max(1, Math.min(127, Math.round(127 * (event.clientY - box.top) / box.height)));
+      keyboard.setPointerCapture(event.pointerId);
+      press('pointer' + event.pointerId, Number(element.dataset.key), velocity);
+    });
+    for (const type of ['pointerup', 'pointercancel'])
+      keyboard.addEventListener(type, (event) => release('pointer' + event.pointerId));
+
+    // Computer keys by position (event.code), whatever the layout
+    const codes = ['KeyZ', 'KeyS', 'KeyX', 'KeyD', 'KeyC', 'KeyV', 'KeyG', 'KeyB', 'KeyH', 'KeyN', 'KeyJ', 'KeyM',
+      'KeyQ', 'Digit2', 'KeyW', 'Digit3', 'KeyE', 'KeyR', 'Digit5', 'KeyT', 'Digit6', 'KeyY', 'Digit7', 'KeyU', 'KeyI',
+      'Digit9', 'KeyO', 'Digit0', 'KeyP'];
+    document.addEventListener('keydown', (event) => {
+      const index = codes.indexOf(event.code);
+      if (index < 0 || event.repeat || event.ctrlKey || event.metaKey || event.altKey)
+        return;
+      event.preventDefault();
+      press(event.code, firstKey + index, 100);
+    });
+    document.addEventListener('keyup', (event) => release(event.code));
+    window.addEventListener('blur', releaseAll);
+
+    document.getElementById('octave_down').addEventListener('click', () => {
+      releaseAll();
+      firstKey = Math.max(0, firstKey - 12);
+      buildKeyboard();
+    });
+    document.getElementById('octave_up').addEventListener('click', () => {
+      releaseAll();
+      firstKey = Math.min(96, firstKey + 12);
+      buildKeyboard();
+    });
+    buildKeyboard();
+  </script>
+</body>
+</html>

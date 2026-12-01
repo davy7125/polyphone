@@ -68,8 +68,10 @@ public:
 #endif
     }
 
+#if defined(__SSE2__) || defined(_M_X64) || defined(__aarch64__)
 private:
     uint64_t _previousState;
+#endif
 };
 
 class FastMaths

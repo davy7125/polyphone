@@ -1,0 +1,17 @@
+# soundfont: polyphone-test.sf2
+# A soundfont replaced while notes are held (their voices stop quickly), the gain changed, then the notes of the new one
+samplerate 48000
+blocks 900
+0 load polyphone-test.sf2
+10 on 60 100
+10 on 67 100
+150 gain -6
+200 alloff
+200 load TimGM6mb.sf2
+201 on 62 90
+250 gain 3
+300 on 62 90
+450 off 62
+500 load polyphone-test.sf2
+500 on 60 100
+600 off 60

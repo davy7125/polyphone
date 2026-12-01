@@ -1,0 +1,18 @@
+# soundfont: polyphone-test.sf2
+# The first preset of the soundfont of the rendering tests (24-bit samples, stereo pair, loops, velocity layers, a
+# modulator), notes of several velocities, a chord and releases
+samplerate 48000
+blocks 900
+0 load polyphone-test.sf2
+20 on 60 100
+60 on 64 40
+100 on 67 127
+160 off 60
+200 off 64
+220 off 67
+300 on 48 10
+300 on 72 90
+300 on 84 64
+500 alloff
+600 on 36 127
+700 off 36

@@ -1,0 +1,11 @@
+# soundfont: polyphone-test-dmod.sf2
+# Same soundfont with its own default modulators (DMOD chunk), at 44100 Hz
+samplerate 44100
+blocks 700
+0 load polyphone-test-dmod.sf2
+10 on 60 30
+10 on 67 120
+150 off 60
+200 off 67
+260 on 55 80
+400 off 55

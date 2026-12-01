@@ -1,0 +1,18 @@
+# soundfont: TimGM6mb.sf3
+# Samples compressed with Ogg Vorbis, read progressively (hundreds of blocks): the notes played while the file is loading
+# are silent until their samples are read, which are read first
+samplerate 48000
+blocks 1200
+0 load TimGM6mb.sf3
+2 on 60 100
+40 on 72 100
+80 off 60
+120 off 72
+400 on 60 110
+400 on 64 90
+400 on 67 70
+700 off 60
+700 off 64
+700 off 67
+800 on 40 127
+1000 off 40

@@ -1,0 +1,11 @@
+# soundfont: FluidR3_GM.sf2
+# A large file (148 MB, about 500 MB of memory once read), its first preset
+samplerate 48000
+blocks 600
+0 load FluidR3_GM.sf2
+100 on 60 100
+100 on 64 100
+300 off 60
+300 off 64
+350 on 30 127
+500 off 30

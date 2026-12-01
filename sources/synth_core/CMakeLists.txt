@@ -1,6 +1,7 @@
 # Synth core of Polyphone: plays soundfonts without Qt, for a plugin or a web player.
 # Also built by the editor (sources/CMakeLists.txt). Alone:
 #   cmake -S sources/synth_core -B build/synth_core && cmake --build build/synth_core
+# With -DSYNTH_CORE_SF2_ONLY=ON, the sf2 and sf3 files only (web player, sources/web_player).
 # (with a multi-configuration generator such as Visual Studio or Xcode: cmake --build ... --config Release)
 
 cmake_minimum_required(VERSION 3.16)
@@ -20,10 +21,11 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     endif()
 endif()
 
-add_library(polyphone_synth_core STATIC
+# Without the sfz and dls files (web player): neither their readers nor libsndfile, SynthSoundfontFile refusing them
+option(SYNTH_CORE_SF2_ONLY "Synth core reading the sf2 and sf3 files only, without libsndfile" OFF)
+
+set(SYNTH_CORE_SOURCES
     attributebase.cpp
-    dlsarticulation.cpp
-    dlsreader.cpp
     enveloppevol.cpp
     fastmaths.cpp
     modulatedparameter.cpp
@@ -31,12 +33,7 @@ add_library(polyphone_synth_core STATIC
     modulatorgroup.cpp
     osctriangle.cpp
     parametermodulator.cpp
-    samplefilereader.cpp
     sf2reader.cpp
-    sfzparameter.cpp
-    sfzparametergroup.cpp
-    sfzparameterregion.cpp
-    sfzreader.cpp
     soundfontbuilder.cpp
     synthbuses.cpp
     synthcore.cpp
@@ -54,6 +51,22 @@ add_library(polyphone_synth_core STATIC
     voicelist.cpp
     voiceparam.cpp
 )
+if(NOT SYNTH_CORE_SF2_ONLY)
+    list(APPEND SYNTH_CORE_SOURCES
+        dlsarticulation.cpp
+        dlsreader.cpp
+        samplefilereader.cpp
+        sfzparameter.cpp
+        sfzparametergroup.cpp
+        sfzparameterregion.cpp
+        sfzreader.cpp
+    )
+endif()
+
+add_library(polyphone_synth_core STATIC ${SYNTH_CORE_SOURCES})
+if(SYNTH_CORE_SF2_ONLY)
+    target_compile_definitions(polyphone_synth_core PUBLIC SYNTH_CORE_SF2_ONLY)
+endif()
 
 target_include_directories(polyphone_synth_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
@@ -78,15 +91,17 @@ endif()
 
 # libsndfile reads the samples of the sfz files and of the DLS files (SampleFileReader): the target SndFile::sndfile if
 # the project including this library provides it, otherwise the package found by CMake or by pkg-config
-if(NOT TARGET SndFile::sndfile)
-    find_package(SndFile CONFIG QUIET)
-endif()
-if(TARGET SndFile::sndfile)
-    target_link_libraries(polyphone_synth_core PUBLIC SndFile::sndfile)
-else()
-    find_package(PkgConfig REQUIRED)
-    pkg_check_modules(SNDFILE REQUIRED IMPORTED_TARGET sndfile)
-    target_link_libraries(polyphone_synth_core PUBLIC PkgConfig::SNDFILE)
+if(NOT SYNTH_CORE_SF2_ONLY)
+    if(NOT TARGET SndFile::sndfile)
+        find_package(SndFile CONFIG QUIET)
+    endif()
+    if(TARGET SndFile::sndfile)
+        target_link_libraries(polyphone_synth_core PUBLIC SndFile::sndfile)
+    else()
+        find_package(PkgConfig REQUIRED)
+        pkg_check_modules(SNDFILE REQUIRED IMPORTED_TARGET sndfile)
+        target_link_libraries(polyphone_synth_core PUBLIC PkgConfig::SNDFILE)
+    endif()
 endif()
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
