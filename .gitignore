@@ -1,5 +1,5 @@
 /sources/CMakeLists.txt.user*
-/sources/extensions/**/*
+/sources/extensions/*/
 /private
 /build*
 /windows

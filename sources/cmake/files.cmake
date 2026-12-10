@@ -755,6 +755,7 @@ set(POLYPHONE_APP_FILES
     editor/widgets/tablewidget.h
     editor/widgets/transparentframe.cpp
     editor/widgets/transparentframe.h
+    extensions/extension_library.h
     extensions/extension_midi.h
     extensions/extension_midi_dialog.cpp
     extensions/extension_midi_dialog.h

@@ -7,6 +7,7 @@
 # Qt Creator: open this file, choose the kits (Qt 5 or Qt 6), the options are in Projects > Build > CMake.
 # Translations: "cmake --build <build> --target update_translations" updates the .ts files with lupdate (texts of the
 # editor and of the plugin).
+# Extensions loaded by the editor, built by another project: see cmake/extensions.cmake.
 
 cmake_minimum_required(VERSION 3.16)
 
@@ -52,6 +53,8 @@ option(POLYPHONE_LOCAL_RTMIDI "Use the copy of RtMidi in lib/ (always on Windows
 option(POLYPHONE_WOLFSSL "Use wolfSSL instead of OpenSSL" OFF)
 option(POLYPHONE_NO_SF2_REPOSITORY "Hide the soundfont repository" OFF)
 option(POLYPHONE_NO_SF2_CREATION "Hide the creation of soundfonts" OFF)
+option(POLYPHONE_EXTENSIONS "Extensions loaded when the editor starts, built by another project \
+(cmake/extensions.cmake): the executable exports its symbols" ON)
 if(WIN32 OR APPLE)
     set(POLYPHONE_LOCAL_RTAUDIO ON)
     set(POLYPHONE_LOCAL_RTMIDI ON)
@@ -232,6 +235,24 @@ if(POLYPHONE_BUILD_EDITOR)
             MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/../packaging/mac/polyphone.plist)
     endif()
 
+    # Extensions: libraries using the classes of the editor (extensions/extension_library.h), whose executable exports
+    # its symbols. About 13,000 symbols in release, Windows allowing 65,535 at most: a debug build may not link with
+    # MinGW, set POLYPHONE_EXTENSIONS to OFF then.
+    if(POLYPHONE_EXTENSIONS)
+        set_target_properties(polyphone PROPERTIES ENABLE_EXPORTS ON)
+        if(MINGW)
+            # All the symbols, as GNU ld does by default for a DLL but not for an executable
+            target_link_options(polyphone PRIVATE -Wl,--export-all-symbols)
+        endif()
+        if(UNIX AND NOT APPLE)
+            # Folder of the extensions installed by a package, as in cmake/extensions.cmake
+            include(GNUInstallDirs)
+            target_compile_definitions(polyphone PRIVATE
+                POLYPHONE_EXTENSION_DIR="${CMAKE_INSTALL_FULL_LIBDIR}/polyphone/extensions")
+        endif()
+        include(cmake/extensions.cmake)
+    endif()
+
     # Translations compiled by lrelease and embedded (prefix ":/i18n")
     file(GLOB POLYPHONE_TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/translations/polyphone_*.ts)
     if(TARGET Qt${QT_VERSION_MAJOR}::lrelease)
@@ -299,8 +320,8 @@ if(POLYPHONE_BUILD_EDITOR)
             VERBATIM)
     endif()
 
-    # Installation (Linux)
-    if(UNIX AND NOT APPLE)
+    # Installation (Linux), not when Polyphone is built by the project of the extensions (add_subdirectory())
+    if(UNIX AND NOT APPLE AND CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
         include(GNUInstallDirs)
         install(TARGETS polyphone RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
         install(FILES resources/polyphone.png DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/512x512/apps)

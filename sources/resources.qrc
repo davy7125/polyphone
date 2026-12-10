@@ -86,8 +86,6 @@
         <file alias="shield.svg">resources/shield.svg</file>
         <file alias="exchange.svg">resources/exchange.svg</file>
         <file alias="MIDI.svg">resources/MIDI.svg</file>
-        <file alias="keyboards.svg">resources/keyboards.svg</file>
-        <file alias="bars.svg">resources/bars.svg</file>
         <file alias="sample_mode_loop_off.svg">resources/sample_mode_loop_off.svg</file>
         <file alias="sample_mode_loop_on.svg">resources/sample_mode_loop_on.svg</file>
         <file alias="sample_mode_loop_on_end.svg">resources/sample_mode_loop_on_end.svg</file>
