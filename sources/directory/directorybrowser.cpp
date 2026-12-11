@@ -455,11 +455,15 @@ void DirectoryBrowser::onActionRequired(TabAction action)
                       (action == Tab::NEXT_FILE ? 0 : -1); // Nothing selected: first file
         if (row >= 0 && row < ui->listView->model()->rowCount())
         {
-            // The first element of the type selected will be selected in the new file
+            // The first element of the type selected will be selected in the new file. If nothing is selected because the
+            // current file is still being scanned, the type kept for this file is transferred to the new one.
             index = ui->listView->model()->index(row, 0);
             DirectoryElementListView * list = getSelectedList();
             const DirectoryFileData * d = index.data(Qt::UserRole).value<const DirectoryFileData *>();
-            _elementTypeToSelect = (list != nullptr && d != nullptr) ? list->getType() : elementUnknown;
+            if (d == nullptr)
+                _elementTypeToSelect = elementUnknown;
+            else if (list != nullptr)
+                _elementTypeToSelect = list->getType();
             _elementTypeToSelectPath = (d != nullptr ? d->getPath() : "");
 
             ui->listView->setCurrentIndex(index);

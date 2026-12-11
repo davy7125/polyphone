@@ -1604,18 +1604,44 @@ void PluginEditor::timerCallback()
 
 /// Soundfont
 
+// Linux: the native file dialog is another program (zenity or kdialog) started with the environment of the host. Some
+// hosts (Ardour of ardour.org, AppImage of Qtractor) set LD_LIBRARY_PATH to their own libraries, with which this program
+// stops before displaying anything.
+static bool isNativeFileDialogAvailable()
+{
+#if JUCE_LINUX
+    return juce::SystemStats::getEnvironmentVariable("LD_LIBRARY_PATH", {}).isEmpty();
+#else
+    return true;
+#endif
+}
+
 void PluginEditor::openFile()
 {
     juce::File file = _processor.getSoundfontFile();
     juce::File directory = file.getParentDirectory().isDirectory() ? file.getParentDirectory() :
                                juce::File::getSpecialLocation(juce::File::userHomeDirectory);
-    _fileChooser.reset(new juce::FileChooser(tr("Open a soundfont"), directory, "*.sf2;*.sf3;*.sfz;*.dls"));
+    bool isNative = isNativeFileDialogAvailable(); // Otherwise file browser of JUCE, inside the window
+    _fileChooser.reset(new juce::FileChooser(tr("Open a soundfont"), directory, "*.sf2;*.sf3;*.sfz;*.dls", isNative,
+                                             false, isNative ? nullptr : this));
     _fileChooser->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
                               [this](const juce::FileChooser &chooser) {
         juce::File chosen = chooser.getResult();
         if (chosen.existsAsFile())
             _processor.loadSoundfont(chosen);
     });
+
+    // File browser of JUCE: kept inside the window, which can be smaller, with the colors of the plugin (JUCE reads the
+    // default ones, the browser being created before being in the window)
+    for (juce::Component * child : getChildren())
+    {
+        if (juce::FileChooserDialogBox * browser = dynamic_cast<juce::FileChooserDialogBox *>(child))
+        {
+            browser->setBounds(browser->getBounds().constrainedWithin(getLocalBounds().reduced(8)));
+            browser->setBackgroundColour(HEADER_COLOR);
+            browser->sendLookAndFeelChange();
+        }
+    }
 }
 
 void PluginEditor::showRecentFiles()

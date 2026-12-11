@@ -28,6 +28,7 @@
 #include <QHBoxLayout>
 #include <QPainter>
 #include <QToolButton>
+#include <QWheelEvent>
 #include <QtMath>
 
 // Dot matrix: number of rows of each line and distance between two dots, in logical pixels (the distance in physical
@@ -279,7 +280,9 @@ private:
     QMap<QString, QImage> _dots;
 };
 
-KeyboardDisplay::KeyboardDisplay(QWidget * parent) : QWidget(parent)
+KeyboardDisplay::KeyboardDisplay(QWidget * parent) : QWidget(parent),
+    _wheelDelta(0),
+    _wheelForFiles(false)
 {
     // Colors of the lists, the darker being the background
     ThemeManager * theme = ContextManager::theme();
@@ -390,4 +393,31 @@ void KeyboardDisplay::paintEvent(QPaintEvent * event)
     Q_UNUSED(event)
     QPainter painter(this);
     painter.fillRect(this->rect(), _backgroundColor);
+}
+
+void KeyboardDisplay::wheelEvent(QWheelEvent * event)
+{
+    // Events also coming from the screen and the buttons, which ignore them (even disabled)
+    // With Shift, the files are browsed and the scroll may become horizontal, depending on the system
+    bool file = (event->modifiers() & Qt::ShiftModifier);
+    int delta = event->angleDelta().y();
+    if (delta == 0 && file)
+        delta = event->angleDelta().x();
+    if (delta == 0)
+    {
+        QWidget::wheelEvent(event);
+        return;
+    }
+    event->accept();
+
+    // One element or file per notch, the previous one when the wheel goes up as in a list, the small deltas of a touchpad
+    // being accumulated
+    if ((delta > 0) != (_wheelDelta > 0) || file != _wheelForFiles) // Change of direction or target
+        _wheelDelta = 0;
+    _wheelForFiles = file;
+    _wheelDelta += delta;
+    int steps = _wheelDelta / QWheelEvent::DefaultDeltasPerStep;
+    _wheelDelta -= steps * QWheelEvent::DefaultDeltasPerStep;
+    for (int i = 0; i < qAbs(steps); i++)
+        triggerButton(steps < 0, file);
 }

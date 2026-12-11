@@ -33,7 +33,8 @@ class KeyboardDisplayScreen;
 
 // Display of the virtual keyboard below its banner: name of the element played in a dot-matrix style, with the name of
 // its file above, and buttons for playing the previous / next element and the previous / next file (file of a soundfont
-// explorer or editor in the order of the tabs), disabled when not available
+// explorer or editor in the order of the tabs), disabled when not available. The mouse wheel over the display also plays
+// the previous / next element, or file with Shift.
 class KeyboardDisplay : public QWidget
 {
     Q_OBJECT
@@ -54,6 +55,7 @@ signals:
 
 protected:
     void paintEvent(QPaintEvent * event) override;
+    void wheelEvent(QWheelEvent * event) override;
 
 private:
     QToolButton * createButton(QString svgPath, QSize iconSize, int width, QString toolTip, QKeySequence shortcut);
@@ -66,6 +68,8 @@ private:
     QToolButton * _buttonNextFile;
     KeyboardDisplayScreen * _screen;
     KeyboardDisplayContent _content;
+    int _wheelDelta; // Remainder of the angle of the wheel (touchpads, high resolution devices)
+    bool _wheelForFiles;
 };
 
 #endif // KEYBOARDDISPLAY_H
