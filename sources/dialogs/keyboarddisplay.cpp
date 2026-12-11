@@ -25,7 +25,7 @@
 #include "keyboarddisplay.h"
 #include "contextmanager.h"
 #include <QApplication>
-#include <QHBoxLayout>
+#include <QGridLayout>
 #include <QPainter>
 #include <QToolButton>
 #include <QWheelEvent>
@@ -42,6 +42,12 @@ static const int LINE_SPACING = 3;
 static const int MARGIN_BOTTOM = MARGIN_TOP + FILE_ROWS * FILE_PITCH + LINE_SPACING; // Same space as above the name
 static const int ICON_SPACING = 3; // Number of columns between the icon and the text
 static const int WORD_SPACING = 4; // Number of columns between the number of a preset and its name
+
+// Buttons: two columns, the icons being aligned on both sides of the axis between them
+static const int BUTTON_WIDTH = 34;
+static const int BUTTON_INNER_MARGIN = 7; // Between an icon and the axis
+static const int FILE_ICON_HEIGHT = 18;
+static const int ELEMENT_ICON_HEIGHT = 26;
 
 // One line of the dot matrix, one pixel per dot (transparent if the dot is off)
 class DotLine
@@ -292,31 +298,32 @@ KeyboardDisplay::KeyboardDisplay(QWidget * parent) : QWidget(parent),
         std::swap(_backgroundColor, _textColor);
     this->setStyleSheet("QToolButton{border:0;background:transparent}");
 
-    // Buttons around the screen
-    _buttonPreviousFile = createButton(":/icons/file_previous.svg", QSize(18, 22), 30, tr("Previous file"),
+    // Buttons on the right of the screen
+    _buttonPreviousFile = createButton(":/icons/file_previous.svg", FILE_ICON_HEIGHT, true, tr("Previous file"),
                                        QKeySequence(Qt::SHIFT | Qt::Key_PageUp));
-    _buttonPreviousElement = createButton(":/icons/arrow_left.svg", QSize(10, 22), 24, tr("Previous element"),
-                                          QKeySequence(Qt::Key_PageUp));
-    _buttonNextElement = createButton(":/icons/arrow_right.svg", QSize(10, 22), 24, tr("Next element"),
-                                      QKeySequence(Qt::Key_PageDown));
-    _buttonNextFile = createButton(":/icons/file_next.svg", QSize(18, 22), 30, tr("Next file"),
+    _buttonNextFile = createButton(":/icons/file_next.svg", FILE_ICON_HEIGHT, false, tr("Next file"),
                                    QKeySequence(Qt::SHIFT | Qt::Key_PageDown));
+    _buttonPreviousElement = createButton(":/icons/element_previous.svg", ELEMENT_ICON_HEIGHT, true,
+                                          tr("Previous element"), QKeySequence(Qt::Key_PageUp));
+    _buttonNextElement = createButton(":/icons/element_next.svg", ELEMENT_ICON_HEIGHT, false,
+                                      tr("Next element"), QKeySequence(Qt::Key_PageDown));
     connect(_buttonPreviousFile, &QToolButton::clicked, this, &KeyboardDisplay::previousFileRequested);
     connect(_buttonPreviousElement, &QToolButton::clicked, this, &KeyboardDisplay::previousElementRequested);
     connect(_buttonNextElement, &QToolButton::clicked, this, &KeyboardDisplay::nextElementRequested);
     connect(_buttonNextFile, &QToolButton::clicked, this, &KeyboardDisplay::nextFileRequested);
     _screen = new KeyboardDisplayScreen(_backgroundColor, _textColor, this);
 
-    QHBoxLayout * layout = new QHBoxLayout(this);
-    layout->setContentsMargins(4, 0, 4, 0);
+    // Files on the first line, elements on the second line
+    QGridLayout * layout = new QGridLayout(this);
+    layout->setContentsMargins(8, 0, 4, 0);
     layout->setSpacing(0);
-    layout->addWidget(_buttonPreviousFile);
-    layout->addWidget(_buttonPreviousElement);
-    layout->addSpacing(4);
-    layout->addWidget(_screen, 1);
-    layout->addSpacing(4);
-    layout->addWidget(_buttonNextElement);
-    layout->addWidget(_buttonNextFile);
+    layout->addWidget(_screen, 0, 0, 2, 1);
+    layout->setColumnStretch(0, 1);
+    layout->setColumnMinimumWidth(1, 4);
+    layout->addWidget(_buttonPreviousFile, 0, 2);
+    layout->addWidget(_buttonNextFile, 0, 3);
+    layout->addWidget(_buttonPreviousElement, 1, 2);
+    layout->addWidget(_buttonNextElement, 1, 3);
     this->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
 
     // Initial state: nothing is playable
@@ -324,7 +331,7 @@ KeyboardDisplay::KeyboardDisplay(QWidget * parent) : QWidget(parent),
     setContent(KeyboardDisplayContent());
 }
 
-QToolButton * KeyboardDisplay::createButton(QString svgPath, QSize iconSize, int width, QString toolTip, QKeySequence shortcut)
+QToolButton * KeyboardDisplay::createButton(QString svgPath, int iconHeight, bool isLeft, QString toolTip, QKeySequence shortcut)
 {
     // Icon in the text color when hovered (active mode of an auto-raise button), dimmed otherwise
     QIcon icon;
@@ -336,17 +343,26 @@ QToolButton * KeyboardDisplay::createButton(QString svgPath, QSize iconSize, int
     {
         QMap<QString, QString> replacement;
         replacement["currentColor"] = colors[i].second.name();
-        QPixmap pixmap = ContextManager::theme()->getColoredSvg(svgPath, 2 * iconSize, replacement);
+        QPixmap svg = ContextManager::theme()->getColoredSvg(
+                          svgPath, 2 * QSize(BUTTON_WIDTH - BUTTON_INNER_MARGIN, iconHeight), replacement);
+
+        // Icon as wide as the button, the svg being on the right for a button of the left column and conversely
+        QPixmap pixmap(2 * QSize(BUTTON_WIDTH, iconHeight));
+        pixmap.fill(Qt::transparent);
+        QPainter painter(&pixmap);
+        painter.drawPixmap(isLeft ? pixmap.width() - 2 * BUTTON_INNER_MARGIN - svg.width() : 2 * BUTTON_INNER_MARGIN,
+                           (pixmap.height() - svg.height()) / 2, svg);
+        painter.end();
         pixmap.setDevicePixelRatio(2);
         icon.addPixmap(pixmap, colors[i].first);
     }
 
     QToolButton * button = new QToolButton(this);
     button->setIcon(icon);
-    button->setIconSize(iconSize);
+    button->setIconSize(QSize(BUTTON_WIDTH, iconHeight));
     button->setAutoRaise(true);
     button->setFocusPolicy(Qt::NoFocus);
-    button->setFixedWidth(width);
+    button->setFixedWidth(BUTTON_WIDTH);
     button->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);
     button->setToolTip(toolTip + " (" + shortcut.toString(QKeySequence::NativeText) + ")");
     return button;
