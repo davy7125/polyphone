@@ -73,7 +73,7 @@ The ![MIDI](images/toolbar_midi.png "MIDI"){.inline} button, on the right of the
 
 The sample, instrument or preset selected in the lists on the right can be played with the virtual keyboard, or with an external MIDI keyboard even if the virtual keyboard is hidden. As in the editor, the virtual keyboard shows the range of the element, or the root key of a sample. A sample is played in a loop if it has one, and in stereo if the :guilabel:`stereo` option of the sample [player](manual/soundfont-editor/editing-pages/sample-editor.md#doc_player) is ticked.
 
-The [display](manual/soundfont-editor/toolbar.md#doc_keyboard_element) of the virtual keyboard shows the element played and the name of its file. Its arrows select the previous or next element and its two outer buttons the previous or next file, also with :kbd:`PageUp` / :kbd:`PageDown` and :kbd:`Shift`+:kbd:`PageUp` / :kbd:`Shift`+:kbd:`PageDown`: the files of a directory can be browsed and played without leaving the virtual keyboard.
+The [display](manual/soundfont-editor/toolbar.md#doc_keyboard_element) of the virtual keyboard shows the element played and the name of its file. Its arrows select the previous or next element and its two file buttons the previous or next file, also with :kbd:`PageUp` / :kbd:`PageDown` and :kbd:`Shift`+:kbd:`PageUp` / :kbd:`Shift`+:kbd:`PageDown`: the files of a directory can be browsed and played without leaving the virtual keyboard.
 
 The first time an element of a file is selected, the soundfont is loaded in the background without opening a tab. The soundfont is then kept as long as elements of the same file are selected, and released when another file is selected in the main list.
 

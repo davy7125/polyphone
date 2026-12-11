@@ -73,7 +73,7 @@ O botão ![MIDI](images/toolbar_midi.png "MIDI"){.inline}, à direita do botão 
 
 A amostra, o instrumento ou a predefinição selecionada nas listas da direita pode ser tocada com o teclado virtual, ou com um teclado MIDI externo mesmo que o teclado virtual esteja oculto. Como no editor, o teclado virtual mostra a extensão do elemento, ou a nota base de uma amostra. Uma amostra é tocada em loop se tiver um, e em estéreo se a opção :guilabel:`estéreo` do [reprodutor](manual/soundfont-editor/editing-pages/sample-editor.md#doc_player) de amostras estiver marcada.
 
-O [visor](manual/soundfont-editor/toolbar.md#doc_keyboard_element) do teclado virtual mostra o elemento tocado e o nome do seu arquivo. Suas setas selecionam o elemento anterior ou seguinte e seus dois botões externos o arquivo anterior ou seguinte, também com :kbd:`PageUp` / :kbd:`PageDown` e :kbd:`Shift`+:kbd:`PageUp` / :kbd:`Shift`+:kbd:`PageDown`: os arquivos de um diretório podem assim ser percorridos e tocados sem sair do teclado virtual.
+O [visor](manual/soundfont-editor/toolbar.md#doc_keyboard_element) do teclado virtual mostra o elemento tocado e o nome do seu arquivo. Suas setas selecionam o elemento anterior ou seguinte e seus dois botões de arquivo o arquivo anterior ou seguinte, também com :kbd:`PageUp` / :kbd:`PageDown` e :kbd:`Shift`+:kbd:`PageUp` / :kbd:`Shift`+:kbd:`PageDown`: os arquivos de um diretório podem assim ser percorridos e tocados sem sair do teclado virtual.
 
 Na primeira vez que um elemento de um arquivo é selecionado, a soundfont é carregada em segundo plano sem abrir uma aba. A soundfont é então mantida enquanto elementos do mesmo arquivo forem selecionados, e liberada quando outro arquivo é selecionado na lista principal.
 

@@ -73,7 +73,7 @@ Polyphoneでは、[ホーム画面](manual/index.md#doc_left)の :guilabel:`デ�
 
 右側のリストで選択したサンプル、インストゥルメント、プリセットは、仮想キーボードで演奏できるほか、仮想キーボードが非表示のときでも外部MIDIキーボードで演奏できます。エディターと同じく、仮想キーボードには要素の音域、またはサンプルのルートキーが表示されます。サンプルは、ループがあればループ再生され、サンプルの[プレーヤー](manual/soundfont-editor/editing-pages/sample-editor.md#doc_player)の :guilabel:`ステレオ` オプションがオンならステレオで再生されます。
 
-仮想キーボードの[表示部](manual/soundfont-editor/toolbar.md#doc_keyboard_element)には、演奏中の要素とそのファイル名が表示されます。その矢印で前または次の要素を、外側の2つのボタンで前または次のファイルを選択できます（:kbd:`PageUp` / :kbd:`PageDown` と :kbd:`Shift`+:kbd:`PageUp` / :kbd:`Shift`+:kbd:`PageDown` でも操作可能）。これにより、仮想キーボードから離れずにディレクトリ内のファイルを順に演奏できます。
+仮想キーボードの[表示部](manual/soundfont-editor/toolbar.md#doc_keyboard_element)には、演奏中の要素とそのファイル名が表示されます。その矢印で前または次の要素を、2つのファイルボタンで前または次のファイルを選択できます（:kbd:`PageUp` / :kbd:`PageDown` と :kbd:`Shift`+:kbd:`PageUp` / :kbd:`Shift`+:kbd:`PageDown` でも操作可能）。これにより、仮想キーボードから離れずにディレクトリ内のファイルを順に演奏できます。
 
 ファイルの要素を初めて選択すると、タブを開かずにバックグラウンドでSoundFontが読み込まれます。その後、同じファイルの要素を選択している間はSoundFontが保持され、メインリストで別のファイルを選択すると解放されます。
 
