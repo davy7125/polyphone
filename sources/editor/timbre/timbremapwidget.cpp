@@ -85,8 +85,10 @@ TimbreMapWidget::TimbreMapWidget(QWidget * parent) : QWidget(parent),
     this->setMinimumHeight(250);
     this->setAttribute(Qt::WA_OpaquePaintEvent, true);
 
-    // Scroll bar always shown (as in the range editor): the height of the map doesn't change with the zoom
+    // Scroll bar always shown (as in the range editor): the height of the map doesn't change with the zoom. Its first
+    // row of pixels is hidden, the line below the keyboard being there (see KeyboardStrip).
     _scrollBar->setRange(0, 0);
+    _scrollBar->setMask(QRegion(0, 1, QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
     connect(_scrollBar, &QScrollBar::valueChanged, this, [this](int value) { setScroll(value); });
 }
 
@@ -435,6 +437,7 @@ void TimbreMapWidget::paintEvent(QPaintEvent * event)
     painter.fillRect(this->rect(), _palette.background());
     painter.fillRect(QRect(0, 0, this->width(), 1), _palette.grid()); // Top border
     painter.fillRect(QRect(0, this->height() - 1, this->width(), 1), _palette.grid()); // Border below the scroll bar
+    painter.fillRect(QRect(0, _scrollBar->y(), this->width(), 1), KeyboardStrip::borderColor()); // Line above it
     if (_model == nullptr || _columns.isEmpty() || _model->getRows().isEmpty())
         return;
     computeGeometry();
