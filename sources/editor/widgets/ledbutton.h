@@ -34,6 +34,7 @@ class LedButton : public QPushButton
 
 public:
     LedButton(QWidget * parent = nullptr);
+    QSize sizeHint() const override;
 
 protected:
     // The icon is also updated when the state is changed with the signals blocked

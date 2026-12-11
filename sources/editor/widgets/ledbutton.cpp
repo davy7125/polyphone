@@ -27,6 +27,10 @@
 #include <QStylePainter>
 #include <QStyleOptionButton>
 
+// Space between the led and the text (px, value used by QPushButton) and horizontal margin around them
+static const int s_iconSpacing = 4;
+static const int s_textMargin = 4;
+
 LedButton::LedButton(QWidget * parent) : QPushButton(parent)
 {
     this->setCheckable(true);
@@ -50,6 +54,22 @@ LedButton::LedButton(QWidget * parent) : QPushButton(parent)
     replacement["color2"] = offColor.name();
     _ledOff = ContextManager::theme()->getColoredSvg(":/icons/led.svg", QSize(48, 48), replacement);
     updateIcon();
+}
+
+QSize LedButton::sizeHint() const
+{
+    QSize size = QPushButton::sizeHint();
+
+    // The styles add large margins around the text and impose a minimum width: since the border is not drawn, the title
+    // would look detached from what follows
+    if (!this->text().isEmpty())
+    {
+        int contentWidth = this->iconSize().width() + s_iconSpacing +
+                this->fontMetrics().size(Qt::TextShowMnemonic, this->text()).width();
+        size.setWidth(qMin(size.width(), contentWidth + 2 * s_textMargin));
+    }
+
+    return size;
 }
 
 void LedButton::checkStateSet()
