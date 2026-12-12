@@ -25,7 +25,6 @@
 
 #include "enginevoiceparameters.h"
 #include "voiceparam.h"
-#include "offlinerenderer.h"
 #include "synthcoreconfig.h"
 #include "soundfont.h"
 #include "instprst.h"
@@ -36,8 +35,6 @@ EngineVoiceParameters::EngineVoiceParameters(int indexSf2, Soundfont * soundfont
     _indexSf2(indexSf2),
     _soundfont(soundfont)
 {
-    if (_soundfont != nullptr)
-        OfflineRenderer::applyDefaultControllerValues(_soundfont, _midiValues);
     _context.setMidiValues(&_midiValues);
     _context.setModulatorVelToFilterType(SynthCoreConfig().modulatorVelToFilterType);
     _param = new VoiceParam(&_context);

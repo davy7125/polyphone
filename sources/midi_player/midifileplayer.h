@@ -80,10 +80,8 @@ public:
     // Programs used by the notes of a channel in a file, for loading the samples beforehand
     static QList<int> getUsedPrograms(const MidiFile * file, int channel);
 
-    // States of the channels: values of the controllers read by the synth for the channels of the player and displayed,
-    // and their default values (depending on the modulators)
+    // States of the channels: values of the controllers read by the synth for the channels of the player and displayed
     MidiProcessor * getChannelStates() { return &_processor; }
-    void setDefaultControllerValue(int controllerNumber, bool isBipolar, bool isDescending);
 
     // IMidiListener implementation (thread of the player): events processed by MidiProcessor
     bool processKey(int channel, int key, int vel) override;

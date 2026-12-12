@@ -63,17 +63,10 @@ MidiFileRenderer::MidiFileRenderer() :
     _core->setRealTime(false);
     _channels = new SynthChannels(_core, _soundfonts);
     _processor.setListener(_channels);
-
-    // The parser emits this signal for each modulator source that is a MIDI controller
-    _modulatorConnection = QObject::connect(sm, &SoundfontManager::inputModulatorChanged,
-                                            [this](int controllerNumber, bool isBipolar, bool isDescending) {
-        _processor.setDefaultControllerValue(controllerNumber, isBipolar, isDescending);
-    });
 }
 
 MidiFileRenderer::~MidiFileRenderer()
 {
-    QObject::disconnect(_modulatorConnection);
     _processor.setListener(nullptr);
     delete _channels;
     delete _core;

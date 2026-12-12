@@ -362,12 +362,11 @@ static void addNotes(QStringList &lines, const IdList &elements, const QMap<int,
 // Rendering of event lines in two channels, possibly written in a wav file
 static quint32 renderLines(int indexSf2, const QStringList &lines, QVector<float> &left, QVector<float> &right, QString wavFile)
 {
-    // Default values of the controllers as in the editor (the soundfont was loaded before the renderer was created)
     TranslationManager::SourceLanguage sourceLanguage; // Possible error in English
     OfflineRenderer renderer;
     QVector<float> data;
     quint32 frameCount;
-    if (!renderer.applyDefaultControllerValues(indexSf2) || !renderer.readEventLines(lines) ||
+    if (!renderer.readEventLines(lines) ||
         !renderer.render(indexSf2, data, frameCount, OfflineRenderer::SYNTH_CORE))
         throw McpException("rendering failed: " + renderer.getError());
     quint32 rate = renderer.getSampleRate();

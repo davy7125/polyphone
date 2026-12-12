@@ -124,8 +124,8 @@ the soundfont, from 0.
 - `OfflineRenderer` (`sources/core/render`) drives `SynthCore`, or the `Synth` class like the
   application does, with the configuration given before the sample rate.
 - The MIDI events go through `MidiProcessor` (`sources/synth_core`), which `MidiDevice` uses in the
-  application: default values of the controllers (including the ones set by the modulators of the
-  soundfont), sustain and sostenuto pedals, (N)RPN (a bend range is sent as the controllers 101, 100,
+  application: default values of the controllers (MIDI convention, whatever the soundfont), sustain
+  and sostenuto pedals, (N)RPN (a bend range is sent as the controllers 101, 100,
   6 and 38), bank select (controller 0, then program change). `SynthMidi` then plays the preset of
   each channel with the core, a small listener does it with the synth of the editor. The instruments
   and samples played alone are actions of the editor and go directly to the synth.
@@ -159,8 +159,7 @@ the soundfont, from 0.
   and does not depend on Qt, for the plugin (an sfz or a dls file can also be given: it is converted
   by the same readers as the import of the editor, `SfzReader` and `DlsReader`, and must sound the
   same as the import). The file is read by `Sf2Reader` (`sources/synth_core`)
-  as in the editor, but the soundfont played is built differently: its own `MidiProcessor` receives
-  the default values of the controllers given by `SynthSoundfontFile`, not by the editor. The
+  as in the editor, but the soundfont played is built differently, with its own `MidiProcessor`. The
   renderings must be the ones of the editor bit for bit: they check that both give the same
   soundfont (the muted zones and the elements always played of the event files are applied to it as
   in the editor).

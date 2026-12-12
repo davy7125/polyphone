@@ -39,45 +39,7 @@ MidiProcessor::MidiProcessor() :
     for (float &bend : _mpeBends)
         bend = 0.0f;
 
-    // Default values of the controllers, then the other values
-    resetDefaultControllerValues();
     resetChannels();
-}
-
-void MidiProcessor::resetDefaultControllerValues()
-{
-    for (int channel = 0; channel <= 16; channel++)
-    {
-        for (int i = 0; i < 128; i++)
-        {
-            // Default value, depending on the CC number
-            int defaultValue = 0;
-            switch (i)
-            {
-            case 0: // Bank number
-                // Default bank is 128 for channel 10 (percussions)
-                if (channel == 10)
-                    defaultValue = 128;
-                break;
-            case 8: // Balance
-            case 10: // Pan position
-                defaultValue = 64;
-                break;
-            case 4: case 64: case 65: case 66: case 67: case 68: case 69: // Pedals
-                defaultValue = 0;
-                break;
-            case 7: case 11: // Main volume, expression
-                defaultValue = 127;
-                break;
-            default:
-                break;
-            }
-
-            _midiStates[channel]._controllerDefaultValues[i] = defaultValue;
-            if (!_midiStates[channel]._controllerValueSpecified[i])
-                _midiStates[channel]._controllerValues[i] = defaultValue;
-        }
-    }
 }
 
 void MidiProcessor::resetChannels()
@@ -88,8 +50,7 @@ void MidiProcessor::resetChannels()
         MIDI_State * midiState = &_midiStates[channel];
         for (int i = 0; i < 128; i++)
         {
-            midiState->_controllerValues[i] = midiState->_controllerDefaultValues[i];
-            midiState->_controllerValueSpecified[i] = false;
+            midiState->_controllerValues[i] = getDefaultControllerValue(channel - 1, i);
             midiState->_controllerValueIsRelative[i] = true; // Default is true, until an "absolute" value is encountered
             midiState->_controllerValueIsRelativeCounter[i] = 0;
             midiState->_polyPressureValues[i] = 0;
@@ -326,7 +287,6 @@ void MidiProcessor::processControllerChanged(bool external, int channel, int num
 
     // Update the current channel
     midiState->_controllerValues[numController] = value;
-    midiState->_controllerValueSpecified[numController] = true;
 
     if ((numController >= 96 && numController <= 101) || numController == 6 || numController == 38)
     {
@@ -658,33 +618,21 @@ void MidiProcessor::stopAll()
         processKeyOff(-1, key);
 }
 
-void MidiProcessor::setDefaultControllerValue(int controllerNumber, bool isBipolar, bool isDescending)
-{
-    int defaultValue = isBipolar ? 64 : (isDescending ? 127 : 0);
-    for (int channel = 0; channel <= 16; channel++)
-    {
-        _midiStates[channel]._controllerDefaultValues[controllerNumber] = defaultValue;
-        if (!_midiStates[channel]._controllerValueSpecified[controllerNumber])
-            _midiStates[channel]._controllerValues[controllerNumber] = defaultValue;
-    }
-}
-
-void MidiProcessor::copyDefaultControllerValues(MidiProcessor &other)
-{
-    for (int channel = 0; channel <= 16; channel++)
-    {
-        for (int i = 0; i < 128; i++)
-        {
-            _midiStates[channel]._controllerDefaultValues[i] = other._midiStates[channel]._controllerDefaultValues[i];
-            if (!_midiStates[channel]._controllerValueSpecified[i])
-                _midiStates[channel]._controllerValues[i] = _midiStates[channel]._controllerDefaultValues[i];
-        }
-    }
-}
-
 int MidiProcessor::getDefaultControllerValue(int channel, int controllerNumber)
 {
-    return _midiStates[channel + 1]._controllerDefaultValues[controllerNumber];
+    // MIDI convention, the same for all soundfonts: 0 except the volume, the expression, the balance, the pan, and the
+    // bank of the percussions (channel 10)
+    switch (controllerNumber)
+    {
+    case 0:
+        return channel == 9 ? 128 : 0;
+    case 7: case 11:
+        return 127;
+    case 8: case 10:
+        return 64;
+    default:
+        return 0;
+    }
 }
 
 void MidiProcessor::setBendSensitivityValue(int channel, float value)

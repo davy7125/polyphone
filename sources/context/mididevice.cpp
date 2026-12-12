@@ -25,7 +25,6 @@
 #include "mididevice.h"
 #include <QApplication>
 #include "confmanager.h"
-#include "soundfontmanager.h"
 #include "imidilistener.h"
 
 // Callback for MIDI signals
@@ -46,9 +45,6 @@ MidiDevice::MidiDevice(ConfManager * configuration) :
 
     // Initialize the connection
     this->openMidiPort(_configuration->getValue(ConfManager::SECTION_MIDI, "index_port", "-1#-1").toString());
-
-    // Link to the soundfont manager to initialize the CC values
-    connect(SoundfontManager::getInstance(), SIGNAL(inputModulatorChanged(int,bool,bool)), this, SLOT(onInputModulatorChanged(int,bool,bool)));
 
     QTimer *timer = new QTimer(this);
     connect(timer, SIGNAL(timeout()), this, SLOT(check()));
@@ -101,11 +97,6 @@ bool MidiDevice::readConfiguration(QString config)
     }
 
     return true;
-}
-
-void MidiDevice::onInputModulatorChanged(int controllerNumber, bool isBipolar, bool isDescending)
-{
-    _processor.setDefaultControllerValue(controllerNumber, isBipolar, isDescending);
 }
 
 QMap<QString, QString> MidiDevice::getMidiList()

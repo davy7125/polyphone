@@ -120,6 +120,7 @@ void ControllerArea::on_comboControl1_currentIndexChanged(int index)
 {
     Q_UNUSED(index)
     ContextManager::configuration()->setValue(ConfManager::SECTION_MIDI, "controller_1", ui->comboControl1->getCurrentCC());
+    ui->knob1->setDefaultValue(ContextManager::midi()->getDefaultControllerValue(_channel, ui->comboControl1->getCurrentCC()));
 
     int previousValue = ContextManager::midi()->getControllerValue(_channel, ui->comboControl1->getCurrentCC());
     if (previousValue < 0) // Keep the current one
@@ -137,6 +138,7 @@ void ControllerArea::on_comboControl2_currentIndexChanged(int index)
 {
     Q_UNUSED(index)
     ContextManager::configuration()->setValue(ConfManager::SECTION_MIDI, "controller_2", ui->comboControl2->getCurrentCC());
+    ui->knob2->setDefaultValue(ContextManager::midi()->getDefaultControllerValue(_channel, ui->comboControl2->getCurrentCC()));
 
     int previousValue = ContextManager::midi()->getControllerValue(_channel, ui->comboControl2->getCurrentCC());
     if (previousValue < 0) // Keep the current one
@@ -154,6 +156,7 @@ void ControllerArea::on_comboControl3_currentIndexChanged(int index)
 {
     Q_UNUSED(index)
     ContextManager::configuration()->setValue(ConfManager::SECTION_MIDI, "controller_3", ui->comboControl3->getCurrentCC());
+    ui->knob3->setDefaultValue(ContextManager::midi()->getDefaultControllerValue(_channel, ui->comboControl3->getCurrentCC()));
 
     int previousValue = ContextManager::midi()->getControllerValue(_channel, ui->comboControl3->getCurrentCC());
     if (previousValue < 0) // Keep the current one
@@ -183,22 +186,6 @@ void ControllerArea::on_comboControl4_currentIndexChanged(int index)
         _ledState = (previousValue >= 64);
         updateInput4Display();
     }
-}
-
-// The default value of a controller depends on the modulators: it is updated at each press, before a possible double click
-void ControllerArea::on_knob1_sliderPressed()
-{
-    ui->knob1->setDefaultValue(ContextManager::midi()->getDefaultControllerValue(_channel, ui->comboControl1->getCurrentCC()));
-}
-
-void ControllerArea::on_knob2_sliderPressed()
-{
-    ui->knob2->setDefaultValue(ContextManager::midi()->getDefaultControllerValue(_channel, ui->comboControl2->getCurrentCC()));
-}
-
-void ControllerArea::on_knob3_sliderPressed()
-{
-    ui->knob3->setDefaultValue(ContextManager::midi()->getDefaultControllerValue(_channel, ui->comboControl3->getCurrentCC()));
 }
 
 void ControllerArea::on_knob1_valueChanged(int value)

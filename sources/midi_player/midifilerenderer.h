@@ -27,7 +27,6 @@
 
 #include <QCoreApplication>
 #include <QString>
-#include <QMetaObject>
 #include <atomic>
 #include "midiprocessor.h"
 #include "synthcoreconfig.h"
@@ -64,9 +63,6 @@ public:
     void setSpeed(double speed) { _speed = speed; }
     void setTransposition(int semitones);
 
-    // Default values of the controllers taken from another processor (the MIDI player)
-    void copyDefaultControllerValues(MidiProcessor &other) { _processor.copyDefaultControllerValues(other); }
-
     // Render a file, false in case of error (see getError) or cancellation, the incomplete file being then removed
     bool render(const MidiFile * file, QString outputFilePath);
     QString getError() { return _error; }
@@ -83,7 +79,6 @@ private:
     SynthCore * _core;
     SynthChannels * _channels; // Receiving the events processed by _processor
     MidiProcessor _processor; // Values of the controllers read by the synth
-    QMetaObject::Connection _modulatorConnection;
     quint32 _sampleRate;
     double _speed;
 

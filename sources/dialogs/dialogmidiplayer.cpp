@@ -159,7 +159,6 @@ DialogMidiPlayer::DialogMidiPlayer(QWidget *parent) :
     connect(sm, SIGNAL(soundfontLoaded(int)), this, SLOT(onSoundfontLoaded(int)));
     connect(sm, SIGNAL(soundfontClosed(int)), this, SLOT(onSoundfontClosed(int)));
     connect(sm, SIGNAL(editingDone(QString,QList<int>)), this, SLOT(onEditingDone(QString,QList<int>)));
-    connect(sm, SIGNAL(inputModulatorChanged(int,bool,bool)), this, SLOT(onInputModulatorChanged(int,bool,bool)));
 
     // Soundfont selected in the main window
     connect(_selection, SIGNAL(soundfontChanged()), this, SLOT(onSelectionSoundfontChanged()));
@@ -639,11 +638,6 @@ void DialogMidiPlayer::onEditingDone(QString editingSource, QList<int> sf2Indexe
     }
 }
 
-void DialogMidiPlayer::onInputModulatorChanged(int controllerNumber, bool isBipolar, bool isDescending)
-{
-    _player->setDefaultControllerValue(controllerNumber, isBipolar, isDescending);
-}
-
 void DialogMidiPlayer::onExportTriggered()
 {
     if (_file == nullptr || _renderer != nullptr)
@@ -672,7 +666,6 @@ void DialogMidiPlayer::onExportTriggered()
     // channels, tempo and transposition as the player
     ConfManager * configuration = ContextManager::configuration();
     _renderer = new MidiFileRenderer();
-    _renderer->copyDefaultControllerValues(*_player->getChannelStates());
     _renderer->configure(configuration->getSynthConfig(),
                          configuration->getValue(ConfManager::SECTION_AUDIO, "polyphony", DEFAULT_POLYPHONY).toInt(),
                          ContextManager::audio()->getSynth()->getSampleRate());

@@ -78,8 +78,6 @@ public:
     void processProgramChanged(int channel, quint8 preset);
 
 private slots:
-    // When using modulators, default values of controllers might change
-    void onInputModulatorChanged(int controllerNumber, bool isBipolar, bool isDescending);
     void check();
 
 private:

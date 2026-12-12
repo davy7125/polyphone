@@ -129,9 +129,7 @@ const char * play(const std::shared_ptr<SynthSoundfontFile> &soundfont)
     }
     s_player->sf2Index = index;
 
-    // Default values of the controllers used by its modulators, its first preset played by the channel
-    s_player->midiProcessor->resetDefaultControllerValues();
-    soundfont->applyDefaultControllerValues(*s_player->midiProcessor);
+    // Its first preset played by the channel
     ISynthInstPrst * preset = soundfont->getPresetCount() > 0 ? soundfont->getPresetAt(0) : nullptr;
     s_player->channels->setChannel(CHANNEL, index,
                                    preset == nullptr ? -1 : preset->getBankNumber() * 128 + preset->getPresetNumber());

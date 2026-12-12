@@ -163,9 +163,6 @@ signals:
     // Emitted when a soundfont is closed
     void soundfontClosed(int indexSf2);
 
-    // Emitted when a modulator changed, useful for defining the CC default values
-    void inputModulatorChanged(int controllerNumber, bool isBipolar, bool isDescending);
-
     // Emitted when a key range or a rootkey changed, useful for calling "customizeKeyboard" in editor.h
     void parameterForCustomizingKeyboardChanged();
 

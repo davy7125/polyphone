@@ -61,18 +61,8 @@ public:
     // and no pedal held
     void resetChannels();
 
-    // Default value of a controller used as the source of a modulator, if it has not been received
-    void setDefaultControllerValue(int controllerNumber, bool isBipolar, bool isDescending);
-
-    // Default values of all controllers back to the ones of a processor just created, before setting the ones of
-    // another soundfont (the controllers received keep their value)
-    void resetDefaultControllerValues();
-
-    // Default values of all controllers copied from another processor
-    void copyDefaultControllerValues(MidiProcessor &other);
-
     // Value of a controller as long as it has not been received
-    int getDefaultControllerValue(int channel, int controllerNumber);
+    static int getDefaultControllerValue(int channel, int controllerNumber);
 
     // Bend sensitivity in semitones (and hundredths)
     void setBendSensitivityValue(int channel, float value);
@@ -116,8 +106,6 @@ private:
     {
         // Configuration of a channel, the values being written and read by different threads
         volatile int _controllerValues[128];
-        volatile int _controllerDefaultValues[128];
-        volatile bool _controllerValueSpecified[128];
         volatile bool _controllerValueIsRelative[128];
         volatile uint8_t _controllerValueIsRelativeCounter[128];
         volatile float _bendValue;

@@ -41,7 +41,6 @@
 #include "synthmath.h"
 #include "synthsoundfontfile.h"
 #include "synthsoundfontset.h"
-#include "modulatordata.h"
 #include "basetypes.h"
 
 OfflineRenderer::OfflineRenderer() :
@@ -61,64 +60,11 @@ OfflineRenderer::OfflineRenderer() :
         _reverb[i] = 0;
     for (int i = 0; i < 3; i++)
         _chorus[i] = 0;
-
-    // The parser emits this signal for each modulator source that is a MIDI controller
-    _modulatorConnection = QObject::connect(SoundfontManager::getInstance(), &SoundfontManager::inputModulatorChanged,
-                                            [this](int controllerNumber, bool isBipolar, bool isDescending) {
-        _midiProcessor->setDefaultControllerValue(controllerNumber, isBipolar, isDescending);
-    });
 }
 
 OfflineRenderer::~OfflineRenderer()
 {
-    QObject::disconnect(_modulatorConnection);
     delete _midiProcessor;
-}
-
-bool OfflineRenderer::applyDefaultControllerValues(int sf2Index)
-{
-    Soundfont * soundfont = SoundfontManager::getInstance()->getSoundfonts()->getSoundfont(sf2Index);
-    if (soundfont == nullptr)
-    {
-        _error = "the soundfont is not loaded";
-        return false;
-    }
-    applyDefaultControllerValues(soundfont, *_midiProcessor);
-    return true;
-}
-
-void OfflineRenderer::applyDefaultControllerValues(ISynthSoundfont * soundfont, MidiProcessor &processor)
-{
-    // Default modulators of the soundfont (type -1), then instruments and presets
-    for (int type = -1; type < 2; type++)
-    {
-        int count = type == -1 ? 1 : (type == 0 ? soundfont->getInstrumentCount() : soundfont->getPresetCount());
-        for (int i = 0; i < count; i++)
-        {
-            ISynthInstPrst * element = type == -1 ? nullptr : (type == 0 ? soundfont->getInstrumentAt(i) : soundfont->getPresetAt(i));
-            if (element == nullptr && type != -1)
-                continue;
-            for (int z = -1; z < (element == nullptr ? 0 : element->getZoneCount()); z++)
-            {
-                ISynthZone * zone = element == nullptr ? soundfont->getDefaultModulators() :
-                                                         (z < 0 ? element->getGlobalZone() : element->getZone(z));
-                if (zone == nullptr)
-                    continue;
-                for (int m = 0; m < zone->getModulatorCount(); m++)
-                {
-                    ModulatorData * modulator = zone->getModulatorData(m);
-                    if (modulator == nullptr)
-                        continue;
-                    if (modulator->srcOper.CC)
-                        processor.setDefaultControllerValue(modulator->srcOper.Index, modulator->srcOper.isBipolar,
-                                                            modulator->srcOper.isDescending);
-                    if (modulator->amtSrcOper.CC)
-                        processor.setDefaultControllerValue(modulator->amtSrcOper.Index, modulator->amtSrcOper.isBipolar,
-                                                            modulator->amtSrcOper.isDescending);
-                }
-            }
-        }
-    }
 }
 
 bool OfflineRenderer::readEvents(QString filePath)
@@ -770,11 +716,9 @@ bool OfflineRenderer::renderWithFile(int sf2Index, QVector<float> &data, quint32
         }
     }
 
-    // Its own default values of the controllers, not the ones given by the editor while loading the soundfont
     SynthSoundfontSet soundfonts(1);
     int index = soundfonts.add(std::shared_ptr<ISynthSoundfont>(soundfont));
     MidiProcessor midiProcessor;
-    soundfont->applyDefaultControllerValues(midiProcessor);
     return renderWithCore(&soundfonts, index, &midiProcessor, data, blockCount, false);
 }
 

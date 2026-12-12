@@ -36,7 +36,6 @@
 #include <vector>
 #include "isynthsoundfont.h"
 #include "sf2reader.h"
-class MidiProcessor;
 
 // Soundfont read from a file without the editor, for a plugin: sf2 and sf3 (Sf2Reader), sfz (SfzReader, the samples
 // being the files referenced) and dls (DlsReader). The files are read by the readers of the editor, the sfz and dls files
@@ -100,10 +99,6 @@ public:
     std::string getPresetName(int index) const;
     std::string getInstrumentName(int index) const;
 
-    // The controllers that are the source of a modulator have a default value depending on its polarity and on its
-    // direction, given to the processor as the editor does when it loads a soundfont
-    void applyDefaultControllerValues(MidiProcessor &processor) const;
-
     // A zone muted, or an element played with any other one of its kind, as in the editor (rendering tests): to call
     // before playing, false if the element or the zone does not exist
     bool setZoneMuted(bool isPreset, int index, int zonePosition, bool isMuted);
@@ -141,8 +136,7 @@ private:
     static SynthSoundfontFile * openDls(std::unique_ptr<Sf2Reader::Source> source, const std::string &filePath,
                                         std::string &error);
 #endif
-    void addElements(const std::vector<Sf2Reader::Element> &elements, bool isPreset, bool withControllers = true);
-    void addControllerSources(const Sf2Reader::Zone &zone);
+    void addElements(const std::vector<Sf2Reader::Element> &elements, bool isPreset);
     void build(Builder &builder);
     void prepareLoading();
     int takeNextSamples(Sample * samples[2]); // With _loadingMutex
@@ -153,7 +147,6 @@ private:
     std::vector<std::unique_ptr<Element>> _instruments;
     std::vector<std::unique_ptr<Element>> _presets;
     std::unique_ptr<Zone> _defaultModulators; // Null without DMOD chunk
-    std::vector<SFModulator> _controllerSources; // In the order of the modulators added by the editor
 
     // Reading of the sample data: the source is read by one thread at a time, and released once everything is read
     SourceType _sourceType;

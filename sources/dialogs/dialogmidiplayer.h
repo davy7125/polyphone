@@ -95,7 +95,6 @@ private slots:
     void onSoundfontLoaded(int sf2Index);
     void onSoundfontClosed(int sf2Index);
     void onEditingDone(QString editingSource, QList<int> sf2Indexes);
-    void onInputModulatorChanged(int controllerNumber, bool isBipolar, bool isDescending);
     void onExportTriggered();
     void onExportCanceled();
     void onExportTimeout();

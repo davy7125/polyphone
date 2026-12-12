@@ -1404,8 +1404,6 @@ int SoundfontManager::set(EltID id, AttributeType champ, AttributeValue value)
         case champ_sfModSrcOper:
             oldValue.sfModValue = tmp->_data.srcOper;
             tmp->_data.srcOper = value.sfModValue;
-            if (value.sfModValue.CC)
-                inputModulatorChanged(value.sfModValue.Index, value.sfModValue.isBipolar, value.sfModValue.isDescending);
             break;
         case champ_sfModDestOper:
             oldValue.wValue = tmp->_data.destOper;
@@ -1418,8 +1416,6 @@ int SoundfontManager::set(EltID id, AttributeType champ, AttributeValue value)
         case champ_sfModAmtSrcOper:
             oldValue.sfModValue = tmp->_data.amtSrcOper;
             tmp->_data.amtSrcOper = value.sfModValue;
-            if (value.sfModValue.CC)
-                inputModulatorChanged(value.sfModValue.Index, value.sfModValue.isBipolar, value.sfModValue.isDescending);
             break;
         case champ_sfModTransOper:
             oldValue.sfTransValue = tmp->_data.transOper;

@@ -266,11 +266,6 @@ QList<int> MidiFilePlayer::getUsedPrograms(const MidiFile * file, int channel)
     return collector.getPrograms();
 }
 
-void MidiFilePlayer::setDefaultControllerValue(int controllerNumber, bool isBipolar, bool isDescending)
-{
-    _processor.setDefaultControllerValue(controllerNumber, isBipolar, isDescending);
-}
-
 void MidiFilePlayer::run()
 {
     std::unique_lock<std::mutex> lock(_mutex);

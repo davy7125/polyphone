@@ -27,7 +27,6 @@
 #include <cstdlib>
 #include <cstring>
 #include <new>
-#include "midiprocessor.h"
 #include "soundfontbuilder.h"
 #ifndef SYNTH_CORE_SF2_ONLY
 #include "sfzreader.h"
@@ -279,7 +278,6 @@ public:
     std::map<AttributeType, std::string> texts;
     std::vector<Values> samples;
     std::vector<ElementModel> instruments, presets;
-    std::vector<SFModulator> controllerSources; // In the order of the editor (signal inputModulatorChanged)
 
     int add(const Id &id) override
     {
@@ -323,8 +321,6 @@ public:
             {
             case champ_sfModSrcOper:
                 modulator->srcOper = value.sfModValue;
-                if (value.sfModValue.CC)
-                    controllerSources.push_back(value.sfModValue);
                 break;
             case champ_sfModDestOper:
                 modulator->destOper = value.wValue;
@@ -334,8 +330,6 @@ public:
                 break;
             case champ_sfModAmtSrcOper:
                 modulator->amtSrcOper = value.sfModValue;
-                if (value.sfModValue.CC)
-                    controllerSources.push_back(value.sfModValue);
                 break;
             case champ_sfModTransOper:
                 modulator->transOper = value.sfTransValue;
@@ -724,9 +718,8 @@ void SynthSoundfontFile::build(Builder &builder)
                 element.zones.push_back(toZone(zone));
             elements.push_back(element);
         }
-        addElements(elements, type == 1, false);
+        addElements(elements, type == 1);
     }
-    _controllerSources = builder.controllerSources;
 
     // Samples, their data being read afterwards: wave of the dls file, or file of the sfz file
     for (const Builder::Values &model : builder.samples)
@@ -768,11 +761,7 @@ SynthSoundfontFile * SynthSoundfontFile::openSf2(std::unique_ptr<Sf2Reader::Sour
     {
         soundfont->_infos = reader.getInfos();
         if (reader.hasDefaultModulators())
-        {
-            // Before the elements, as the editor reads them
             soundfont->_defaultModulators.reset(new Zone(reader.getDefaultModulators()));
-            soundfont->addControllerSources(reader.getDefaultModulators());
-        }
         soundfont->addElements(reader.getInstruments(), false);
         soundfont->addElements(reader.getPresets(), true);
 
@@ -1039,31 +1028,11 @@ bool SynthSoundfontFile::isLoaded() const
     return _readCount.load(std::memory_order_acquire) == _samples.size();
 }
 
-void SynthSoundfontFile::addElements(const std::vector<Sf2Reader::Element> &elements, bool isPreset, bool withControllers)
+void SynthSoundfontFile::addElements(const std::vector<Sf2Reader::Element> &elements, bool isPreset)
 {
-    // The controllers used by the modulators are in the order the editor adds them (InputParserSf): global zone, then the
-    // other zones, source then amount source
     std::vector<std::unique_ptr<Element>> &list = isPreset ? _presets : _instruments;
     for (size_t i = 0; i < elements.size(); i++)
-    {
         list.emplace_back(new Element(elements[i], static_cast<int>(i), isPreset));
-        if (!withControllers)
-            continue;
-        const std::vector<Sf2Reader::Zone> &zones = elements[i].zones;
-        for (int z = -1; z < static_cast<int>(zones.size()); z++)
-            addControllerSources(z < 0 ? elements[i].globalZone : zones[static_cast<size_t>(z)]);
-    }
-}
-
-void SynthSoundfontFile::addControllerSources(const Sf2Reader::Zone &zone)
-{
-    for (const ModulatorData &modulator : zone.modulators)
-    {
-        if (modulator.srcOper.CC)
-            _controllerSources.push_back(modulator.srcOper);
-        if (modulator.amtSrcOper.CC)
-            _controllerSources.push_back(modulator.amtSrcOper);
-    }
 }
 
 std::string SynthSoundfontFile::getInfo(const std::string &key) const
@@ -1080,12 +1049,6 @@ std::string SynthSoundfontFile::getPresetName(int index) const
 std::string SynthSoundfontFile::getInstrumentName(int index) const
 {
     return (index >= 0 && index < static_cast<int>(_instruments.size())) ? _instruments[index]->getName() : "";
-}
-
-void SynthSoundfontFile::applyDefaultControllerValues(MidiProcessor &processor) const
-{
-    for (const SFModulator &source : _controllerSources)
-        processor.setDefaultControllerValue(source.Index, source.isBipolar, source.isDescending);
 }
 
 bool SynthSoundfontFile::setZoneMuted(bool isPreset, int index, int zonePosition, bool isMuted)

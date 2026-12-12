@@ -126,8 +126,6 @@ static void audioThread(SynthSoundfontSet * soundfonts, SynthQueue<Command> * qu
                 current = command.sf2Index;
                 for (int channel = 0; channel < 16; channel++)
                     channels.setChannel(channel, current, -1);
-                processor.resetDefaultControllerValues();
-                command.soundfont->applyDefaultControllerValues(processor);
                 results->replacementCount++;
             }
         }

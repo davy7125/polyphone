@@ -40,7 +40,7 @@ TimbreSpectrum TimbreRendering::render(EltID idInst, int key, int velocity, doub
     OfflineRenderer renderer;
     QVector<float> data;
     quint32 frameCount = 0;
-    if (!renderer.applyDefaultControllerValues(idInst.indexSf2) || !renderer.readEventLines(lines) ||
+    if (!renderer.readEventLines(lines) ||
         !renderer.render(idInst.indexSf2, data, frameCount, OfflineRenderer::SYNTH_CORE))
     {
         error = renderer.getError();

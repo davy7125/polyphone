@@ -382,11 +382,6 @@ void PluginEngine::applyCommand(const Command &command)
         }
         _sf2Index = command.sf2Index;
         _playedSoundfont = command.soundfont;
-
-        // Default values of the controllers used by its modulators
-        _midiProcessor->resetDefaultControllerValues();
-        if (command.soundfont != nullptr)
-            command.soundfont->applyDefaultControllerValues(*_midiProcessor);
         applyPrograms();
         break;
     case Command::COMMAND_PROGRAMS:
