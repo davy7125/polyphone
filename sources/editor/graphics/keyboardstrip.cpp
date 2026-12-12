@@ -32,7 +32,6 @@
 #include <QApplication>
 #include <cmath>
 
-const int KeyboardStrip::TOP_MARGIN = 2;
 const int KeyboardStrip::KEYS_HEIGHT = 19;
 
 KeyboardStrip::KeyboardStrip(QWidget * parent) : QWidget(parent),
@@ -43,9 +42,10 @@ KeyboardStrip::KeyboardStrip(QWidget * parent) : QWidget(parent),
     QColor background = theme->getColor(ThemeManager::LIST_BACKGROUND);
     QColor text = theme->getColor(ThemeManager::LIST_TEXT);
     _isDark = theme->isDark(ThemeManager::LIST_BACKGROUND, ThemeManager::LIST_TEXT);
-    _border = ThemeManager::mix(background, text, 0.25);
+    _separator = ThemeManager::mix(background, text, 0.25);
+    _border = borderColor();
     _highlight = theme->getColor(ThemeManager::HIGHLIGHTED_BACKGROUND);
-    this->setFixedHeight(TOP_MARGIN + KEYS_HEIGHT);
+    this->setFixedHeight(KEYS_HEIGHT + 1);
 
     // Same background as the graph above, own cursor (the view changes its cursor when hovering the rectangles)
     this->setBackgroundRole(QPalette::Base);
@@ -66,7 +66,17 @@ QColor KeyboardStrip::keyColor(int key, bool isDark)
     return isDark ? QColor(210, 210, 210) : QColor(250, 250, 250);
 }
 
-void KeyboardStrip::paintKeys(QPainter &painter, const QList<Key> &keys, double top, double height, const QColor &border)
+QColor KeyboardStrip::borderColor()
+{
+    // Dark with all themes, darker than the separators of the keys: below the white keys, the scroll bar is almost white
+    // with a light theme and grey with a dark one
+    ThemeManager * theme = ContextManager::theme();
+    bool isDark = theme->isDark(ThemeManager::LIST_BACKGROUND, ThemeManager::LIST_TEXT);
+    return ThemeManager::mix(theme->getColor(ThemeManager::LIST_BACKGROUND), theme->getColor(ThemeManager::LIST_TEXT),
+                             isDark ? 0.1 : 0.5);
+}
+
+void KeyboardStrip::paintKeys(QPainter &painter, const QList<Key> &keys, double top, double height, const QColor &separator)
 {
     if (keys.isEmpty())
         return;
@@ -84,14 +94,19 @@ void KeyboardStrip::paintKeys(QPainter &painter, const QList<Key> &keys, double 
         painter.fillRect(QRect(lefts[i], y, rights[i] - lefts[i], h), keys[i].color);
     }
 
-    // Then the separators between adjacent keys and the border, open at the bottom (the scroll bar is just below)
-    painter.setPen(border);
+    // Then the separators between two white keys side by side
+    painter.setPen(separator);
     for (int i = 1; i < keys.count(); i++)
-        if (lefts[i] == rights[i - 1])
+        if (lefts[i] == rights[i - 1] && !isBlackKey(keys[i - 1].key) && !isBlackKey(keys[i].key))
             painter.drawLine(lefts[i], y, lefts[i], y + h - 1);
-    painter.drawLine(lefts.first(), y, rights.last(), y);
-    painter.drawLine(lefts.first(), y, lefts.first(), y + h - 1);
-    painter.drawLine(rights.last(), y, rights.last(), y + h - 1);
+
+    // And the border of the whole keyboard, inside it, open at the bottom (line above the scroll bar)
+    int x1 = lefts.first();
+    int x2 = rights.last() - 1;
+    painter.setPen(borderColor());
+    painter.drawLine(x1, y, x2, y);
+    painter.drawLine(x1, y, x1, y + h - 1);
+    painter.drawLine(x2, y, x2, y + h - 1);
 
     painter.restore();
 }
@@ -151,29 +166,32 @@ int KeyboardStrip::keyAt(QPoint position) const
 
 int KeyboardStrip::velocityAt(QPoint position) const
 {
-    double ratio = static_cast<double>(position.y() - TOP_MARGIN + 1) / (this->height() - TOP_MARGIN);
+    double ratio = static_cast<double>(position.y() + 1) / this->height();
     return qBound(1, qRound(127 * ratio), 127);
 }
 
 void KeyboardStrip::paintEvent(QPaintEvent * event)
 {
     Q_UNUSED(event)
+    QPainter painter(this);
+    painter.fillRect(QRect(0, KEYS_HEIGHT, this->width(), 1), _border);
+
     double left, keyWidth;
     int visibleLeft, visibleRight;
     if (!getScale(left, keyWidth, visibleLeft, visibleRight))
         return;
 
-    // Keys in the visible part of the view (nothing below the labels on the left of the first key)
+    // Keys in the visible part of the view (nothing below the labels on the left of the first key), one more on the left:
+    // the side borders are visible only at the ends of the keyboard
     QList<Key> keys;
-    int firstKey = qMax(0, static_cast<int>(std::floor((visibleLeft - left) / keyWidth)));
+    int firstKey = qMax(0, static_cast<int>(std::floor((visibleLeft - left) / keyWidth)) - 1);
     int lastKey = qMin(127, static_cast<int>(std::floor((visibleRight - left) / keyWidth)));
     for (int key = firstKey; key <= lastKey; key++)
         keys << Key { key, left + key * keyWidth, left + (key + 1) * keyWidth,
                      _playedKeys.contains(key) ? _highlight : keyColor(key, _isDark) };
 
-    QPainter painter(this);
-    painter.setClipRect(QRect(visibleLeft, 0, visibleRight - visibleLeft, this->height()));
-    paintKeys(painter, keys, TOP_MARGIN, KEYS_HEIGHT, _border);
+    painter.setClipRect(QRect(visibleLeft, 0, visibleRight - visibleLeft, KEYS_HEIGHT));
+    paintKeys(painter, keys, 0, KEYS_HEIGHT, _separator);
 }
 
 void KeyboardStrip::mousePressEvent(QMouseEvent * event)

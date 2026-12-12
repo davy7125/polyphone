@@ -36,11 +36,18 @@
 #include <QScrollBar>
 #include <QMouseEvent>
 #include <QApplication>
+#include <cmath>
 
 const double GraphicsViewRange::WIDTH = 128.0;
 const double GraphicsViewRange::MARGIN = 0.5;
 const double GraphicsViewRange::OFFSET = -0.5;
 const double GraphicsViewRange::LABEL_PADDING = 4;
+
+// Pixels around the keys and velocities (minimum at the top). Half a pixel at the bottom: the border of the rectangles
+// starting at the velocity 0 is exactly on the last row of the viewport, the keyboard being just below.
+const double GraphicsViewRange::SIDE_PADDING = 2;
+const double GraphicsViewRange::TOP_PADDING = 2;
+const double GraphicsViewRange::BOTTOM_PADDING = 0.5;
 
 // Z values (all GraphicsItem being at the top level)
 //   0: grid
@@ -84,12 +91,15 @@ GraphicsViewRange::GraphicsViewRange(QWidget *parent) : QGraphicsView(parent),
     this->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
     this->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
     ScrollBarCornerFiller::install(this);
+    this->setAlignment(Qt::AlignHCenter | Qt::AlignTop); // The scene is never less high than the viewport (applyZoom)
     this->setRenderHint(QPainter::Antialiasing, true);
     this->setMouseTracking(true);
 
-    // Keyboard in a margin below the viewport, the vertical scroll bar extending along it
+    // Keyboard in a margin below the viewport, the vertical scroll bar extending along it. The first row of pixels of the
+    // horizontal scroll bar (its container, often raised by Qt) is hidden: the bottom line of the keyboard is there.
     _keyboard->setView(this);
-    this->setViewportMargins(0, 0, 0, _keyboard->height());
+    this->setViewportMargins(0, 0, 0, KeyboardStrip::KEYS_HEIGHT);
+    this->horizontalScrollBar()->parentWidget()->setMask(QRegion(0, 1, QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
 
     // Preparation of the graphics
     this->setScene(_scene);
@@ -407,7 +417,7 @@ void GraphicsViewRange::mousePressEvent(QMouseEvent *event)
         // Trigger a key
         QPointF p = this->mapToScene(event->pos());
         int key = qRound(p.x());
-        int velocity = 127 - qRound(p.y());
+        int velocity = qMin(127, 127 - qRound(p.y())); // Not more in the top margin
         if (velocity > 0 && key >= 0 && key <= 127) // Not in the margin of the velocity labels
         {
             ContextManager::midi()->processKeyOn(-1, key, velocity);
@@ -949,9 +959,10 @@ void GraphicsViewRange::zoomDrag()
 void GraphicsViewRange::applyZoom()
 {
     // Horizontal extent of the scene: the keys, preceded by a margin for the velocity labels if the lowest key would
-    // be drawn below them at this zoom (the whole content being _zoomX times as wide as the viewport, in which
-    // fitInView keeps 2 pixels on each side)
-    double contentWidth = _zoomX * (viewport()->width() - 4);
+    // be drawn below them at this zoom (the whole content being _zoomX times as wide as the viewport without its
+    // padding)
+    double visibleWidth = qMax(1.0, viewport()->width() - 2 * SIDE_PADDING);
+    double contentWidth = _zoomX * visibleWidth;
     double sceneLeft = OFFSET;
     double sceneWidth = WIDTH;
     if (_lowestKey >= 0 && contentWidth > 2 * _labelMargin && _lowestKey * contentWidth / WIDTH < _labelMargin)
@@ -960,8 +971,17 @@ void GraphicsViewRange::applyZoom()
         sceneLeft = OFFSET + WIDTH - sceneWidth;
     }
 
+    // Vertical extent of the scene: the velocities and the padding. Its top and its height are whole numbers of pixels,
+    // otherwise the view, which scrolls by whole pixels, would shift the bottom a little (the position of the top being
+    // truncated by the view, 0.01 pixel is added against the rounding errors).
+    double contentHeight = qMax(1, qRound(_zoomY * viewport()->height()));
+    double pixelsAboveOrigin = std::ceil(TOP_PADDING - OFFSET * contentHeight / WIDTH);
+    double scaleY = qMax(1.0, contentHeight - pixelsAboveOrigin - BOTTOM_PADDING) / (WIDTH + OFFSET);
+    double sceneTop = -(pixelsAboveOrigin + 0.01) / scaleY;
+    double sceneHeight = contentHeight / scaleY;
+
     _dontRememberScroll = true;
-    this->setSceneRect(sceneLeft, OFFSET, sceneWidth, WIDTH);
+    this->setSceneRect(sceneLeft, sceneTop, sceneWidth, sceneHeight);
     foreach (QGraphicsRectItem * line, _velocityLines)
     {
         QRectF rect = line->rect();
@@ -971,12 +991,13 @@ void GraphicsViewRange::applyZoom()
     // Application du drag et zoom
     double etendueX = sceneWidth / _zoomX;
     double offsetX = (sceneWidth - etendueX) * _posX + sceneLeft;
-    double etendueY = WIDTH / _zoomY;
-    double offsetY = (WIDTH - etendueY) * _posY + OFFSET;
+    double etendueY = sceneHeight / _zoomY;
+    double offsetY = (sceneHeight - etendueY) * _posY + sceneTop;
     _displayedRect.setRect(offsetX, offsetY, etendueX, etendueY);
 
-    // Mise à jour
-    this->fitInView(_displayedRect);
+    // Mise à jour (not with fitInView, which adds a margin of 2 pixels on each side, above the keyboard too)
+    this->setTransform(QTransform::fromScale(visibleWidth / etendueX, scaleY));
+    this->centerOn(_displayedRect.center());
     _dontRememberScroll = false;
     updateLabelPosition();
     _keyboard->update();

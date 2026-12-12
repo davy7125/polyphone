@@ -29,10 +29,12 @@
 class QGraphicsView;
 
 // Row of white and black squares, one per key, following the horizontal zoom and scroll of a view in which the key k
-// lies between the abscissas k - 0.5 and k + 0.5 (range editor, which places it between its viewport and its
-// horizontal scroll bar). The part of the scene of the view on the left of the first key (margin of the labels) is left
-// empty, with the background of the graph. Clicking plays the keys, with a velocity increasing downwards as on the
-// virtual keyboard. The painting of the keys is shared with the timbre view.
+// lies between the abscissas k - 0.5 and k + 0.5 (range editor, which places it just below its viewport). The part of
+// the scene of the view on the left of the first key (margin of the labels) is left empty, with the background of the
+// graph. Clicking plays the keys, with a velocity increasing downwards as on the virtual keyboard. The painting of the
+// keys is shared with the timbre view.
+// The last row of pixels is a line replacing the first one of the horizontal scroll bar, hidden by a mask: depending on
+// the style and on the theme, the scroll bar has no outline or a very light one, and the white keys would merge with it.
 class KeyboardStrip : public QWidget
 {
     Q_OBJECT
@@ -49,13 +51,15 @@ public:
         double left, right;
         QColor color;
     };
-    static const int KEYS_HEIGHT; // Height of the painted keys (no bottom border)
+    static const int KEYS_HEIGHT; // Height of the painted keys
+    static QColor borderColor(); // Border of the keyboard, line between the keys and the scroll bar
     static bool isBlackKey(int key);
     static QColor keyColor(int key, bool isDark);
 
-    // Keys side by side, the separators being drawn after all the fills (otherwise, depending on the rounding of the
-    // abscissas, the next key covers the separator and two white keys merge). Border on the top, left and right only.
-    static void paintKeys(QPainter &painter, const QList<Key> &keys, double top, double height, const QColor &border);
+    // Keys side by side with a separator between two white keys, drawn after all the fills (otherwise, depending on the
+    // rounding of the abscissas, the next key covers the separator and the two keys merge). Border around the whole
+    // keyboard: top, left of the first key and right of the last key.
+    static void paintKeys(QPainter &painter, const QList<Key> &keys, double top, double height, const QColor &separator);
 
 protected:
     void paintEvent(QPaintEvent * event) override;
@@ -73,13 +77,11 @@ private:
     int velocityAt(QPoint position) const;
     void stopKey();
 
-    static const int TOP_MARGIN;
-
     QGraphicsView * _view;
     QList<int> _playedKeys;
     int _playingKey;
     bool _isDark;
-    QColor _border, _highlight;
+    QColor _separator, _border, _highlight;
 };
 
 #endif // KEYBOARDSTRIP_H
