@@ -299,10 +299,11 @@ void McpServer::processHttpRequest(QTcpSocket * socket, const HttpRequest &reque
 {
     bool close = request.headers.value("connection").toLower() == "close";
 
-    // Protection against DNS rebinding: a web page cannot use the server
+    // Protection against web pages (DNS rebinding, cross-origin requests): MCP clients send no origins, browsers always
+    // send one with a POST, "null" for sandboxed frames, data: documents and local files (QUrl("null") has no host)
     QByteArray origin = request.headers.value("origin");
     if (!isLocalHost(request.headers.value("host")) ||
-        (!origin.isEmpty() && origin != "null" && !isLocalHost(QUrl(QString::fromLatin1(origin)).host().toLatin1())))
+        (!origin.isEmpty() && !isLocalHost(QUrl(QString::fromLatin1(origin)).host().toLatin1())))
     {
         sendResponse(socket, 403, QByteArray(), QByteArray(), close);
         return;
@@ -318,6 +319,21 @@ void McpServer::processHttpRequest(QTcpSocket * socket, const HttpRequest &reque
     {
         // No event stream for messages sent by the server, no sessions
         sendResponse(socket, 405, QByteArray(), "Allow: POST\r\n", close);
+        return;
+    }
+
+    // JSON only (required by the MCP transport): a web page can send text/plain or a form to another origin without
+    // a preflight request, never application/json (the preflight request is refused since there are no CORS headers)
+    if (request.headers.value("content-type").split(';')[0].trimmed().toLower() != "application/json")
+    {
+        QJsonObject error;
+        error["code"] = -32600;
+        error["message"] = "Unsupported Media Type: Content-Type must be application/json";
+        QJsonObject response;
+        response["jsonrpc"] = "2.0";
+        response["id"] = QJsonValue();
+        response["error"] = error;
+        sendResponse(socket, 415, QJsonDocument(response).toJson(QJsonDocument::Compact), QByteArray(), close);
         return;
     }
 
@@ -368,6 +384,7 @@ void McpServer::sendResponse(QTcpSocket * socket, int status, QByteArray body, Q
     case 404: reason = "Not Found"; break;
     case 405: reason = "Method Not Allowed"; break;
     case 413: reason = "Payload Too Large"; break;
+    case 415: reason = "Unsupported Media Type"; break;
     default: reason = "Error"; break;
     }
 
