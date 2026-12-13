@@ -440,12 +440,17 @@
 <context>
     <name>CalendarPopup</name>
     <message>
-        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="32"/>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="34"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Zrušit</translation>
     </message>
     <message>
-        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="33"/>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="36"/>
+        <source>&amp;Today</source>
+        <translation>&amp;Dnes</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="38"/>
         <source>&amp;Ok</source>
         <translation>&amp;OK</translation>
     </message>
@@ -1512,12 +1517,12 @@ repository</source>
         <translation>Tlak</translation>
     </message>
     <message>
-        <location filename="../../clavier/controllerarea.cpp" line="232"/>
+        <location filename="../../clavier/controllerarea.cpp" line="219"/>
         <source>on</source>
         <translation>zapnuto</translation>
     </message>
     <message>
-        <location filename="../../clavier/controllerarea.cpp" line="232"/>
+        <location filename="../../clavier/controllerarea.cpp" line="219"/>
         <source>off</source>
         <translation>vypnuto</translation>
     </message>
@@ -2062,7 +2067,7 @@ repository</source>
     </message>
     <message>
         <location filename="../../dialogs/dialogmidiplayer.ui" line="84"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="197"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="196"/>
         <source>Open a MIDI file</source>
         <translation>Otevřít soubor MIDI</translation>
     </message>
@@ -2077,12 +2082,12 @@ repository</source>
         <translation>Nastavení přehrávání</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="425"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="424"/>
         <source>Tempo</source>
         <translation>Tempo</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="440"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="439"/>
         <source>The percussions (bank 128) are not transposed</source>
         <translation>Bicí nástroje (banka 128) se netransponují</translation>
     </message>
@@ -2112,70 +2117,70 @@ repository</source>
         <translation>Otevřete soubor MIDI a přehrajte jej s otevřenými zvukovými bankami.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="198"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="197"/>
         <source>MIDI files</source>
         <translation>Soubory MIDI</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="421"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="420"/>
         <source>Loop playback</source>
         <translation>Přehrávání ve smyčce</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="431"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="492"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="430"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="491"/>
         <source>%1%</source>
         <comment>percentage</comment>
         <translation>%1 %</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="432"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="431"/>
         <source>Pitch</source>
         <translation>Výška tónu</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="458"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="457"/>
         <source>Export audio...</source>
         <translation>Vyvést zvuk...</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="475"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="474"/>
         <source>Tempo of the file: %1 bpm, variable</source>
         <translation>Tempo souboru: %1 bpm, proměnlivé</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="475"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="474"/>
         <source>Tempo of the file: %1 bpm</source>
         <translation>Tempo souboru: %1 bpm</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="477"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="476"/>
         <source>File without tempo (SMPTE time code)</source>
         <translation>Soubor bez tempa (časový kód SMPTE)</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="537"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="536"/>
         <source>Pause</source>
         <translation>Pozastavit</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="537"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="536"/>
         <source>Play</source>
         <translation>Přehrát</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="654"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="699"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="648"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="692"/>
         <source>Export audio</source>
         <translation>Vyvést zvuk</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="657"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="651"/>
         <source>Wav file</source>
         <translation>Soubor .wav</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="741"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="734"/>
         <source>Warning</source>
         <translation>Pozor</translation>
     </message>
@@ -3467,7 +3472,7 @@ na signál</translation>
     </message>
     <message>
         <location filename="../../clavier/effectarea.ui" line="63"/>
-        <location filename="../../clavier/effectarea.ui" line="180"/>
+        <location filename="../../clavier/effectarea.ui" line="183"/>
         <source>Level</source>
         <translation>Hladina</translation>
     </message>
@@ -3487,32 +3492,32 @@ na signál</translation>
         <translation>Ztlumení</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="152"/>
+        <location filename="../../clavier/effectarea.ui" line="155"/>
         <source>Chorus on / off</source>
         <translation>Zapnout / vypnout sbor (chorus)</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="155"/>
+        <location filename="../../clavier/effectarea.ui" line="158"/>
         <source>Chorus</source>
         <translation>Sbor (chorus)</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="202"/>
+        <location filename="../../clavier/effectarea.ui" line="205"/>
         <source>Depth</source>
         <translation>Rozkmit</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="224"/>
+        <location filename="../../clavier/effectarea.ui" line="227"/>
         <source>Frequency</source>
         <translation>Kmitočet</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="247"/>
+        <location filename="../../clavier/effectarea.ui" line="253"/>
         <source>Volume</source>
         <translation>Hlasitost</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="260"/>
+        <location filename="../../clavier/effectarea.ui" line="266"/>
         <source>General volume</source>
         <translation>Obecná hlasitost</translation>
     </message>
@@ -3831,27 +3836,27 @@ na signál</translation>
 <context>
     <name>KeyboardDisplay</name>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="293"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="302"/>
         <source>Previous file</source>
         <translation>Předchozí soubor</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="295"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="307"/>
         <source>Previous element</source>
         <translation>Předchozí prvek</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="297"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="309"/>
         <source>Next element</source>
         <translation>Další prvek</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="299"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="304"/>
         <source>Next file</source>
         <translation>Další soubor</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="375"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="394"/>
         <source>No playable element selected</source>
         <translation>Není vybrán žádný prvek, který lze hrát</translation>
     </message>
@@ -4090,14 +4095,14 @@ na signál</translation>
 <context>
     <name>MidiFileRenderer</name>
     <message>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="111"/>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="172"/>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="197"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="104"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="165"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="190"/>
         <source>Cannot write file &quot;%1&quot;.</source>
         <translation>Nelze zapsat soubor &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="138"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="131"/>
         <source>The audio file cannot exceed 4 GB.</source>
         <translation>Zvukový soubor nemůže přesáhnout 4 GB.</translation>
     </message>
@@ -6570,62 +6575,62 @@ Při držení více kláves zní poslední, nejvyšší nebo nejnižší z nich.
         <translation>CPU: %1 %</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1612"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1625"/>
         <source>Open a soundfont</source>
         <translation>Otevřít zvukovou banku</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1626"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1652"/>
         <source>No recent soundfont</source>
         <translation>Žádná nedávná zvuková banka</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1675"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1701"/>
         <source>%1 voices</source>
         <translation>%1 hlasů</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1680"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1706"/>
         <source>Channel %1</source>
         <translation>Kanál %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1687"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1713"/>
         <source>System language</source>
         <translation>Jazyk systému</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1694"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1720"/>
         <source>Polyphony</source>
         <translation>Polyfonie</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1695"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1721"/>
         <source>Keyboard</source>
         <translation>Klávesnice</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1696"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1722"/>
         <source>Language</source>
         <translation>Jazyk</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1698"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1724"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>Pevná latence (noty hrané na své přesné pozici)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1700"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1726"/>
         <source>Clipping to [-1; 1]</source>
         <translation>Ořezání na [-1; 1]</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1759"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1785"/>
         <source>Note</source>
         <translation>Nota</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1760"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1786"/>
         <source>Temperaments and scales</source>
         <translation>Temperamenty a stupnice</translation>
     </message>
@@ -6645,43 +6650,43 @@ Při držení více kláves zní poslední, nejvyšší nebo nejnižší z nich.
         <translation>Tónina</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1705"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>Uložit zvukovou banku do projektu (u souboru sfz není možné)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1706"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
         <source>Store the soundfont in the project</source>
         <translation>Uložit zvukovou banku do projektu</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1712"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1738"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>Kanály a efekty na vlastních výstupech (v samostatné aplikaci není možné)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1714"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1740"/>
         <source>Channels and effects on their own outputs</source>
         <translation>Kanály a efekty na vlastních výstupech</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2022"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1787"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2048"/>
         <source>Envelope</source>
         <translation>Obálka</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
         <source>Reverb</source>
         <translation>Dozvuk</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1763"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1789"/>
         <source>Chorus</source>
         <translation>Sbor (chorus)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
         <source>Velocity</source>
         <translation>Dynamika</translation>
     </message>
@@ -9178,108 +9183,108 @@ Jiné editory soundfontů mohou zobrazovat jiné jednotky.</translation>
 <context>
     <name>TimbreMapWidget</name>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="97"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="99"/>
         <source>Level</source>
         <translation>Úroveň</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="98"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="100"/>
         <source>Timbre deviation</source>
         <translation>Odchylka barvy zvuku</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="99"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="101"/>
         <source>Transposition</source>
         <translation>Transpozice</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="100"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="102"/>
         <source>Brightness</source>
         <translation>Jas</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="101"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="103"/>
         <source>Odd / even</source>
         <translation>Liché / sudé</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="102"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="104"/>
         <source>Noise</source>
         <translation>Šum</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="111"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="113"/>
         <source>Levels</source>
         <translation>Úrovně</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="112"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="114"/>
         <source>Deviation from the reference</source>
         <translation>Odchylka od reference</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="113"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="115"/>
         <source>Jumps</source>
         <translation>Skoky</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="196"/>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="597"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="198"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="600"/>
         <source>Decisions</source>
         <translation>Rozhodnutí</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="815"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="818"/>
         <source>No sample</source>
         <translation>Žádný vzorek</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="828"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="831"/>
         <source>Row: %1</source>
         <translation>Řádek: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="828"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="831"/>
         <source>level: %1 dB</source>
         <translation>úroveň: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="833"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="836"/>
         <source>Deviation from the reference: %1 dB</source>
         <translation>Odchylka od reference: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="836"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="839"/>
         <source>Jump from the previous key: %1 dB</source>
         <translation>Skok od předchozí noty: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="849"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="852"/>
         <source>Samples: %1</source>
         <translation>Vzorky: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="854"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="857"/>
         <source>Root key: %1</source>
         <translation>Základní nota: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="856"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="859"/>
         <source>Root key: %1, outside the key range of its divisions</source>
         <translation>Základní nota: %1, mimo rozsah not jejích divizí</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="858"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="861"/>
         <source>Transposition: %1 semitones</source>
         <translation>Transpozice: %1 půltónu</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="859"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="862"/>
         <source>Duration factor: %1</source>
         <translation>Faktor délky: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="860"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="863"/>
         <source>Level: %1 dB</source>
         <translation>Úroveň: %1 dB</translation>
     </message>
@@ -9491,17 +9496,17 @@ Jiné editory soundfontů mohou zobrazovat jiné jednotky.</translation>
 <context>
     <name>ToolChords</name>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.cpp" line="61"/>
+        <location filename="../../editor/tools/chords/toolchords.cpp" line="63"/>
         <source>The instrument contains no samples.</source>
         <translation>Nástroj neobsahuje žádné vzorky.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.h" line="48"/>
+        <location filename="../../editor/tools/chords/toolchords.h" line="49"/>
         <source>Transformation</source>
         <translation>Proměna</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.h" line="63"/>
+        <location filename="../../editor/tools/chords/toolchords.h" line="67"/>
         <source>Create chords</source>
         <translation>Vytvořit akordy</translation>
     </message>
@@ -10307,18 +10312,18 @@ Jiné editory soundfontů mohou zobrazovat jiné jednotky.</translation>
 <context>
     <name>ToolMergeSamples</name>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.cpp" line="66"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.cpp" line="67"/>
         <source>The preset does not trigger any samples.</source>
         <oldsource>The preset doesn&apos;t trigger any samples.</oldsource>
         <translation>Přednastavení nespouští žádné vzorky.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="48"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="49"/>
         <source>Transformation</source>
         <translation>Proměna</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="63"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="67"/>
         <source>Merge samples for each note</source>
         <translation>Sloučit vzorky pro každou notu</translation>
     </message>
@@ -10487,17 +10492,17 @@ Jiné editory soundfontů mohou zobrazovat jiné jednotky.</translation>
 <context>
     <name>ToolMixtureCreation</name>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.cpp" line="60"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.cpp" line="61"/>
         <source>The instrument contains no samples.</source>
         <translation>Nástroj neobsahuje žádné vzorky.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="48"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="49"/>
         <source>Transformation</source>
         <translation>Proměna</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="63"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="67"/>
         <source>Mixture creation</source>
         <translation>Vytvoření mixtury</translation>
     </message>

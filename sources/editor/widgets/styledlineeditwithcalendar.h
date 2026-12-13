@@ -22,6 +22,9 @@ public slots:
 signals:
     void dateSelected(const QDate &date);
 
+protected:
+    void showEvent(QShowEvent * event) override;
+
 private:
     QCalendarWidget * _calendar;
 };

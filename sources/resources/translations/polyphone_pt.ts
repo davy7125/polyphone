@@ -440,12 +440,17 @@
 <context>
     <name>CalendarPopup</name>
     <message>
-        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="32"/>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="34"/>
         <source>&amp;Cancel</source>
         <translation>Cancel&amp;ar</translation>
     </message>
     <message>
-        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="33"/>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="36"/>
+        <source>&amp;Today</source>
+        <translation>&amp;Hoje</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="38"/>
         <source>&amp;Ok</source>
         <translation>&amp;Ok</translation>
     </message>
@@ -1512,12 +1517,12 @@ online</translation>
         <translation>Pressão</translation>
     </message>
     <message>
-        <location filename="../../clavier/controllerarea.cpp" line="232"/>
+        <location filename="../../clavier/controllerarea.cpp" line="219"/>
         <source>on</source>
         <translation>ligado</translation>
     </message>
     <message>
-        <location filename="../../clavier/controllerarea.cpp" line="232"/>
+        <location filename="../../clavier/controllerarea.cpp" line="219"/>
         <source>off</source>
         <translation>desligado</translation>
     </message>
@@ -2063,7 +2068,7 @@ online</translation>
     </message>
     <message>
         <location filename="../../dialogs/dialogmidiplayer.ui" line="84"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="197"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="196"/>
         <source>Open a MIDI file</source>
         <translation>Abrir um arquivo MIDI</translation>
     </message>
@@ -2078,12 +2083,12 @@ online</translation>
         <translation>Configurações de reprodução</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="425"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="424"/>
         <source>Tempo</source>
         <translation>Tempo</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="440"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="439"/>
         <source>The percussions (bank 128) are not transposed</source>
         <translation>As percussões (banco 128) não são transpostas</translation>
     </message>
@@ -2113,70 +2118,70 @@ online</translation>
         <translation>Abra um arquivo MIDI para reproduzi-lo com as soundfonts abertas.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="198"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="197"/>
         <source>MIDI files</source>
         <translation>Arquivos MIDI</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="421"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="420"/>
         <source>Loop playback</source>
         <translation>Reprodução em loop</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="431"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="492"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="430"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="491"/>
         <source>%1%</source>
         <comment>percentage</comment>
         <translation>%1%</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="432"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="431"/>
         <source>Pitch</source>
         <translation>Tom</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="458"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="457"/>
         <source>Export audio...</source>
         <translation>Exportar áudio...</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="475"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="474"/>
         <source>Tempo of the file: %1 bpm, variable</source>
         <translation>Tempo do arquivo: %1 bpm, variável</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="475"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="474"/>
         <source>Tempo of the file: %1 bpm</source>
         <translation>Tempo do arquivo: %1 bpm</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="477"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="476"/>
         <source>File without tempo (SMPTE time code)</source>
         <translation>Arquivo sem tempo (código de tempo SMPTE)</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="537"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="536"/>
         <source>Pause</source>
         <translation>Pausar</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="537"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="536"/>
         <source>Play</source>
         <translation>Reproduzir</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="654"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="699"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="648"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="692"/>
         <source>Export audio</source>
         <translation>Exportar áudio</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="657"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="651"/>
         <source>Wav file</source>
         <translation>Arquivo .wav</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="741"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="734"/>
         <source>Warning</source>
         <translation>Aviso</translation>
     </message>
@@ -3459,7 +3464,7 @@ um sinal</translation>
     </message>
     <message>
         <location filename="../../clavier/effectarea.ui" line="63"/>
-        <location filename="../../clavier/effectarea.ui" line="180"/>
+        <location filename="../../clavier/effectarea.ui" line="183"/>
         <source>Level</source>
         <translation>Nível</translation>
     </message>
@@ -3479,32 +3484,32 @@ um sinal</translation>
         <translation>Amortecimento</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="152"/>
+        <location filename="../../clavier/effectarea.ui" line="155"/>
         <source>Chorus on / off</source>
         <translation>Ligar / desligar o chorus</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="155"/>
+        <location filename="../../clavier/effectarea.ui" line="158"/>
         <source>Chorus</source>
         <translation>Chorus</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="202"/>
+        <location filename="../../clavier/effectarea.ui" line="205"/>
         <source>Depth</source>
         <translation>Profundidade</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="224"/>
+        <location filename="../../clavier/effectarea.ui" line="227"/>
         <source>Frequency</source>
         <translation>Frequência</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="247"/>
+        <location filename="../../clavier/effectarea.ui" line="253"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="260"/>
+        <location filename="../../clavier/effectarea.ui" line="266"/>
         <source>General volume</source>
         <translation>Volume geral</translation>
     </message>
@@ -3822,27 +3827,27 @@ um sinal</translation>
 <context>
     <name>KeyboardDisplay</name>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="293"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="302"/>
         <source>Previous file</source>
         <translation>Arquivo anterior</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="295"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="307"/>
         <source>Previous element</source>
         <translation>Elemento anterior</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="297"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="309"/>
         <source>Next element</source>
         <translation>Próximo elemento</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="299"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="304"/>
         <source>Next file</source>
         <translation>Próximo arquivo</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="375"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="394"/>
         <source>No playable element selected</source>
         <translation>Nenhum elemento reproduzível selecionado</translation>
     </message>
@@ -4081,14 +4086,14 @@ um sinal</translation>
 <context>
     <name>MidiFileRenderer</name>
     <message>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="111"/>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="172"/>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="197"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="104"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="165"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="190"/>
         <source>Cannot write file &quot;%1&quot;.</source>
         <translation>Não é possível gravar o arquivo &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="138"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="131"/>
         <source>The audio file cannot exceed 4 GB.</source>
         <translation>O arquivo de áudio não pode ultrapassar 4 GB.</translation>
     </message>
@@ -6570,62 +6575,62 @@ Quando várias teclas são mantidas, ouve-se a última, a mais aguda ou a mais g
         <translation>CPU: %1%</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1612"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1625"/>
         <source>Open a soundfont</source>
         <translation>Abrir uma soundfont</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1626"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1652"/>
         <source>No recent soundfont</source>
         <translation>Nenhuma soundfont recente</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1675"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1701"/>
         <source>%1 voices</source>
         <translation>%1 vozes</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1680"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1706"/>
         <source>Channel %1</source>
         <translation>Canal %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1687"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1713"/>
         <source>System language</source>
         <translation>Idioma do sistema</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1694"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1720"/>
         <source>Polyphony</source>
         <translation>Polifonia</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1695"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1721"/>
         <source>Keyboard</source>
         <translation>Teclado</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1696"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1722"/>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1698"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1724"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>Latência fixa (notas tocadas em sua posição exata)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1700"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1726"/>
         <source>Clipping to [-1; 1]</source>
         <translation>Clipping em [-1; 1]</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1759"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1785"/>
         <source>Note</source>
         <translation>Nota</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1760"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1786"/>
         <source>Temperaments and scales</source>
         <translation>Temperamentos e escalas</translation>
     </message>
@@ -6645,43 +6650,43 @@ Quando várias teclas são mantidas, ouve-se a última, a mais aguda ou a mais g
         <translation>Tonalidade</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1705"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>Salvar a soundfont no projeto (não é possível com um arquivo sfz)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1706"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
         <source>Store the soundfont in the project</source>
         <translation>Salvar a soundfont no projeto</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1712"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1738"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>Canais e efeitos em suas próprias saídas (não é possível no aplicativo autônomo)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1714"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1740"/>
         <source>Channels and effects on their own outputs</source>
         <translation>Canais e efeitos em suas próprias saídas</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2022"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1787"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2048"/>
         <source>Envelope</source>
         <translation>Envelope</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
         <source>Reverb</source>
         <translation>Reverberação</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1763"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1789"/>
         <source>Chorus</source>
         <translation>Chorus</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
         <source>Velocity</source>
         <translation>Velocidade</translation>
     </message>
@@ -9178,108 +9183,108 @@ Outros editores de soundfont podem exibir outras unidades.</translation>
 <context>
     <name>TimbreMapWidget</name>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="97"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="99"/>
         <source>Level</source>
         <translation>Nível</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="98"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="100"/>
         <source>Timbre deviation</source>
         <translation>Desvio de timbre</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="99"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="101"/>
         <source>Transposition</source>
         <translation>Transposição</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="100"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="102"/>
         <source>Brightness</source>
         <translation>Brilho</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="101"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="103"/>
         <source>Odd / even</source>
         <translation>Ímpares / pares</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="102"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="104"/>
         <source>Noise</source>
         <translation>Ruído</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="111"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="113"/>
         <source>Levels</source>
         <translation>Níveis</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="112"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="114"/>
         <source>Deviation from the reference</source>
         <translation>Desvio em relação à referência</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="113"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="115"/>
         <source>Jumps</source>
         <translation>Saltos</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="196"/>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="597"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="198"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="600"/>
         <source>Decisions</source>
         <translation>Decisões</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="815"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="818"/>
         <source>No sample</source>
         <translation>Sem amostra</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="828"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="831"/>
         <source>Row: %1</source>
         <translation>Linha: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="828"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="831"/>
         <source>level: %1 dB</source>
         <translation>nível: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="833"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="836"/>
         <source>Deviation from the reference: %1 dB</source>
         <translation>Desvio em relação à referência: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="836"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="839"/>
         <source>Jump from the previous key: %1 dB</source>
         <translation>Salto em relação à nota anterior: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="849"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="852"/>
         <source>Samples: %1</source>
         <translation>Amostras: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="854"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="857"/>
         <source>Root key: %1</source>
         <translation>Nota base: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="856"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="859"/>
         <source>Root key: %1, outside the key range of its divisions</source>
         <translation>Nota base: %1, fora do alcance de notas de suas divisões</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="858"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="861"/>
         <source>Transposition: %1 semitones</source>
         <translation>Transposição: %1 semitons</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="859"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="862"/>
         <source>Duration factor: %1</source>
         <translation>Fator de duração: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="860"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="863"/>
         <source>Level: %1 dB</source>
         <translation>Nível: %1 dB</translation>
     </message>
@@ -9491,17 +9496,17 @@ Outros editores de soundfont podem exibir outras unidades.</translation>
 <context>
     <name>ToolChords</name>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.cpp" line="61"/>
+        <location filename="../../editor/tools/chords/toolchords.cpp" line="63"/>
         <source>The instrument contains no samples.</source>
         <translation>O instrumento não contém amostras.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.h" line="48"/>
+        <location filename="../../editor/tools/chords/toolchords.h" line="49"/>
         <source>Transformation</source>
         <translation>Transformação</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.h" line="63"/>
+        <location filename="../../editor/tools/chords/toolchords.h" line="67"/>
         <source>Create chords</source>
         <translation>Criar acordes</translation>
     </message>
@@ -10301,18 +10306,18 @@ Outros editores de soundfont podem exibir outras unidades.</translation>
 <context>
     <name>ToolMergeSamples</name>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.cpp" line="66"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.cpp" line="67"/>
         <source>The preset does not trigger any samples.</source>
         <oldsource>The preset doesn&apos;t trigger any samples.</oldsource>
         <translation>A predefinição não dispara nenhuma amostra.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="48"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="49"/>
         <source>Transformation</source>
         <translation>Transformação</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="63"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="67"/>
         <source>Merge samples for each note</source>
         <translation>Mesclar amostras para cada nota</translation>
     </message>
@@ -10480,17 +10485,17 @@ Outros editores de soundfont podem exibir outras unidades.</translation>
 <context>
     <name>ToolMixtureCreation</name>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.cpp" line="60"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.cpp" line="61"/>
         <source>The instrument contains no samples.</source>
         <translation>O instrumento não contém amostras.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="48"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="49"/>
         <source>Transformation</source>
         <translation>Transformação</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="63"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="67"/>
         <source>Mixture creation</source>
         <translation>Criação de mixtura</translation>
     </message>

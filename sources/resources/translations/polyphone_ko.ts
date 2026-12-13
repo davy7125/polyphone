@@ -440,12 +440,17 @@
 <context>
     <name>CalendarPopup</name>
     <message>
-        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="32"/>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="34"/>
         <source>&amp;Cancel</source>
         <translation>취소(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="33"/>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="36"/>
+        <source>&amp;Today</source>
+        <translation>오늘(&amp;T)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/styledlineeditwithcalendar.cpp" line="38"/>
         <source>&amp;Ok</source>
         <translation>확인(&amp;O)</translation>
     </message>
@@ -1512,12 +1517,12 @@ repository</source>
         <translation>프레셔</translation>
     </message>
     <message>
-        <location filename="../../clavier/controllerarea.cpp" line="232"/>
+        <location filename="../../clavier/controllerarea.cpp" line="219"/>
         <source>on</source>
         <translation>켜기</translation>
     </message>
     <message>
-        <location filename="../../clavier/controllerarea.cpp" line="232"/>
+        <location filename="../../clavier/controllerarea.cpp" line="219"/>
         <source>off</source>
         <translation>끄기</translation>
     </message>
@@ -2062,7 +2067,7 @@ repository</source>
     </message>
     <message>
         <location filename="../../dialogs/dialogmidiplayer.ui" line="84"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="197"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="196"/>
         <source>Open a MIDI file</source>
         <translation>MIDI 파일 열기</translation>
     </message>
@@ -2077,12 +2082,12 @@ repository</source>
         <translation>재생 설정</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="425"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="424"/>
         <source>Tempo</source>
         <translation>템포</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="440"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="439"/>
         <source>The percussions (bank 128) are not transposed</source>
         <translation>타악기(뱅크 128)는 조옮김되지 않습니다</translation>
     </message>
@@ -2112,70 +2117,70 @@ repository</source>
         <translation>MIDI 파일을 열어 열려 있는 사운드폰트로 재생하세요.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="198"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="197"/>
         <source>MIDI files</source>
         <translation>MIDI 파일</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="421"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="420"/>
         <source>Loop playback</source>
         <translation>루프 재생</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="431"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="492"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="430"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="491"/>
         <source>%1%</source>
         <comment>percentage</comment>
         <translation>%1%</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="432"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="431"/>
         <source>Pitch</source>
         <translation>피치</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="458"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="457"/>
         <source>Export audio...</source>
         <translation>오디오 내보내기...</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="475"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="474"/>
         <source>Tempo of the file: %1 bpm, variable</source>
         <translation>파일 템포: %1 bpm, 가변</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="475"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="474"/>
         <source>Tempo of the file: %1 bpm</source>
         <translation>파일 템포: %1 bpm</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="477"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="476"/>
         <source>File without tempo (SMPTE time code)</source>
         <translation>템포가 없는 파일(SMPTE 타임코드)</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="537"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="536"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="537"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="536"/>
         <source>Play</source>
         <translation>재생</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="654"/>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="699"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="648"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="692"/>
         <source>Export audio</source>
         <translation>오디오 내보내기</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="657"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="651"/>
         <source>Wav file</source>
         <translation>Wav 파일</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogmidiplayer.cpp" line="741"/>
+        <location filename="../../dialogs/dialogmidiplayer.cpp" line="734"/>
         <source>Warning</source>
         <translation>경고</translation>
     </message>
@@ -3450,7 +3455,7 @@ for a signal</source>
     </message>
     <message>
         <location filename="../../clavier/effectarea.ui" line="63"/>
-        <location filename="../../clavier/effectarea.ui" line="180"/>
+        <location filename="../../clavier/effectarea.ui" line="183"/>
         <source>Level</source>
         <translation>레벨</translation>
     </message>
@@ -3470,32 +3475,32 @@ for a signal</source>
         <translation>댐프</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="152"/>
+        <location filename="../../clavier/effectarea.ui" line="155"/>
         <source>Chorus on / off</source>
         <translation>코러스 켜기 / 끄기</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="155"/>
+        <location filename="../../clavier/effectarea.ui" line="158"/>
         <source>Chorus</source>
         <translation>코러스</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="202"/>
+        <location filename="../../clavier/effectarea.ui" line="205"/>
         <source>Depth</source>
         <translation>깊이</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="224"/>
+        <location filename="../../clavier/effectarea.ui" line="227"/>
         <source>Frequency</source>
         <translation>주파수</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="247"/>
+        <location filename="../../clavier/effectarea.ui" line="253"/>
         <source>Volume</source>
         <translation>볼륨</translation>
     </message>
     <message>
-        <location filename="../../clavier/effectarea.ui" line="260"/>
+        <location filename="../../clavier/effectarea.ui" line="266"/>
         <source>General volume</source>
         <translation>일반 볼륨</translation>
     </message>
@@ -3812,27 +3817,27 @@ for a signal</source>
 <context>
     <name>KeyboardDisplay</name>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="293"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="302"/>
         <source>Previous file</source>
         <translation>이전 파일</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="295"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="307"/>
         <source>Previous element</source>
         <translation>이전 요소</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="297"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="309"/>
         <source>Next element</source>
         <translation>다음 요소</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="299"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="304"/>
         <source>Next file</source>
         <translation>다음 파일</translation>
     </message>
     <message>
-        <location filename="../../dialogs/keyboarddisplay.cpp" line="375"/>
+        <location filename="../../dialogs/keyboarddisplay.cpp" line="394"/>
         <source>No playable element selected</source>
         <translation>연주할 수 있는 요소가 선택되지 않았습니다</translation>
     </message>
@@ -4071,14 +4076,14 @@ for a signal</source>
 <context>
     <name>MidiFileRenderer</name>
     <message>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="111"/>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="172"/>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="197"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="104"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="165"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="190"/>
         <source>Cannot write file &quot;%1&quot;.</source>
         <translation>&quot;%1&quot; 파일에 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifilerenderer.cpp" line="138"/>
+        <location filename="../../midi_player/midifilerenderer.cpp" line="131"/>
         <source>The audio file cannot exceed 4 GB.</source>
         <translation>오디오 파일은 4 GB를 초과할 수 없습니다.</translation>
     </message>
@@ -6521,62 +6526,62 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
         <translation>CPU: %1%</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1612"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1625"/>
         <source>Open a soundfont</source>
         <translation>사운드폰트 열기</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1626"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1652"/>
         <source>No recent soundfont</source>
         <translation>최근 사운드폰트 없음</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1675"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1701"/>
         <source>%1 voices</source>
         <translation>%1 보이스</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1680"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1706"/>
         <source>Channel %1</source>
         <translation>채널 %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1687"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1713"/>
         <source>System language</source>
         <translation>시스템 언어</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1694"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1720"/>
         <source>Polyphony</source>
         <translation>동시 발음 수</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1695"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1721"/>
         <source>Keyboard</source>
         <translation>키보드</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1696"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1722"/>
         <source>Language</source>
         <translation>언어</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1698"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1724"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>고정 지연 시간(노트를 정확한 위치에서 재생)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1700"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1726"/>
         <source>Clipping to [-1; 1]</source>
         <translation>[-1; 1]로 클리핑</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1759"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1785"/>
         <source>Note</source>
         <translation>노트</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1760"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1786"/>
         <source>Temperaments and scales</source>
         <translation>음률과 음계</translation>
     </message>
@@ -6596,43 +6601,43 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
         <translation>조성</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1705"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>사운드폰트를 프로젝트에 저장 (sfz 파일은 불가)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1706"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
         <source>Store the soundfont in the project</source>
         <translation>사운드폰트를 프로젝트에 저장</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1712"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1738"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>채널과 효과를 개별 출력으로 (독립 실행형 앱에서는 불가)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1714"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1740"/>
         <source>Channels and effects on their own outputs</source>
         <translation>채널과 효과를 개별 출력으로</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2022"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1787"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2048"/>
         <source>Envelope</source>
         <translation>엔벨로프</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
         <source>Reverb</source>
         <translation>리버브</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1763"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1789"/>
         <source>Chorus</source>
         <translation>코러스</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
         <source>Velocity</source>
         <translation>벨로시티</translation>
     </message>
@@ -9129,108 +9134,108 @@ Other soundfont editors might display other units.</source>
 <context>
     <name>TimbreMapWidget</name>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="97"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="99"/>
         <source>Level</source>
         <translation>레벨</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="98"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="100"/>
         <source>Timbre deviation</source>
         <translation>음색 편차</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="99"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="101"/>
         <source>Transposition</source>
         <translation>조옮김</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="100"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="102"/>
         <source>Brightness</source>
         <translation>밝기</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="101"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="103"/>
         <source>Odd / even</source>
         <translation>홀수 / 짝수</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="102"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="104"/>
         <source>Noise</source>
         <translation>잡음</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="111"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="113"/>
         <source>Levels</source>
         <translation>레벨</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="112"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="114"/>
         <source>Deviation from the reference</source>
         <translation>기준 대비 편차</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="113"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="115"/>
         <source>Jumps</source>
         <translation>변화량</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="196"/>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="597"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="198"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="600"/>
         <source>Decisions</source>
         <translation>판정</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="815"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="818"/>
         <source>No sample</source>
         <translation>샘플 없음</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="828"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="831"/>
         <source>Row: %1</source>
         <translation>행: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="828"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="831"/>
         <source>level: %1 dB</source>
         <translation>레벨: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="833"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="836"/>
         <source>Deviation from the reference: %1 dB</source>
         <translation>기준 대비 편차: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="836"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="839"/>
         <source>Jump from the previous key: %1 dB</source>
         <translation>이전 키 대비 변화량: %1 dB</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="849"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="852"/>
         <source>Samples: %1</source>
         <translation>샘플: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="854"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="857"/>
         <source>Root key: %1</source>
         <translation>루트 키: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="856"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="859"/>
         <source>Root key: %1, outside the key range of its divisions</source>
         <translation>루트 키: %1, 분할의 키 범위 밖</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="858"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="861"/>
         <source>Transposition: %1 semitones</source>
         <translation>조옮김: %1 반음</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="859"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="862"/>
         <source>Duration factor: %1</source>
         <translation>지속 시간 배율: %1</translation>
     </message>
     <message>
-        <location filename="../../editor/timbre/timbremapwidget.cpp" line="860"/>
+        <location filename="../../editor/timbre/timbremapwidget.cpp" line="863"/>
         <source>Level: %1 dB</source>
         <translation>레벨: %1 dB</translation>
     </message>
@@ -9442,17 +9447,17 @@ Other soundfont editors might display other units.</source>
 <context>
     <name>ToolChords</name>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.cpp" line="61"/>
+        <location filename="../../editor/tools/chords/toolchords.cpp" line="63"/>
         <source>The instrument contains no samples.</source>
         <translation>악기에 포함된 샘플이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.h" line="48"/>
+        <location filename="../../editor/tools/chords/toolchords.h" line="49"/>
         <source>Transformation</source>
         <translation>변환</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/chords/toolchords.h" line="63"/>
+        <location filename="../../editor/tools/chords/toolchords.h" line="67"/>
         <source>Create chords</source>
         <translation>코드 생성</translation>
     </message>
@@ -10249,18 +10254,18 @@ Other soundfont editors might display other units.</source>
 <context>
     <name>ToolMergeSamples</name>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.cpp" line="66"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.cpp" line="67"/>
         <source>The preset does not trigger any samples.</source>
         <oldsource>The preset doesn&apos;t trigger any samples.</oldsource>
         <translation>프리셋이 아무 샘플도 트리거하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="48"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="49"/>
         <source>Transformation</source>
         <translation>변환</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="63"/>
+        <location filename="../../editor/tools/merge_samples/toolmergesamples.h" line="67"/>
         <source>Merge samples for each note</source>
         <translation>각 노트에 대한 샘플 병합</translation>
     </message>
@@ -10427,17 +10432,17 @@ Other soundfont editors might display other units.</source>
 <context>
     <name>ToolMixtureCreation</name>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.cpp" line="60"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.cpp" line="61"/>
         <source>The instrument contains no samples.</source>
         <translation>악기에 포함된 샘플이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="48"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="49"/>
         <source>Transformation</source>
         <translation>변환</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="63"/>
+        <location filename="../../editor/tools/mixture_creation/toolmixturecreation.h" line="67"/>
         <source>Mixture creation</source>
         <translation>믹스처 생성</translation>
     </message>

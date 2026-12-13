@@ -7,7 +7,9 @@
 #include <QTimer>
 #include <QTableView>
 #include <QPushButton>
+#include <QToolButton>
 #include <QHBoxLayout>
+#include <QTextCharFormat>
 #include "contextmanager.h"
 #include "translationmanager.h"
 
@@ -30,8 +32,13 @@ CalendarPopup::CalendarPopup(QWidget * parent) : QFrame(parent, Qt::FramelessWin
     QHBoxLayout * buttonLayout = new QHBoxLayout();
     buttonLayout->setContentsMargins(6, 0, 6, 6);
     QPushButton * cancelButton = new QPushButton(tr("&Cancel"), this);
+    QToolButton * todayButton = new QToolButton(this); // Discreet: no frame until hovered
+    todayButton->setText(tr("&Today"));
+    todayButton->setAutoRaise(true);
     QPushButton * okButton = new QPushButton(tr("&Ok"), this);
     buttonLayout->addWidget(cancelButton);
+    buttonLayout->addStretch();
+    buttonLayout->addWidget(todayButton);
     buttonLayout->addStretch();
     buttonLayout->addWidget(okButton);
     layout->addLayout(buttonLayout);
@@ -39,7 +46,19 @@ CalendarPopup::CalendarPopup(QWidget * parent) : QFrame(parent, Qt::FramelessWin
     // Connections
     connect(_calendar, &QCalendarWidget::activated, this, &CalendarPopup::dateSelected);
     connect(cancelButton, &QPushButton::clicked, this, &QWidget::hide);
+    connect(todayButton, &QToolButton::clicked, this, [this]{ emit dateSelected(QDate::currentDate()); });
     connect(okButton, &QPushButton::clicked, this, [this]{ emit dateSelected(getDate()); });
+}
+
+void CalendarPopup::showEvent(QShowEvent * event)
+{
+    // Current date in bold (updated at each opening, the day may have changed)
+    _calendar->setDateTextFormat(QDate(), QTextCharFormat());
+    QTextCharFormat format;
+    format.setFontWeight(QFont::Bold);
+    _calendar->setDateTextFormat(QDate::currentDate(), format);
+
+    QFrame::showEvent(event);
 }
 
 void CalendarPopup::focusDate()
