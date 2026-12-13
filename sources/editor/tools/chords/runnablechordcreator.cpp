@@ -35,6 +35,13 @@ RunnableChordCreator::RunnableChordCreator(ToolChords * tool, EltID idInst, Chor
 
 void RunnableChordCreator::run()
 {
+    // Nothing computed after a cancelation, the key being still counted by the tool
+    if (_tool->isCanceled())
+    {
+        emit _tool->elementProcessed(EltID(elementUnknown), _key, _minKey, 0);
+        return;
+    }
+
     // Get the different pitches with the corresponding attenuation
     QMap<int, int> pitches = getChordKeys(_key, _ci);
 
@@ -47,8 +54,13 @@ void RunnableChordCreator::run()
     // Mix of the parts
     QVector<float> vData(SAMPLE_DURATION * SAMPLE_RATE, 0.0f);
     foreach (int pitch, pitches.keys())
-        if (pitch <= 120)
+        if (pitch <= 120 && !_tool->isCanceled())
             addKey(vData, pitch, attMini, 0.1 * pitches[pitch], pitches.count());
+    if (_tool->isCanceled())
+    {
+        emit _tool->elementProcessed(EltID(elementUnknown), _key, _minKey, 0);
+        return;
+    }
 
     EltID idSmpl = createSample(vData, static_cast<int>(_key));
     emit _tool->elementProcessed(idSmpl, _key, _minKey, attMini);

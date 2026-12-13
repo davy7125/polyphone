@@ -28,6 +28,7 @@
 #include "abstracttool.h"
 #include "waitingtooldialog.h"
 #include "voicecontext.h"
+#include <atomic>
 
 class ToolMergeSamples: public AbstractTool
 {
@@ -53,6 +54,9 @@ public:
     {
         return "merger";
     }
+
+    /// True if the user canceled the process (read by the runnables)
+    bool isCanceled() const { return _canceled.load(std::memory_order_relaxed); }
 
 signals:
     void elementProcessed(EltID idSmplR, EltID idSmplL, quint32 key, quint32 minKey);
@@ -80,11 +84,12 @@ private:
     static RangesType getPresetRange(SoundfontManager * sm, EltID idPrst);
     static RangesType getInstrumentRange(SoundfontManager * sm, EltID idInst);
     static EltID createInstrumentInPreset(SoundfontManager *sm, QString name, int indexSf2, RangesType range, bool withLoop);
+    void addSamplesInInstrument(EltID idSmplR, EltID idSmplL, quint32 key, quint32 minKey);
 
     WaitingToolDialog * _waitingDialog;
     quint32 _steps;
     quint32 _currentStep;
-    bool _canceled;
+    std::atomic<bool> _canceled;
     VoiceContext _voiceContext; // Settings of the voices computed by the runnables
 
     EltID _idNewInst;

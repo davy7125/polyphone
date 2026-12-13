@@ -35,6 +35,13 @@ RunnableSampleCreator::RunnableSampleCreator(ToolMixtureCreation * tool, EltID i
 
 void RunnableSampleCreator::run()
 {
+    // Nothing computed after a cancelation, the key being still counted by the tool
+    if (_tool->isCanceled())
+    {
+        emit _tool->elementProcessed(EltID(elementUnknown), _key, _minKey, 0);
+        return;
+    }
+
     // Keys of the ranks and minimum attenuation for all ranks
     QList<double> keys;
     foreach (RankInfo ri, _di.getRanks())
@@ -44,8 +51,13 @@ void RunnableSampleCreator::run()
     // Mix of the ranks
     QVector<float> vData(SAMPLE_DURATION * SAMPLE_RATE, 0.0f);
     foreach (double key, keys)
-        if (key <= 120)
+        if (key <= 120 && !_tool->isCanceled())
             addKey(vData, key, attMini, 0, 1);
+    if (_tool->isCanceled())
+    {
+        emit _tool->elementProcessed(EltID(elementUnknown), _key, _minKey, 0);
+        return;
+    }
 
     EltID idSmpl = createSample(vData, _key);
     _tool->elementProcessed(idSmpl, _key, _minKey, attMini);

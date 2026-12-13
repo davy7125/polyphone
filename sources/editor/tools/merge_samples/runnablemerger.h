@@ -26,12 +26,14 @@
 #define RUNNABLEMERGER_H
 
 #include <QRunnable>
+#include <QList>
 #include "basetypes.h"
 class ToolMergeSamples;
 class Soundfont;
 class InstPrst;
 class Division;
 class Smpl;
+class Voice;
 class VoiceContext;
 
 class RunnableMerger: public QRunnable
@@ -44,9 +46,15 @@ public:
     void run() override;
 
 private:
-    void playPrst(float * dataR, float * dataL, Soundfont * soundfont, InstPrst * prst);
-    void playInst(float * dataR, float * dataL, Soundfont * soundfont, InstPrst * prst, Division * prstDiv, InstPrst * inst);
-    void playSmpl(float * dataR, float * dataL, Soundfont * soundfont, InstPrst * prst, Division * prstDiv, InstPrst * inst, Division * instDiv, Smpl * smpl);
+    // Voices triggered by the key, prepared while the soundfonts are locked
+    void preparePrst(QList<Voice *> &voices, Soundfont * soundfont, InstPrst * prst);
+    void prepareInst(QList<Voice *> &voices, Soundfont * soundfont, InstPrst * prst, Division * prstDiv, InstPrst * inst);
+    void prepareSmpl(QList<Voice *> &voices, Soundfont * soundfont, InstPrst * prst, Division * prstDiv, InstPrst * inst, Division * instDiv, Smpl * smpl);
+
+    // Computation of a voice added to the sound, without lock
+    void play(float * dataR, float * dataL, Voice * voice);
+    bool isCanceled() const;
+
     static quint32 SAMPLE_RATE; // In samples per second
     static quint32 BUFFER_LENGTH;
 

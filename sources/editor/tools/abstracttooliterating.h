@@ -26,6 +26,7 @@
 #define ABSTRACTTOOLITERATING_H
 
 #include "abstracttool.h"
+#include <atomic>
 class WaitingToolDialog;
 class AbstractToolParameters;
 
@@ -44,6 +45,9 @@ public:
 
     /// Process an element
     virtual void process(SoundfontManager * sm, EltID id, AbstractToolParameters * parameters) = 0;
+
+    /// True if the user canceled the process (read by the runnables)
+    bool isCanceled() const { return _canceled.load(std::memory_order_relaxed); }
 
 signals:
     void elementProcessed();
@@ -70,8 +74,9 @@ private:
     QList<ElementType> _elementTypes;
     WaitingToolDialog * _waitingDialog;
     int _steps;
-    int _currentStep;
-    bool _canceled;
+    int _currentStep; // Number of runnables finished
+    int _startedCount; // Number of runnables started
+    std::atomic<bool> _canceled;
     IdList _idsToProcess;
     SoundfontManager * _sm;
     AbstractToolParameters * _parameters;

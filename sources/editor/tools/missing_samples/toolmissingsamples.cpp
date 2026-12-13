@@ -230,9 +230,9 @@ void ToolMissingSamples::onJobProcessed(int runId)
 
 void ToolMissingSamples::onCancel()
 {
+    // The jobs not started yet are skipped (the pool is not cleared: it is shared with other features)
     if (!_run.isNull())
         _run->canceled.storeRelaxed(1);
-    QThreadPool::globalInstance()->clear();
 }
 
 void ToolMissingSamples::finish(SoundfontManager * sm)

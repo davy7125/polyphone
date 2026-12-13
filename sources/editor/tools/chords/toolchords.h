@@ -28,6 +28,7 @@
 #include "abstracttool.h"
 #include "toolchords_parameters.h"
 #include "waitingtooldialog.h"
+#include <atomic>
 
 class ToolChords: public AbstractTool
 {
@@ -54,6 +55,9 @@ public:
         return "chord";
     }
 
+    /// True if the user canceled the process (read by the runnables)
+    bool isCanceled() const { return _canceled.load(std::memory_order_relaxed); }
+
 signals:
     void elementProcessed(EltID idSmpl, quint32 key, quint32 minKey, double minAtt);
 
@@ -78,11 +82,12 @@ private slots:
 
 private:
     RangesType getInstrumentRange(EltID idInst);
+    void addSampleInInstrument(EltID idSmpl, quint32 key, quint32 minKey, double minAtt);
 
     WaitingToolDialog * _waitingDialog;
     quint32 _steps;
     quint32 _currentStep;
-    bool _canceled;
+    std::atomic<bool> _canceled;
 
     EltID _idNewInst;
     QString _instrumentName;

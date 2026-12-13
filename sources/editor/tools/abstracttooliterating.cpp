@@ -46,7 +46,9 @@ public:
 
     void run() override
     {
-        _tool->process(_sm, _id, _parameters);
+        // The elements not processed yet are skipped after a cancelation
+        if (!_tool->isCanceled())
+            _tool->process(_sm, _id, _parameters);
     }
 
 private:
@@ -60,7 +62,8 @@ AbstractToolIterating::AbstractToolIterating(ElementType elementType, AbstractTo
     AbstractTool(parameters, gui),
     _openWaitDialogJustInProcess(false),
     _async(true),
-    _waitingDialog(nullptr)
+    _waitingDialog(nullptr),
+    _canceled(false)
 {
     _elementTypes << elementType;
     connect(this, SIGNAL(elementProcessed()), this, SLOT(onElementProcessed()), Qt::QueuedConnection);
@@ -71,7 +74,8 @@ AbstractToolIterating::AbstractToolIterating(QList<ElementType> elementTypes, Ab
     _openWaitDialogJustInProcess(false),
     _async(true),
     _elementTypes(elementTypes),
-    _waitingDialog(nullptr)
+    _waitingDialog(nullptr),
+    _canceled(false)
 {
     connect(this, SIGNAL(elementProcessed()), this, SLOT(onElementProcessed()), Qt::QueuedConnection);
 }
@@ -95,6 +99,7 @@ void AbstractToolIterating::runInternal(SoundfontManager * sm, QWidget * parent,
 {
     _sm = sm;
     _parameters = parameters;
+    _canceled = false;
 
     // Number of steps
     _idsToProcess = getIdsToProcess(sm, ids);
@@ -129,12 +134,20 @@ void AbstractToolIterating::runInternal(SoundfontManager * sm, QWidget * parent,
     }
 
     // Process the ids
-    _canceled = false;
+    _startedCount = 0;
     if (_async)
+    {
         foreach (EltID id, _idsToProcess)
+        {
+            _startedCount++;
             QThreadPool::globalInstance()->start(new RunnableTool(_sm, this, id, _parameters));
+        }
+    }
     else
+    {
+        _startedCount++;
         QThreadPool::globalInstance()->start(new RunnableTool(_sm, this, _idsToProcess.takeFirst(), _parameters));
+    }
 }
 
 bool AbstractToolIterating::runSynchronously(SoundfontManager * sm, IdList ids, AbstractToolParameters * parameters)
@@ -170,9 +183,14 @@ void AbstractToolIterating::onElementProcessed()
 {
     if (_waitingDialog == nullptr)
         return; // Just in case
+    _currentStep++;
 
     if (_canceled)
     {
+        // Other runnables may still be modifying the soundfont: wait for all of them
+        if (_currentStep < _startedCount)
+            return;
+
         delete _waitingDialog;
         _waitingDialog = nullptr;
 
@@ -182,23 +200,24 @@ void AbstractToolIterating::onElementProcessed()
     }
     else
     {
-        _waitingDialog->setValue(++_currentStep);
+        _waitingDialog->setValue(_currentStep);
         if (_currentStep >= _steps)
         {
             delete _waitingDialog;
             _waitingDialog = nullptr;
-             emit finished(true);
+            emit finished(true);
         }
         else if (!_async && !_idsToProcess.empty())
         {
+            _startedCount++;
             QThreadPool::globalInstance()->start(new RunnableTool(_sm, this, _idsToProcess.takeFirst(), _parameters));
         }
     }
-
 }
 
 void AbstractToolIterating::onCancel()
 {
+    // The runnables not started yet skip their element and are still counted, so that everything is reverted once
+    // all of them are finished (the pool is not cleared: it is shared with other features)
     _canceled = true;
-    QThreadPool::globalInstance()->clear();
 }

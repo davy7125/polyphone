@@ -23,6 +23,7 @@
 ***************************************************************************/
 
 #include "runnablemerger.h"
+#include <QMutexLocker>
 #include "toolmergesamples.h"
 #include "soundfontmanager.h"
 #include "sampleutils.h"
@@ -56,8 +57,20 @@ RunnableMerger::~RunnableMerger()
 
 }
 
+bool RunnableMerger::isCanceled() const
+{
+    return _tool != nullptr && _tool->isCanceled();
+}
+
 void RunnableMerger::run()
 {
+    // Nothing computed after a cancelation, the key being still counted by the tool
+    if (isCanceled())
+    {
+        emit _tool->elementProcessed(EltID(elementUnknown), EltID(elementUnknown), _key, _minKey);
+        return;
+    }
+
     SoundfontManager * sm = SoundfontManager::getInstance();
 
     // Vectors that will contain the sound
@@ -65,11 +78,31 @@ void RunnableMerger::run()
     QVector<float> dataR(sampleLength, 0.0f);
     QVector<float> dataL(sampleLength, 0.0f);
 
-    // Browse the preset
-    Soundfont * soundfont = sm->getSoundfonts()->getSoundfont(_idPrst.indexSf2);
-    InstPrst * prst = soundfont != nullptr ? soundfont->getPreset(_idPrst.indexElt) : nullptr;
-    if (prst != nullptr)
-        playPrst(dataR.data(), dataL.data(), soundfont, prst);
+    // Voices prepared while the soundfonts are locked: the other runnables add samples at the same time, and the sample
+    // data loaded the first time it is read would be used by another runnable before being complete
+    QList<Voice *> voices;
+    {
+        QMutexLocker locker(sm->getMutex());
+        Soundfont * soundfont = sm->getSoundfonts()->getSoundfont(_idPrst.indexSf2);
+        InstPrst * prst = soundfont != nullptr ? soundfont->getPreset(_idPrst.indexElt) : nullptr;
+        if (prst != nullptr)
+            preparePrst(voices, soundfont, prst);
+    }
+
+    // Computation of the voices, without lock
+    foreach (Voice * voice, voices)
+    {
+        if (!isCanceled())
+            play(dataR.data(), dataL.data(), voice);
+        VoiceParam * voiceParam = voice->getParam();
+        delete voice;
+        delete voiceParam;
+    }
+    if (isCanceled())
+    {
+        emit _tool->elementProcessed(EltID(elementUnknown), EltID(elementUnknown), _key, _minKey);
+        return;
+    }
 
     // Loop sample if needed
     quint32 loopStart = 0;
@@ -141,7 +174,7 @@ void RunnableMerger::run()
         emit _tool->elementProcessed(idSmplR, idSmplL, _key, _minKey);
 }
 
-void RunnableMerger::playPrst(float * dataR, float * dataL, Soundfont * soundfont, InstPrst * prst)
+void RunnableMerger::preparePrst(QList<Voice *> &voices, Soundfont * soundfont, InstPrst * prst)
 {
     // Default preset range
     RangesType defaultKeyRange;
@@ -168,12 +201,12 @@ void RunnableMerger::playPrst(float * dataR, float * dataL, Soundfont * soundfon
         {
             InstPrst * inst = soundfont->getInstrument(prstDiv->getGen(champ_instrument).wValue);
             if (inst != nullptr)
-                playInst(dataR, dataL, soundfont, prst, prstDiv, inst);
+                prepareInst(voices, soundfont, prst, prstDiv, inst);
         }
     }
 }
 
-void RunnableMerger::playInst(float * dataR, float * dataL, Soundfont * soundfont, InstPrst * prst, Division * prstDiv, InstPrst * inst)
+void RunnableMerger::prepareInst(QList<Voice *> &voices, Soundfont * soundfont, InstPrst * prst, Division * prstDiv, InstPrst * inst)
 {
     // Default instrument range
     RangesType defaultKeyRange;
@@ -200,17 +233,23 @@ void RunnableMerger::playInst(float * dataR, float * dataL, Soundfont * soundfon
         {
             Smpl * smpl = soundfont->getSample(instDiv->getGen(champ_sampleID).wValue);
             if (smpl != nullptr)
-                this->playSmpl(dataR, dataL, soundfont, prst, prstDiv, inst, instDiv, smpl);
+                prepareSmpl(voices, soundfont, prst, prstDiv, inst, instDiv, smpl);
         }
     }
 }
 
-void RunnableMerger::playSmpl(float * dataR, float * dataL, Soundfont * soundfont, InstPrst * prst, Division * prstDiv, InstPrst * inst, Division * instDiv, Smpl * smpl)
+void RunnableMerger::prepareSmpl(QList<Voice *> &voices, Soundfont * soundfont, InstPrst * prst, Division * prstDiv, InstPrst * inst, Division * instDiv, Smpl * smpl)
 {
-    // Initialize a voice
+    // Initialize a voice (the sample data is loaded if needed)
     VoiceParam * voiceParam = new VoiceParam(_context);
     Voice * voice = new Voice(voiceParam);
     voice->initialize(_idPrst.indexSf2, soundfont->getDefaultModulators(), prst, prstDiv, inst, instDiv, smpl, 0, _key, 127, 0, SAMPLE_RATE, 0, 0);
+    voices << voice;
+}
+
+void RunnableMerger::play(float * dataR, float * dataL, Voice * voice)
+{
+    VoiceParam * voiceParam = voice->getParam();
 
     // Pan coeffs
     float tmp = 0.005f * (voiceParam->getFloat(champ_pan) + 50.f); // Between 0 and 1/2 for [0; PI/2]
@@ -271,6 +310,4 @@ void RunnableMerger::playSmpl(float * dataR, float * dataL, Soundfont * soundfon
     }
 
     delete [] buffer;
-    delete voice;
-    delete voiceParam;
 }

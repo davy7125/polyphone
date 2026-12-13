@@ -28,7 +28,8 @@
 #include "runnablechordcreator.h"
 
 ToolChords::ToolChords() : AbstractTool(new ToolChords_parameters(), new ToolChords_gui()),
-    _waitingDialog(nullptr)
+    _waitingDialog(nullptr),
+    _canceled(false)
 {
     connect(this, SIGNAL(elementProcessed(EltID, quint32, quint32, double)),
             this, SLOT(onElementProcessed(EltID, quint32, quint32, double)), Qt::QueuedConnection);
@@ -50,6 +51,7 @@ void ToolChords::runInternal(SoundfontManager * sm, QWidget * parent, IdList ids
     ToolChords_parameters * params = dynamic_cast<ToolChords_parameters *>(parameters);
     _canceled = false;
     _warning = "";
+    _sampleKey.clear(); // Possibly not empty after a cancelation
     bool loopEnabled = params->getLoopSample();
 
     // Current instrument
@@ -126,6 +128,29 @@ void ToolChords::onElementProcessed(EltID idSmpl, quint32 key, quint32 minKey, d
 {
     if (_waitingDialog == nullptr)
         return; // Just in case
+
+    // Nothing more to add after a cancelation (everything is reverted when all runnables are finished)
+    if (!_canceled && idSmpl.typeElement == elementSmpl)
+        addSampleInInstrument(idSmpl, key, minKey, minAtt);
+
+    // Update the waiting dialog
+    _waitingDialog->setValue(static_cast<int>(++_currentStep));
+    if (_currentStep >= _steps)
+    {
+        delete _waitingDialog;
+        _waitingDialog = nullptr;
+        if (_canceled)
+        {
+            SoundfontManager::getInstance()->revertNewEditing();
+            emit finished(false);
+        }
+        else
+            emit finished(true);
+    }
+}
+
+void ToolChords::addSampleInInstrument(EltID idSmpl, quint32 key, quint32 minKey, double minAtt)
+{
     SoundfontManager * sm = SoundfontManager::getInstance();
 
     // Sample name
@@ -187,27 +212,13 @@ void ToolChords::onElementProcessed(EltID idSmpl, quint32 key, quint32 minKey, d
     sm->set(idInstSmpl, champ_pan, value);
     value.wValue = static_cast<quint16>(minAtt * 10. + 0.5);
     sm->set(idInstSmpl, champ_initialAttenuation, value);
-
-    // Update the waiting dialog
-    _waitingDialog->setValue(static_cast<int>(++_currentStep));
-    if (_currentStep >= _steps)
-    {
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
-        if (_canceled)
-        {
-            SoundfontManager::getInstance()->revertNewEditing();
-            emit finished(false);
-        }
-        else
-            emit finished(true);
-    }
 }
 
 void ToolChords::onCancel()
 {
+    // The runnables not started yet stop immediately but are still counted, so that everything is reverted once
+    // all of them are finished (clearing the pool would leave them uncounted and the tool would never finish)
     _canceled = true;
-    QThreadPool::globalInstance()->clear();
 }
 
 QString ToolChords::getWarning()

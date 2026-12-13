@@ -28,6 +28,7 @@
 #include "abstracttool.h"
 #include "toolmixturecreation_parameters.h"
 #include "waitingtooldialog.h"
+#include <atomic>
 
 class ToolMixtureCreation: public AbstractTool
 {
@@ -54,6 +55,9 @@ public:
         return "mixture";
     }
 
+    /// True if the user canceled the process (read by the runnables)
+    bool isCanceled() const { return _canceled.load(std::memory_order_relaxed); }
+
 signals:
     void elementProcessed(EltID idSmpl, int key, int minKey, double minAtt);
 
@@ -77,10 +81,12 @@ private slots:
     void onCancel();
 
 private:
+    void addSampleInInstrument(EltID idSmpl, int key, int minKey, double minAtt);
+
     WaitingToolDialog * _waitingDialog;
     int _steps;
     int _currentStep;
-    bool _canceled;
+    std::atomic<bool> _canceled;
 
     QString _warning;
     QMap<int, EltID> _sampleKey;

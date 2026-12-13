@@ -28,7 +28,8 @@
 #include "runnablesamplecreator.h"
 
 ToolMixtureCreation::ToolMixtureCreation() : AbstractTool(new ToolMixtureCreation_parameters(), new ToolMixtureCreation_gui()),
-    _waitingDialog(nullptr)
+    _waitingDialog(nullptr),
+    _canceled(false)
 {
     connect(this, SIGNAL(elementProcessed(EltID, int, int, double)), this, SLOT(onElementProcessed(EltID, int, int, double)), Qt::QueuedConnection);
 }
@@ -140,6 +141,29 @@ void ToolMixtureCreation::onElementProcessed(EltID idSmpl, int key, int minKey, 
 {
     if (_waitingDialog == nullptr)
         return; // Just in case
+
+    // Nothing more to add after a cancelation (everything is reverted when all runnables are finished)
+    if (!_canceled && idSmpl.typeElement == elementSmpl)
+        addSampleInInstrument(idSmpl, key, minKey, minAtt);
+
+    // Update the waiting dialog
+    _waitingDialog->setValue(++_currentStep);
+    if (_currentStep >= _steps)
+    {
+        delete _waitingDialog;
+        _waitingDialog = nullptr;
+        if (_canceled)
+        {
+            SoundfontManager::getInstance()->revertNewEditing();
+            emit finished(false);
+        }
+        else
+            emit finished(true);
+    }
+}
+
+void ToolMixtureCreation::addSampleInInstrument(EltID idSmpl, int key, int minKey, double minAtt)
+{
     SoundfontManager * sm = SoundfontManager::getInstance();
 
     // Sample name
@@ -201,27 +225,13 @@ void ToolMixtureCreation::onElementProcessed(EltID idSmpl, int key, int minKey, 
     sm->set(idInstSmpl, champ_pan, value);
     value.wValue = minAtt * 10;
     sm->set(idInstSmpl, champ_initialAttenuation, value);
-
-    // Update the waiting dialog
-    _waitingDialog->setValue(++_currentStep);
-    if (_currentStep >= _steps)
-    {
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
-        if (_canceled)
-        {
-            SoundfontManager::getInstance()->revertNewEditing();
-            emit finished(false);
-        }
-        else
-            emit finished(true);
-    }
 }
 
 void ToolMixtureCreation::onCancel()
 {
+    // The runnables not started yet stop immediately but are still counted, so that everything is reverted once
+    // all of them are finished (clearing the pool would leave them uncounted and the tool would never finish)
     _canceled = true;
-    QThreadPool::globalInstance()->clear();
 }
 
 QString ToolMixtureCreation::getWarning()

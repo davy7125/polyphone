@@ -31,7 +31,8 @@
 #include "mididevice.h"
 
 ToolMergeSamples::ToolMergeSamples() : AbstractTool(new ToolMergeSamples_parameters(), new ToolMergeSamples_gui()),
-    _waitingDialog(nullptr)
+    _waitingDialog(nullptr),
+    _canceled(false)
 {
     connect(this, SIGNAL(elementProcessed(EltID,EltID,quint32,quint32)),
             this, SLOT(onElementProcessed(EltID,EltID,quint32,quint32)), Qt::QueuedConnection);
@@ -121,6 +122,29 @@ void ToolMergeSamples::onElementProcessed(EltID idSmplR, EltID idSmplL, quint32 
 {
     if (_waitingDialog == nullptr)
         return; // Just in case
+
+    // Nothing more to add after a cancelation (everything is reverted when all runnables are finished)
+    if (!_canceled && idSmplR.typeElement == elementSmpl)
+        addSamplesInInstrument(idSmplR, idSmplL, key, minKey);
+
+    // Update the waiting dialog
+    _waitingDialog->setValue(static_cast<int>(++_currentStep));
+    if (_currentStep >= _steps)
+    {
+        delete _waitingDialog;
+        _waitingDialog = nullptr;
+        if (_canceled)
+        {
+            SoundfontManager::getInstance()->revertNewEditing();
+            emit finished(false);
+        }
+        else
+            emit finished(true);
+    }
+}
+
+void ToolMergeSamples::addSamplesInInstrument(EltID idSmplR, EltID idSmplL, quint32 key, quint32 minKey)
+{
     SoundfontManager * sm = SoundfontManager::getInstance();
 
     // Sample name
@@ -175,27 +199,13 @@ void ToolMergeSamples::onElementProcessed(EltID idSmplR, EltID idSmplL, quint32 
         value.shValue = -500;
         sm->set(idInstSmplL, champ_pan, value);
     }
-
-    // Update the waiting dialog
-    _waitingDialog->setValue(static_cast<int>(++_currentStep));
-    if (_currentStep >= _steps)
-    {
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
-        if (_canceled)
-        {
-            SoundfontManager::getInstance()->revertNewEditing();
-            emit finished(false);
-        }
-        else
-            emit finished(true);
-    }
 }
 
 void ToolMergeSamples::onCancel()
 {
+    // The runnables not started yet stop immediately but are still counted, so that everything is reverted once
+    // all of them are finished (clearing the pool would leave them uncounted and the tool would never finish)
     _canceled = true;
-    QThreadPool::globalInstance()->clear();
 }
 
 QString ToolMergeSamples::getWarning()
