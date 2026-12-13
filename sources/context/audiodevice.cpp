@@ -294,12 +294,18 @@ std::vector<unsigned int> AudioDevice::getSampleRates(RtAudio * rtAudio, const R
 
 quint32 AudioDevice::getClosestSampleRate(const std::vector<unsigned int> &sampleRates)
 {
+    // Find anything that is close to 48000
+    // (signed distances: an unsigned difference wraps below 48000 and the lowest rate would win)
     quint32 closestSampleRate = 0;
+    qint64 closestDistance = 0;
     for (auto const sampleRate : sampleRates)
     {
-        // Find anything that is close to 48000
-        if (closestSampleRate == 0 || qAbs(sampleRate - 48000) < qAbs(closestSampleRate - 48000))
+        qint64 distance = qAbs(static_cast<qint64>(sampleRate) - 48000);
+        if (closestSampleRate == 0 || distance < closestDistance)
+        {
             closestSampleRate = sampleRate;
+            closestDistance = distance;
+        }
     }
     return closestSampleRate == 0 ? 48000 : closestSampleRate;
 }
