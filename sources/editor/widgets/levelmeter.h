@@ -28,9 +28,12 @@
 #include <QWidget>
 #include <QElapsedTimer>
 
-// Level meter: a bar per channel with the last peak held, and the highest level reached. This value stays on a red
-// background once the maximum level has been reached, until the next reset or a click on the widget.
-// It can also show the velocity of the MIDI notes played, with a single bar. Drawn on the background of the lists.
+// Level meter, as in audio editors: a bar per channel with two marks, the last peak held for a moment (color of the bar)
+// and the highest level reached (blue). This highest level is also written on the right side and stays on a red
+// background once the maximum level has been reached, until the next reset or a click on the widget. A scale in decibels
+// can be displayed below the bars.
+// It can also show the velocity of the MIDI notes played, with a single bar. Drawn with the colors of its palette
+// (QPalette::Window and QPalette::WindowText).
 class LevelMeter : public QWidget
 {
     Q_OBJECT
@@ -51,6 +54,9 @@ public:
     // Forget the highest level
     void reset();
 
+    // Values of the graduations written below the bars (hidden by default)
+    void setScaleVisible(bool isVisible);
+
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override { return sizeHint(); }
 
@@ -64,16 +70,20 @@ private:
         float level; // dB
         float heldLevel; // dB
         float holdTime; // Seconds still to wait before the held level falls
+        float highestLevel; // dB, until the next reset
     };
 
     void updateChannels(float left, float right, float highest);
     void updateChannel(Channel &channel, float level, float seconds);
-    void paintChannel(QPainter &painter, const QRect &rect, const Channel &channel);
+    void paintChannel(QPainter &painter, const QRect &rect, const Channel &channel, bool isDark);
+    void paintScale(QPainter &painter, const QRect &rect, const QFontMetrics &metrics);
     QString getHighestLevelText();
+    QFont getSmallFont() const;
 
     Channel _channels[2];
     int _channelCount;
     bool _isShowingVelocities;
+    bool _isScaleVisible;
     float _highest; // Linear peak or velocity
     QElapsedTimer _clock;
 };

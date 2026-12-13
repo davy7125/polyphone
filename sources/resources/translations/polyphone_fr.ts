@@ -2003,17 +2003,22 @@ en ligne</translation>
         <translation>Options de visualisation</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="91"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="103"/>
+        <source>Level meter</source>
+        <translation>Vumètre</translation>
+    </message>
+    <message>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="106"/>
         <source>Tuning</source>
         <translation>Accordage</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="97"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="112"/>
         <source>MIDI controllers</source>
         <translation>Contrôleurs MIDI</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="94"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="109"/>
         <source>Effects</source>
         <translation>Effets</translation>
     </message>
@@ -3845,18 +3850,18 @@ d&apos;un signal</translation>
 <context>
     <name>LevelMeter</name>
     <message>
-        <location filename="../../editor/widgets/levelmeter.cpp" line="64"/>
+        <location filename="../../editor/widgets/levelmeter.cpp" line="74"/>
         <source>Highest level reached (a click resets it)</source>
         <translation>Niveau le plus élevé atteint (un clic le réinitialise)</translation>
     </message>
     <message>
-        <location filename="../../editor/widgets/levelmeter.cpp" line="74"/>
+        <location filename="../../editor/widgets/levelmeter.cpp" line="84"/>
         <source>Highest velocity reached (a click resets it)</source>
         <translation>Vélocité la plus élevée atteinte (un clic la réinitialise)</translation>
     </message>
     <message>
-        <location filename="../../editor/widgets/levelmeter.cpp" line="142"/>
-        <location filename="../../editor/widgets/levelmeter.cpp" line="158"/>
+        <location filename="../../editor/widgets/levelmeter.cpp" line="177"/>
+        <location filename="../../editor/widgets/levelmeter.cpp" line="201"/>
         <source>dB</source>
         <comment>unit for decibels</comment>
         <translation>dB</translation>

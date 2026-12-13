@@ -30,6 +30,7 @@
 #include <QString>
 #include <atomic>
 #include <thread>
+#include "peakmeter.h"
 class QFile;
 
 // Records an audio stream (output of the synth or audio input) in a 32-bit float wav file. The audio thread only fills a
@@ -75,9 +76,8 @@ public:
     quint32 getFrameCount() { return _writePosition.load(std::memory_order_relaxed); }
     qint64 getFileSize();
 
-    // Peaks of the audio output (linear values) since the last call, computed only if enabled
-    void setPeaksEnabled(bool isEnabled) { _arePeaksEnabled.store(isEnabled, std::memory_order_relaxed); }
-    void takePeaks(float &left, float &right);
+    // Peaks of the stream for a level meter, computed only if enabled
+    PeakMeter * getPeakMeter() { return &_peakMeter; }
 
     // Executed by the audio server, dataR being null with one channel
     void process(const float * dataL, const float * dataR, quint32 maxlen);
@@ -91,7 +91,6 @@ private:
     void writeRing();
     bool writeFrames(quint32 position, quint32 count);
     void writeSizes();
-    static void updatePeak(std::atomic<float> &peak, float value);
 
     // Ring buffer of interleaved frames, the positions always increasing
     float * _ring;
@@ -121,9 +120,7 @@ private:
     quint32 _writtenFrames;
 
     // Peaks
-    std::atomic<bool> _arePeaksEnabled;
-    std::atomic<float> _peakLeft;
-    std::atomic<float> _peakRight;
+    PeakMeter _peakMeter;
 };
 
 #endif // RECORDER_H

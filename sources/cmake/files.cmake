@@ -990,6 +990,8 @@ set(POLYPHONE_APP_FILES
     sound_engine/elements/fileplayer.h
     sound_engine/elements/oscsinus.cpp
     sound_engine/elements/oscsinus.h
+    sound_engine/elements/peakmeter.cpp
+    sound_engine/elements/peakmeter.h
     sound_engine/elements/recorder.cpp
     sound_engine/elements/recorder.h
     sound_engine/enginevoiceparameters.cpp

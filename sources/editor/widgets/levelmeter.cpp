@@ -42,15 +42,25 @@ static const float HOLD_TIME = 1.5f;
 static const int BAR_HEIGHT = 7;
 static const int BAR_SPACING = 2;
 static const int TEXT_SPACING = 6;
+static const int MARK_WIDTH = 2; // Last peak and highest level
+static const int SCALE_SPACING = 2; // Between the bars and the values of the graduations
+static const int SCALE_MIN_GAP = 6; // Between two values of the graduations, otherwise a value is skipped
 
 static float toDecibels(float peak)
 {
     return peak > 0 ? 20 * std::log10(peak) : MIN_LEVEL;
 }
 
+// Position of a level in a bar, the scale being linear in decibels
+static int toPosition(const QRect &rect, float level)
+{
+    return rect.left() + qRound(rect.width() * (level - MIN_LEVEL) / -MIN_LEVEL);
+}
+
 LevelMeter::LevelMeter(QWidget * parent) : QWidget(parent),
     _channelCount(2),
     _isShowingVelocities(false),
+    _isScaleVisible(false),
     _highest(0)
 {
     showAudioLevels(2);
@@ -63,7 +73,7 @@ void LevelMeter::showAudioLevels(int channelCount)
     _isShowingVelocities = false;
     this->setToolTip(tr("Highest level reached (a click resets it)"));
     for (int i = 0; i < 2; i++)
-        _channels[i] = {MIN_LEVEL, MIN_LEVEL, 0};
+        _channels[i] = {MIN_LEVEL, MIN_LEVEL, 0, MIN_LEVEL};
     this->reset();
 }
 
@@ -73,8 +83,15 @@ void LevelMeter::showVelocities()
     _isShowingVelocities = true;
     this->setToolTip(tr("Highest velocity reached (a click resets it)"));
     for (int i = 0; i < 2; i++)
-        _channels[i] = {MIN_LEVEL, MIN_LEVEL, 0};
+        _channels[i] = {MIN_LEVEL, MIN_LEVEL, 0, MIN_LEVEL};
     this->reset();
+}
+
+void LevelMeter::setScaleVisible(bool isVisible)
+{
+    _isScaleVisible = isVisible;
+    this->updateGeometry();
+    this->update();
 }
 
 void LevelMeter::setPeaks(float left, float right)
@@ -92,7 +109,7 @@ void LevelMeter::setVelocity(int velocity)
 void LevelMeter::updateChannels(float left, float right, float highest)
 {
     float seconds = _clock.restart() / 1000.0f;
-    float previousLevels[4] = {_channels[0].level, _channels[0].heldLevel, _channels[1].level, _channels[1].heldLevel};
+    Channel previousChannels[2] = {_channels[0], _channels[1]};
     float previousHighest = _highest;
 
     updateChannel(_channels[0], left, seconds);
@@ -100,9 +117,12 @@ void LevelMeter::updateChannels(float left, float right, float highest)
     _highest = qMax(_highest, highest);
 
     // Nothing to paint during the silences
-    if (previousLevels[0] != _channels[0].level || previousLevels[1] != _channels[0].heldLevel ||
-        previousLevels[2] != _channels[1].level || previousLevels[3] != _channels[1].heldLevel ||
-        previousHighest != _highest)
+    bool isChanged = previousHighest != _highest;
+    for (int i = 0; i < 2; i++)
+        isChanged |= previousChannels[i].level != _channels[i].level ||
+                     previousChannels[i].heldLevel != _channels[i].heldLevel ||
+                     previousChannels[i].highestLevel != _channels[i].highestLevel;
+    if (isChanged)
         this->update();
 }
 
@@ -121,17 +141,32 @@ void LevelMeter::updateChannel(Channel &channel, float level, float seconds)
         channel.holdTime -= seconds;
     else
         channel.heldLevel = qMax(channel.level, channel.heldLevel - FALL_SPEED * seconds);
+
+    // The highest level stays until the next reset
+    channel.highestLevel = qMax(channel.highestLevel, level);
 }
 
 void LevelMeter::reset()
 {
     _highest = 0;
+    for (int i = 0; i < 2; i++)
+        _channels[i].highestLevel = MIN_LEVEL;
     this->update();
+}
+
+QFont LevelMeter::getSmallFont() const
+{
+    QFont font = this->font();
+    font.setPointSizeF(font.pointSizeF() * 0.85);
+    return font;
 }
 
 QSize LevelMeter::sizeHint() const
 {
-    return QSize(150, 2 * BAR_HEIGHT + BAR_SPACING);
+    int height = 2 * BAR_HEIGHT + BAR_SPACING;
+    if (_isScaleVisible)
+        height += SCALE_SPACING + QFontMetrics(getSmallFont()).height();
+    return QSize(150, height);
 }
 
 QString LevelMeter::getHighestLevelText()
@@ -149,49 +184,55 @@ void LevelMeter::paintEvent(QPaintEvent * event)
 {
     Q_UNUSED(event)
 
-    QFont font = this->font();
-    font.setPointSizeF(font.pointSizeF() * 0.85);
+    QFont font = getSmallFont();
     QFontMetrics metrics(font);
-
-    // Highest level, on the right side
+    QColor background = this->palette().color(QPalette::Window);
+    QColor text = this->palette().color(QPalette::WindowText);
     ThemeManager * theme = ContextManager::theme();
+    bool isDark = qMax(qMax(background.red(), background.green()), background.blue()) <
+                  qMax(qMax(text.red(), text.green()), text.blue());
+
+    // Bars and possible scale, vertically centered
+    int barsHeight = 2 * BAR_HEIGHT + BAR_SPACING;
+    int scaleHeight = _isScaleVisible ? SCALE_SPACING + metrics.height() : 0;
+    int top = (this->height() - barsHeight - scaleHeight) / 2;
+
+    // Highest level, on the right side of the bars
     int textWidth = metrics.horizontalAdvance(QLocale::system().toString(-88.8, 'f', 1) + " " + tr("dB", "unit for decibels")) + 8;
-    QRect textRect(this->width() - textWidth, 0, textWidth, this->height());
+    QRect textRect(this->width() - textWidth, _isScaleVisible ? top : 0, textWidth, _isScaleVisible ? barsHeight : this->height());
     QPainter painter(this);
     painter.setFont(font);
     if (!_isShowingVelocities && _highest >= 1)
     {
-        painter.fillRect(textRect, theme->getFixedColor(ThemeManager::RED, ThemeManager::LIST_BACKGROUND));
-        painter.setPen(theme->getColor(ThemeManager::LIST_BACKGROUND));
+        painter.fillRect(textRect, theme->getFixedColor(ThemeManager::RED, isDark));
+        painter.setPen(background);
     }
     else
-        painter.setPen(theme->getColor(ThemeManager::LIST_TEXT));
+        painter.setPen(text);
     painter.drawText(textRect, Qt::AlignCenter, getHighestLevelText());
 
     // A bar for each channel on the left side, a single one taking the whole height
     int barWidth = this->width() - textWidth - TEXT_SPACING;
-    int top = (this->height() - 2 * BAR_HEIGHT - BAR_SPACING) / 2;
     if (_channelCount == 1)
-        paintChannel(painter, QRect(0, top, barWidth, 2 * BAR_HEIGHT + BAR_SPACING), _channels[0]);
+        paintChannel(painter, QRect(0, top, barWidth, barsHeight), _channels[0], isDark);
     else
     {
-        paintChannel(painter, QRect(0, top, barWidth, BAR_HEIGHT), _channels[0]);
-        paintChannel(painter, QRect(0, top + BAR_HEIGHT + BAR_SPACING, barWidth, BAR_HEIGHT), _channels[1]);
+        paintChannel(painter, QRect(0, top, barWidth, BAR_HEIGHT), _channels[0], isDark);
+        paintChannel(painter, QRect(0, top + BAR_HEIGHT + BAR_SPACING, barWidth, BAR_HEIGHT), _channels[1], isDark);
     }
+
+    // Values of the graduations below the bars
+    if (_isScaleVisible)
+        paintScale(painter, QRect(0, top + barsHeight + SCALE_SPACING, barWidth, metrics.height()), metrics);
 }
 
-void LevelMeter::paintChannel(QPainter &painter, const QRect &rect, const Channel &channel)
+void LevelMeter::paintChannel(QPainter &painter, const QRect &rect, const Channel &channel, bool isDark)
 {
     ThemeManager * theme = ContextManager::theme();
-    QColor background = theme->getColor(ThemeManager::LIST_BACKGROUND);
-
-    // Position of a level, the scale being linear in decibels
-    auto toPosition = [&rect](float level) {
-        return rect.left() + qRound(rect.width() * (level - MIN_LEVEL) / -MIN_LEVEL);
-    };
+    QColor background = this->palette().color(QPalette::Window);
 
     // Empty bar
-    painter.fillRect(rect, ThemeManager::mix(background, theme->getColor(ThemeManager::LIST_TEXT), 0.15));
+    painter.fillRect(rect, ThemeManager::mix(background, this->palette().color(QPalette::WindowText), 0.15));
 
     // Colors of the level, a velocity being never too high
     struct Zone
@@ -211,13 +252,12 @@ void LevelMeter::paintChannel(QPainter &painter, const QRect &rect, const Channe
             break;
         if (channel.level <= zone.start)
             break;
-        int start = toPosition(zone.start);
-        int end = toPosition(qMin(channel.level, zone.end));
-        painter.fillRect(start, rect.top(), end - start, rect.height(),
-                         theme->getFixedColor(zone.color, ThemeManager::LIST_BACKGROUND));
+        int start = toPosition(rect, zone.start);
+        int end = toPosition(rect, qMin(channel.level, zone.end));
+        painter.fillRect(start, rect.top(), end - start, rect.height(), theme->getFixedColor(zone.color, isDark));
     }
 
-    // Last peak
+    // Last peak, in the color of its zone
     if (channel.heldLevel > MIN_LEVEL)
     {
         ThemeManager::FixedColorType color = ThemeManager::GREEN;
@@ -225,13 +265,36 @@ void LevelMeter::paintChannel(QPainter &painter, const QRect &rect, const Channe
             color = ThemeManager::RED;
         else if (!_isShowingVelocities && channel.heldLevel > WARNING_LEVEL)
             color = ThemeManager::YELLOW;
-        painter.fillRect(qMin(toPosition(channel.heldLevel), rect.right() - 1), rect.top(), 2, rect.height(),
-                         theme->getFixedColor(color, ThemeManager::LIST_BACKGROUND));
+        painter.fillRect(qMin(toPosition(rect, channel.heldLevel), rect.right() + 1 - MARK_WIDTH), rect.top(),
+                         MARK_WIDTH, rect.height(), theme->getFixedColor(color, isDark));
     }
+
+    // Highest level since the last reset, above the last peak if they are at the same place
+    if (channel.highestLevel > MIN_LEVEL)
+        painter.fillRect(qMin(toPosition(rect, channel.highestLevel), rect.right() + 1 - MARK_WIDTH), rect.top(),
+                         MARK_WIDTH, rect.height(), theme->getFixedColor(ThemeManager::BLUE, isDark));
 
     // Graduations
     for (float level = MIN_LEVEL + GRADUATION_STEP; level < 0; level += GRADUATION_STEP)
-        painter.fillRect(toPosition(level), rect.top(), 1, rect.height(), background);
+        painter.fillRect(toPosition(rect, level), rect.top(), 1, rect.height(), background);
+}
+
+void LevelMeter::paintScale(QPainter &painter, const QRect &rect, const QFontMetrics &metrics)
+{
+    // Each value centered on its graduation, within the bar, from 0 dB: a value is skipped if it would touch the
+    // previous one
+    painter.setPen(ThemeManager::mix(this->palette().color(QPalette::Window), this->palette().color(QPalette::WindowText), 0.7));
+    int previousLeft = rect.right() + 1 + SCALE_MIN_GAP;
+    for (float level = 0; level >= MIN_LEVEL; level -= GRADUATION_STEP)
+    {
+        QString value = QLocale::system().toString(qRound(level));
+        int width = metrics.horizontalAdvance(value);
+        int left = qBound(rect.left(), toPosition(rect, level) - width / 2, rect.right() + 1 - width);
+        if (left + width > previousLeft - SCALE_MIN_GAP)
+            continue;
+        painter.drawText(QRect(left, rect.top(), width, rect.height()), Qt::AlignCenter, value);
+        previousLeft = left;
+    }
 }
 
 void LevelMeter::mousePressEvent(QMouseEvent * event)

@@ -29,15 +29,20 @@
 #include "bannermenu.h"
 #include "dialogdecoration.h"
 #include "keyboarddisplay.h"
+#include "synth.h"
 #include <QApplication>
 #include <QCheckBox>
 #include <QAbstractSpinBox>
 #include <QLineEdit>
 
+// Refresh period of the level meter (ms)
+static const int LEVEL_METER_PERIOD = 33;
+
 DialogKeyboard::DialogKeyboard(QWidget *parent) :
     QDialog(parent, Qt::Tool | Qt::CustomizeWindowHint | Qt::WindowCloseButtonHint),
     ui(new Ui::DialogKeyboard),
-    _stateUpdate(true)
+    _stateUpdate(true),
+    _peakMeter(ContextManager::audio()->getSynth()->getPeakMeter())
 {
     ui->setupUi(this);
 
@@ -53,11 +58,17 @@ DialogKeyboard::DialogKeyboard(QWidget *parent) :
     ui->layoutTop->setAlignment(ui->layoutInfo, Qt::AlignVCenter); // Height of the other banners, the content centered
     DialogDecoration::apply(this, ui->frameTop);
 
-    // Bars below the temperament (if followed by the effects or the controllers) and between the effects and the
+    // Bars below the level meter or the temperament (if followed by another area) and between the effects and the
     // controllers
     QString lineStyle = "QFrame{border:0;border-top:1px solid " + theme->getColor(ThemeManager::BORDER).name() + "}";
+    ui->lineLevel->setStyleSheet(lineStyle);
     ui->lineTemperament->setStyleSheet(lineStyle);
     ui->lineAreas->setStyleSheet(lineStyle);
+
+    // Level of the audio output, with its scale since there is room for it
+    ui->levelMeter->setScaleVisible(true);
+    _levelMeterTimer.setInterval(LEVEL_METER_PERIOD);
+    connect(&_levelMeterTimer, SIGNAL(timeout()), this, SLOT(onLevelMeterTimeout()));
 
     // Initialize the keyboard
     int type = ContextManager::configuration()->getValue(ConfManager::SECTION_KEYBOARD, "type", 1).toInt();
@@ -85,16 +96,20 @@ DialogKeyboard::DialogKeyboard(QWidget *parent) :
     connect(ui->keyboard, SIGNAL(mouseOver(int,int)), this, SLOT(onMouseHover(int,int)));
     connect(this, SIGNAL(processKeyMainThread(int,int,int)), this, SLOT(onProcessKeyMainThread(int,int,int)));
 
-    // Menu of the banner showing or hiding the tuning, the effects and the controllers, in the order of the areas
+    // Menu of the banner showing or hiding the level meter, the tuning, the effects and the controllers, in the order of
+    // the areas
     ConfManager * configuration = ContextManager::configuration();
     BannerMenu * menu = new BannerMenu(ui->toolButtonSettings, this);
-    QCheckBox * checkTemperament = menu->addCheckBox(tr("Tuning"), 0, 2);
+    QCheckBox * checkLevelMeter = menu->addCheckBox(tr("Level meter"), 0, 2);
+    checkLevelMeter->setChecked(configuration->getValue(ConfManager::SECTION_DISPLAY, "level_meter_expanded", false).toBool());
+    connect(checkLevelMeter, SIGNAL(toggled(bool)), this, SLOT(onLevelMeterToggled(bool)));
+    QCheckBox * checkTemperament = menu->addCheckBox(tr("Tuning"), 1, 2);
     checkTemperament->setChecked(configuration->getValue(ConfManager::SECTION_DISPLAY, "temperament_area_expanded", false).toBool());
     connect(checkTemperament, SIGNAL(toggled(bool)), this, SLOT(onTemperamentToggled(bool)));
-    QCheckBox * checkEffects = menu->addCheckBox(tr("Effects"), 1, 2);
+    QCheckBox * checkEffects = menu->addCheckBox(tr("Effects"), 2, 2);
     checkEffects->setChecked(configuration->getValue(ConfManager::SECTION_DISPLAY, "effect_area_expanded", false).toBool());
     connect(checkEffects, SIGNAL(toggled(bool)), this, SLOT(onEffectsToggled(bool)));
-    QCheckBox * checkControllers = menu->addCheckBox(tr("MIDI controllers"), 2, 2);
+    QCheckBox * checkControllers = menu->addCheckBox(tr("MIDI controllers"), 3, 2);
     checkControllers->setChecked(configuration->getValue(ConfManager::SECTION_DISPLAY, "control_area_expanded", false).toBool());
     connect(checkControllers, SIGNAL(toggled(bool)), this, SLOT(onControllersToggled(bool)));
     connect(ui->temperamentArea, &TemperamentArea::detailsToggled, this, [this]() { updateAreaVisibility(); });
@@ -112,6 +127,7 @@ DialogKeyboard::DialogKeyboard(QWidget *parent) :
 
 DialogKeyboard::~DialogKeyboard()
 {
+    _peakMeter->setEnabled(false);
     ContextManager::midi()->removeListener(this);
     delete ui;
 }
@@ -145,6 +161,7 @@ void DialogKeyboard::showEvent(QShowEvent * event)
     QDialog::showEvent(event);
     if (_stateUpdate)
         EditorToolBar::updateKeyboardButtonsState(true);
+    updateLevelMeter();
 
     // Restore the geometry (not working with Wayland)
     QByteArray geometry = ContextManager::configuration()->getValue(ConfManager::SECTION_DISPLAY, "keyboardGeometry", QByteArray()).toByteArray();
@@ -157,6 +174,7 @@ void DialogKeyboard::hideEvent(QHideEvent * event)
     QDialog::hideEvent(event);
     if (_stateUpdate)
         EditorToolBar::updateKeyboardButtonsState(false);
+    updateLevelMeter();
 
     // Save the geometry
     ContextManager::configuration()->setValue(ConfManager::SECTION_DISPLAY, "keyboardGeometry", this->saveGeometry());
@@ -265,6 +283,32 @@ void DialogKeyboard::displayKeyInfo()
     }
 }
 
+void DialogKeyboard::onLevelMeterToggled(bool checked)
+{
+    ContextManager::configuration()->setValue(ConfManager::SECTION_DISPLAY, "level_meter_expanded", checked);
+    updateAreaVisibility();
+}
+
+void DialogKeyboard::updateLevelMeter()
+{
+    // The peaks of the output are only computed when they are displayed
+    bool isMeasuring = this->isVisible() && !ui->levelArea->isHidden();
+    if (isMeasuring == _levelMeterTimer.isActive())
+        return;
+    _peakMeter->setEnabled(isMeasuring);
+    if (isMeasuring)
+        _levelMeterTimer.start();
+    else
+        _levelMeterTimer.stop();
+}
+
+void DialogKeyboard::onLevelMeterTimeout()
+{
+    float left, right;
+    _peakMeter->take(left, right);
+    ui->levelMeter->setPeaks(left, right);
+}
+
 void DialogKeyboard::onTemperamentToggled(bool checked)
 {
     ContextManager::configuration()->setValue(ConfManager::SECTION_DISPLAY, "temperament_area_expanded", checked);
@@ -286,19 +330,26 @@ void DialogKeyboard::onEffectsToggled(bool checked)
 void DialogKeyboard::updateAreaVisibility()
 {
     int keyboardTop = ui->keyboard->y();
-    bool temperamentVisible = ContextManager::configuration()->getValue(ConfManager::SECTION_DISPLAY, "temperament_area_expanded", false).toBool();
-    bool controllersVisible = ContextManager::configuration()->getValue(ConfManager::SECTION_DISPLAY, "control_area_expanded", false).toBool();
-    bool effectsVisible = ContextManager::configuration()->getValue(ConfManager::SECTION_DISPLAY, "effect_area_expanded", false).toBool();
+    ConfManager * configuration = ContextManager::configuration();
+    bool levelMeterVisible = configuration->getValue(ConfManager::SECTION_DISPLAY, "level_meter_expanded", false).toBool();
+    bool temperamentVisible = configuration->getValue(ConfManager::SECTION_DISPLAY, "temperament_area_expanded", false).toBool();
+    bool controllersVisible = configuration->getValue(ConfManager::SECTION_DISPLAY, "control_area_expanded", false).toBool();
+    bool effectsVisible = configuration->getValue(ConfManager::SECTION_DISPLAY, "effect_area_expanded", false).toBool();
+    ui->levelArea->setVisible(levelMeterVisible);
     ui->temperamentArea->setVisible(temperamentVisible);
     ui->controllerArea->setVisible(controllersVisible);
     ui->effectArea->setVisible(effectsVisible);
+    ui->lineLevel->setVisible(levelMeterVisible && (temperamentVisible || effectsVisible || controllersVisible));
     ui->lineTemperament->setVisible(temperamentVisible && (effectsVisible || controllersVisible));
     ui->lineAreas->setVisible(controllersVisible && effectsVisible);
     adjustHeight();
+    updateLevelMeter();
 
-    // The window grows or shrinks from its top so that the keyboard stays at the same place on the screen (not possible
-    // with Wayland)
-    if (this->isVisible() && !(this->windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen)))
+    // The window grows or shrinks from its top so that the keyboard stays at the same place on the screen
+    // Not with Wayland, where an application cannot move its windows: Qt would only believe the window moved, and a
+    // popup such as the menu of the banner would then be placed according to this wrong position
+    if (this->isVisible() && !(this->windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen)) &&
+        !QGuiApplication::platformName().startsWith("wayland"))
         this->move(this->x(), this->y() - (ui->keyboard->y() - keyboardTop));
 }
 

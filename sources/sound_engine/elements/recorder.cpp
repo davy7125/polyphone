@@ -28,7 +28,6 @@
 #include <QFile>
 #include <QThread>
 #include <QtMath>
-#include <cmath>
 
 // Header of the file, sizes being at fixed positions
 static const quint32 HEADER_SIZE = 46;
@@ -64,10 +63,7 @@ Recorder::Recorder() : QObject(),
     _stopDuration(0),
     _soundEnd(0),
     _recordFile(nullptr),
-    _writtenFrames(0),
-    _arePeaksEnabled(false),
-    _peakLeft(0),
-    _peakRight(0)
+    _writtenFrames(0)
 {}
 
 Recorder::~Recorder()
@@ -202,41 +198,17 @@ qint64 Recorder::getFileSize()
     return HEADER_SIZE + static_cast<qint64>(this->getFrameCount()) * _channelCount * sizeof(float);
 }
 
-void Recorder::takePeaks(float &left, float &right)
-{
-    left = _peakLeft.exchange(0, std::memory_order_relaxed);
-    right = _peakRight.exchange(0, std::memory_order_relaxed);
-}
-
-void Recorder::updatePeak(std::atomic<float> &peak, float value)
-{
-    float current = peak.load(std::memory_order_relaxed);
-    while (value > current && !peak.compare_exchange_weak(current, value, std::memory_order_relaxed)) {}
-}
-
 void Recorder::process(const float * dataL, const float * dataR, quint32 maxlen)
 {
     // Peaks, even if nothing is recorded: the level can be checked before a record
     bool isRecording = _isRecording.load(std::memory_order_acquire);
-    bool arePeaksEnabled = _arePeaksEnabled.load(std::memory_order_relaxed);
+    bool arePeaksEnabled = _peakMeter.isEnabled();
     float peakLeft = 0;
     float peakRight = 0;
     if (arePeaksEnabled || isRecording)
-    {
-        for (quint32 i = 0; i < maxlen; i++)
-        {
-            peakLeft = qMax(peakLeft, std::fabs(dataL[i]));
-            if (dataR != nullptr)
-                peakRight = qMax(peakRight, std::fabs(dataR[i]));
-        }
-        if (dataR == nullptr)
-            peakRight = peakLeft;
-    }
+        PeakMeter::computePeaks(dataL, dataR, maxlen, peakLeft, peakRight);
     if (arePeaksEnabled)
-    {
-        updatePeak(_peakLeft, peakLeft);
-        updatePeak(_peakRight, peakRight);
-    }
+        _peakMeter.add(peakLeft, peakRight);
 
     // Nothing is waited for here: the ring buffer is skipped if a record is ending
     if (!isRecording || _isRingLocked.exchange(true, std::memory_order_acquire))

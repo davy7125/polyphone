@@ -2010,17 +2010,22 @@ repository</source>
         <translation>표시 옵션</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="91"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="103"/>
+        <source>Level meter</source>
+        <translation>레벨 미터</translation>
+    </message>
+    <message>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="106"/>
         <source>Tuning</source>
         <translation>튜닝</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="97"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="112"/>
         <source>MIDI controllers</source>
         <translation>MIDI 컨트롤러</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="94"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="109"/>
         <source>Effects</source>
         <translation>효과</translation>
     </message>
@@ -3845,18 +3850,18 @@ for a signal</source>
 <context>
     <name>LevelMeter</name>
     <message>
-        <location filename="../../editor/widgets/levelmeter.cpp" line="64"/>
+        <location filename="../../editor/widgets/levelmeter.cpp" line="74"/>
         <source>Highest level reached (a click resets it)</source>
         <translation>도달한 최고 레벨 (클릭하면 초기화)</translation>
     </message>
     <message>
-        <location filename="../../editor/widgets/levelmeter.cpp" line="74"/>
+        <location filename="../../editor/widgets/levelmeter.cpp" line="84"/>
         <source>Highest velocity reached (a click resets it)</source>
         <translation>도달한 최고 벨로시티 (클릭하면 초기화)</translation>
     </message>
     <message>
-        <location filename="../../editor/widgets/levelmeter.cpp" line="142"/>
-        <location filename="../../editor/widgets/levelmeter.cpp" line="158"/>
+        <location filename="../../editor/widgets/levelmeter.cpp" line="177"/>
+        <location filename="../../editor/widgets/levelmeter.cpp" line="201"/>
         <source>dB</source>
         <comment>unit for decibels</comment>
         <translation>dB</translation>

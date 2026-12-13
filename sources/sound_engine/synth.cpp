@@ -546,7 +546,8 @@ void Synth::readData(float * dataL, float * dataR, quint32 len)
         appendOutput(chunkLength);
     }
 
-    // Possible recording
+    // Possible level meter and recording
+    _peakMeter.process(dataL, dataR, len);
     _recorder.process(dataL, dataR, len);
 
     // Possible audio file, added after the recording

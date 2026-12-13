@@ -85,6 +85,9 @@ public:
     // Record
     Recorder * getRecorder() { return &_recorder; }
 
+    // Peaks of the output for the level meter of the virtual keyboard, computed only if enabled
+    PeakMeter * getPeakMeter() { return &_peakMeter; }
+
     // Audio file played along with the output, which is not recorded
     FilePlayer * getFilePlayer() { return &_filePlayer; }
 
@@ -191,6 +194,7 @@ private:
     // Post-processing
     CalibrationSinus _sinus;
     Recorder _recorder;
+    PeakMeter _peakMeter;
     FilePlayer _filePlayer;
 };
 

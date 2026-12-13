@@ -25,6 +25,7 @@
 
 #include "bannermenu.h"
 #include <QCheckBox>
+#include <QGuiApplication>
 #include <QGridLayout>
 #include <QLabel>
 #include <QMouseEvent>
@@ -74,10 +75,17 @@ void BannerMenu::showEvent(QShowEvent * event)
 
     // Aligned on the right side of the button (a right-to-left button would have its arrow on the left side), within
     // the screen
+    // With Wayland, the position of a window on the screen is unknown to the application: the menu is only placed
+    // relatively to the button, the compositor keeping it within the screen
     QPoint position = _button->mapToGlobal(QPoint(_button->width() - this->width(), _button->height()));
-    if (this->screen() != nullptr)
-        position.setX(qMax(position.x(), this->screen()->availableGeometry().left()));
-    this->move(position.x(), this->y());
+    if (QGuiApplication::platformName().startsWith("wayland"))
+        this->move(position);
+    else
+    {
+        if (this->screen() != nullptr)
+            position.setX(qMax(position.x(), this->screen()->availableGeometry().left()));
+        this->move(position.x(), this->y());
+    }
 
     // Following the button
     _buttonPosition = _button->mapToGlobal(QPoint(0, 0));

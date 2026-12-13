@@ -226,7 +226,7 @@ void DialogRecorder::initializeSettingsMenu()
 void DialogRecorder::on_comboMode_activated(int index)
 {
     this->stopPlayback();
-    _recorder->setPeaksEnabled(false);
+    _recorder->getPeakMeter()->setEnabled(false);
     _mode = static_cast<Mode>(index);
     ContextManager::configuration()->setValue(ConfManager::SECTION_DISPLAY, "recorder_mode", index);
     _recorder = (_mode == MODE_INPUT ? ContextManager::audio()->getInputRecorder() : _synth->getRecorder());
@@ -257,7 +257,7 @@ void DialogRecorder::updateSource()
     else
     {
         ui->levelMeter->showAudioLevels(_mode == MODE_INPUT ? audio->getInputChannelCount() : 2);
-        _recorder->setPeaksEnabled(this->isVisible());
+        _recorder->getPeakMeter()->setEnabled(this->isVisible());
     }
     updateSoundDetection();
 }
@@ -405,7 +405,7 @@ void DialogRecorder::onTimeout()
     else
     {
         float left, right;
-        _recorder->takePeaks(left, right);
+        _recorder->getPeakMeter()->take(left, right);
         ui->levelMeter->setPeaks(left, right);
     }
     this->updateProgress();
@@ -818,7 +818,7 @@ void DialogRecorder::hideEvent(QHideEvent * event)
 
     this->stopPlayback();
     _timer.stop();
-    _recorder->setPeaksEnabled(false);
+    _recorder->getPeakMeter()->setEnabled(false);
     ContextManager::audio()->closeInput();
 }
 

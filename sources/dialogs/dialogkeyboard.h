@@ -26,11 +26,13 @@
 #define DIALOGKEYBOARD_H
 
 #include <QDialog>
+#include <QTimer>
 #include "imidilistener.h"
 #include "tab.h"
 #include "keyboarddisplaycontent.h"
 class PianoKeybdCustom;
 class ControllerArea;
+class PeakMeter;
 
 namespace Ui {
 class DialogKeyboard;
@@ -76,6 +78,8 @@ private slots:
     void onProcessKeyMainThread(int channel, int key, int vel);
     void on_comboType_currentIndexChanged(int index);
     void onMouseHover(int key, int vel);
+    void onLevelMeterToggled(bool checked);
+    void onLevelMeterTimeout();
     void onTemperamentToggled(bool checked);
     void onControllersToggled(bool checked);
     void onEffectsToggled(bool checked);
@@ -83,6 +87,7 @@ private slots:
 private:
     void displayKeyInfo();
     void updateAreaVisibility();
+    void updateLevelMeter();
     void adjustHeight();
     void followKeyboardRatio();
     int getHeightForWidth(int width);
@@ -90,6 +95,8 @@ private:
     Ui::DialogKeyboard *ui;
     QList<QPair<int, QPair<int, int> > > _triggeredKeys; // velocity and aftertouch by key
     bool _stateUpdate;
+    PeakMeter * _peakMeter;
+    QTimer _levelMeterTimer;
 };
 
 #endif // DIALOGKEYBOARD_H

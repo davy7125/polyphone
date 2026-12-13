@@ -14,6 +14,8 @@ polyphone (2.7) UNRELEASED; urgency=low
   * (new) "Timbre" page of the instruments for working with harmonics
   * (new) MCP server, enabled in the settings: an AI assistant can browse, edit (all editing functions and tools) and measure the open soundfonts
   * (new) default modulators of a soundfont (DMOD chunk): read, played, edited in a new page of the general information and saved in the sf2 and sf3 files
+  * (new) recorder with three modes: output of Polyphone or audio input (chosen in the settings) in a wav file, MIDI signals in a MIDI file
+  * (new) level meter of the output in the virtual keyboard (option of its menu), with the last peak and the highest level reached marked in two colors, as in the recorder
   * (improvement) faster sound engine
   * (improvement) the startup view can open the first instrument or preset on its ranges, envelopes or timbre page
   * (improvement) knobs are edited by dragging the mouse (finer with Shift) and a double click on a knob or a slider restores its default value
@@ -25,7 +27,6 @@ polyphone (2.7) UNRELEASED; urgency=low
   * (improvement) the soundfont explorer shows the files in columns sorted by clicking on their header, the columns and the preset summary can be hidden
   * (improvement) the sample, instrument or preset selected in the soundfont explorer can be played with the virtual keyboard or a MIDI keyboard
   * (improvement) size of the soundfonts displayed and filtered in the online repository, results sortable by trend or by size
-  * (new) recorder with three modes: output of Polyphone or audio input (chosen in the settings) in a wav file, MIDI signals in a MIDI file
   * (improvement) the recorder can start with the first sound or MIDI signal and stop after a silence
   * (improvement) when the window borders are hidden, the virtual keyboard, the recorder and the MIDI player have none either
   * (improvement) various ergonomic improvements
