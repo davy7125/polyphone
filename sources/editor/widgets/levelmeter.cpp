@@ -221,8 +221,8 @@ void LevelMeter::paintEvent(QPaintEvent * event)
         paintChannel(painter, QRect(0, top + BAR_HEIGHT + BAR_SPACING, barWidth, BAR_HEIGHT), _channels[1], isDark);
     }
 
-    // Values of the graduations below the bars
-    if (_isScaleVisible)
+    // Values of the graduations below the bars, not for the velocities (the space being kept, the bars don't move)
+    if (_isScaleVisible && !_isShowingVelocities)
         paintScale(painter, QRect(0, top + barsHeight + SCALE_SPACING, barWidth, metrics.height()), metrics);
 }
 

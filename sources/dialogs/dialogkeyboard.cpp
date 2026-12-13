@@ -58,14 +58,18 @@ DialogKeyboard::DialogKeyboard(QWidget *parent) :
     ui->layoutTop->setAlignment(ui->layoutInfo, Qt::AlignVCenter); // Height of the other banners, the content centered
     DialogDecoration::apply(this, ui->frameTop);
 
-    // Bars below the level meter or the temperament (if followed by another area) and between the effects and the
+    // Bars below the temperament (if followed by the effects or the controllers) and between the effects and the
     // controllers
     QString lineStyle = "QFrame{border:0;border-top:1px solid " + theme->getColor(ThemeManager::BORDER).name() + "}";
-    ui->lineLevel->setStyleSheet(lineStyle);
     ui->lineTemperament->setStyleSheet(lineStyle);
     ui->lineAreas->setStyleSheet(lineStyle);
 
-    // Level of the audio output, with its scale since there is room for it
+    // Level of the audio output with its scale, on the colors of the display above which it extends
+    QPalette palette = ui->levelArea->palette();
+    palette.setColor(QPalette::Window, ui->display->getBackgroundColor());
+    palette.setColor(QPalette::WindowText, ui->display->getTextColor());
+    ui->levelArea->setPalette(palette);
+    ui->levelArea->setAutoFillBackground(true);
     ui->levelMeter->setScaleVisible(true);
     _levelMeterTimer.setInterval(LEVEL_METER_PERIOD);
     connect(&_levelMeterTimer, SIGNAL(timeout()), this, SLOT(onLevelMeterTimeout()));
@@ -339,7 +343,6 @@ void DialogKeyboard::updateAreaVisibility()
     ui->temperamentArea->setVisible(temperamentVisible);
     ui->controllerArea->setVisible(controllersVisible);
     ui->effectArea->setVisible(effectsVisible);
-    ui->lineLevel->setVisible(levelMeterVisible && (temperamentVisible || effectsVisible || controllersVisible));
     ui->lineTemperament->setVisible(temperamentVisible && (effectsVisible || controllersVisible));
     ui->lineAreas->setVisible(controllersVisible && effectsVisible);
     adjustHeight();

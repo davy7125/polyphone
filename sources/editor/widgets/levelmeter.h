@@ -54,7 +54,7 @@ public:
     // Forget the highest level
     void reset();
 
-    // Values of the graduations written below the bars (hidden by default)
+    // Values of the graduations in decibels written below the bars (hidden by default), not for the velocities
     void setScaleVisible(bool isVisible);
 
     QSize sizeHint() const override;

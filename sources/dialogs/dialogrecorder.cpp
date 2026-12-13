@@ -108,13 +108,14 @@ DialogRecorder::DialogRecorder(QWidget *parent) :
     ui->layoutTop->setAlignment(ui->layoutInfo, Qt::AlignVCenter); // Height of the other banners, the content centered
     initializeSettingsMenu();
 
-    // Buttons, elapsed time and level on the background of the lists, which goes with the color of the banner used by
-    // the messages
+    // Buttons, elapsed time and level (with its scale) on the background of the lists, which goes with the color of the
+    // banner used by the messages
     QPalette palette = ui->frameContent->palette();
     palette.setColor(QPalette::Window, theme->getColor(ThemeManager::LIST_BACKGROUND));
     palette.setColor(QPalette::WindowText, theme->getColor(ThemeManager::LIST_TEXT));
     ui->frameContent->setPalette(palette);
     ui->frameContent->setAutoFillBackground(true);
+    ui->levelMeter->setScaleVisible(true);
 
     // The window is wide enough for the longest message on the right side of the record button, the elapsed time
     // keeping the size of its digits (as high as possible when the width of a QLCDNumber is at least

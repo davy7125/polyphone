@@ -47,6 +47,10 @@ public:
     // Return false if the button is not available
     bool triggerButton(bool next, bool file);
 
+    // Colors of the display (the darker color of the lists being the background), also used by the level meter below
+    QColor getBackgroundColor() const { return _backgroundColor; }
+    QColor getTextColor() const { return _textColor; }
+
 signals:
     void previousElementRequested();
     void nextElementRequested();
