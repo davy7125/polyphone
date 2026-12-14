@@ -122,11 +122,17 @@ jobs:
         shell: bash
         run: |
           curl -sSfL --retry 3 -o pluginval.zip "https://github.com/Tracktion/pluginval/releases/download/v1.0.4/${{ matrix.pluginval }}"
-          unzip -q pluginval.zip -d pluginval
           artefacts=build/plugin/PolyphonePlugin_artefacts/Release
           case "$RUNNER_OS" in
-            macOS)   pluginval=pluginval/pluginval.app/Contents/MacOS/pluginval ;;
-            Windows) pluginval=pluginval/pluginval.exe ;;
+            macOS)
+              unzip -q pluginval.zip -d pluginval
+              pluginval=pluginval/pluginval.app/Contents/MacOS/pluginval
+              ;;
+            Windows)
+              # No unzip in the Git Bash of windows-latest since December 2026
+              7z x -bso0 -opluginval pluginval.zip
+              pluginval=pluginval/pluginval.exe
+              ;;
           esac
           $pluginval --strictness-level 5 --skip-gui-tests --validate "$artefacts/VST3/Polyphone.vst3"
 
