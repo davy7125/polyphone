@@ -100,10 +100,12 @@ DirectoryBrowser::DirectoryBrowser(DialogKeyboard * dialogKeyboard, QWidget *par
 
     // Connections
     connect(ui->pushDisplay, SIGNAL(displayOptionsChanged(int)), this, SLOT(onDisplayOptionsChanged(int)));
-    connect(ui->lineSearch, SIGNAL(textEdited(QString)), ui->listView, SLOT(setFilter(QString)));
-    connect(ui->lineSearch, SIGNAL(textEdited(QString)), ui->listSamples, SLOT(setFilter(QString)));
-    connect(ui->lineSearch, SIGNAL(textEdited(QString)), ui->listInstruments, SLOT(setFilter(QString)));
-    connect(ui->lineSearch, SIGNAL(textEdited(QString)), ui->listPresets, SLOT(setFilter(QString)));
+
+    // Search, applied once when several characters are typed quickly
+    _searchTimer.setSingleShot(true);
+    _searchTimer.setInterval(150);
+    connect(ui->lineSearch, &QLineEdit::textEdited, this, [this]() { _searchTimer.start(); });
+    connect(&_searchTimer, &QTimer::timeout, this, &DirectoryBrowser::applySearch);
     connect(ui->listView, SIGNAL(contentChanged()), this, SLOT(onContentChanged()));
     connect(ui->listView->selectionModel(), SIGNAL(selectionChanged(QItemSelection,QItemSelection)), this, SLOT(onSelectionChanged(QItemSelection,QItemSelection)));
     connect(ui->listView->model(), SIGNAL(dataChanged(QModelIndex,QModelIndex)), this, SLOT(onFileDataChanged(QModelIndex,QModelIndex)));
@@ -116,8 +118,7 @@ DirectoryBrowser::DirectoryBrowser(DialogKeyboard * dialogKeyboard, QWidget *par
     connect(ui->listInstruments, SIGNAL(itemDoubleClicked(QString,EltID)), this, SIGNAL(itemDoubleClicked(QString,EltID)));
     connect(ui->listPresets, SIGNAL(itemDoubleClicked(QString,EltID)), this, SIGNAL(itemDoubleClicked(QString,EltID)));
 
-    // Display of the virtual keyboard: selection, elements displayed (filter, sort, scan)
-    connect(ui->lineSearch, &QLineEdit::textEdited, this, &DirectoryBrowser::scheduleKeyboardDisplayUpdate);
+    // Display of the virtual keyboard: selection, elements displayed (filter with applySearch, sort, scan)
     QList<QAbstractItemView *> views;
     views << ui->listView << ui->listSamples << ui->listInstruments << ui->listPresets;
     foreach (QAbstractItemView * view, views)
@@ -669,12 +670,29 @@ void DirectoryBrowser::focusFileList()
     }
 }
 
+void DirectoryBrowser::applySearch()
+{
+    _searchTimer.stop(); // When called before the end of the delay
+    QString filter = ui->lineSearch->text();
+    ui->listView->setFilter(filter);
+    ui->listSamples->setFilter(filter);
+    ui->listInstruments->setFilter(filter);
+    ui->listPresets->setFilter(filter);
+    scheduleKeyboardDisplayUpdate();
+}
+
 bool DirectoryBrowser::eventFilter(QObject *obj, QEvent *event)
 {
     // Navigation with arrows between widgets
     if (event->type() == QEvent::KeyPress)
     {
         QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
+
+        // The search typed must be applied before leaving the search field
+        if (obj == ui->lineSearch && _searchTimer.isActive() &&
+            (keyEvent->key() == Qt::Key_Return || keyEvent->key() == Qt::Key_Enter || keyEvent->key() == Qt::Key_Down))
+            applySearch();
+
         switch (keyEvent->key())
         {
         case Qt::Key_Return: case Qt::Key_Enter:

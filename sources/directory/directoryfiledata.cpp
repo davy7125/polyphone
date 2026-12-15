@@ -41,7 +41,7 @@ DirectoryFileData::DirectoryFileData(const QFileInfo &fileInfo, int sf2Id) : QOb
     _existingSf2Id(sf2Id),
     _status(NOT_INITIALIZED)
 {
-
+    updateSearchText();
 }
 
 void DirectoryFileData::process()
@@ -111,8 +111,23 @@ bool DirectoryFileData::scan(int indexSf2)
     scanInstPrst(iteratorInst, _instruments, false);
     QVectorIterator<InstPrst*> iteratorPrst(soundfont->getPresets().values());
     scanInstPrst(iteratorPrst, _presets, true);
+    updateSearchText();
 
     return true;
+}
+
+void DirectoryFileData::updateSearchText()
+{
+    // Prepared once instead of browsing the names at each search (presets first, they match more often)
+    QStringList lines;
+    lines << Utils::simplifySpaces(this->getFileName());
+    for (const DirectoryInstrumentPresetData &data : std::as_const(_presets))
+        lines << Utils::simplifySpaces(data.name);
+    for (const DirectoryInstrumentPresetData &data : std::as_const(_instruments))
+        lines << Utils::simplifySpaces(data.name);
+    for (const DirectorySampleData &data : std::as_const(_samples))
+        lines << Utils::simplifySpaces(data.name);
+    _searchText = lines.join('\n');
 }
 
 void DirectoryFileData::scanSmpl(QVectorIterator<Smpl*> &i, QList<DirectorySampleData> &list)
@@ -218,41 +233,8 @@ void DirectoryFileData::scanInstPrst(QVectorIterator<InstPrst*> &i, QList<Direct
 
 bool DirectoryFileData::getFilterResult(QString filter) const
 {
-    return filter.isEmpty() ||
-           Utils::simplifySpaces(this->getFileName()).contains(filter, Qt::CaseInsensitive) ||
-           this->getPresetFilterResult(filter) ||
-           this->getInstrumentFilterResult(filter) ||
-           this->getSampleFilterResult(filter) ;
-}
-
-bool DirectoryFileData::getSampleFilterResult(QString filter) const
-{
-    foreach (DirectorySampleData data, _samples)
-    {
-        if (Utils::simplifySpaces(data.name).contains(filter, Qt::CaseInsensitive))
-            return true;
-    }
-    return false;
-}
-
-bool DirectoryFileData::getInstrumentFilterResult(QString filter) const
-{
-    foreach (DirectoryInstrumentPresetData data, _instruments)
-    {
-        if (Utils::simplifySpaces(data.name).contains(filter, Qt::CaseInsensitive))
-            return true;
-    }
-    return false;
-}
-
-bool DirectoryFileData::getPresetFilterResult(QString filter) const
-{
-    foreach (DirectoryInstrumentPresetData data, _presets)
-    {
-        if (Utils::simplifySpaces(data.name).contains(filter, Qt::CaseInsensitive))
-            return true;
-    }
-    return false;
+    // The spaces of the filter are simplified (no line break): a match cannot span two names
+    return filter.isEmpty() || _searchText.contains(filter, Qt::CaseInsensitive);
 }
 
 DirectoryFileData::DetailsData DirectoryFileData::getSampleDetails() const

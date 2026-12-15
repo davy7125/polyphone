@@ -122,9 +122,7 @@ private:
     };
 
     bool scan(int indexSf2);
-    bool getSampleFilterResult(QString filter) const;
-    bool getInstrumentFilterResult(QString filter) const;
-    bool getPresetFilterResult(QString filter) const;
+    void updateSearchText();
 
     static void scanSmpl(QVectorIterator<Smpl*> &i, QList<DirectorySampleData> &list);
     static void scanInstPrst(QVectorIterator<InstPrst*> &i, QList<DirectoryInstrumentPresetData> &list, bool isPrst);
@@ -139,6 +137,7 @@ private:
     QList<DirectorySampleData> _samples;
     QList<DirectoryInstrumentPresetData> _instruments;
     QList<DirectoryInstrumentPresetData> _presets;
+    QString _searchText; // File and element names with simplified spaces, one per line, for the filter
 };
 
 Q_DECLARE_METATYPE(const DirectoryFileData *)

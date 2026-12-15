@@ -26,6 +26,7 @@
 #define TREESORTFILTERPROXY_H
 
 #include <QSortFilterProxyModel>
+#include <QSet>
 #include "basetypes.h"
 class TreeView;
 class SoundfontManager;
@@ -54,9 +55,9 @@ private:
 
     int _indexSf2;
     TreeView * _treeView;
-    QList<int> _matchingSamples;
-    QList<int> _matchingInstruments;
-    QList<int> _matchingPresets;
+    QSet<int> _matchingSamples;
+    QSet<int> _matchingInstruments;
+    QSet<int> _matchingPresets;
     int _bestMatchSample, _bestMatchInstrument, _bestMatchPreset;
     QString _bestMatchSampleName, _bestMatchInstrumentName, _bestMatchPresetName;
     SoundfontManager * _sm;

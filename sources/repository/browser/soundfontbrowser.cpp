@@ -88,8 +88,14 @@ SoundfontBrowser::SoundfontBrowser(QWidget *parent) : Tab(parent),
     connect(rm, SIGNAL(initializing()), this, SLOT(initialize()));
     connect(rm, SIGNAL(ready(QString)), this, SLOT(soundfontListAvailable(QString)));
 
-    // Filter connection
-    connect(ui->lineSearch, SIGNAL(textChanged(QString)), this, SLOT(updateFilter()));
+    // Filter connection (the search text is applied once when several characters are typed quickly)
+    _searchTimer.setSingleShot(true);
+    _searchTimer.setInterval(150);
+    connect(ui->lineSearch, &QLineEdit::textChanged, this, [this]() {
+        if (!_loadingFilter)
+            _searchTimer.start();
+    });
+    connect(&_searchTimer, &QTimer::timeout, this, &SoundfontBrowser::updateFilter);
     connect(ui->filterCategory, SIGNAL(selectionChanged()), this, SLOT(updateFilter()));
     connect(ui->filterLicense, SIGNAL(selectionChanged()), this, SLOT(updateFilter()));
     connect(ui->filterSampleSource, SIGNAL(selectionChanged()), this, SLOT(updateFilter()));
@@ -259,6 +265,7 @@ SoundfontFilter * SoundfontBrowser::getFilter()
 
 void SoundfontBrowser::updateFilter()
 {
+    _searchTimer.stop(); // The text typed is included
     if (_loadingFilter)
         return;
 
@@ -489,6 +496,10 @@ bool SoundfontBrowser::eventFilter(QObject *obj, QEvent *event)
         QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
         if (keyEvent->key() == Qt::Key_Down)
         {
+            // The text typed must be applied first
+            if (_searchTimer.isActive())
+                updateFilter();
+
             // Select the first element in the list (if any)
             if (ui->listWidget->model() && ui->listWidget->model()->rowCount() > 0)
             {

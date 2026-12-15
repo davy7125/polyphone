@@ -25,6 +25,7 @@
 #ifndef DIRECTORYBROWSER_H
 #define DIRECTORYBROWSER_H
 
+#include <QTimer>
 #include "tab.h"
 #include "basetypes.h"
 class QFileSystemWatcher;
@@ -101,6 +102,9 @@ private:
     // (possibly once the file is scanned)
     void selectFirstElementIfRequired(const DirectoryFileData * d);
 
+    // Search in the files and their elements, applied when the typing pauses
+    void applySearch();
+
     // Display of the virtual keyboard, updated once when several changes occur
     void scheduleKeyboardDisplayUpdate();
     void updateKeyboardDisplay();
@@ -114,6 +118,7 @@ private:
     bool _keyboardDisplayUpdateScheduled;
     ElementType _elementTypeToSelect;
     QString _elementTypeToSelectPath;
+    QTimer _searchTimer;
 };
 
 #endif // DIRECTORYBROWSER_H

@@ -135,10 +135,15 @@ Editor::Editor(DialogKeyboard * dialogKeyboard, EltID initialSelection) : Soundf
     connect(this, SIGNAL(processKeyMainThread(int,int,int)), this, SLOT(onProcessKeyMainThread(int,int,int)));
     ui->editFilter->installEventFilter(this);
 
-    // Display of the virtual keyboard: file name, elements displayed in the tree
+    // Filter of the tree, applied once when several characters are typed quickly
+    _filterTimer.setSingleShot(true);
+    _filterTimer.setInterval(150);
+    connect(ui->editFilter, &QLineEdit::textChanged, this, [this]() { _filterTimer.start(); });
+    connect(&_filterTimer, &QTimer::timeout, this, &Editor::applyFilter);
+
+    // Display of the virtual keyboard: file name, elements displayed in the tree (updated by applyFilter)
     connect(this, &SoundfontTab::tabTitleChanged, this, &Editor::scheduleKeyboardDisplayUpdate);
     connect(this, &SoundfontTab::filePathChanged, this, &Editor::scheduleKeyboardDisplayUpdate);
-    connect(ui->editFilter, &QLineEdit::textChanged, this, &Editor::scheduleKeyboardDisplayUpdate);
 }
 
 Editor::~Editor()
@@ -188,8 +193,7 @@ void Editor::tabInitialized(int indexSf2)
     // Prepare the tree
     _initialSelection.indexSf2 = indexSf2;
     TreeModel * model = dynamic_cast<TreeModel*>(SoundfontManager::getInstance()->getModel(indexSf2));
-    TreeSortFilterProxy * proxy = new TreeSortFilterProxy(indexSf2, ui->treeView, model, _initialSelection);
-    connect(ui->editFilter, SIGNAL(textChanged(QString)), proxy, SLOT(filterChanged(QString)));
+    new TreeSortFilterProxy(indexSf2, ui->treeView, model, _initialSelection);
     connect(model, SIGNAL(saveExpandedState()), ui->treeView, SLOT(saveExpandedState()));
     connect(model, SIGNAL(restoreExpandedState()), ui->treeView, SLOT(restoreExpandedState()));
 
@@ -868,6 +872,17 @@ KeyboardDisplayContent Editor::getKeyboardDisplayContent()
     return content;
 }
 
+void Editor::applyFilter()
+{
+    _filterTimer.stop(); // When called before the end of the delay
+    TreeSortFilterProxy * proxy = dynamic_cast<TreeSortFilterProxy *>(ui->treeView->model());
+    if (proxy != nullptr)
+        proxy->filterChanged(ui->editFilter->text());
+
+    // The navigation among the elements depends on the filter
+    scheduleKeyboardDisplayUpdate();
+}
+
 void Editor::scheduleKeyboardDisplayUpdate()
 {
     if (_keyboardDisplayUpdateScheduled)
@@ -893,6 +908,10 @@ bool Editor::eventFilter(QObject *obj, QEvent *event)
         QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
         if (keyEvent->key() == Qt::Key_Up)
         {
+            // The filter typed must be applied first
+            if (_filterTimer.isActive())
+                applyFilter();
+
             // Select the first element in the list (if any)
             if (ui->treeView->model() && ui->treeView->model()->rowCount() >= 4)
             {

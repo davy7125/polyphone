@@ -25,6 +25,7 @@
 #ifndef SOUNDFONTBROWSER_H
 #define SOUNDFONTBROWSER_H
 
+#include <QTimer>
 #include "tab.h"
 #include "usermanager.h"
 class SoundfontFilter;
@@ -77,6 +78,7 @@ private:
     bool _loadingFilter;
     QList<SoundfontInformation *> _currentSoundfontInfos;
     int _currentPage;
+    QTimer _searchTimer;
     static const int ITEMS_PER_PAGE;
 };
 

@@ -1,3 +1,10 @@
+polyphone (2.8) UNRELEASED; urgency=low
+
+  * (improvement) faster text searches
+
+ -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
+
+
 polyphone (2.7) UNRELEASED; urgency=low
 
   * (new) plugin for the DAWs (VST3, CLAP, LV2 and AU on macOS) playing sf2, sf3, sfz and dls soundfonts with the synth of Polyphone: one preset, 16 channels or MPE, optional outputs per channel

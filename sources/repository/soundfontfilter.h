@@ -33,8 +33,8 @@ class SoundfontFilter
 public:
     SoundfontFilter();
 
-    // Filter on the text or author
-    void setSearchText(QString text) { _searchText = text; }
+    // Filter on the text or author (Author:"name"), analyzed once here and not for each soundfont
+    void setSearchText(QString text);
     QString searchText() { return _searchText; }
 
     // Filter on the category
@@ -64,6 +64,8 @@ private:
     bool containsText(SoundfontInformation * soundfontInformation, QString text);
 
     QString _searchText;
+    QString _searchAuthor; // Empty if not specified
+    QStringList _searchWords; // Searched in the title, the category, the properties and the tags
     int _catId;
     SoundfontInformation::LicenseFlags _licenseFlags;
     QMap<SoundfontInformation::Property, QStringList> _properties;

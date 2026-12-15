@@ -35,34 +35,36 @@ SoundfontFilter::SoundfontFilter() :
 
 }
 
+void SoundfontFilter::setSearchText(QString text)
+{
+    _searchText = text;
+    _searchAuthor.clear();
+
+    // Author specified?
+    static const QRegularExpression regExp("Author:\"([^\"]*)\"");
+    QRegularExpressionMatch match = regExp.match(text);
+    QStringList capturedText = match.capturedTexts();
+    if (capturedText.count() == 2 && !capturedText[1].isEmpty())
+    {
+        _searchAuthor = capturedText[1];
+
+        // Remove the author part
+        text = text.replace(regExp, "").trimmed();
+    }
+
+    // Words of the remaining part
+    static const QRegularExpression separator("\\s+");
+    _searchWords = text.split(separator, Qt::SkipEmptyParts);
+}
+
 bool SoundfontFilter::match(SoundfontInformation * soundfontInformation)
 {
-    // Search text
-    if (!_searchText.isEmpty())
-    {
-        QString search = _searchText;
-
-        // Author specified?
-        QRegularExpression regExp("Author:\"([^\"]*)\"");
-        QRegularExpressionMatch match = regExp.match(search);
-        QStringList capturedText = match.capturedTexts();
-        if (capturedText.count() == 2 && !capturedText[1].isEmpty())
-        {
-            // Check that the author matched
-            if (soundfontInformation->getAuthor() != capturedText[1])
-                return false;
-
-            // Remove the author part
-            search = search.replace(regExp, "").trimmed();
-        }
-
-        // Search each word of the remaining part in the title, the tags and the attributes
-        static const QRegularExpression separator("\\s+");
-        QStringList words = search.split(separator, Qt::SkipEmptyParts);
-        foreach (QString word, words)
-            if (!containsText(soundfontInformation, word))
-                return false;
-    }
+    // Search text: author, then each word in the title, the category, the properties and the tags
+    if (!_searchAuthor.isEmpty() && soundfontInformation->getAuthor() != _searchAuthor)
+        return false;
+    foreach (QString word, _searchWords)
+        if (!containsText(soundfontInformation, word))
+            return false;
 
     // Category
     if (_catId != -1 && soundfontInformation->getCategoryId() != _catId)

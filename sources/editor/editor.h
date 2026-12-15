@@ -25,6 +25,7 @@
 #ifndef EDITOR_H
 #define EDITOR_H
 
+#include <QTimer>
 #include "soundfonttab.h"
 #include "basetypes.h"
 
@@ -96,6 +97,9 @@ private:
     // category selected if nothing is played (elementUnknown if none)
     EltID getNavigationTarget(int direction);
 
+    // Filter of the tree, applied when the typing pauses (it can take time with many elements)
+    void applyFilter();
+
     // Display of the virtual keyboard, updated once when several changes occur
     void scheduleKeyboardDisplayUpdate();
     void updateKeyboardDisplay();
@@ -108,6 +112,7 @@ private:
     bool _firstShow;
     QVariantAnimation * _searchAnimation;
     bool _keyboardDisplayUpdateScheduled;
+    QTimer _filterTimer;
 };
 
 #endif // EDITOR_H

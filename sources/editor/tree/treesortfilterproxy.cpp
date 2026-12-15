@@ -146,7 +146,6 @@ void TreeSortFilterProxy::filterChanged(QString filter)
     // Change the filter
     _emptyFilter = filter.isEmpty();
     setFilterFixedString(filter);
-    emit layoutChanged();
     _treeView->expandAndScrollToSelection();
 }
 
@@ -205,7 +204,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         QString name = Utils::simplifySpaces(_sm->getQstr(idSmpl, champ_nameSort));
         if (name.contains(filter))
         {
-            _matchingSamples << i;
+            _matchingSamples.insert(i);
             if (_bestMatchSample == -1 || lessThan(name, _bestMatchSampleName))
             {
                 _bestMatchSample = i;
@@ -222,8 +221,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         QString name = Utils::simplifySpaces(_sm->getQstr(idInst, champ_nameSort));
         if (name.contains(filter))
         {
-            if (!_matchingInstruments.contains(i))
-                _matchingInstruments << i;
+            _matchingInstruments.insert(i);
             if (_bestMatchInstrument == -1 || lessThan(name, _bestMatchInstrumentName))
             {
                 _bestMatchInstrument = i;
@@ -240,8 +238,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         QString name = Utils::simplifySpaces(_sm->getQstr(idPrst, champ_nameSort));
         if (name.contains(filter))
         {
-            if (!_matchingPresets.contains(i))
-                _matchingPresets << i;
+            _matchingPresets.insert(i);
             if (_bestMatchPreset == -1 || lessThan(name, _bestMatchPresetName))
             {
                 _bestMatchPreset = i;
@@ -251,7 +248,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
     }
 
     // Include the instruments that contain one of the samples
-    QList<int> extraInst;
+    QSet<int> extraInst;
     foreach (int i, _sm->getSiblings(idInst))
     {
         EltID idTmp(elementInstSmpl, idSf2, i);
@@ -261,14 +258,14 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
             quint16 smplIndex = _sm->get(idTmp, champ_sampleID).wValue;
             if (_matchingSamples.contains(smplIndex))
             {
-                extraInst << i;
+                extraInst.insert(i);
                 break;
             }
         }
     }
 
     // Include the presets that contain one of the instruments
-    QList<int> extraPrst;
+    QSet<int> extraPrst;
     foreach (int i, _sm->getSiblings(idPrst))
     {
         EltID idTmp(elementPrstInst, idSf2, i);
@@ -278,7 +275,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
             quint16 instIndex = _sm->get(idTmp, champ_instrument).wValue;
             if (_matchingInstruments.contains(instIndex) || extraInst.contains(instIndex))
             {
-                extraPrst << i;
+                extraPrst.insert(i);
                 break;
             }
         }
@@ -291,9 +288,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         foreach (int j, _sm->getSiblings(idTmp))
         {
             idTmp.indexElt2 = j;
-            quint16 instIndex = _sm->get(idTmp, champ_instrument).wValue;
-            if (!_matchingInstruments.contains(instIndex))
-                _matchingInstruments << instIndex;
+            _matchingInstruments.insert(_sm->get(idTmp, champ_instrument).wValue);
         }
     }
 
@@ -304,19 +299,13 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         foreach (int j, _sm->getSiblings(idTmp))
         {
             idTmp.indexElt2 = j;
-            quint16 smplIndex = _sm->get(idTmp, champ_sampleID).wValue;
-            if (!_matchingSamples.contains(smplIndex))
-                _matchingSamples << smplIndex;
+            _matchingSamples.insert(_sm->get(idTmp, champ_sampleID).wValue);
         }
     }
 
     // Merge extraInst and extraPrst
-    foreach (int i, extraInst)
-        if (!_matchingInstruments.contains(i))
-            _matchingInstruments << i;
-    foreach (int i, extraPrst)
-        if (!_matchingPresets.contains(i))
-            _matchingPresets << i;
+    _matchingInstruments.unite(extraInst);
+    _matchingPresets.unite(extraPrst);
 }
 
 bool TreeSortFilterProxy::isFiltered(EltID id)
