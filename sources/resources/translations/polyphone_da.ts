@@ -1558,12 +1558,17 @@ filoversigt</translation>
 <context>
     <name>ConversionDls</name>
     <message>
-        <location filename="../../core/output/dls/conversion_dls.cpp" line="73"/>
+        <location filename="../../core/output/dls/conversion_dls.cpp" line="75"/>
         <source>cannot create file &quot;%1&quot;</source>
         <translation>kan ikke oprette filen &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../core/output/dls/conversion_dls.cpp" line="124"/>
+        <location filename="../../core/output/dls/conversion_dls.cpp" line="126"/>
+        <source>cannot write file &quot;%1&quot;: the disk may be full</source>
+        <translation>kan ikke skrive filen &quot;%1&quot;: disken er muligvis fuld</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/dls/conversion_dls.cpp" line="128"/>
         <source>cannot write file &quot;%1&quot;</source>
         <translation>kan ikke skrive filen &quot;%1&quot;</translation>
     </message>
@@ -1576,98 +1581,103 @@ filoversigt</translation>
         <translation>kan ikke oprette folder &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="240"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="247"/>
+        <source>cannot write file &quot;%1&quot;: the disk may be full</source>
+        <translation>kan ikke skrive filen &quot;%1&quot;: disken er muligvis fuld</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="254"/>
         <source>untitled</source>
         <translation>unavngiven</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="672"/>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="714"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="689"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="731"/>
         <source>other</source>
         <translation>andet</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="675"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="692"/>
         <source>Piano</source>
         <translation>Piano</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="677"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="694"/>
         <source>Chromatic percussion</source>
         <translation>Kromatisk slagtøj</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="679"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="696"/>
         <source>Organ</source>
         <translation>Orgel</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="681"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="698"/>
         <source>Guitar</source>
         <translation>Guitar</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="683"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="700"/>
         <source>Bass</source>
         <translation>Bas</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="685"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="702"/>
         <source>Strings</source>
         <translation>Strygere</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="687"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="704"/>
         <source>Ensemble</source>
         <translation>Ensemble</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="689"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="706"/>
         <source>Brass</source>
         <translation>Horn</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="691"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="708"/>
         <source>Reed</source>
         <translation>Blæsere</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="693"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="710"/>
         <source>Pipe</source>
         <translation>Fløjter</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="695"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="712"/>
         <source>Synth lead</source>
         <translation>Synth lead</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="697"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="714"/>
         <source>Synth pad</source>
         <translation>Synth pad</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="699"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="716"/>
         <source>Synth effects</source>
         <translation>Synth effekter</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="701"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="718"/>
         <source>Ethnic</source>
         <translation>Etnisk</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="703"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="720"/>
         <source>Percussive</source>
         <translation>Slagtøj</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="705"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="722"/>
         <source>Sound effects</source>
         <translation>Lydeffekter</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="707"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="724"/>
         <source>Percussion kit</source>
         <translation>Trommesæt</translation>
     </message>
@@ -2041,22 +2051,22 @@ filoversigt</translation>
         <translation>Visningsindstillinger</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="103"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="107"/>
         <source>Level meter</source>
         <translation>Niveaumåler</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="106"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="110"/>
         <source>Tuning</source>
         <translation>Tuning</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="112"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="116"/>
         <source>MIDI controllers</source>
         <translation>MIDI-controllere</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="109"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="113"/>
         <source>Effects</source>
         <translation>Effekter</translation>
     </message>
@@ -2312,171 +2322,171 @@ filoversigt</translation>
         <translation>Optagelsesindstillinger</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="219"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="220"/>
         <source>Ask for a file name</source>
         <translation>Spørg om et filnavn</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="223"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="224"/>
         <source>Change the folder...</source>
         <translation>Skift mappe...</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="240"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="241"/>
         <source>No MIDI recording yet</source>
         <translation>Ingen MIDI-optagelser endnu</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="240"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="241"/>
         <source>No audio recording yet</source>
         <translation>Ingen lydoptagelser endnu</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="325"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="326"/>
         <source>Stop recording</source>
         <translation>Stop optagelse</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="325"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="326"/>
         <source>Start recording</source>
         <translation>Start optagelse</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="331"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="332"/>
         <source>Resume</source>
         <translation>Genoptag</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="331"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="332"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="387"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="756"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="388"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="757"/>
         <source>Notes: %1</source>
         <translation>Noder: %1</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="430"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="431"/>
         <source>The file cannot be written anymore: the disk may be full.</source>
         <translation>Filen kan ikke længere skrives: disken er muligvis fuld.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="433"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="434"/>
         <source>The disk is too slow.</source>
         <translation>Disken er for langsom.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="436"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="437"/>
         <source>The audio file cannot exceed 4 GB.</source>
         <translation>Lydfilen kan ikke overstige 4 GB.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="439"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="440"/>
         <source>The sample rate of the audio output has changed.</source>
         <translation>Lydudgangens sample rate er ændret.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="442"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="458"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="478"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="483"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="517"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="562"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="578"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="640"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="642"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="690"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="443"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="459"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="479"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="484"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="518"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="563"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="579"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="641"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="643"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="691"/>
         <source>Warning</source>
         <translation>Advarsel</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="442"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="458"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="443"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="459"/>
         <source>The recording has been stopped and the audio recorded so far has been saved.</source>
         <translation>Optagelsen er stoppet, og den lyd, der er optaget indtil nu, er gemt.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="459"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="460"/>
         <source>The audio input has changed.</source>
         <translation>Lydindgangen er ændret.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="478"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="479"/>
         <source>Nothing can be recorded without an audio output.</source>
         <translation>Intet kan optages uden en lydudgang.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="483"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="484"/>
         <source>Nothing can be recorded without an audio input, which is chosen in the settings.</source>
         <translation>Intet kan optages uden en lydindgang, som vælges i indstillingerne.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="492"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="493"/>
         <source>Save a record</source>
         <translation>Gem optagelse</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="493"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="494"/>
         <source>Wav file</source>
         <translation>Wav fil</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="493"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="494"/>
         <source>MIDI file</source>
         <translation>MIDI-fil</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="517"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="562"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="518"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="563"/>
         <source>Cannot write file &quot;%1&quot;.</source>
         <translation>Kan ikke skrive filen &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="579"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="580"/>
         <source>A recording is in progress. Do you want to stop it?</source>
         <translation>En optagelse er i gang. Vil du stoppe den?</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="581"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="675"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="582"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="676"/>
         <source>&amp;Yes</source>
         <translation>&amp;Ja</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="582"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="676"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="583"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="677"/>
         <source>&amp;No</source>
         <translation>&amp;Nej</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="640"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="641"/>
         <source>Nothing can be played without an audio output.</source>
         <translation>Intet kan afspilles uden en lydudgang.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="642"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="643"/>
         <source>Cannot open the file</source>
         <translation>Kan ikke åbne filen</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="672"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="673"/>
         <source>Confirm deletion</source>
         <translation>Bekræft sletning</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="673"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="674"/>
         <source>Are you sure you want to delete file &quot;%1&quot;?</source>
         <translation>Er du sikker på, at du vil slette filen &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="690"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="691"/>
         <source>Cannot delete file &quot;%1&quot;.</source>
         <translation>Kan ikke slette filen &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="298"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="299"/>
         <source>Folder of the recordings</source>
         <translation>Mappe med optagelser</translation>
     </message>
@@ -2509,52 +2519,52 @@ for a signal</source>
 på et signal</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="170"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="171"/>
         <source>Start automatically</source>
         <translation>Start automatisk</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="172"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="173"/>
         <source>The record button waits for a sound or a MIDI signal, and waits again after an automatic stop</source>
         <translation>Optageknappen venter på en lyd eller et MIDI-signal og venter igen efter et automatisk stop</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="175"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="176"/>
         <source>Stop after a silence</source>
         <translation>Stop efter stilhed</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="184"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="185"/>
         <source>Sound level</source>
         <translation>Lydniveau</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="191"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="192"/>
         <source>Level from which the audio input is considered as a sound, above its background noise</source>
         <translation>Niveau, hvorfra lydindgangen betragtes som en lyd, over dens baggrundsstøj</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="194"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="279"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="195"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="280"/>
         <source>%1 s</source>
         <comment>seconds</comment>
         <translation>%1 s</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="194"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="279"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="195"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="280"/>
         <source>disabled</source>
         <translation>deaktiveret</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="195"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="286"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="196"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="287"/>
         <source>dB</source>
         <comment>unit for decibels</comment>
         <translation>dB</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="766"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="767"/>
         <source>record</source>
         <translation>optag</translation>
     </message>
@@ -2917,79 +2927,79 @@ på et signal</translation>
         <translation>Optager</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="177"/>
+        <location filename="../../directory/directorybrowser.cpp" line="178"/>
         <source>The directory &quot;%1&quot; does not exist.</source>
         <oldsource>The directory &quot;%1&quot; doesn&apos;t exist.</oldsource>
         <translation>Mappen &quot;%1&quot; findes ikke.</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="184"/>
+        <location filename="../../directory/directorybrowser.cpp" line="185"/>
         <source>The directory &quot;%1&quot; is not readable.</source>
         <translation>Mappen &quot;%1&quot; kan ikke læses.</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="333"/>
+        <location filename="../../directory/directorybrowser.cpp" line="334"/>
         <source>Rename</source>
         <translation>Omdøb</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="334"/>
+        <location filename="../../directory/directorybrowser.cpp" line="335"/>
         <source>New name:</source>
         <translation>Nyt navn:</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="336"/>
+        <location filename="../../directory/directorybrowser.cpp" line="337"/>
         <source>&amp;Cancel</source>
         <oldsource>Cancel</oldsource>
         <translation>&amp;Afbryd</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="337"/>
+        <location filename="../../directory/directorybrowser.cpp" line="338"/>
         <source>&amp;Ok</source>
         <oldsource>Ok</oldsource>
         <translation>&amp;Ok</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="348"/>
+        <location filename="../../directory/directorybrowser.cpp" line="349"/>
         <source>A file with this name already exists.</source>
         <translation>En fil med dette navn findes allerede.</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="348"/>
-        <location filename="../../directory/directorybrowser.cpp" line="353"/>
-        <location filename="../../directory/directorybrowser.cpp" line="371"/>
+        <location filename="../../directory/directorybrowser.cpp" line="349"/>
+        <location filename="../../directory/directorybrowser.cpp" line="354"/>
+        <location filename="../../directory/directorybrowser.cpp" line="372"/>
         <source>Warning</source>
         <translation>Advarsel</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="353"/>
+        <location filename="../../directory/directorybrowser.cpp" line="354"/>
         <source>Cannot rename file &quot;%1&quot;.</source>
         <translation>Kan ikke omdøbe filen &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="361"/>
+        <location filename="../../directory/directorybrowser.cpp" line="362"/>
         <source>Confirm deletion</source>
         <translation>Bekræft sletning</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="362"/>
+        <location filename="../../directory/directorybrowser.cpp" line="363"/>
         <source>Are you sure you want to delete file &quot;%1&quot;?</source>
         <translation>Er du sikker på, at du vil slette filen &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="364"/>
+        <location filename="../../directory/directorybrowser.cpp" line="365"/>
         <source>&amp;Yes</source>
         <oldsource>Yes</oldsource>
         <translation>&amp;Ja</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="365"/>
+        <location filename="../../directory/directorybrowser.cpp" line="366"/>
         <source>&amp;No</source>
         <oldsource>No</oldsource>
         <translation>&amp;Nej</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="371"/>
+        <location filename="../../directory/directorybrowser.cpp" line="372"/>
         <source>Cannot delete file &quot;%1&quot;.</source>
         <translation>Kan ikke slette filen &quot;%1&quot;.</translation>
     </message>
@@ -3050,50 +3060,50 @@ på et signal</translation>
 <context>
     <name>DirectoryFileData</name>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="307"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="289"/>
         <source>Invalid link</source>
         <translation>Ugyldigt link</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="310"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="292"/>
         <source>Mono</source>
         <comment>opposite to stereo</comment>
         <translation>Mono</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="313"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="295"/>
         <source>Stereo right</source>
         <translation>Stereo højre</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="316"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="298"/>
         <source>Stereo left</source>
         <translation>Stereo venstre</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="319"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="301"/>
         <source>Stereo non defined</source>
         <translation>Ikke-defineret stereo</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="323"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="305"/>
         <source>s</source>
         <comment>unit for seconds</comment>
         <translation>s</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="326"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="308"/>
         <source>Loop</source>
         <translation>Loop</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="327"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="309"/>
         <source>Hz</source>
         <comment>unit for Herz</comment>
         <translation>Hz</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="337"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="319"/>
         <source>%n division(s)</source>
         <translation>
             <numerusform>%n division</numerusform>
@@ -3101,7 +3111,7 @@ på et signal</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="338"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="320"/>
         <source>%n parameter(s)</source>
         <translation>
             <numerusform>%n parameter</numerusform>
@@ -3109,7 +3119,7 @@ på et signal</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="339"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="321"/>
         <source>%n modulator(s)</source>
         <translation>
             <numerusform>%n modulator</numerusform>
@@ -3117,7 +3127,7 @@ på et signal</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="340"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="322"/>
         <source>%n distinct key range(s)</source>
         <translation>
             <numerusform>%n særskilt tangentområde</numerusform>
@@ -3125,7 +3135,7 @@ på et signal</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="341"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="323"/>
         <source>%n distinct velocity range(s)</source>
         <translation>
             <numerusform>%n særskilt anslagsområde</numerusform>
@@ -3348,7 +3358,7 @@ på et signal</translation>
         <translation>Kan ikke åbne filen</translation>
     </message>
     <message>
-        <location filename="../../editor/editor.cpp" line="541"/>
+        <location filename="../../editor/editor.cpp" line="545"/>
         <source>Warning</source>
         <translation>Advarsel</translation>
     </message>
@@ -4706,64 +4716,72 @@ standardmod.</translation>
 <context>
     <name>OutputSf</name>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="63"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="62"/>
         <source>please close the file before overriding it</source>
         <translation>luk venligst filen, før du overskriver den</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="92"/>
         <location filename="../../main.cpp" line="234"/>
         <source>cannot delete file &quot;%1&quot;</source>
         <translation>kan ikke slette filen &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="102"/>
         <location filename="../../main.cpp" line="239"/>
         <source>cannot rename file &quot;%1&quot;</source>
         <translation>kan ikke omdøbe filen &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="160"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="106"/>
         <source>cannot create file &quot;%1&quot;</source>
         <translation>kan ikke oprette filen &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="555"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="116"/>
+        <source>cannot write file &quot;%1&quot;: the disk may be full</source>
+        <translation>kan ikke skrive filen &quot;%1&quot;: disken er muligvis fuld</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/outputsf.cpp" line="124"/>
+        <source>cannot write file &quot;%1&quot;</source>
+        <translation>kan ikke skrive filen &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/outputsf.cpp" line="497"/>
         <source>%1 preset divisions, global divisions included (maximum: %2)</source>
         <translation>%1 opdelinger i forvalg, globale opdelinger medregnet (maksimum: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="557"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="499"/>
         <source>%1 preset parameters (maximum: %2)</source>
         <translation>%1 parametre i forvalg (maksimum: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="559"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="501"/>
         <source>%1 preset modulators (maximum: %2)</source>
         <translation>%1 modulatorer i forvalg (maksimum: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="561"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="503"/>
         <source>%1 instrument divisions, global divisions included (maximum: %2)</source>
         <translation>%1 opdelinger i instrumenter, globale opdelinger medregnet (maksimum: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="563"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="505"/>
         <source>%1 instrument parameters (maximum: %2)</source>
         <translation>%1 parametre i instrumenter (maksimum: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="565"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="507"/>
         <source>%1 instrument modulators (maximum: %2)</source>
         <translation>%1 modulatorer i instrumenter (maksimum: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="569"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="511"/>
         <source>%1 samples (maximum: %2)</source>
         <translation>%1 samples (maksimum: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="573"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="515"/>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>soundfonten overskrider grænserne for sf2-formatet: %1</translation>
     </message>
@@ -6273,154 +6291,154 @@ for at vise dets klangfarve</translation>
         <translation>beskadiget fil (pdta)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="408"/>
+        <location filename="../../plugin/plugineditor.cpp" line="417"/>
         <source>Instrument played by the channel, or the one chosen by the program changes it receives</source>
         <translation>Instrument spillet af kanalen, eller det, som de programskift, den modtager, vælger</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="411"/>
+        <location filename="../../plugin/plugineditor.cpp" line="420"/>
         <source>Program change (drums)</source>
         <translation>Programskift (trommer)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="411"/>
+        <location filename="../../plugin/plugineditor.cpp" line="420"/>
         <source>Program change</source>
         <translation>Programskift</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1221"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1231"/>
         <source>(no instrument)</source>
         <translation>(intet instrument)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1268"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1278"/>
         <source>Open...</source>
         <translation>Åbn...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1269"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1279"/>
         <source>Open a soundfont (sf2, sf3, sfz or dls), which can also be dropped on the window</source>
         <translation>Åbn en soundfont (sf2, sf3, sfz eller dls), som også kan slippes på vinduet</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1270"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1280"/>
         <source>Recent soundfonts</source>
         <translation>Seneste soundfonts</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1271"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1281"/>
         <source>One instrument</source>
         <translation>Ét instrument</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1272"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1282"/>
         <source>The same instrument is played on all MIDI channels</source>
         <translation>Det samme instrument spilles på alle MIDI-kanaler</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1273"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
         <source>16 channels</source>
         <translation>16 kanaler</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1274"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
         <source>Each MIDI channel plays its instrument, or the one chosen by its program changes (General MIDI)</source>
         <translation>Hver MIDI-kanal spiller sit instrument, eller det, som dens programskift vælger (General MIDI)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1276"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
         <source>The same instrument is played by an MPE controller: each note has its own pitch bend, pressure and timbre (lower zone of 15 channels, or the zones given by the controller)</source>
         <translation>Det samme instrument spilles af en MPE-controller: hver tone har sin egen pitch bend, sit eget tryk og sin egen klangfarve (nedre zone med 15 kanaler, eller de zoner, som controlleren angiver)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1282"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1292"/>
         <source>Gain</source>
         <translation>Forstærkning</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1319"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1329"/>
         <source>Play all</source>
         <translation>Spil alle</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1330"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
         <source>Default modulator from the velocity to the filter cutoff frequency: the softer the note, the lower the cutoff (up to 2 octaves lower).
 Change this option if notes sound too muffled: SoundFont 2.01 for an old soundfont made with this version (the notes above the velocity 64 are not filtered), Disabled for a soundfont whose samples already sound softer at low velocities (several velocity layers).</source>
         <translation>Standardmodulator fra anslagsstyrken til filterets grænsefrekvens: jo blødere tonen er, jo lavere er grænsefrekvensen (op til 2 oktaver lavere).
 Skift denne indstilling, hvis tonerne lyder for dæmpede: SoundFont 2.01 til en gammel soundfont lavet med denne version (toner over anslagsstyrke 64 filtreres ikke), Deaktiveret til en soundfont, hvis samples allerede lyder blødere ved lav anslagsstyrke (flere anslagslag).</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
         <source>Level</source>
         <comment>reverb</comment>
         <translation>Styrke</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
         <source>Size</source>
         <comment>reverb</comment>
         <translation>Størrelse</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
         <source>Width</source>
         <comment>reverb</comment>
         <translation>Bredde</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
         <source>Damping</source>
         <comment>reverb</comment>
         <translation>Dæmpning</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
         <source>Level</source>
         <comment>chorus</comment>
         <translation>Styrke</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
         <source>Depth</source>
         <comment>chorus</comment>
         <translation>Dybde</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
         <source>Frequency</source>
         <comment>chorus</comment>
         <translation>Frekvens</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1285"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
         <source>Attack</source>
         <comment>envelope</comment>
         <translation>Attack</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1285"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
         <source>Decay</source>
         <comment>envelope</comment>
         <translation>Decay</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1285"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
         <source>Sustain</source>
         <comment>envelope</comment>
         <translation>Sustain</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1285"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
         <source>Release</source>
         <comment>envelope</comment>
         <translation>Release</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
         <source>Poly: the notes are played together.
 Mono: one note at a time, each one starting with its attack.
 Legato: one note at a time, a note played before the previous one is released continuing it without a new attack.
@@ -6431,279 +6449,279 @@ Legato: én tone ad gangen; en tone, der spilles før den forrige slippes, forts
 Når flere tangenter holdes nede, høres den seneste, den højeste eller den laveste. Trommerne og MPE-tilstanden er altid polyfone.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1300"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1310"/>
         <source>Duration of the pitch glide between two notes played legato</source>
         <translation>Varighed af tonehøjdens glidning mellem to toner spillet legato</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1304"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
         <source>Reference pitch</source>
         <translation>Reference-tonehøjde</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Note sounding at this frequency, whatever the temperament</source>
         <translation>Tone, der klinger ved denne frekvens uanset temperamentet</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1310"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1320"/>
         <source>Transposition</source>
         <translation>Transponering</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1311"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1321"/>
         <source>Transposition in semitones of the notes played, except the drums</source>
         <translation>Transponering i halvtoner af de spillede toner, undtagen trommerne</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1317"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Tonality of the temperament (tonic of a scale)</source>
         <translation>Temperamentets toneart (grundtone i en skala)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1321"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1331"/>
         <source>Temperament or scale applied (equal temperament otherwise)</source>
         <translation>Temperament eller skala anvendt (ellers ligesvævende temperatur)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1322"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1332"/>
         <source>Envelope applied to all instruments except the drums (envelopes of the soundfont otherwise)</source>
         <translation>Kurve anvendt på alle instrumenter undtagen trommerne (ellers soundfontens kurver)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1334"/>
         <source>Reverb enabled</source>
         <translation>Rumklang aktiveret</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1335"/>
         <source>Chorus enabled</source>
         <translation>Chorus aktiveret</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1328"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1338"/>
         <source>Filter cutoff</source>
         <translation>Filterfrekvens</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1339"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1349"/>
         <source>Curve</source>
         <translation>Kurve</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
         <source>Velocity curve: linear in the middle, concave to the left (softer velocity), convex to the right (velocity rising quickly)</source>
         <translation>Anslagskurve: lineær i midten, konkav mod venstre (blødere anslag), konveks mod højre (anslagsstyrken stiger hurtigt)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1360"/>
         <source>Durations of the soundfont multiplied and sustain levels raised or lowered: each sound keeps the shape of its envelope. A factor of 1 or a change of 0 dB keeps the soundfont.</source>
         <translation>Soundfontens tider ganget og sustain-niveauer hævet eller sænket: hver lyd beholder formen på sin kurve. En faktor på 1 eller en ændring på 0 dB beholder soundfonten.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1353"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1363"/>
         <source>Durations and sustain level replacing the ones of the soundfont. A knob turned fully to the left keeps the soundfont.</source>
         <translation>Tider og sustain-niveau, der erstatter soundfontens. En knap drejet helt til venstre beholder soundfonten.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1357"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1367"/>
         <source>Panic</source>
         <translation>Panik</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1358"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1368"/>
         <source>Stop all sounds and reset the controllers</source>
         <translation>Stop alle lyde, og nulstil controllerne</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1359"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1369"/>
         <source>Settings</source>
         <translation>Indstillinger</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1413"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1423"/>
         <source>cannot open the file %1</source>
         <translation>filen %1 kan ikke åbnes</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1415"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1425"/>
         <source>invalid %1 index</source>
         <translation>ugyldigt %1-indeks</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1427"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1437"/>
         <source>No soundfont</source>
         <translation>Ingen soundfont</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1435"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1487"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1445"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1497"/>
         <source>Loading...</source>
         <translation>Indlæser...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1440"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1450"/>
         <source>Cannot read the soundfont: %1</source>
         <translation>Kan ikke læse soundfonten: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1447"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1457"/>
         <source>Open a soundfont or drop it here</source>
         <translation>Åbn en soundfont, eller slip den her</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1484"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1494"/>
         <source>Loading the sounds: %1 %</source>
         <translation>Indlæser lydene: %1 %</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1486"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1496"/>
         <source>Some sounds may be missing until the loading is complete.</source>
         <translation>Nogle lyde kan mangle, indtil indlæsningen er færdig.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1543"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1553"/>
         <source>Envelope played, the parts keeping the soundfont being drawn with dashes (as an example). The durations are compressed.</source>
         <translation>Afspillet kurve; de dele, der beholder soundfonten, er tegnet stiplet (som eksempel). Tiderne er vist komprimeret.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1545"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1555"/>
         <source>Envelope played (in color) and an example of envelope of the soundfont (dashes). The durations are compressed.</source>
         <translation>Afspillet kurve (i farve) og et eksempel på en kurve fra soundfonten (stiplet). Tiderne er vist komprimeret.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1597"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1607"/>
         <source>Voices: %1</source>
         <translation>Stemmer: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1598"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1608"/>
         <source>CPU: %1 %</source>
         <translation>CPU: %1 %</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1625"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1635"/>
         <source>Open a soundfont</source>
         <translation>Åbn en soundfont</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1652"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1662"/>
         <source>No recent soundfont</source>
         <translation>Ingen seneste soundfont</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1701"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1711"/>
         <source>%1 voices</source>
         <translation>%1 stemmer</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1706"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1716"/>
         <source>Channel %1</source>
         <translation>Kanal %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1713"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1723"/>
         <source>System language</source>
         <translation>Systemets sprog</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1720"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1730"/>
         <source>Polyphony</source>
         <translation>Polyfoni</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1721"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
         <source>Keyboard</source>
         <translation>Keyboard</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1722"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
         <source>Language</source>
         <translation>Sprog</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1724"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1734"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>Fast latens (noder spillet på deres nøjagtige position)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1726"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1736"/>
         <source>Clipping to [-1; 1]</source>
         <translation>Klipning til [-1; 1]</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1785"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1795"/>
         <source>Note</source>
         <translation>Tone</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1786"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1796"/>
         <source>Temperaments and scales</source>
         <translation>Temperamenter og skalaer</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1320"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1330"/>
         <source>Also play the notes not used by the temperament (scale)</source>
         <translation>Spil også de toner, som temperamentet (skalaen) ikke bruger</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
         <source>Temperament or scale, transposed to the chosen tonality</source>
         <translation>Temperament eller skala, transponeret til den valgte toneart</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1316"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
         <source>Tonality</source>
         <translation>Toneart</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1741"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>Gem soundfonten i projektet (ikke muligt med en sfz-fil)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1742"/>
         <source>Store the soundfont in the project</source>
         <translation>Gem soundfonten i projektet</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1738"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1748"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>Kanaler og effekter på egne udgange (ikke muligt i det selvstændige program)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1740"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1750"/>
         <source>Channels and effects on their own outputs</source>
         <translation>Kanaler og effekter på egne udgange</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1787"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2048"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1797"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2058"/>
         <source>Envelope</source>
         <translation>Kurve</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
         <source>Reverb</source>
         <translation>Rumklang</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1789"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1799"/>
         <source>Chorus</source>
         <translation>Chorus</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
         <source>Velocity</source>
         <translation>Anslagsstyrke</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="484"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="485"/>
         <source>too many soundfonts are still playing, try again in a moment</source>
         <translation>for mange soundfonts spiller stadig, prøv igen om et øjeblik</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="1005"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="1062"/>
         <source>file not found</source>
         <translation>filen blev ikke fundet</translation>
     </message>
@@ -6711,7 +6729,7 @@ Når flere tangenter holdes nede, høres den seneste, den højeste eller den lav
 <context>
     <name>PluginJuce</name>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1397"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1407"/>
         <location filename="../../plugin/plugintranslator.cpp" line="60"/>
         <source>Options</source>
         <translation>Valg</translation>
@@ -7020,274 +7038,274 @@ Når flere tangenter holdes nede, høres den seneste, den højeste eller den lav
 <context>
     <name>PluginProcessor</name>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="71"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="72"/>
         <source>Main</source>
         <translation>Hovedudgang</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="73"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="74"/>
         <source>Channel %1</source>
         <translation>Kanal %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="75"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="76"/>
         <source>Effects</source>
         <translation>Effekter</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="187"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="188"/>
         <source>Gain</source>
         <translation>Forstærkning</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="190"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="191"/>
         <source>Reverb</source>
         <translation>Rumklang</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="190"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="191"/>
         <source>Reverb level</source>
         <translation>Rumklangsstyrke</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="191"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="192"/>
         <source>Reverb size</source>
         <translation>Rumklangsstørrelse</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="191"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="192"/>
         <source>Reverb width</source>
         <translation>Rumklangsbredde</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="192"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="193"/>
         <source>Reverb damping</source>
         <translation>Rumklangsdæmpning</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="194"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="195"/>
         <source>Chorus</source>
         <translation>Chorus</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="194"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="195"/>
         <source>Chorus level</source>
         <translation>Chorusstyrke</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="195"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="196"/>
         <source>Chorus depth</source>
         <translation>Chorusdybde</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="195"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="196"/>
         <source>Chorus frequency</source>
         <translation>Chorusfrekvens</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="201"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="202"/>
         <source>Tuning</source>
         <translation>Tuning</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="202"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="203"/>
         <source>Transposition</source>
         <translation>Transponering</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="203"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="204"/>
         <source>semitones</source>
         <translation>halvtoner</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="204"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="205"/>
         <source>Reference pitch</source>
         <translation>Reference-tonehøjde</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="207"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="208"/>
         <source>Temperament</source>
         <translation>Temperament</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="208"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="209"/>
         <source>Temperament key</source>
         <translation>Temperamentets toneart</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="213"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="214"/>
         <source>Velocity</source>
         <translation>Anslagsstyrke</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="214"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="215"/>
         <source>Velocity to filter cutoff</source>
         <translation>Anslagsstyrke til filterfrekvens</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="215"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="216"/>
         <source>Velocity curve</source>
         <translation>Anslagskurve</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="220"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="221"/>
         <source>Temperament enabled</source>
         <translation>Temperament aktiveret</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="221"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="222"/>
         <source>Reverb enabled</source>
         <translation>Rumklang aktiveret</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="223"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="224"/>
         <source>Chorus enabled</source>
         <translation>Chorus aktiveret</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="230"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="231"/>
         <source>Note</source>
         <translation>Tone</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="230"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="231"/>
         <source>Play mode</source>
         <translation>Spilletilstand</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="232"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="233"/>
         <source>Glide time</source>
         <translation>Glidetid</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="325"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="326"/>
         <source>Envelope</source>
         <translation>Kurve</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="326"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="327"/>
         <source>Envelope enabled</source>
         <translation>Kurve aktiveret</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="328"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
         <source>Envelope mode</source>
         <translation>Kurvetilstand</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
         <source>Attack factor</source>
         <translation>Attack-faktor</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
         <source>Decay factor</source>
         <translation>Decay-faktor</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="331"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
         <source>Sustain change</source>
         <translation>Sustain-ændring</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="339"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="340"/>
         <source>Release factor</source>
         <translation>Release-faktor</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="340"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="341"/>
         <source>Attack time</source>
         <translation>Attack-tid</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="341"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="342"/>
         <source>Decay time</source>
         <translation>Decay-tid</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="343"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
         <source>Sustain level</source>
         <translation>Sustain-niveau</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="352"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="353"/>
         <source>Release time</source>
         <translation>Release-tid</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="358"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
         <source>Disabled</source>
         <comment>velocity to filter</comment>
         <translation>Deaktiveret</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Poly</source>
         <translation>Poly</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Mono (latest)</source>
         <translation>Mono (seneste)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Mono (highest)</source>
         <translation>Mono (højeste)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Mono (lowest)</source>
         <translation>Mono (laveste)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Legato (latest)</source>
         <translation>Legato (seneste)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
         <source>Legato (highest)</source>
         <translation>Legato (højeste)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
         <source>Legato (lowest)</source>
         <translation>Legato (laveste)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="369"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
         <source>Relative</source>
         <comment>envelope</comment>
         <translation>Relativ</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="369"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
         <source>Fixed</source>
         <comment>envelope</comment>
         <translation>Fast</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="386"/>
-        <location filename="../../plugin/pluginprocessor.cpp" line="395"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="387"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="396"/>
         <source>Soundfont</source>
         <comment>envelope value kept</comment>
         <translation>Soundfont</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="412"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="413"/>
         <source>Off</source>
         <comment>glide</comment>
         <translation>Fra</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="438"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="439"/>
         <source>Equal</source>
         <comment>Equal musical temperament</comment>
         <translation>Ligesvævende</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="440"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="441"/>
         <source>Custom</source>
         <comment>custom temperament</comment>
         <translation>Brugerdefineret</translation>
@@ -8057,6 +8075,11 @@ Begge divisioner skal dele de samme note- og anslagsstyrkeområder.</translation
         <translation>kan ikke oprette filen &quot;%1&quot;</translation>
     </message>
     <message>
+        <location filename="../../core/output/csv/abstractcsvfile.cpp" line="70"/>
+        <source>cannot write file &quot;%1&quot;: the disk may be full</source>
+        <translation>kan ikke skrive filen &quot;%1&quot;: disken er muligvis fuld</translation>
+    </message>
+    <message>
         <location filename="../../main.cpp" line="150"/>
         <location filename="../../main.cpp" line="334"/>
         <source>The file &quot;%1&quot; does not exist.</source>
@@ -8583,12 +8606,12 @@ downloade listen</translation>
         <translation>Alle</translation>
     </message>
     <message>
-        <location filename="../../repository/browser/soundfontbrowser.cpp" line="148"/>
+        <location filename="../../repository/browser/soundfontbrowser.cpp" line="154"/>
         <source>commercial use</source>
         <translation>kommerciel brug</translation>
     </message>
     <message>
-        <location filename="../../repository/browser/soundfontbrowser.cpp" line="149"/>
+        <location filename="../../repository/browser/soundfontbrowser.cpp" line="155"/>
         <source>share after editing</source>
         <translation>del efter editering</translation>
     </message>
@@ -8768,7 +8791,7 @@ downloade listen</translation>
 <context>
     <name>SoundfontTab</name>
     <message>
-        <location filename="../../editor/editor.cpp" line="846"/>
+        <location filename="../../editor/editor.cpp" line="850"/>
         <location filename="../../mainwindow/soundfonttab.cpp" line="103"/>
         <source>Untitled</source>
         <translation>Unavngiven</translation>
@@ -9794,16 +9817,17 @@ Andre soundfont-editorer kan vise andre enheder.</translation>
     <name>ToolExternalCommand</name>
     <message>
         <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="107"/>
+        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="117"/>
         <source>Couldn&apos;t export the sample.</source>
         <translation>Kunne ikke eksportere samplet.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="127"/>
+        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="131"/>
         <source>Couldn&apos;t start the command.</source>
         <translation>Kunne ikke starte kommandoen.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="130"/>
+        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="134"/>
         <source>The execution of the command ended with an error.</source>
         <translation>Udførelsen af kommandoen stoppede pga. en fejl.</translation>
     </message>
@@ -10924,9 +10948,14 @@ Andre soundfont-editorer kan vise andre enheder.</translation>
 <context>
     <name>ToolSampleExport</name>
     <message>
-        <location filename="../../editor/tools/sample_export/toolsampleexport.cpp" line="44"/>
+        <location filename="../../editor/tools/sample_export/toolsampleexport.cpp" line="45"/>
         <source>Choose a destination folder</source>
         <translation>Vælg en destinationsmappe</translation>
+    </message>
+    <message>
+        <location filename="../../editor/tools/sample_export/toolsampleexport.cpp" line="115"/>
+        <source>The export has been stopped: the file &quot;%1&quot; cannot be written, the disk may be full.</source>
+        <translation>Eksporten er stoppet: filen &quot;%1&quot; kan ikke skrives, disken er muligvis fuld.</translation>
     </message>
     <message>
         <location filename="../../editor/tools/sample_export/toolsampleexport.h" line="50"/>

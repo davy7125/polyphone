@@ -29,7 +29,7 @@
 #include "basetypes.h"
 #include "dlsdefinitions.h"
 class SoundfontManager;
-class QFile;
+class QFileDevice;
 
 // Conversion of a soundfont into a DLS level 2 file
 // Each preset is an instrument whose regions are the combinations of the preset and instrument divisions
@@ -100,17 +100,19 @@ private:
     int getWaveIndex(int sampleId, quint32 start, quint32 end);
 
     // Write the file
-    void writeInstrument(QFile &file, const Instrument &instrument);
-    void writeWave(QFile &file, const Wave &wave);
-    void writeInfo(QFile &file, const QMap<QByteArray, QString> &info);
+    void writeInstrument(QFileDevice &file, const Instrument &instrument);
+    void writeWave(QFileDevice &file, const Wave &wave);
+    void writeInfo(QFileDevice &file, const QMap<QByteArray, QString> &info);
     static QByteArray getWaveSampleData(quint16 unityNote, qint16 fineTune, qint32 gain, bool hasLoop,
                                         quint32 loopType, quint32 loopStart, quint32 loopLength);
     static QByteArray getArticulationData(const QList<Dls::Connection> &connections);
 
     // Generic functions for RIFF files
-    void beginList(QFile &file, const char * id, const char * type);
-    void endList(QFile &file);
-    static void writeChunk(QFile &file, const char * id, const QByteArray &data);
+    void beginList(QFileDevice &file, const char * id, const char * type);
+    void endList(QFileDevice &file);
+    void writeChunk(QFileDevice &file, const char * id, const QByteArray &data);
+    void writeData(QFileDevice &file, const QByteArray &data);
+    void seek(QFileDevice &file, qint64 position);
 
     // Utils
     static void addConnection(QList<Dls::Connection> &connections, quint16 source, quint16 control, quint16 destination,
@@ -128,6 +130,7 @@ private:
     QList<ModulatorData> _defaultModulators; // Of the soundfont being converted
     QList<Wave> _waves;
     QList<qint64> _listPositions;
+    bool _isWriteOk; // False if a writing in the file failed
 };
 
 #endif // CONVERSION_DLS_H

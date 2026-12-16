@@ -63,5 +63,12 @@ bool AbstractCsvFile::writeLine(QStringList elements)
     }
 
     (*_stream) << elements.join(',') << Qt::endl;
+
+    // Each line is really written thanks to "endl": the status is then up-to-date
+    if (_stream->status() != QTextStream::Ok)
+    {
+        _error = QObject::tr("cannot write file \"%1\": the disk may be full").arg(_file->fileName());
+        return false;
+    }
     return true;
 }

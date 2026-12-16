@@ -35,6 +35,7 @@ void ToolSampleExport::beforeProcess(IdList ids)
 {
     Q_UNUSED(ids)
     _exportedSamples.clear();
+    _error.clear();
 
     // Directory in which the samples will be exported
     if (!_forcedDirectory.isEmpty())
@@ -62,7 +63,7 @@ void ToolSampleExport::process(SoundfontManager * sm, EltID id, AbstractToolPara
     bool isStereo = false;
     EltID id2 = id;
     _mutex.lock();
-    if (_exportedSamples.contains(id))
+    if (_exportedSamples.contains(id) || !_error.isEmpty())
     {
         _mutex.unlock();
         return;
@@ -79,11 +80,15 @@ void ToolSampleExport::process(SoundfontManager * sm, EltID id, AbstractToolPara
     }
 
     // Filename of the exported sample (in the mutex also so that filenames are all different)
+    // The file is created now: otherwise its name could be chosen for another sample processed at the same time
     QString fileName = getFilePath(sm, id, id2, isStereo);
+    QFile file(fileName);
+    bool isCreated = file.open(QIODevice::WriteOnly);
+    file.close();
     _mutex.unlock();
 
     // Export
-
+    bool isWritten = false;
     SampleWriterWav writer(fileName);
     if (isStereo)
     {
@@ -95,10 +100,25 @@ void ToolSampleExport::process(SoundfontManager * sm, EltID id, AbstractToolPara
             id2 = idTmp;
         }
 
-        writer.write(sm->getSound(id), sm->getSound(id2));
+        isWritten = isCreated && writer.write(sm->getSound(id), sm->getSound(id2));
     }
     else
-        writer.write(sm->getSound(id));
+        isWritten = isCreated && writer.write(sm->getSound(id));
+
+    if (!isWritten)
+    {
+        // The next samples are not exported
+        if (isCreated)
+            file.remove();
+        QMutexLocker locker(&_mutex);
+        if (_error.isEmpty())
+            _error = tr("The export has been stopped: the file \"%1\" cannot be written, the disk may be full.").arg(fileName);
+    }
+}
+
+QString ToolSampleExport::getWarning()
+{
+    return _error;
 }
 
 QString ToolSampleExport::getFilePath(SoundfontManager * sm, EltID id1, EltID id2, bool isStereo)

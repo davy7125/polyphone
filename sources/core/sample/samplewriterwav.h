@@ -33,8 +33,9 @@ class SampleWriterWav
 public:
     SampleWriterWav(QString fileName);
 
-    void write(Sound * sound);
-    void write(Sound * leftSound, Sound * rightSound);
+    /// Return false if the file is not complete (disk full for instance)
+    bool write(Sound * sound);
+    bool write(Sound * leftSound, Sound * rightSound);
 
 private:
     void write(QByteArray &baData, InfoSound &info);

@@ -32,12 +32,12 @@ SampleWriterWav::SampleWriterWav(QString fileName) :
 
 }
 
-void SampleWriterWav::write(Sound * sound)
+bool SampleWriterWav::write(Sound * sound)
 {
-    write(sound, nullptr);
+    return write(sound, nullptr);
 }
 
-void SampleWriterWav::write(Sound * leftSound, Sound * rightSound)
+bool SampleWriterWav::write(Sound * leftSound, Sound * rightSound)
 {
     bool deleteLeft = false;
     bool deleteRight = false;
@@ -144,7 +144,7 @@ void SampleWriterWav::write(Sound * leftSound, Sound * rightSound)
     // Création d'un fichier
     QFile fi(_fileName);
     if (!fi.open(QIODevice::WriteOnly))
-        return;
+        return false;
 
     // Ecriture
     quint32 dwTemp;
@@ -252,8 +252,8 @@ void SampleWriterWav::write(Sound * leftSound, Sound * rightSound)
     out << dwLength;
     out.writeRawData(baData.constData(), baData.size());
 
-    // Fermeture du fichier
-    fi.close();
+    // The last data may still be in the buffer: they are part of the check
+    return out.status() == QDataStream::Ok && fi.flush();
 }
 
 QByteArray SampleWriterWav::convertTo16bit(qint16 * data16, quint32 length)

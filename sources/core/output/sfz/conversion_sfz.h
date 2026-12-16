@@ -56,8 +56,10 @@ private:
     QString _dirSamples;
     bool _bankSortEnabled, _gmSortEnabled;
     SfzWriter * _sfzWriter;
+    QString _error; // First file that could not be written
 
     void exportPrst(QString dir, EltID id, bool presetPrefix);
+    void checkWriting(bool isWritten, QString filePath);
     QString getPathSfz(QString dir, QString name);
     QString getSamplePath(EltID idSmpl, int &sampleChannel, int &linkedSampleId);
     QMap<AttributeType, AttributeValue> getInstSmplParameters(EltID idInstSmpl);

@@ -1,6 +1,8 @@
 polyphone (2.8) UNRELEASED; urgency=low
 
   * (improvement) faster text searches
+  * (fix) a full disk could leave a truncated soundfont without any error message
+  * (fix) samples with the same name could be lost during a wav export
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
 

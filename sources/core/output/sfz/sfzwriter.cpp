@@ -97,11 +97,14 @@ bool SfzWriter::write()
             currentRegions << _blocks[i];
     }
 
-    QTextStream out(&sfzFile);
+    QByteArray data;
+    QTextStream out(&data, QIODevice::WriteOnly);
     foreach (Block * block, _blocks)
         block->write(out);
+    out.flush();
 
-    return true;
+    // The last data may still be in the buffer: they are part of the check
+    return sfzFile.write(data) == data.size() && sfzFile.flush();
 }
 
 void SfzWriter::factorizeOpCodes(Block * group, QList<Block *> regions)

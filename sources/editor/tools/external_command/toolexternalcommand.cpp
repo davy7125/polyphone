@@ -109,10 +109,14 @@ void ToolExternalCommand::process(SoundfontManager * sm, EltID id, AbstractToolP
     }
 
     SampleWriterWav writer(pathTempFile);
-    if (id2.indexElt != -1)
-        writer.write(sm->getSound(id), sm->getSound(id2));
-    else
-        writer.write(sm->getSound(id));
+    bool isWritten = id2.indexElt != -1 ? writer.write(sm->getSound(id), sm->getSound(id2)) : writer.write(sm->getSound(id));
+    if (!isWritten)
+    {
+        // The sample is kept as it is: a truncated file must not replace it
+        delete tempFile;
+        _warning = tr("Couldn't export the sample.");
+        return;
+    }
 
     // Execute an external command
 #ifdef Q_OS_WIN

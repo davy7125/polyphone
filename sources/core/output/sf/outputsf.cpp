@@ -25,8 +25,7 @@
 #include "outputsf.h"
 #include "sfindexconverter.h"
 #include "soundfontmanager.h"
-#include <QFile>
-#include <QFileInfo>
+#include <QSaveFile>
 #include <QStringList>
 #include "utils.h"
 #include "../../input/sf/sf2header.h"
@@ -65,64 +64,10 @@ void OutputSf::processInternal(QString fileName, SoundfontManager * sm, bool &su
         }
     }
 
-    // Do we override the current file?
-    id.indexSf2 = sf2Index;
-    if (_sm->getQstr(id, champ_filenameForData) == fileName)
-    {
-        // Use a temporary file
-        QString filenameTmp = fileName.left(fileName.length() - 4) + "_tmp";
-        QString extension = isSf3 ? ".sf3" : ".sf2";
-        if (QFile(filenameTmp + extension).exists())
-        {
-            int index = 1;
-            while (QFile(filenameTmp + "-" + QString::number(index) + extension).exists())
-                index++;
-            filenameTmp = filenameTmp + "-" + QString::number(index);
-        }
-        filenameTmp += extension;
-
-        // Save the file
-        this->save(filenameTmp, success, error, sf2Index, qualityValue);
-        if (!success)
-            return;
-
-        // Delete the initial file
-        if (!QFile(fileName).remove())
-        {
-            error = tr("cannot delete file \"%1\"").arg(fileName);
-            success = false;
-            _sm->clearNewEditing();
-            _sm->markAsSaved(sf2Index);
-            return;
-        }
-
-        // Rename the tmp file
-        if (!QFile(filenameTmp).rename(fileName))
-        {
-            error = tr("cannot rename file \"%1\"").arg(filenameTmp);
-            success = false;
-            _sm->clearNewEditing();
-            _sm->markAsSaved(sf2Index);
-            return;
-        }
-
-        // Update the source for data
-        _sm->set(id, champ_filenameInitial, fileName);
-        _sm->set(id, champ_filenameForData, fileName);
-        id.typeElement = elementSmpl;
-        foreach (int i, _sm->getSiblings(id))
-        {
-            id.indexElt = i;
-            _sm->set(id, champ_filenameForData, fileName);
-        }
-    }
-    else
-    {
-        // Just save the file
-        this->save(fileName, success, error, sf2Index, qualityValue);
-        if (!success)
-            return; // Not marked as saved: the changes must not be lost when closing
-    }
+    // Save the file
+    this->save(fileName, success, error, sf2Index, qualityValue);
+    if (!success)
+        return; // Not marked as saved: the changes must not be lost when closing
 
     _sm->clearNewEditing();
     _sm->markAsSaved(sf2Index);
@@ -152,8 +97,9 @@ void OutputSf::save(QString fileName, bool &success, QString &error, int sf2Inde
 
     header.prepareBeforeWritingData(&sdtaPart, &pdtaPart, isSf3, qualityValue);
 
-    // Write everything
-    QFile fi(fileName);
+    // Write everything in a temporary file, which replaces the destination only if it is complete: the samples may be read
+    // in the file replaced, and it must not be lost if the writing fails
+    QSaveFile fi(fileName);
     if (!fi.open(QIODevice::WriteOnly))
     {
         success = false;
@@ -162,26 +108,22 @@ void OutputSf::save(QString fileName, bool &success, QString &error, int sf2Inde
     }
     QDataStream stream(&fi);
     stream << header << sdtaPart << pdtaPart;
-    fi.close();
 
-    if (!header._isValid)
+    // The last data may still be in the buffer: they are part of the check
+    if (!header._isValid || !sdtaPart._isValid || !pdtaPart._isValid || !fi.flush())
     {
         success = false;
-        error = "invalid header";
+        error = tr("cannot write file \"%1\": the disk may be full").arg(fileName);
         return;
     }
 
-    if (!sdtaPart._isValid)
+    // The size must be the one written in the header (different if the data of a sample couldn't be read for instance)
+    if (fi.pos() != static_cast<qint64>(header._size.value) + 8 || !fi.commit())
     {
         success = false;
-        error = "corrupted file (sdta)";
-        return;
-    }
-
-    if (!pdtaPart._isValid)
-    {
-        success = false;
-        error = "corrupted file (pdta)";
+        error = tr("cannot write file \"%1\"").arg(fileName);
+        if (fi.error() != QFileDevice::NoError)
+            error += " (" + fi.errorString() + ")";
         return;
     }
 

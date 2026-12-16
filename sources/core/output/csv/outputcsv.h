@@ -38,6 +38,10 @@ public:
 
 protected slots:
     void processInternal(QString fileName, SoundfontManager * sm, bool &success, QString &error, int sf2Index, QMap<QString, QVariant> & options) override;
+
+private:
+    /// Write all files in a directory, return an error if any
+    QString write(SoundfontManager * sm, int sf2Index, QString dirPath, bool rawValues);
 };
 
 #endif // OUTPUTCSV_H

@@ -1530,12 +1530,17 @@ repository</source>
 <context>
     <name>ConversionDls</name>
     <message>
-        <location filename="../../core/output/dls/conversion_dls.cpp" line="73"/>
+        <location filename="../../core/output/dls/conversion_dls.cpp" line="75"/>
         <source>cannot create file &quot;%1&quot;</source>
         <translation>&quot;%1&quot; 파일을 생성할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../../core/output/dls/conversion_dls.cpp" line="124"/>
+        <location filename="../../core/output/dls/conversion_dls.cpp" line="126"/>
+        <source>cannot write file &quot;%1&quot;: the disk may be full</source>
+        <translation>&quot;%1&quot; 파일에 쓸 수 없습니다: 디스크가 가득 찼을 수 있습니다</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/dls/conversion_dls.cpp" line="128"/>
         <source>cannot write file &quot;%1&quot;</source>
         <translation>&quot;%1&quot; 파일에 쓸 수 없습니다</translation>
     </message>
@@ -1548,98 +1553,103 @@ repository</source>
         <translation>&quot;%1&quot; 디렉토리를 생성할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="240"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="247"/>
+        <source>cannot write file &quot;%1&quot;: the disk may be full</source>
+        <translation>&quot;%1&quot; 파일에 쓸 수 없습니다: 디스크가 가득 찼을 수 있습니다</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="254"/>
         <source>untitled</source>
         <translation>제목없음</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="672"/>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="714"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="689"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="731"/>
         <source>other</source>
         <translation>그 외</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="675"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="692"/>
         <source>Piano</source>
         <translation>피아노</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="677"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="694"/>
         <source>Chromatic percussion</source>
         <translation>크로마틱 타악기</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="679"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="696"/>
         <source>Organ</source>
         <translation>오르간</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="681"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="698"/>
         <source>Guitar</source>
         <translation>기타</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="683"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="700"/>
         <source>Bass</source>
         <translation>베이스</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="685"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="702"/>
         <source>Strings</source>
         <translation>스트링</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="687"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="704"/>
         <source>Ensemble</source>
         <translation>앙상블</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="689"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="706"/>
         <source>Brass</source>
         <translation>브라스</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="691"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="708"/>
         <source>Reed</source>
         <translation>리드</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="693"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="710"/>
         <source>Pipe</source>
         <translation>파이프</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="695"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="712"/>
         <source>Synth lead</source>
         <translation>신스 리드</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="697"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="714"/>
         <source>Synth pad</source>
         <translation>신스 패드</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="699"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="716"/>
         <source>Synth effects</source>
         <translation>신스 효과</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="701"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="718"/>
         <source>Ethnic</source>
         <translation>소수 민족 전통악기</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="703"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="720"/>
         <source>Percussive</source>
         <translation>퍼커시브</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="705"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="722"/>
         <source>Sound effects</source>
         <translation>사운드 효과</translation>
     </message>
     <message>
-        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="707"/>
+        <location filename="../../core/output/sfz/conversion_sfz.cpp" line="724"/>
         <source>Percussion kit</source>
         <translation>타악기 키트</translation>
     </message>
@@ -2010,22 +2020,22 @@ repository</source>
         <translation>표시 옵션</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="103"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="107"/>
         <source>Level meter</source>
         <translation>레벨 미터</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="106"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="110"/>
         <source>Tuning</source>
         <translation>튜닝</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="112"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="116"/>
         <source>MIDI controllers</source>
         <translation>MIDI 컨트롤러</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogkeyboard.cpp" line="109"/>
+        <location filename="../../dialogs/dialogkeyboard.cpp" line="113"/>
         <source>Effects</source>
         <translation>효과</translation>
     </message>
@@ -2280,171 +2290,171 @@ repository</source>
         <translation>녹음 설정</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="219"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="220"/>
         <source>Ask for a file name</source>
         <translation>파일 이름 묻기</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="223"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="224"/>
         <source>Change the folder...</source>
         <translation>디렉터리 변경...</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="240"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="241"/>
         <source>No MIDI recording yet</source>
         <translation>아직 MIDI 녹음이 없습니다</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="240"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="241"/>
         <source>No audio recording yet</source>
         <translation>아직 오디오 녹음이 없습니다</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="325"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="326"/>
         <source>Stop recording</source>
         <translation>녹음 중지</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="325"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="326"/>
         <source>Start recording</source>
         <translation>녹음 시작</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="331"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="332"/>
         <source>Resume</source>
         <translation>재개</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="331"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="332"/>
         <source>Pause</source>
         <translation>일시 정지</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="387"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="756"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="388"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="757"/>
         <source>Notes: %1</source>
         <translation>노트: %1</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="430"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="431"/>
         <source>The file cannot be written anymore: the disk may be full.</source>
         <translation>파일을 더 이상 쓸 수 없습니다. 디스크가 가득 찼을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="433"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="434"/>
         <source>The disk is too slow.</source>
         <translation>디스크가 너무 느립니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="436"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="437"/>
         <source>The audio file cannot exceed 4 GB.</source>
         <translation>오디오 파일은 4 GB를 초과할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="439"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="440"/>
         <source>The sample rate of the audio output has changed.</source>
         <translation>오디오 출력의 샘플 레이트가 변경되었습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="442"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="458"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="478"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="483"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="517"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="562"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="578"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="640"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="642"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="690"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="443"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="459"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="479"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="484"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="518"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="563"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="579"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="641"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="643"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="691"/>
         <source>Warning</source>
         <translation>경고</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="442"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="458"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="443"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="459"/>
         <source>The recording has been stopped and the audio recorded so far has been saved.</source>
         <translation>녹음이 중지되었으며 지금까지 녹음된 오디오는 저장되었습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="459"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="460"/>
         <source>The audio input has changed.</source>
         <translation>오디오 입력이 변경되었습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="478"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="479"/>
         <source>Nothing can be recorded without an audio output.</source>
         <translation>오디오 출력 없이는 녹음할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="483"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="484"/>
         <source>Nothing can be recorded without an audio input, which is chosen in the settings.</source>
         <translation>오디오 입력 없이는 녹음할 수 없습니다. 오디오 입력은 설정에서 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="492"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="493"/>
         <source>Save a record</source>
         <translation>녹음 저장</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="493"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="494"/>
         <source>Wav file</source>
         <translation>Wav 파일</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="493"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="494"/>
         <source>MIDI file</source>
         <translation>MIDI 파일</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="517"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="562"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="518"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="563"/>
         <source>Cannot write file &quot;%1&quot;.</source>
         <translation>&quot;%1&quot; 파일에 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="579"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="580"/>
         <source>A recording is in progress. Do you want to stop it?</source>
         <translation>녹음이 진행 중입니다. 중지하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="581"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="675"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="582"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="676"/>
         <source>&amp;Yes</source>
         <translation>네(&amp;Y)</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="582"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="676"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="583"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="677"/>
         <source>&amp;No</source>
         <translation>아니오(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="640"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="641"/>
         <source>Nothing can be played without an audio output.</source>
         <translation>오디오 출력 없이는 재생할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="642"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="643"/>
         <source>Cannot open the file</source>
         <translation>파일을 열 수 없음</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="672"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="673"/>
         <source>Confirm deletion</source>
         <translation>삭제 확인</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="673"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="674"/>
         <source>Are you sure you want to delete file &quot;%1&quot;?</source>
         <translation>파일 &quot;%1&quot;을(를) 정말로 삭제하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="690"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="691"/>
         <source>Cannot delete file &quot;%1&quot;.</source>
         <translation>&quot;%1&quot; 파일을 삭제할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="298"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="299"/>
         <source>Folder of the recordings</source>
         <translation>녹음 디렉터리</translation>
     </message>
@@ -2477,52 +2487,52 @@ for a signal</source>
 대기 중</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="170"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="171"/>
         <source>Start automatically</source>
         <translation>자동으로 시작</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="172"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="173"/>
         <source>The record button waits for a sound or a MIDI signal, and waits again after an automatic stop</source>
         <translation>녹음 버튼은 소리나 MIDI 신호를 기다리며, 자동 중지 후에도 다시 기다립니다</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="175"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="176"/>
         <source>Stop after a silence</source>
         <translation>무음 후 중지</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="184"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="185"/>
         <source>Sound level</source>
         <translation>소리 레벨</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="191"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="192"/>
         <source>Level from which the audio input is considered as a sound, above its background noise</source>
         <translation>오디오 입력을 소리로 간주하는 레벨 (배경 소음 이상)</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="194"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="279"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="195"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="280"/>
         <source>%1 s</source>
         <comment>seconds</comment>
         <translation>%1초</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="194"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="279"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="195"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="280"/>
         <source>disabled</source>
         <translation>사용 안 함</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="195"/>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="286"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="196"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="287"/>
         <source>dB</source>
         <comment>unit for decibels</comment>
         <translation>dB</translation>
     </message>
     <message>
-        <location filename="../../dialogs/dialogrecorder.cpp" line="766"/>
+        <location filename="../../dialogs/dialogrecorder.cpp" line="767"/>
         <source>record</source>
         <translation>녹음</translation>
     </message>
@@ -2882,79 +2892,79 @@ for a signal</source>
         <translation>녹음기</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="177"/>
+        <location filename="../../directory/directorybrowser.cpp" line="178"/>
         <source>The directory &quot;%1&quot; does not exist.</source>
         <oldsource>The directory &quot;%1&quot; doesn&apos;t exist.</oldsource>
         <translation>디렉터리 &quot;%1&quot;이(가) 존재하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="184"/>
+        <location filename="../../directory/directorybrowser.cpp" line="185"/>
         <source>The directory &quot;%1&quot; is not readable.</source>
         <translation>디렉터리 &quot;%1&quot;을(를) 읽을 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="333"/>
+        <location filename="../../directory/directorybrowser.cpp" line="334"/>
         <source>Rename</source>
         <translation>이름변경</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="334"/>
+        <location filename="../../directory/directorybrowser.cpp" line="335"/>
         <source>New name:</source>
         <translation>새 이름:</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="336"/>
+        <location filename="../../directory/directorybrowser.cpp" line="337"/>
         <source>&amp;Cancel</source>
         <oldsource>Cancel</oldsource>
         <translation>취소(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="337"/>
+        <location filename="../../directory/directorybrowser.cpp" line="338"/>
         <source>&amp;Ok</source>
         <oldsource>Ok</oldsource>
         <translation>확인(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="348"/>
+        <location filename="../../directory/directorybrowser.cpp" line="349"/>
         <source>A file with this name already exists.</source>
         <translation>같은 이름의 파일이 이미 존재합니다.</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="348"/>
-        <location filename="../../directory/directorybrowser.cpp" line="353"/>
-        <location filename="../../directory/directorybrowser.cpp" line="371"/>
+        <location filename="../../directory/directorybrowser.cpp" line="349"/>
+        <location filename="../../directory/directorybrowser.cpp" line="354"/>
+        <location filename="../../directory/directorybrowser.cpp" line="372"/>
         <source>Warning</source>
         <translation>경고</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="353"/>
+        <location filename="../../directory/directorybrowser.cpp" line="354"/>
         <source>Cannot rename file &quot;%1&quot;.</source>
         <translation>&quot;%1&quot; 파일 이름을 변경할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="361"/>
+        <location filename="../../directory/directorybrowser.cpp" line="362"/>
         <source>Confirm deletion</source>
         <translation>삭제 확인</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="362"/>
+        <location filename="../../directory/directorybrowser.cpp" line="363"/>
         <source>Are you sure you want to delete file &quot;%1&quot;?</source>
         <translation>파일 &quot;%1&quot;을(를) 정말로 삭제하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="364"/>
+        <location filename="../../directory/directorybrowser.cpp" line="365"/>
         <source>&amp;Yes</source>
         <oldsource>Yes</oldsource>
         <translation>네(&amp;Y)</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="365"/>
+        <location filename="../../directory/directorybrowser.cpp" line="366"/>
         <source>&amp;No</source>
         <oldsource>No</oldsource>
         <translation>아니오(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../../directory/directorybrowser.cpp" line="371"/>
+        <location filename="../../directory/directorybrowser.cpp" line="372"/>
         <source>Cannot delete file &quot;%1&quot;.</source>
         <translation>&quot;%1&quot; 파일을 삭제할 수 없습니다.</translation>
     </message>
@@ -3015,78 +3025,78 @@ for a signal</source>
 <context>
     <name>DirectoryFileData</name>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="307"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="289"/>
         <source>Invalid link</source>
         <translation>유효하지 않은 연결</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="310"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="292"/>
         <source>Mono</source>
         <comment>opposite to stereo</comment>
         <translation>모노</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="313"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="295"/>
         <source>Stereo right</source>
         <translation>우측 스테레오</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="316"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="298"/>
         <source>Stereo left</source>
         <translation>좌측 스테레오</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="319"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="301"/>
         <source>Stereo non defined</source>
         <translation>정의되지 않은 스테레오</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="323"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="305"/>
         <source>s</source>
         <comment>unit for seconds</comment>
         <translation>초</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="326"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="308"/>
         <source>Loop</source>
         <translation>루프</translation>
     </message>
     <message>
-        <location filename="../../directory/directoryfiledata.cpp" line="327"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="309"/>
         <source>Hz</source>
         <comment>unit for Herz</comment>
         <translation>Hz</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="337"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="319"/>
         <source>%n division(s)</source>
         <translation>
             <numerusform>%n개의 분할</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="338"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="320"/>
         <source>%n parameter(s)</source>
         <translation>
             <numerusform>%n개의 매개변수</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="339"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="321"/>
         <source>%n modulator(s)</source>
         <translation>
             <numerusform>%n개의 모듈레이터</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="340"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="322"/>
         <source>%n distinct key range(s)</source>
         <translation>
             <numerusform>%n개의 고유한 키 범위</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../directory/directoryfiledata.cpp" line="341"/>
+        <location filename="../../directory/directoryfiledata.cpp" line="323"/>
         <source>%n distinct velocity range(s)</source>
         <translation>
             <numerusform>%n개의 고유한 벨로시티 범위</numerusform>
@@ -3306,7 +3316,7 @@ for a signal</source>
         <translation>파일을 열 수 없음</translation>
     </message>
     <message>
-        <location filename="../../editor/editor.cpp" line="541"/>
+        <location filename="../../editor/editor.cpp" line="545"/>
         <source>Warning</source>
         <translation>경고</translation>
     </message>
@@ -4660,65 +4670,73 @@ default mod.</source>
 <context>
     <name>OutputSf</name>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="63"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="62"/>
         <source>please close the file before overriding it</source>
         <translation>덮어쓰기 전에 파일을 닫아주세요</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="92"/>
         <location filename="../../main.cpp" line="234"/>
         <source>cannot delete file &quot;%1&quot;</source>
         <translation>&quot;%1&quot; 파일을 삭제할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="102"/>
         <location filename="../../main.cpp" line="239"/>
         <source>cannot rename file &quot;%1&quot;</source>
         <translation>&quot;%1&quot; 파일 이름을 변경할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="160"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="106"/>
         <source>cannot create file &quot;%1&quot;</source>
         <oldsource>Cannot create file &quot;%1&quot;</oldsource>
         <translation>&quot;%1&quot; 파일을 생성할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="555"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="116"/>
+        <source>cannot write file &quot;%1&quot;: the disk may be full</source>
+        <translation>&quot;%1&quot; 파일에 쓸 수 없습니다: 디스크가 가득 찼을 수 있습니다</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/outputsf.cpp" line="124"/>
+        <source>cannot write file &quot;%1&quot;</source>
+        <translation>&quot;%1&quot; 파일에 쓸 수 없습니다</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/outputsf.cpp" line="497"/>
         <source>%1 preset divisions, global divisions included (maximum: %2)</source>
         <translation>프리셋 분할 %1개, 전역 분할 포함 (최대: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="557"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="499"/>
         <source>%1 preset parameters (maximum: %2)</source>
         <translation>프리셋 매개변수 %1개 (최대: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="559"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="501"/>
         <source>%1 preset modulators (maximum: %2)</source>
         <translation>프리셋 모듈레이터 %1개 (최대: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="561"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="503"/>
         <source>%1 instrument divisions, global divisions included (maximum: %2)</source>
         <translation>악기 분할 %1개, 전역 분할 포함 (최대: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="563"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="505"/>
         <source>%1 instrument parameters (maximum: %2)</source>
         <translation>악기 매개변수 %1개 (최대: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="565"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="507"/>
         <source>%1 instrument modulators (maximum: %2)</source>
         <translation>악기 모듈레이터 %1개 (최대: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="569"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="511"/>
         <source>%1 samples (maximum: %2)</source>
         <translation>샘플 %1개 (최대: %2)</translation>
     </message>
     <message>
-        <location filename="../../core/output/sf/outputsf.cpp" line="573"/>
+        <location filename="../../core/output/sf/outputsf.cpp" line="515"/>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>사운드폰트가 sf2 형식의 한도를 초과합니다: %1</translation>
     </message>
@@ -6222,154 +6240,154 @@ to display its timbre</source>
         <translation>손상된 파일 (pdta)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="408"/>
+        <location filename="../../plugin/plugineditor.cpp" line="417"/>
         <source>Instrument played by the channel, or the one chosen by the program changes it receives</source>
         <translation>채널에서 연주되는 악기, 또는 수신한 프로그램 체인지로 선택된 악기</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="411"/>
+        <location filename="../../plugin/plugineditor.cpp" line="420"/>
         <source>Program change (drums)</source>
         <translation>프로그램 체인지 (드럼)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="411"/>
+        <location filename="../../plugin/plugineditor.cpp" line="420"/>
         <source>Program change</source>
         <translation>프로그램 체인지</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1221"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1231"/>
         <source>(no instrument)</source>
         <translation>(악기 없음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1268"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1278"/>
         <source>Open...</source>
         <translation>열기...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1269"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1279"/>
         <source>Open a soundfont (sf2, sf3, sfz or dls), which can also be dropped on the window</source>
         <translation>사운드폰트(sf2, sf3, sfz 또는 dls)를 엽니다. 창에 끌어다 놓을 수도 있습니다</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1270"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1280"/>
         <source>Recent soundfonts</source>
         <translation>최근 사운드폰트</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1271"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1281"/>
         <source>One instrument</source>
         <translation>단일 악기</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1272"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1282"/>
         <source>The same instrument is played on all MIDI channels</source>
         <translation>모든 MIDI 채널에서 같은 악기를 연주합니다</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1273"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
         <source>16 channels</source>
         <translation>16 채널</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1274"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
         <source>Each MIDI channel plays its instrument, or the one chosen by its program changes (General MIDI)</source>
         <translation>각 MIDI 채널이 자신의 악기 또는 프로그램 체인지로 선택된 악기를 연주합니다 (General MIDI)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1276"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
         <source>The same instrument is played by an MPE controller: each note has its own pitch bend, pressure and timbre (lower zone of 15 channels, or the zones given by the controller)</source>
         <translation>같은 악기를 MPE 컨트롤러로 연주합니다. 각 노트가 고유한 피치 벤드, 압력, 음색을 가집니다 (15채널 하위 존 또는 컨트롤러가 지정한 존)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1282"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1292"/>
         <source>Gain</source>
         <translation>게인</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1319"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1329"/>
         <source>Play all</source>
         <translation>모두 연주</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1330"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
         <source>Default modulator from the velocity to the filter cutoff frequency: the softer the note, the lower the cutoff (up to 2 octaves lower).
 Change this option if notes sound too muffled: SoundFont 2.01 for an old soundfont made with this version (the notes above the velocity 64 are not filtered), Disabled for a soundfont whose samples already sound softer at low velocities (several velocity layers).</source>
         <translation>벨로시티에서 필터 차단 주파수로 가는 기본 모듈레이터: 음이 약할수록 차단 주파수가 낮아집니다(최대 2옥타브 아래).
 음이 너무 답답하게 들리면 이 옵션을 바꾸세요: 이 버전으로 만든 오래된 사운드폰트에는 SoundFont 2.01(벨로시티 64를 넘는 음은 필터링되지 않음), 낮은 벨로시티에서 이미 부드럽게 들리는 샘플을 가진 사운드폰트(여러 벨로시티 레이어)에는 사용 안 함.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
         <source>Level</source>
         <comment>reverb</comment>
         <translation>레벨</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
         <source>Size</source>
         <comment>reverb</comment>
         <translation>크기</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
         <source>Width</source>
         <comment>reverb</comment>
         <translation>너비</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
         <source>Damping</source>
         <comment>reverb</comment>
         <translation>댐프</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
         <source>Level</source>
         <comment>chorus</comment>
         <translation>레벨</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
         <source>Depth</source>
         <comment>chorus</comment>
         <translation>깊이</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
         <source>Frequency</source>
         <comment>chorus</comment>
         <translation>주파수</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1285"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
         <source>Attack</source>
         <comment>envelope</comment>
         <translation>어택</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1285"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
         <source>Decay</source>
         <comment>envelope</comment>
         <translation>디케이</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1285"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
         <source>Sustain</source>
         <comment>envelope</comment>
         <translation>서스테인</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1285"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
         <source>Release</source>
         <comment>envelope</comment>
         <translation>릴리즈</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
         <source>Poly: the notes are played together.
 Mono: one note at a time, each one starting with its attack.
 Legato: one note at a time, a note played before the previous one is released continuing it without a new attack.
@@ -6380,279 +6398,279 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
 여러 키를 누르고 있으면 마지막 키, 가장 높은 키 또는 가장 낮은 키가 들립니다. 드럼과 MPE 모드는 항상 폴리포닉입니다.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1300"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1310"/>
         <source>Duration of the pitch glide between two notes played legato</source>
         <translation>레가토로 연주된 두 음 사이에서 피치가 글라이드하는 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1304"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
         <source>Reference pitch</source>
         <translation>기준 음높이</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Note sounding at this frequency, whatever the temperament</source>
         <translation>음률과 관계없이 이 주파수로 울리는 음</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1310"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1320"/>
         <source>Transposition</source>
         <translation>조옮김</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1311"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1321"/>
         <source>Transposition in semitones of the notes played, except the drums</source>
         <translation>연주되는 음의 반음 단위 이조 (드럼 제외)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1317"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Tonality of the temperament (tonic of a scale)</source>
         <translation>음률의 조성 (음계의 으뜸음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1321"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1331"/>
         <source>Temperament or scale applied (equal temperament otherwise)</source>
         <translation>음률 또는 음계 적용 (사용하지 않으면 평균율)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1322"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1332"/>
         <source>Envelope applied to all instruments except the drums (envelopes of the soundfont otherwise)</source>
         <translation>드럼을 제외한 모든 악기에 엔벨로프 적용 (사용하지 않으면 사운드폰트의 엔벨로프)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1334"/>
         <source>Reverb enabled</source>
         <translation>리버브 사용</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1335"/>
         <source>Chorus enabled</source>
         <translation>코러스 사용</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1328"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1338"/>
         <source>Filter cutoff</source>
         <translation>필터 컷오프</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1339"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1349"/>
         <source>Curve</source>
         <translation>곡선</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
         <source>Velocity curve: linear in the middle, concave to the left (softer velocity), convex to the right (velocity rising quickly)</source>
         <translation>벨로시티 곡선: 가운데는 선형, 왼쪽으로 갈수록 오목(더 부드러운 벨로시티), 오른쪽으로 갈수록 볼록(벨로시티가 빠르게 상승)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1360"/>
         <source>Durations of the soundfont multiplied and sustain levels raised or lowered: each sound keeps the shape of its envelope. A factor of 1 or a change of 0 dB keeps the soundfont.</source>
         <translation>사운드폰트의 시간을 배율로 바꾸고 서스테인 레벨을 올리거나 내립니다. 각 소리는 엔벨로프의 모양을 유지합니다. 배율 1 또는 변화량 0 dB이면 사운드폰트 그대로입니다.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1353"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1363"/>
         <source>Durations and sustain level replacing the ones of the soundfont. A knob turned fully to the left keeps the soundfont.</source>
         <translation>시간과 서스테인 레벨이 사운드폰트의 값을 대신합니다. 노브를 왼쪽 끝까지 돌리면 사운드폰트 값이 유지됩니다.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1357"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1367"/>
         <source>Panic</source>
         <translation>패닉</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1358"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1368"/>
         <source>Stop all sounds and reset the controllers</source>
         <translation>모든 소리를 멈추고 컨트롤러를 초기화합니다</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1359"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1369"/>
         <source>Settings</source>
         <translation>설정</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1413"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1423"/>
         <source>cannot open the file %1</source>
         <translation>%1 파일을 열 수 없음</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1415"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1425"/>
         <source>invalid %1 index</source>
         <translation>잘못된 %1 인덱스</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1427"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1437"/>
         <source>No soundfont</source>
         <translation>사운드폰트 없음</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1435"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1487"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1445"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1497"/>
         <source>Loading...</source>
         <translation>불러오는 중...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1440"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1450"/>
         <source>Cannot read the soundfont: %1</source>
         <translation>사운드폰트를 읽을 수 없음: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1447"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1457"/>
         <source>Open a soundfont or drop it here</source>
         <translation>사운드폰트를 열거나 여기에 끌어다 놓으세요</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1484"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1494"/>
         <source>Loading the sounds: %1 %</source>
         <translation>소리 불러오는 중: %1%</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1486"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1496"/>
         <source>Some sounds may be missing until the loading is complete.</source>
         <translation>불러오기가 끝날 때까지 일부 소리가 나지 않을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1543"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1553"/>
         <source>Envelope played, the parts keeping the soundfont being drawn with dashes (as an example). The durations are compressed.</source>
         <translation>재생되는 엔벨로프. 사운드폰트 값을 유지하는 부분은 점선으로 표시됩니다 (예시). 시간은 압축되어 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1545"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1555"/>
         <source>Envelope played (in color) and an example of envelope of the soundfont (dashes). The durations are compressed.</source>
         <translation>재생되는 엔벨로프 (컬러)와 사운드폰트 엔벨로프의 예시 (점선). 시간은 압축되어 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1597"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1607"/>
         <source>Voices: %1</source>
         <translation>보이스: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1598"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1608"/>
         <source>CPU: %1 %</source>
         <translation>CPU: %1%</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1625"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1635"/>
         <source>Open a soundfont</source>
         <translation>사운드폰트 열기</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1652"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1662"/>
         <source>No recent soundfont</source>
         <translation>최근 사운드폰트 없음</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1701"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1711"/>
         <source>%1 voices</source>
         <translation>%1 보이스</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1706"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1716"/>
         <source>Channel %1</source>
         <translation>채널 %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1713"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1723"/>
         <source>System language</source>
         <translation>시스템 언어</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1720"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1730"/>
         <source>Polyphony</source>
         <translation>동시 발음 수</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1721"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
         <source>Keyboard</source>
         <translation>키보드</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1722"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
         <source>Language</source>
         <translation>언어</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1724"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1734"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>고정 지연 시간(노트를 정확한 위치에서 재생)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1726"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1736"/>
         <source>Clipping to [-1; 1]</source>
         <translation>[-1; 1]로 클리핑</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1785"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1795"/>
         <source>Note</source>
         <translation>노트</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1786"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1796"/>
         <source>Temperaments and scales</source>
         <translation>음률과 음계</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1320"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1330"/>
         <source>Also play the notes not used by the temperament (scale)</source>
         <translation>음률(음계)에서 사용하지 않는 음도 연주</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
         <source>Temperament or scale, transposed to the chosen tonality</source>
         <translation>음률 또는 음계. 선택한 조성으로 이조됩니다</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1316"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
         <source>Tonality</source>
         <translation>조성</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1741"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>사운드폰트를 프로젝트에 저장 (sfz 파일은 불가)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1742"/>
         <source>Store the soundfont in the project</source>
         <translation>사운드폰트를 프로젝트에 저장</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1738"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1748"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>채널과 효과를 개별 출력으로 (독립 실행형 앱에서는 불가)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1740"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1750"/>
         <source>Channels and effects on their own outputs</source>
         <translation>채널과 효과를 개별 출력으로</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1787"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2048"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1797"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2058"/>
         <source>Envelope</source>
         <translation>엔벨로프</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
         <source>Reverb</source>
         <translation>리버브</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1789"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1799"/>
         <source>Chorus</source>
         <translation>코러스</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1788"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
         <source>Velocity</source>
         <translation>벨로시티</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="484"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="485"/>
         <source>too many soundfonts are still playing, try again in a moment</source>
         <translation>아직 너무 많은 사운드폰트가 재생 중입니다. 잠시 후 다시 시도하세요</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="1005"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="1062"/>
         <source>file not found</source>
         <translation>파일을 찾을 수 없음</translation>
     </message>
@@ -6660,7 +6678,7 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
 <context>
     <name>PluginJuce</name>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1397"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1407"/>
         <location filename="../../plugin/plugintranslator.cpp" line="60"/>
         <source>Options</source>
         <translation>옵션</translation>
@@ -6969,274 +6987,274 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
 <context>
     <name>PluginProcessor</name>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="71"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="72"/>
         <source>Main</source>
         <translation>메인</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="73"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="74"/>
         <source>Channel %1</source>
         <translation>채널 %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="75"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="76"/>
         <source>Effects</source>
         <translation>효과</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="187"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="188"/>
         <source>Gain</source>
         <translation>게인</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="190"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="191"/>
         <source>Reverb</source>
         <translation>리버브</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="190"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="191"/>
         <source>Reverb level</source>
         <translation>리버브 레벨</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="191"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="192"/>
         <source>Reverb size</source>
         <translation>리버브 크기</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="191"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="192"/>
         <source>Reverb width</source>
         <translation>리버브 너비</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="192"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="193"/>
         <source>Reverb damping</source>
         <translation>리버브 댐프</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="194"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="195"/>
         <source>Chorus</source>
         <translation>코러스</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="194"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="195"/>
         <source>Chorus level</source>
         <translation>코러스 레벨</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="195"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="196"/>
         <source>Chorus depth</source>
         <translation>코러스 깊이</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="195"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="196"/>
         <source>Chorus frequency</source>
         <translation>코러스 주파수</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="201"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="202"/>
         <source>Tuning</source>
         <translation>튜닝</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="202"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="203"/>
         <source>Transposition</source>
         <translation>조옮김</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="203"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="204"/>
         <source>semitones</source>
         <translation>반음</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="204"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="205"/>
         <source>Reference pitch</source>
         <translation>기준 음높이</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="207"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="208"/>
         <source>Temperament</source>
         <translation>음률</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="208"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="209"/>
         <source>Temperament key</source>
         <translation>음률 기준 키</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="213"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="214"/>
         <source>Velocity</source>
         <translation>벨로시티</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="214"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="215"/>
         <source>Velocity to filter cutoff</source>
         <translation>벨로시티에서 필터 컷오프로</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="215"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="216"/>
         <source>Velocity curve</source>
         <translation>벨로시티 곡선</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="220"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="221"/>
         <source>Temperament enabled</source>
         <translation>음률 사용</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="221"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="222"/>
         <source>Reverb enabled</source>
         <translation>리버브 사용</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="223"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="224"/>
         <source>Chorus enabled</source>
         <translation>코러스 사용</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="230"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="231"/>
         <source>Note</source>
         <translation>노트</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="230"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="231"/>
         <source>Play mode</source>
         <translation>연주 모드</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="232"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="233"/>
         <source>Glide time</source>
         <translation>글라이드 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="325"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="326"/>
         <source>Envelope</source>
         <translation>엔벨로프</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="326"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="327"/>
         <source>Envelope enabled</source>
         <translation>엔벨로프 사용</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="328"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
         <source>Envelope mode</source>
         <translation>엔벨로프 모드</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
         <source>Attack factor</source>
         <translation>어택 배율</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
         <source>Decay factor</source>
         <translation>디케이 배율</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="331"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
         <source>Sustain change</source>
         <translation>서스테인 변화량</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="339"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="340"/>
         <source>Release factor</source>
         <translation>릴리즈 배율</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="340"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="341"/>
         <source>Attack time</source>
         <translation>어택 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="341"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="342"/>
         <source>Decay time</source>
         <translation>디케이 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="343"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
         <source>Sustain level</source>
         <translation>서스테인 레벨</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="352"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="353"/>
         <source>Release time</source>
         <translation>릴리즈 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="358"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
         <source>Disabled</source>
         <comment>velocity to filter</comment>
         <translation>사용 안 함</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Poly</source>
         <translation>폴리</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Mono (latest)</source>
         <translation>모노 (마지막)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Mono (highest)</source>
         <translation>모노 (최고음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Mono (lowest)</source>
         <translation>모노 (최저음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="363"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
         <source>Legato (latest)</source>
         <translation>레가토 (마지막)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
         <source>Legato (highest)</source>
         <translation>레가토 (최고음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
         <source>Legato (lowest)</source>
         <translation>레가토 (최저음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="369"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
         <source>Relative</source>
         <comment>envelope</comment>
         <translation>상대</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="369"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
         <source>Fixed</source>
         <comment>envelope</comment>
         <translation>고정</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="386"/>
-        <location filename="../../plugin/pluginprocessor.cpp" line="395"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="387"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="396"/>
         <source>Soundfont</source>
         <comment>envelope value kept</comment>
         <translation>사운드폰트</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="412"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="413"/>
         <source>Off</source>
         <comment>glide</comment>
         <translation>끔</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="438"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="439"/>
         <source>Equal</source>
         <comment>Equal musical temperament</comment>
         <translation>평균율</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="440"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="441"/>
         <source>Custom</source>
         <comment>custom temperament</comment>
         <translation>사용자 정의</translation>
@@ -8006,6 +8024,11 @@ Both divisions must share the same note and velocity ranges.</source>
         <translation>&quot;%1&quot; 파일을 생성할 수 없습니다</translation>
     </message>
     <message>
+        <location filename="../../core/output/csv/abstractcsvfile.cpp" line="70"/>
+        <source>cannot write file &quot;%1&quot;: the disk may be full</source>
+        <translation>&quot;%1&quot; 파일에 쓸 수 없습니다: 디스크가 가득 찼을 수 있습니다</translation>
+    </message>
+    <message>
         <location filename="../../main.cpp" line="150"/>
         <location filename="../../main.cpp" line="334"/>
         <source>The file &quot;%1&quot; does not exist.</source>
@@ -8533,12 +8556,12 @@ download the list</source>
         <translation>모두</translation>
     </message>
     <message>
-        <location filename="../../repository/browser/soundfontbrowser.cpp" line="148"/>
+        <location filename="../../repository/browser/soundfontbrowser.cpp" line="154"/>
         <source>commercial use</source>
         <translation>상업적 사용</translation>
     </message>
     <message>
-        <location filename="../../repository/browser/soundfontbrowser.cpp" line="149"/>
+        <location filename="../../repository/browser/soundfontbrowser.cpp" line="155"/>
         <source>share after editing</source>
         <translation>편집 후 공유</translation>
     </message>
@@ -8718,7 +8741,7 @@ download the list</source>
 <context>
     <name>SoundfontTab</name>
     <message>
-        <location filename="../../editor/editor.cpp" line="846"/>
+        <location filename="../../editor/editor.cpp" line="850"/>
         <location filename="../../mainwindow/soundfonttab.cpp" line="103"/>
         <source>Untitled</source>
         <translation>제목없음</translation>
@@ -9741,16 +9764,17 @@ Other soundfont editors might display other units.</source>
     <name>ToolExternalCommand</name>
     <message>
         <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="107"/>
+        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="117"/>
         <source>Couldn&apos;t export the sample.</source>
         <translation>샘플을 내보낼 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="127"/>
+        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="131"/>
         <source>Couldn&apos;t start the command.</source>
         <translation>명령을 실행할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="130"/>
+        <location filename="../../editor/tools/external_command/toolexternalcommand.cpp" line="134"/>
         <source>The execution of the command ended with an error.</source>
         <translation>명령 실행이 오류로 종료됐습니다.</translation>
     </message>
@@ -10868,9 +10892,14 @@ Other soundfont editors might display other units.</source>
 <context>
     <name>ToolSampleExport</name>
     <message>
-        <location filename="../../editor/tools/sample_export/toolsampleexport.cpp" line="44"/>
+        <location filename="../../editor/tools/sample_export/toolsampleexport.cpp" line="45"/>
         <source>Choose a destination folder</source>
         <translation>저장할 경로 선택</translation>
+    </message>
+    <message>
+        <location filename="../../editor/tools/sample_export/toolsampleexport.cpp" line="115"/>
+        <source>The export has been stopped: the file &quot;%1&quot; cannot be written, the disk may be full.</source>
+        <translation>내보내기가 중단되었습니다. &quot;%1&quot; 파일에 쓸 수 없습니다. 디스크가 가득 찼을 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../editor/tools/sample_export/toolsampleexport.h" line="71"/>

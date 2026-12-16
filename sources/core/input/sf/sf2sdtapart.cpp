@@ -163,7 +163,13 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
         foreach (Sound * sound, sdta._sounds)
         {
             sound->getData(sampleLength, data16, data24, false, false);
-            if (out.writeRawData((char*)data24, sampleLength) != (int)sampleLength)
+
+            // No extra 8 bits if the sample comes from a 16-bit soundfont: they are 0
+            QByteArray emptyData24;
+            if (data24 == nullptr)
+                emptyData24.fill('\0', sampleLength);
+            const char * extraData = data24 == nullptr ? emptyData24.constData() : (char*)data24;
+            if (out.writeRawData(extraData, sampleLength) != (int)sampleLength)
                 return out;
             sound->set(champ_dwStart24, val);
 

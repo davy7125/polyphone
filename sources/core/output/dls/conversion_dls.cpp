@@ -25,11 +25,12 @@
 #include "conversion_dls.h"
 #include "soundfontmanager.h"
 #include "dlsarticulation.h"
-#include <QFile>
+#include <QSaveFile>
 
 ConversionDls::ConversionDls() : QObject(),
     _sm(SoundfontManager::getInstance()),
-    _sf2Index(-1)
+    _sf2Index(-1),
+    _isWriteOk(true)
 {}
 
 QString ConversionDls::convert(QString fileName, int sf2Index)
@@ -67,8 +68,9 @@ QString ConversionDls::convert(QString fileName, int sf2Index)
     foreach (int i, _sm->getSiblings(idPrst))
         instruments << getInstrument(i);
 
-    // Write the file
-    QFile file(fileName);
+    // Write the file, which replaces a possible existing file only if it is complete
+    _isWriteOk = true;
+    QSaveFile file(fileName);
     if (!file.open(QIODevice::WriteOnly))
         return tr("cannot create file \"%1\"").arg(fileName);
 
@@ -116,12 +118,15 @@ QString ConversionDls::convert(QString fileName, int sf2Index)
     endList(file);
 
     // Offsets of the waves
-    file.seek(poolTablePosition + 16);
-    file.write(offsets);
+    seek(file, poolTablePosition + 16);
+    writeData(file, offsets);
 
-    bool isOk = (file.error() == QFileDevice::NoError);
-    file.close();
-    return isOk ? "" : tr("cannot write file \"%1\"").arg(fileName);
+    // The last data may still be in the buffer: they are part of the check
+    if (!_isWriteOk || !file.flush())
+        return tr("cannot write file \"%1\": the disk may be full").arg(fileName);
+    if (!file.commit())
+        return tr("cannot write file \"%1\"").arg(fileName) + " (" + file.errorString() + ")";
+    return "";
 }
 
 ConversionDls::Instrument ConversionDls::getInstrument(int presetIndex)
@@ -620,7 +625,7 @@ int ConversionDls::getWaveIndex(int sampleId, quint32 start, quint32 end)
     return _waves.count() - 1;
 }
 
-void ConversionDls::writeInstrument(QFile &file, const Instrument &instrument)
+void ConversionDls::writeInstrument(QFileDevice &file, const Instrument &instrument)
 {
     beginList(file, "LIST", "ins ");
 
@@ -681,7 +686,7 @@ void ConversionDls::writeInstrument(QFile &file, const Instrument &instrument)
     endList(file);
 }
 
-void ConversionDls::writeWave(QFile &file, const Wave &wave)
+void ConversionDls::writeWave(QFileDevice &file, const Wave &wave)
 {
     EltID idSmpl(elementSmpl, _sf2Index, wave.sampleId);
     beginList(file, "LIST", "wave");
@@ -733,7 +738,7 @@ void ConversionDls::writeWave(QFile &file, const Wave &wave)
     endList(file);
 }
 
-void ConversionDls::writeInfo(QFile &file, const QMap<QByteArray, QString> &info)
+void ConversionDls::writeInfo(QFileDevice &file, const QMap<QByteArray, QString> &info)
 {
     bool isEmpty = true;
     foreach (QString value, info.values())
@@ -795,34 +800,45 @@ QByteArray ConversionDls::getArticulationData(const QList<Dls::Connection> &conn
     return data;
 }
 
-void ConversionDls::beginList(QFile &file, const char * id, const char * type)
+void ConversionDls::beginList(QFileDevice &file, const char * id, const char * type)
 {
     _listPositions << file.pos();
     QByteArray data(id, 4);
     appendUInt32(data, 0); // Size written at the end of the list
     data.append(type, 4);
-    file.write(data);
+    writeData(file, data);
 }
 
-void ConversionDls::endList(QFile &file)
+void ConversionDls::endList(QFileDevice &file)
 {
     qint64 start = _listPositions.takeLast();
     qint64 end = file.pos();
     QByteArray data;
     appendUInt32(data, static_cast<quint32>(end - start - 8));
-    file.seek(start + 4);
-    file.write(data);
-    file.seek(end);
+    seek(file, start + 4);
+    writeData(file, data);
+    seek(file, end);
 }
 
-void ConversionDls::writeChunk(QFile &file, const char * id, const QByteArray &data)
+void ConversionDls::writeChunk(QFileDevice &file, const char * id, const QByteArray &data)
 {
     QByteArray header(id, 4);
     appendUInt32(header, static_cast<quint32>(data.size()));
-    file.write(header);
-    file.write(data);
+    writeData(file, header);
+    writeData(file, data);
     if (data.size() % 2)
-        file.write("\0", 1);
+        writeData(file, QByteArray(1, '\0'));
+}
+
+// A failure is kept since the error of the file is reset by the next writing
+void ConversionDls::writeData(QFileDevice &file, const QByteArray &data)
+{
+    _isWriteOk = _isWriteOk && file.write(data) == data.size();
+}
+
+void ConversionDls::seek(QFileDevice &file, qint64 position)
+{
+    _isWriteOk = _isWriteOk && file.seek(position); // The buffer is written first
 }
 
 void ConversionDls::addConnection(QList<Dls::Connection> &connections, quint16 source, quint16 control, quint16 destination,

@@ -71,6 +71,9 @@ protected:
         return tr("Wav export") + "...";
     }
 
+    /// Get the warning to display after the tool is run
+    QString getWarning() override;
+
 private:
     QString getFilePath(SoundfontManager *sm, EltID id1, EltID id2, bool isStereo);
 
@@ -78,6 +81,7 @@ private:
     IdList _exportedSamples;
     QString _dirPath;
     QString _forcedDirectory;
+    QString _error; // First file that could not be written
 };
 
 #endif // TOOLSAMPLEEXPORT_H

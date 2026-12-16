@@ -112,6 +112,12 @@ QString ConversionSfz::convert(QString dirPath, EltID idSf2, bool presetPrefix, 
         }
 
         exportPrst(sourceDir, presetId, presetPrefix);
+        if (!_error.isEmpty())
+        {
+            // The directory has been created here: nothing incomplete is kept
+            QDir(dirPath).removeRecursively();
+            return _error;
+        }
     }
 
     return "";
@@ -124,7 +130,8 @@ void ConversionSfz::exportPrst(QString dir, EltID id, bool presetPrefix)
         numText = QString("%1").arg(_sf2->get(id, champ_wPreset).wValue, 3, 10, QLatin1Char('0')) + "_";
     int numBank = _sf2->get(id, champ_wBank).wValue;
 
-    _sfzWriter = new SfzWriter(getPathSfz(dir, numText + _sf2->getQstr(id, champ_name)) + ".sfz");
+    QString sfzPath = getPathSfz(dir, numText + _sf2->getQstr(id, champ_name)) + ".sfz";
+    _sfzWriter = new SfzWriter(sfzPath);
     writeEntete(id);
     id.typeElement = elementPrstInst;
     foreach (int i, _sf2->getSiblings(id))
@@ -226,11 +233,18 @@ void ConversionSfz::exportPrst(QString dir, EltID id, bool presetPrefix)
         delete paramPrst;
     }
 
-    _sfzWriter->write();
+    if (_error.isEmpty())
+        checkWriting(_sfzWriter->write(), sfzPath);
 
     // Delete the writer so that a new one can be created for the next preset
     delete _sfzWriter;
     _sfzWriter = nullptr;
+}
+
+void ConversionSfz::checkWriting(bool isWritten, QString filePath)
+{
+    if (!isWritten && _error.isEmpty())
+        _error = tr("cannot write file \"%1\": the disk may be full").arg(filePath);
 }
 
 QString ConversionSfz::getPathSfz(QString dir, QString name)
@@ -589,20 +603,23 @@ QString ConversionSfz::getSamplePath(EltID idSmpl, int &sampleChannel, int &link
         path.prepend("../");
 
     // Export and save
-    SampleWriterWav writer(_dirSamples + "/" + name + ".wav");
+    if (!_error.isEmpty())
+        return path; // Conversion about to be stopped
+    QString wavPath = _dirSamples + "/" + name + ".wav";
+    SampleWriterWav writer(wavPath);
     if (linkedSampleId == -1)
     {
         // Mono sample
-        writer.write(_sf2->getSound(idSmpl));
+        checkWriting(writer.write(_sf2->getSound(idSmpl)), wavPath);
         _mapSamples[idSmpl.indexElt] = QPair<int, QString>(0, path);
     }
     else
     {
         // Stereo, left channel first
         if (sampleChannel == 1)
-            writer.write(_sf2->getSound(idSmplLinked), _sf2->getSound(idSmpl));
+            checkWriting(writer.write(_sf2->getSound(idSmplLinked), _sf2->getSound(idSmpl)), wavPath);
         else
-            writer.write(_sf2->getSound(idSmpl), _sf2->getSound(idSmplLinked));
+            checkWriting(writer.write(_sf2->getSound(idSmpl), _sf2->getSound(idSmplLinked)), wavPath);
 
         _mapSamples[idSmpl.indexElt] = QPair<int, QString>(sampleChannel, path);
         _mapSamples[idSmplLinked.indexElt] = QPair<int, QString>(-sampleChannel, path);

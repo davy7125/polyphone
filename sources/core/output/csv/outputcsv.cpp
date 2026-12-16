@@ -53,14 +53,20 @@ void OutputCsv::processInternal(QString fileName, SoundfontManager * sm, bool &s
         return;
     }
 
+    error = write(sm, sf2Index, fileName, rawValues);
+    success = error.isEmpty();
+
+    // The directory has been created here: nothing incomplete is kept
+    if (!success)
+        QDir(fileName).removeRecursively();
+}
+
+QString OutputCsv::write(SoundfontManager * sm, int sf2Index, QString dirPath, bool rawValues)
+{
     // Sample data
-    CsvFileSamples csvSamples(fileName + "/samples.csv");
+    CsvFileSamples csvSamples(dirPath + "/samples.csv");
     if (!csvSamples.writeSamples(sm, EltID(elementSmpl, sf2Index)))
-    {
-        error = csvSamples.getError();
-        success = false;
-        return;
-    }
+        return csvSamples.getError();
 
     // Instrument data
     EltID instId(elementInst, sf2Index);
@@ -72,14 +78,10 @@ void OutputCsv::processInternal(QString fileName, SoundfontManager * sm, bool &s
         QString name = Utils::removeForbiddenFilePathCharacters(sm->getQstr(instId, champ_name));
 
         CsvFileInstPrst csvInstrument(
-            fileName + QString("/instrument %1 %2.csv").arg(instNumber, 3, 10, QChar('0')).arg(name),
+            dirPath + QString("/instrument %1 %2.csv").arg(instNumber, 3, 10, QChar('0')).arg(name),
             false, rawValues);
         if (!csvInstrument.write(sm, instId))
-        {
-            error = csvSamples.getError();
-            success = false;
-            return;
-        }
+            return csvInstrument.getError();
     }
 
     // Preset data
@@ -96,17 +98,11 @@ void OutputCsv::processInternal(QString fileName, SoundfontManager * sm, bool &s
         quint16 preset = sm->get(prstId, champ_wPreset).wValue;
 
         CsvFileInstPrst csvPreset(
-            fileName + QString("/preset %1_%2 %3.csv").arg((long)bank, 3, 10, QChar('0')).arg((long)preset, 3, 10, QChar('0')).arg(name),
+            dirPath + QString("/preset %1_%2 %3.csv").arg((long)bank, 3, 10, QChar('0')).arg((long)preset, 3, 10, QChar('0')).arg(name),
             true, rawValues);
         if (!csvPreset.write(sm, prstId))
-        {
-            error = csvSamples.getError();
-            success = false;
-            return;
-        }
+            return csvPreset.getError();
     }
 
-    // Nothing special
-    success = true;
-    error = "";
+    return "";
 }
