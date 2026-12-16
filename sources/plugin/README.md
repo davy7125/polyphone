@@ -106,6 +106,12 @@ samples not read yet): the host does not wait for the samples.
 The controllers received from the host are always absolute values (the editor detects the relative
 values of some MIDI devices).
 
+In VST3, JUCE declares a parameter for each MIDI controller of each channel (a VST3 plugin does not
+receive them otherwise), 0 being its default value. Some hosts (SoundCraft) send the values of all
+parameters when the playback starts: a channel receiving all its controllers in the same block is
+thus considered as initialized, its values 0 being replaced by the initial ones (volume, expression,
+balance, pan, pitch bend). Otherwise the plugin would be silent.
+
 ## Build
 
 ```bash

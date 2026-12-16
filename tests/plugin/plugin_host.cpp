@@ -914,6 +914,36 @@ static int runChecks(const juce::String &pluginPath, const juce::String &soundfo
     });
     check(isValid(automated, peak), "automation of all parameters at each block");
 
+    // Host sending the values of all parameters when the playback starts (SoundCraft does it, possibly several times):
+    // the ones of the VST3 format include the controllers of all channels, at 0 (volume, expression, pitch bend...). The
+    // rendering is the same, the controllers received afterwards being applied (including a volume of 0).
+    for (int mode : { 0, 1, 2 })
+    {
+        PluginState initialState;
+        initialState.soundfont = soundfont;
+        initialState.mode = mode;
+        juce::MemoryBlock initialData = initialState.write();
+        std::vector<std::pair<int64_t, juce::MidiMessage>> controlledEvents = {
+            { 1037, juce::MidiMessage::noteOn(1, 60, static_cast<juce::uint8>(100)) },
+            { 12000, juce::MidiMessage::controllerEvent(1, 7, 80) },
+            { 18000, juce::MidiMessage::pitchWheel(1, 12000) },
+            { 24000, juce::MidiMessage::controllerEvent(1, 7, 0) },
+            { 30000, juce::MidiMessage::controllerEvent(1, 7, 100) },
+            { 36000, juce::MidiMessage::noteOff(1, 60) } };
+        std::vector<float> expected = render(*createInstance(pluginPath, initialData), 48000, 512, controlledEvents, 1.0);
+        std::unique_ptr<juce::AudioPluginInstance> initialized = createInstance(pluginPath, initialData);
+        std::vector<float> data = render(*initialized, 48000, 512, controlledEvents, 1.0, [&](int block) {
+            if (block < 2)
+                for (juce::AudioProcessorParameter * parameter : initialized->getParameters())
+                    parameter->setValue(parameter->getValue());
+        });
+        bool isExpectedValid = isValid(expected, peak) && peak > 0.001f;
+        check(isExpectedValid && data == expected,
+              "values of all parameters sent at the start, " +
+                  juce::String(mode == 0 ? "one preset" : (mode == 1 ? "16 channels" : "MPE")) + ": same rendering (" +
+                  toText(maxDifference(data, expected)) + ")");
+    }
+
     // Instances computed at the same time by several threads (no state shared between instances)
     std::vector<std::unique_ptr<juce::AudioPluginInstance>> instances;
     std::vector<std::vector<float>> results(4);

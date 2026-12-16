@@ -49,7 +49,9 @@ configuration of the zones, controllers of the master channel, compared with the
 mode "One preset"), sample rates from 22050 to 192000 Hz, state restored by another instance
 (parameters, soundfont stored in the state and played without the file, missing file), automation
 of all parameters at each block, instances computed by several threads, soundfonts set by the
-message thread while another thread computes the audio. `formatchecks`: an sfz and a dls file played,
+message thread while another thread computes the audio, values of all parameters sent by the host when
+the playback starts (in VST3, they include all the MIDI controllers at 0: the sound must be the same).
+`formatchecks`: an sfz and a dls file played,
 the dls file stored in the state and played without the file, the sfz file not stored.
 
 ## Threads

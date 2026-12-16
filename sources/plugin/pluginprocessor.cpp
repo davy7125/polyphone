@@ -28,6 +28,7 @@
 #include <cstring>
 #include <iterator>
 #include "plugineditor.h"
+#include "midiprocessor.h"
 #include "synthconstants.h"
 #include "synthsoundfontfile.h"
 #include "pluginsoundfont.h"
@@ -771,6 +772,54 @@ static int getFirstNotePosition(const juce::MidiBuffer &midiMessages)
     return juce::jmax(0, firstPosition);
 }
 
+// VST3: JUCE declares a parameter for each controller of each channel and for the pitch bend (a VST3 plugin does not
+// receive them otherwise), 0 being their default value. A host sending the values of all parameters when the playback
+// starts (SoundCraft, which also saves them in its projects) thus sends a volume and an expression of 0 and the lowest
+// pitch bend on all channels: nothing would be heard. Such channels are recognized by their controllers all received in
+// the same block, which no music does.
+// One bit per channel is returned.
+static uint32_t getInitializedChannels(const juce::MidiBuffer &midiMessages)
+{
+    static const int CONTROLLER_COUNT = 120; // The next ones are the channel mode messages
+    if (midiMessages.getNumEvents() < CONTROLLER_COUNT)
+        return 0;
+
+    bool isReceived[16][CONTROLLER_COUNT] = {};
+    int counts[16] = {};
+    uint32_t channels = 0;
+    for (const juce::MidiMessageMetadata metadata : midiMessages)
+    {
+        if (metadata.numBytes < 3 || (metadata.data[0] & 0xF0) != 0xB0 || metadata.data[1] >= CONTROLLER_COUNT)
+            continue;
+        int channel = metadata.data[0] & 0x0F;
+        bool &isControllerReceived = isReceived[channel][metadata.data[1]];
+        if (!isControllerReceived)
+        {
+            isControllerReceived = true;
+            if (++counts[channel] == CONTROLLER_COUNT)
+                channels |= 1u << channel;
+        }
+    }
+    return channels;
+}
+
+// Message (3 bytes) of a channel initialized by the host (see getInitializedChannels): a value 0 is replaced by the
+// initial one of the synth, the other values are kept. False if the message must be ignored.
+static bool setInitialValue(juce::uint8 message[3])
+{
+    if ((message[0] & 0xF0) == 0xE0 && message[1] == 0 && message[2] == 0)
+        message[2] = 64; // Pitch bend in the middle
+    else if ((message[0] & 0xF0) == 0xB0 && message[2] == 0)
+    {
+        // Data of the RPN selected (range of the pitch bend for instance)
+        if (message[1] == 6 || message[1] == 38 || message[1] == 96 || message[1] == 97)
+            return false;
+        message[2] = static_cast<juce::uint8>(
+            juce::jlimit(0, 127, MidiProcessor::getDefaultControllerValue(message[0] & 0x0F, message[1])));
+    }
+    return true;
+}
+
 // Stereo output of a bus, false if it is disabled
 static bool getBusOutput(juce::AudioProcessor &processor, juce::AudioBuffer<float> &buffer, int bus, float * &left,
                          float * &right)
@@ -860,12 +909,20 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float> &buffer, juce::MidiB
         _engine.render(part, static_cast<uint32_t>(end - position));
         position = end;
     };
+    uint32_t initializedChannels = getInitializedChannels(midiMessages);
     for (const juce::MidiMessageMetadata metadata : midiMessages)
     {
         int messagePosition = juce::jlimit(0, frameCount, metadata.samplePosition - shift);
         if (messagePosition > position)
             render(messagePosition);
-        _engine.processMidi(metadata.data, static_cast<size_t>(metadata.numBytes));
+        if (metadata.numBytes == 3 && ((initializedChannels >> (metadata.data[0] & 0x0F)) & 1) != 0)
+        {
+            juce::uint8 message[3] = { metadata.data[0], metadata.data[1], metadata.data[2] };
+            if (setInitialValue(message))
+                _engine.processMidi(message, 3);
+        }
+        else
+            _engine.processMidi(metadata.data, static_cast<size_t>(metadata.numBytes));
     }
     if (position < frameCount)
         render(frameCount);
