@@ -347,6 +347,15 @@ public:
         _isUpdating = false;
     }
 
+    // Row selected in the middle of the list, if possible
+    void showSelection()
+    {
+        int row = getSelectedRow();
+        if (row >= 0)
+            getViewport()->setViewPosition(0, juce::jmax(0, row * getRowHeight() + getRowHeight() / 2 -
+                                                                getViewport()->getMaximumVisibleHeight() / 2));
+    }
+
 private:
     int getNumRows() override
     {
@@ -1186,6 +1195,7 @@ PluginEditor::PluginEditor(PluginProcessor &pluginProcessor) :
     updateResizeLimits();
     setSize(getRightWidths().column + PRESETS_DEFAULT_WIDTH + 26, getRequiredHeight());
     updateGroups(); // Content of the groups collapsed hidden
+    _presetList->showSelection(); // Not scrolled when the presets were set, the list having no size yet
     startTimerHz(20);
 }
 
