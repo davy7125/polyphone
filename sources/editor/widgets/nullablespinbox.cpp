@@ -90,13 +90,13 @@ QValidator::State NullableDoubleSpinBox::validate(QString &input, int &pos) cons
     if (input.isEmpty())
         return QValidator::Acceptable;
 
-    // "Intermediate" if we start writing a negative number
-    if (input == "-")
-        return QValidator::Intermediate;
-
     // Coma accepted as a decimal separator
     QString tmp = input; // Work on a copy
     tmp = tmp.replace(",", ".");
+
+    // "Intermediate" if we start writing a negative number or a decimal number without the leading zero
+    if (tmp == "-" || tmp == "." || tmp == "-.")
+        return QValidator::Intermediate;
 
     // All values are "Acceptable", the other is invalid
     bool ok;
