@@ -6205,154 +6205,154 @@ to display its timbre</source>
         <translation>文件已损坏 (pdta)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="417"/>
+        <location filename="../../plugin/plugineditor.cpp" line="424"/>
         <source>Instrument played by the channel, or the one chosen by the program changes it receives</source>
         <translation>该通道演奏的乐器，或由其接收的程序变更选择的乐器</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="420"/>
+        <location filename="../../plugin/plugineditor.cpp" line="427"/>
         <source>Program change (drums)</source>
         <translation>程序变更 (鼓)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="420"/>
+        <location filename="../../plugin/plugineditor.cpp" line="427"/>
         <source>Program change</source>
         <translation>程序变更</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1231"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1250"/>
         <source>(no instrument)</source>
         <translation>(无乐器)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1278"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1297"/>
         <source>Open...</source>
         <translation>打开...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1279"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1298"/>
         <source>Open a soundfont (sf2, sf3, sfz or dls), which can also be dropped on the window</source>
         <translation>打开音色库 (sf2、sf3、sfz 或 dls)，也可以将其拖放到窗口中</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1280"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1299"/>
         <source>Recent soundfonts</source>
         <translation>最近的音色库</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1281"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1300"/>
         <source>One instrument</source>
         <translation>单一乐器</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1282"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1301"/>
         <source>The same instrument is played on all MIDI channels</source>
         <translation>所有 MIDI 通道演奏同一个乐器</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1302"/>
         <source>16 channels</source>
         <translation>16 通道</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1303"/>
         <source>Each MIDI channel plays its instrument, or the one chosen by its program changes (General MIDI)</source>
         <translation>每个 MIDI 通道演奏各自的乐器，或由其程序变更选择的乐器 (General MIDI)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
         <source>The same instrument is played by an MPE controller: each note has its own pitch bend, pressure and timbre (lower zone of 15 channels, or the zones given by the controller)</source>
         <translation>由 MPE 控制器演奏同一个乐器：每个音符都有各自的弯音、压力和音色 (15 个通道的下部区域，或由控制器指定的区域)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1292"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1311"/>
         <source>Gain</source>
         <translation>增益</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1329"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1348"/>
         <source>Play all</source>
         <translation>全部演奏</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1359"/>
         <source>Default modulator from the velocity to the filter cutoff frequency: the softer the note, the lower the cutoff (up to 2 octaves lower).
 Change this option if notes sound too muffled: SoundFont 2.01 for an old soundfont made with this version (the notes above the velocity 64 are not filtered), Disabled for a soundfont whose samples already sound softer at low velocities (several velocity layers).</source>
         <translation>力度到滤波器截止频率的默认调制器：音符越轻，截止频率越低（最多低 2 个八度）。
 如果音符听起来过于沉闷，请更改此选项：用此版本制作的旧音色库选择 SoundFont 2.01（力度 64 以上的音符不被滤波），采样在低力度时已经较柔和的音色库（多个力度层）选择禁用。</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>Level</source>
         <comment>reverb</comment>
         <translation>电平</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>Size</source>
         <comment>reverb</comment>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>Width</source>
         <comment>reverb</comment>
         <translation>宽度</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>Damping</source>
         <comment>reverb</comment>
         <translation>阻尼</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
         <source>Level</source>
         <comment>chorus</comment>
         <translation>电平</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
         <source>Depth</source>
         <comment>chorus</comment>
         <translation>深度</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
         <source>Frequency</source>
         <comment>chorus</comment>
         <translation>频率</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Attack</source>
         <comment>envelope</comment>
         <translation>起音</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Decay</source>
         <comment>envelope</comment>
         <translation>衰减</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Sustain</source>
         <comment>envelope</comment>
         <translation>延音</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Release</source>
         <comment>envelope</comment>
         <translation>释音</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Poly: the notes are played together.
 Mono: one note at a time, each one starting with its attack.
 Legato: one note at a time, a note played before the previous one is released continuing it without a new attack.
@@ -6363,269 +6363,274 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
 按住多个键时，发声的是最后按下的、最高的或最低的键。鼓和 MPE 模式始终为复音。</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1310"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1329"/>
         <source>Duration of the pitch glide between two notes played legato</source>
         <translation>以连奏方式演奏的两个音符之间音高滑动的时长</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1333"/>
         <source>Reference pitch</source>
         <translation>参考音高</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1334"/>
         <source>Note sounding at this frequency, whatever the temperament</source>
         <translation>无论律制如何都以此频率发声的音</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1320"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1339"/>
         <source>Transposition</source>
         <translation>移调</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1321"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
         <source>Transposition in semitones of the notes played, except the drums</source>
         <translation>以半音为单位移调所演奏的音（鼓除外）</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1346"/>
         <source>Tonality of the temperament (tonic of a scale)</source>
         <translation>律制的调（音阶的主音）</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1331"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
         <source>Temperament or scale applied (equal temperament otherwise)</source>
         <translation>应用律制或音阶（否则为平均律）</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1332"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1351"/>
         <source>Envelope applied to all instruments except the drums (envelopes of the soundfont otherwise)</source>
         <translation>包络应用于除鼓以外的所有乐器（否则为音色库的包络）</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1334"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1353"/>
         <source>Reverb enabled</source>
         <translation>启用混响</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1335"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1354"/>
         <source>Chorus enabled</source>
         <translation>启用合唱</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1338"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1357"/>
         <source>Filter cutoff</source>
         <translation>滤波器截止</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1349"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1368"/>
         <source>Curve</source>
         <translation>曲线</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1549"/>
         <source>Velocity curve: linear in the middle, concave to the left (softer velocity), convex to the right (velocity rising quickly)</source>
         <translation>力度曲线：中间为线性，向左为凹形（力度更柔和），向右为凸形（力度迅速升高）</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1360"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1375"/>
         <source>Durations of the soundfont multiplied and sustain levels raised or lowered: each sound keeps the shape of its envelope. A factor of 1 or a change of 0 dB keeps the soundfont.</source>
         <translation>音色库的时长按倍数缩放，延音电平升高或降低：每个声音保持其包络的形状。倍数为 1 或变化为 0 dB 时保持音色库的设置。</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1363"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1378"/>
         <source>Durations and sustain level replacing the ones of the soundfont. A knob turned fully to the left keeps the soundfont.</source>
         <translation>时长和延音电平取代音色库的值。旋钮完全转到最左侧时保持音色库的值。</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1367"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1382"/>
         <source>Panic</source>
         <translation>紧急停止</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1368"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1383"/>
         <source>Stop all sounds and reset the controllers</source>
         <translation>停止所有声音并重置控制器</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1369"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1384"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1423"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1438"/>
         <source>cannot open the file %1</source>
         <translation>无法打开文件 %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1425"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1440"/>
         <source>invalid %1 index</source>
         <translation>无效的 %1 索引</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1437"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1452"/>
         <source>No soundfont</source>
         <translation>无音色库</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1445"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1497"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1460"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1512"/>
         <source>Loading...</source>
         <translation>正在加载...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1450"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1465"/>
         <source>Cannot read the soundfont: %1</source>
         <translation>无法读取音色库：%1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1457"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1472"/>
         <source>Open a soundfont or drop it here</source>
         <translation>打开音色库或将其拖放到此处</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1494"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1509"/>
         <source>Loading the sounds: %1 %</source>
         <translation>正在加载声音：%1%</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1496"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1511"/>
         <source>Some sounds may be missing until the loading is complete.</source>
         <translation>加载完成前，部分声音可能无法播放。</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1553"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1552"/>
+        <source>Current value: %1</source>
+        <translation>当前值：%1</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="1583"/>
         <source>Envelope played, the parts keeping the soundfont being drawn with dashes (as an example). The durations are compressed.</source>
         <translation>播放的包络，保持音色库设置的部分以虚线绘制（作为示例）。时长经过压缩。</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1555"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1585"/>
         <source>Envelope played (in color) and an example of envelope of the soundfont (dashes). The durations are compressed.</source>
         <translation>播放的包络（彩色）以及音色库包络的示例（虚线）。时长经过压缩。</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1607"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1637"/>
         <source>Voices: %1</source>
         <translation>复音：%1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1608"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1638"/>
         <source>CPU: %1 %</source>
         <translation>CPU：%1%</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1635"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1665"/>
         <source>Open a soundfont</source>
         <translation>打开音色库</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1662"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1692"/>
         <source>No recent soundfont</source>
         <translation>没有最近的音色库</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1711"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1741"/>
         <source>%1 voices</source>
         <translation>%1 个复音</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1716"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1746"/>
         <source>Channel %1</source>
         <translation>通道 %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1723"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1753"/>
         <source>System language</source>
         <translation>系统语言</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1730"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1760"/>
         <source>Polyphony</source>
         <translation>复音数</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
         <source>Keyboard</source>
         <translation>键盘</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1734"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1764"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>固定延迟（音符在其准确位置播放）</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1736"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1766"/>
         <source>Clipping to [-1; 1]</source>
         <translation>削波到 [-1; 1]</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1795"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1825"/>
         <source>Note</source>
         <translation>音符</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1796"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1826"/>
         <source>Temperaments and scales</source>
         <translation>律制与音阶</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1330"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1349"/>
         <source>Also play the notes not used by the temperament (scale)</source>
         <translation>也演奏律制（音阶）未使用的音</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1344"/>
         <source>Temperament or scale, transposed to the chosen tonality</source>
         <translation>律制或音阶，移调到所选的调</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1345"/>
         <source>Tonality</source>
         <translation>调性</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1741"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1771"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>将音色库存储在工程中 (sfz 文件不可用)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1742"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1772"/>
         <source>Store the soundfont in the project</source>
         <translation>将音色库存储在工程中</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1748"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1778"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>通道和效果使用各自的输出 (独立应用中不可用)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1750"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1780"/>
         <source>Channels and effects on their own outputs</source>
         <translation>通道和效果使用各自的输出</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1797"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2058"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1827"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2090"/>
         <source>Envelope</source>
         <translation>包络</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1828"/>
         <source>Reverb</source>
         <translation>混响</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1799"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1829"/>
         <source>Chorus</source>
         <translation>合唱</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1828"/>
         <source>Velocity</source>
         <translation>力度</translation>
     </message>
@@ -6643,7 +6648,7 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
 <context>
     <name>PluginJuce</name>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1407"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1422"/>
         <location filename="../../plugin/plugintranslator.cpp" line="60"/>
         <source>Options</source>
         <translation>选项</translation>

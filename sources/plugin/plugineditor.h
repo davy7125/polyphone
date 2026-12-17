@@ -81,12 +81,20 @@ private:
         float _wheelDelta = 0.0f; // Remainder of the movements of a smooth wheel (trackpad)
     };
 
+    // Tooltips hidden by the mouse wheel, except the ones showing a current value: they follow it
+    class TooltipWindow: public juce::TooltipWindow
+    {
+    private:
+        void mouseWheelMove(const juce::MouseEvent &event, const juce::MouseWheelDetails &wheel) override;
+    };
+
     void changeListenerCallback(juce::ChangeBroadcaster * source) override;
     void timerCallback() override;
     void updateTexts(); // In the current language
     void fillTemperamentBox(); // Temperaments in the submenus of their categories
     void updateTuning(); // Temperament shown, tonality, note of the reference pitch, temperaments shown or hidden
     void updatePlayMode(); // Glide shown with the legato, play mode enabled except with the MPE
+    void updateVelocityCurve(); // Graph and tooltips following the curve
     void updateEnvelope(); // Knobs of the mode (relative or fixed) shown, graph following the values
     int getEnvelopeModeButtonWidth(int mode);
     int getPlayModeBoxWidth(); // Longest play mode
@@ -111,7 +119,7 @@ private:
 
     PluginProcessor &_processor;
     std::unique_ptr<LookAndFeel> _lookAndFeel;
-    juce::TooltipWindow _tooltipWindow;
+    TooltipWindow _tooltipWindow;
     juce::Image _logo;
     int _languageVersion;
 
@@ -196,9 +204,10 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> _velocityCurveAttachment;
     juce::Rectangle<int> _velocityArea;
 
-    // Keyboard and what is played
+    // Keyboard, what is played and version of Polyphone
     juce::MidiKeyboardComponent _keyboard;
     juce::Label _statusLabel;
+    juce::Label _versionLabel;
     juce::TextButton _panicButton;
     juce::TextButton _settingsButton;
 

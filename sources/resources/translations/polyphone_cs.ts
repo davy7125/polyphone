@@ -6289,154 +6289,154 @@ pro zobrazení jeho barvy zvuku</translation>
         <translation>poškozený soubor (pdta)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="417"/>
+        <location filename="../../plugin/plugineditor.cpp" line="424"/>
         <source>Instrument played by the channel, or the one chosen by the program changes it receives</source>
         <translation>Nástroj hraný kanálem, nebo ten, který zvolí přijaté změny programu</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="420"/>
+        <location filename="../../plugin/plugineditor.cpp" line="427"/>
         <source>Program change (drums)</source>
         <translation>Změna programu (bicí)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="420"/>
+        <location filename="../../plugin/plugineditor.cpp" line="427"/>
         <source>Program change</source>
         <translation>Změna programu</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1231"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1250"/>
         <source>(no instrument)</source>
         <translation>(žádný nástroj)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1278"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1297"/>
         <source>Open...</source>
         <translation>Otevřít...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1279"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1298"/>
         <source>Open a soundfont (sf2, sf3, sfz or dls), which can also be dropped on the window</source>
         <translation>Otevřít zvukovou banku (sf2, sf3, sfz nebo dls), kterou lze také přetáhnout do okna</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1280"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1299"/>
         <source>Recent soundfonts</source>
         <translation>Nedávné zvukové banky</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1281"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1300"/>
         <source>One instrument</source>
         <translation>Jeden nástroj</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1282"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1301"/>
         <source>The same instrument is played on all MIDI channels</source>
         <translation>Na všech kanálech MIDI se hraje stejný nástroj</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1283"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1302"/>
         <source>16 channels</source>
         <translation>16 kanálů</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1284"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1303"/>
         <source>Each MIDI channel plays its instrument, or the one chosen by its program changes (General MIDI)</source>
         <translation>Každý kanál MIDI hraje svůj nástroj, nebo ten, který zvolí jeho změny programu (General MIDI)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1286"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
         <source>The same instrument is played by an MPE controller: each note has its own pitch bend, pressure and timbre (lower zone of 15 channels, or the zones given by the controller)</source>
         <translation>Stejný nástroj hraje ovladač MPE: každá nota má vlastní ohyb výšky tónu, tlak a barvu (dolní zóna 15 kanálů, nebo zóny určené ovladačem)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1292"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1311"/>
         <source>Gain</source>
         <translation>Zesílení</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1329"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1348"/>
         <source>Play all</source>
         <translation>Hrát vše</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1359"/>
         <source>Default modulator from the velocity to the filter cutoff frequency: the softer the note, the lower the cutoff (up to 2 octaves lower).
 Change this option if notes sound too muffled: SoundFont 2.01 for an old soundfont made with this version (the notes above the velocity 64 are not filtered), Disabled for a soundfont whose samples already sound softer at low velocities (several velocity layers).</source>
         <translation>Výchozí modulátor z dynamiky na mezní frekvenci filtru: čím slabší tón, tím nižší mezní frekvence (až o 2 oktávy níže).
 Změňte tuto volbu, pokud tóny znějí příliš tlumeně: SoundFont 2.01 pro starou zvukovou banku vytvořenou s touto verzí (tóny nad dynamikou 64 se nefiltrují), Vypnuto pro zvukovou banku, jejíž vzorky již při nízké dynamice znějí slaběji (více dynamických vrstev).</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>Level</source>
         <comment>reverb</comment>
         <translation>Hladina</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>Size</source>
         <comment>reverb</comment>
         <translation>Velikost</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>Width</source>
         <comment>reverb</comment>
         <translation>Šířka</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1293"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>Damping</source>
         <comment>reverb</comment>
         <translation>Ztlumení</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
         <source>Level</source>
         <comment>chorus</comment>
         <translation>Hladina</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
         <source>Depth</source>
         <comment>chorus</comment>
         <translation>Rozkmit</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1294"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
         <source>Frequency</source>
         <comment>chorus</comment>
         <translation>Kmitočet</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Attack</source>
         <comment>envelope</comment>
         <translation>Náběh</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Decay</source>
         <comment>envelope</comment>
         <translation>Pokles</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Sustain</source>
         <comment>envelope</comment>
         <translation>Držení tónu</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1295"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1296"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Release</source>
         <comment>envelope</comment>
         <translation>Uvolnění</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Poly: the notes are played together.
 Mono: one note at a time, each one starting with its attack.
 Legato: one note at a time, a note played before the previous one is released continuing it without a new attack.
@@ -6447,269 +6447,274 @@ Legato: jedna nota najednou; nota zahraná před uvolněním předchozí na ni n
 Při držení více kláves zní poslední, nejvyšší nebo nejnižší z nich. Bicí a režim MPE jsou vždy polyfonní.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1310"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1329"/>
         <source>Duration of the pitch glide between two notes played legato</source>
         <translation>Doba plynulého přechodu výšky tónu mezi dvěma notami hranými legato</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1333"/>
         <source>Reference pitch</source>
         <translation>Referenční výška tónu</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1334"/>
         <source>Note sounding at this frequency, whatever the temperament</source>
         <translation>Tón znějící na této frekvenci bez ohledu na temperament</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1320"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1339"/>
         <source>Transposition</source>
         <translation>Transpozice</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1321"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
         <source>Transposition in semitones of the notes played, except the drums</source>
         <translation>Transpozice hraných tónů v půltónech, kromě bicích</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1346"/>
         <source>Tonality of the temperament (tonic of a scale)</source>
         <translation>Tónina temperamentu (tónika stupnice)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1331"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
         <source>Temperament or scale applied (equal temperament otherwise)</source>
         <translation>Použitý temperament nebo stupnice (jinak rovnoměrně temperované ladění)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1332"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1351"/>
         <source>Envelope applied to all instruments except the drums (envelopes of the soundfont otherwise)</source>
         <translation>Obálka použitá pro všechny nástroje kromě bicích (jinak obálky zvukové banky)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1334"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1353"/>
         <source>Reverb enabled</source>
         <translation>Dozvuk zapnut</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1335"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1354"/>
         <source>Chorus enabled</source>
         <translation>Sbor (chorus) zapnut</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1338"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1357"/>
         <source>Filter cutoff</source>
         <translation>Frekvence filtru</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1349"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1368"/>
         <source>Curve</source>
         <translation>Křivka</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1549"/>
         <source>Velocity curve: linear in the middle, concave to the left (softer velocity), convex to the right (velocity rising quickly)</source>
         <translation>Křivka dynamiky: lineární uprostřed, konkávní doleva (měkčí dynamika), konvexní doprava (dynamika rychle stoupá)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1360"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1375"/>
         <source>Durations of the soundfont multiplied and sustain levels raised or lowered: each sound keeps the shape of its envelope. A factor of 1 or a change of 0 dB keeps the soundfont.</source>
         <translation>Doby zvukové banky vynásobené a úrovně držení tónu zvýšené nebo snížené: každý zvuk si zachová tvar své obálky. Činitel 1 nebo změna 0 dB zachová zvukovou banku.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1363"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1378"/>
         <source>Durations and sustain level replacing the ones of the soundfont. A knob turned fully to the left keeps the soundfont.</source>
         <translation>Doby a úroveň držení tónu nahrazující hodnoty zvukové banky. Knoflík otočený úplně doleva zachová zvukovou banku.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1367"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1382"/>
         <source>Panic</source>
         <translation>Panika</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1368"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1383"/>
         <source>Stop all sounds and reset the controllers</source>
         <translation>Zastavit všechny zvuky a obnovit ovladače</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1369"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1384"/>
         <source>Settings</source>
         <translation>Nastavení</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1423"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1438"/>
         <source>cannot open the file %1</source>
         <translation>soubor %1 nelze otevřít</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1425"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1440"/>
         <source>invalid %1 index</source>
         <translation>neplatný index %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1437"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1452"/>
         <source>No soundfont</source>
         <translation>Žádná zvuková banka</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1445"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1497"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1460"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1512"/>
         <source>Loading...</source>
         <translation>Načítání...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1450"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1465"/>
         <source>Cannot read the soundfont: %1</source>
         <translation>Zvukovou banku nelze přečíst: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1457"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1472"/>
         <source>Open a soundfont or drop it here</source>
         <translation>Otevřete zvukovou banku nebo ji sem přetáhněte</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1494"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1509"/>
         <source>Loading the sounds: %1 %</source>
         <translation>Načítání zvuků: %1 %</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1496"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1511"/>
         <source>Some sounds may be missing until the loading is complete.</source>
         <translation>Do dokončení načítání mohou některé zvuky chybět.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1553"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1552"/>
+        <source>Current value: %1</source>
+        <translation>Aktuální hodnota: %1</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="1583"/>
         <source>Envelope played, the parts keeping the soundfont being drawn with dashes (as an example). The durations are compressed.</source>
         <translation>Přehrávaná obálka, části zachovávající zvukovou banku jsou kresleny čárkovaně (jako příklad). Doby jsou zobrazeny zhuštěně.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1555"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1585"/>
         <source>Envelope played (in color) and an example of envelope of the soundfont (dashes). The durations are compressed.</source>
         <translation>Přehrávaná obálka (barevně) a příklad obálky zvukové banky (čárkovaně). Doby jsou zobrazeny zhuštěně.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1607"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1637"/>
         <source>Voices: %1</source>
         <translation>Hlasy: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1608"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1638"/>
         <source>CPU: %1 %</source>
         <translation>CPU: %1 %</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1635"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1665"/>
         <source>Open a soundfont</source>
         <translation>Otevřít zvukovou banku</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1662"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1692"/>
         <source>No recent soundfont</source>
         <translation>Žádná nedávná zvuková banka</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1711"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1741"/>
         <source>%1 voices</source>
         <translation>%1 hlasů</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1716"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1746"/>
         <source>Channel %1</source>
         <translation>Kanál %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1723"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1753"/>
         <source>System language</source>
         <translation>Jazyk systému</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1730"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1760"/>
         <source>Polyphony</source>
         <translation>Polyfonie</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1731"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
         <source>Keyboard</source>
         <translation>Klávesnice</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1732"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
         <source>Language</source>
         <translation>Jazyk</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1734"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1764"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>Pevná latence (noty hrané na své přesné pozici)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1736"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1766"/>
         <source>Clipping to [-1; 1]</source>
         <translation>Ořezání na [-1; 1]</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1795"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1825"/>
         <source>Note</source>
         <translation>Nota</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1796"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1826"/>
         <source>Temperaments and scales</source>
         <translation>Temperamenty a stupnice</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1330"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1349"/>
         <source>Also play the notes not used by the temperament (scale)</source>
         <translation>Hrát i tóny, které temperament (stupnice) nepoužívá</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1344"/>
         <source>Temperament or scale, transposed to the chosen tonality</source>
         <translation>Temperament nebo stupnice, transponované do zvolené tóniny</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1345"/>
         <source>Tonality</source>
         <translation>Tónina</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1741"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1771"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>Uložit zvukovou banku do projektu (u souboru sfz není možné)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1742"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1772"/>
         <source>Store the soundfont in the project</source>
         <translation>Uložit zvukovou banku do projektu</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1748"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1778"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>Kanály a efekty na vlastních výstupech (v samostatné aplikaci není možné)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1750"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1780"/>
         <source>Channels and effects on their own outputs</source>
         <translation>Kanály a efekty na vlastních výstupech</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1797"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2058"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1827"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2090"/>
         <source>Envelope</source>
         <translation>Obálka</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1828"/>
         <source>Reverb</source>
         <translation>Dozvuk</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1799"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1829"/>
         <source>Chorus</source>
         <translation>Sbor (chorus)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1828"/>
         <source>Velocity</source>
         <translation>Dynamika</translation>
     </message>
@@ -6727,7 +6732,7 @@ Při držení více kláves zní poslední, nejvyšší nebo nejnižší z nich.
 <context>
     <name>PluginJuce</name>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1407"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1422"/>
         <location filename="../../plugin/plugintranslator.cpp" line="60"/>
         <source>Options</source>
         <translation>Volby</translation>

@@ -60,6 +60,7 @@ juce_add_binary_data(PluginSnapshotData SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/../../sources/resources/misc/temperaments.csv)
 include(${CMAKE_CURRENT_SOURCE_DIR}/../../sources/plugin/translations.cmake)
 polyphone_add_plugin_translations(PluginSnapshotTranslations)
+file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/../../sources/version.txt POLYPHONE_VERSION_FULL LIMIT_COUNT 1)
 juce_add_console_app(plugin_snapshot PRODUCT_NAME "plugin_snapshot")
 target_sources(plugin_snapshot PRIVATE
     plugin_snapshot.cpp
@@ -72,6 +73,7 @@ target_sources(plugin_snapshot PRIVATE
 target_include_directories(plugin_snapshot PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../sources/plugin)
 target_compile_definitions(plugin_snapshot PRIVATE
     JucePlugin_Name="Polyphone"
+    POLYPHONE_VERSION_FULL="${POLYPHONE_VERSION_FULL}"
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0)
 target_link_libraries(plugin_snapshot PRIVATE
@@ -94,6 +96,7 @@ target_sources(plugin_threads PRIVATE
 target_include_directories(plugin_threads PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../sources/plugin)
 target_compile_definitions(plugin_threads PRIVATE
     JucePlugin_Name="Polyphone"
+    POLYPHONE_VERSION_FULL="${POLYPHONE_VERSION_FULL}"
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0)
 target_link_libraries(plugin_threads PRIVATE

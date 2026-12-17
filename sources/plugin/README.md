@@ -83,9 +83,11 @@ LV2, AU (macOS) and a standalone application ("Polyphone Player", not distribute
   change with the mouse wheel, one item per notch (the notes of the reference pitch and the transpositions
   listed from the highest, the wheel going up raising them); not the lists of the 16 channels, the wheel
   scrolling them. The wheel over the frequency of the reference pitch changes it by 0.1 Hz (for A4). The
-  velocity curve is filled from its middle (linear) to the value chosen.
+  velocity curve is filled from its middle (linear) to the value chosen, its current value being in
+  bold in the tooltip of the slider and of its graph.
 - A keyboard showing the notes received and played with the mouse, the number of voices, the share of
-  the processor taken and a panic button (all sounds stopped, controllers reset).
+  the processor taken, the version of Polyphone (`sources/version.txt`, with its identifier) and a
+  panic button (all sounds stopped, controllers reset).
 - Settings: polyphony, channel of the keyboard, language, fixed latency (see above), clipping of the
   outputs to [-1; 1] (enabled by default; disabled, the host receives the higher values and mixes
   them as floating-point numbers), and the soundfont stored in the project of the host (the project

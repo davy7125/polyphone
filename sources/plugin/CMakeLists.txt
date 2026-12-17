@@ -166,6 +166,9 @@ target_sources(PolyphonePlugin PRIVATE
     plugintemperamentkeyboard.cpp
     plugintranslator.cpp)
 
+# Version displayed by the interface, with the identifier (JucePlugin_VersionString: the numbers only)
+target_compile_definitions(PolyphonePlugin PRIVATE POLYPHONE_VERSION_FULL="${POLYPHONE_VERSION_FULL}")
+
 target_compile_definitions(PolyphonePlugin PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0

@@ -111,6 +111,9 @@ static void setSliderTooltip(juce::Slider &slider, const juce::String &tooltip)
             client->setTooltip(tooltip);
 }
 
+// Beginning of the current value in a tooltip, after the help: drawn in bold (invisible character, a word joiner)
+static const juce::juce_wchar TOOLTIP_VALUE_MARK = 0x2060;
+
 static int getLabelWidth(const juce::Label &label)
 {
     return juce::GlyphArrangement::getStringWidthInt(label.getFont(), label.getText()) + 10;
@@ -260,13 +263,17 @@ public:
             .withParentComponent(box.getTopLevelComponent());
     }
 
-    // Tooltips aligned on the left (texts of several lines), otherwise as LookAndFeel_V4
+    // Tooltips aligned on the left (texts of several lines), the current value being in bold after the help, otherwise as
+    // LookAndFeel_V4
     juce::TextLayout layoutTooltipText(const juce::String &text, juce::Colour colour)
     {
         juce::AttributedString attributedText;
         attributedText.setWordWrap(juce::AttributedString::WordWrap::byWord);
         attributedText.setJustification(juce::Justification::left);
-        attributedText.append(text, juce::FontOptions(13.0f, juce::Font::bold).withMetricsKind(getDefaultMetricsKind()),
+        juce::FontOptions font = juce::FontOptions(13.0f).withMetricsKind(getDefaultMetricsKind());
+        const juce::String mark = juce::String::charToString(TOOLTIP_VALUE_MARK);
+        attributedText.append(text.upToFirstOccurrenceOf(mark, false, false), font, colour);
+        attributedText.append(text.fromFirstOccurrenceOf(mark, false, false), font.withStyleFlags(juce::Font::bold),
                               colour);
         juce::TextLayout layout;
         layout.createLayoutWithBalancedLineLengths(attributedText, 400.0f);
@@ -814,6 +821,14 @@ void PluginEditor::WheelComboBox::mouseWheelMove(const juce::MouseEvent &event, 
         setSelectedItemIndex(index);
 }
 
+/// Tooltips, the ones showing a current value staying visible while the mouse wheel changes it (JUCE updates their text)
+
+void PluginEditor::TooltipWindow::mouseWheelMove(const juce::MouseEvent &event, const juce::MouseWheelDetails &)
+{
+    if (!getTipFor(*event.eventComponent).containsChar(TOOLTIP_VALUE_MARK))
+        hideTip();
+}
+
 /// Slider with increment and decrement buttons drawn as a field (as a combo box): its text and its buttons in a frame,
 /// separated by a line
 
@@ -956,6 +971,7 @@ PluginEditor::PluginEditor(PluginProcessor &pluginProcessor) :
     _keyboard(pluginProcessor.getKeyboardState(), juce::MidiKeyboardComponent::horizontalKeyboard)
 {
     setLookAndFeel(_lookAndFeel.get());
+    _tooltipWindow.setLookAndFeel(_lookAndFeel.get()); // Window of the desktop, not a child of the editor
     _logo = juce::ImageCache::getFromMemory(BinaryData::logo_png, BinaryData::logo_pngSize);
 
     // Soundfont
@@ -1149,13 +1165,10 @@ PluginEditor::PluginEditor(PluginProcessor &pluginProcessor) :
     addAndMakeVisible(_velocityCurveSlider);
     _velocityCurveGraph.reset(new VelocityGraph(VelocityGraph::TYPE_CURVE));
     addAndMakeVisible(_velocityCurveGraph.get());
-    _velocityCurveSlider.onValueChange = [this] {
-        _velocityCurveGraph->setValue(juce::roundToInt(_velocityCurveSlider.getValue()));
-    };
+    _velocityCurveSlider.onValueChange = [this] { updateVelocityCurve(); };
     _velocityCurveAttachment.reset(new juce::AudioProcessorValueTreeState::SliderAttachment(
         _processor.getParameterState(), "velocityCurve", _velocityCurveSlider));
     _velocityToFilterGraph->setValue(_velocityToFilterBox.getSelectedItemIndex());
-    _velocityCurveGraph->setValue(juce::roundToInt(_velocityCurveSlider.getValue()));
 
     // Envelope: mode (relative or fixed, the knobs shown following it) and graph following the knobs (after
     // the other groups: updateGroups shows or hides their contents)
@@ -1183,6 +1196,11 @@ PluginEditor::PluginEditor(PluginProcessor &pluginProcessor) :
     addAndMakeVisible(_keyboard);
     _statusLabel.setColour(juce::Label::textColourId, DIM_TEXT_COLOR);
     addAndMakeVisible(_statusLabel);
+    _versionLabel.setText(POLYPHONE_VERSION_FULL, juce::dontSendNotification); // Useful in the feedback
+    _versionLabel.setFont(juce::FontOptions(13.0f));
+    _versionLabel.setColour(juce::Label::textColourId, DIM_TEXT_COLOR);
+    _versionLabel.setJustificationType(juce::Justification::centredRight);
+    addAndMakeVisible(_versionLabel);
     _panicButton.onClick = [this] { _processor.getEngine().panic(); };
     addAndMakeVisible(_panicButton);
     _settingsButton.onClick = [this] { showSettings(); };
@@ -1202,6 +1220,7 @@ PluginEditor::PluginEditor(PluginProcessor &pluginProcessor) :
 PluginEditor::~PluginEditor()
 {
     _processor.removeChangeListener(this);
+    _tooltipWindow.setLookAndFeel(nullptr);
     setLookAndFeel(nullptr);
 }
 
@@ -1347,11 +1366,7 @@ void PluginEditor::updateTexts()
              &_velocityToFilterLabel, _velocityToFilterInfo.get(), &_velocityToFilterBox, _velocityToFilterGraph.get() })
         client->setTooltip(velocityToFilterTooltip);
     _velocityCurveLabel.setText(tr("Curve"), juce::dontSendNotification);
-    juce::String velocityCurveTooltip = tr("Velocity curve: linear in the middle, concave to the left (softer velocity), "
-                                           "convex to the right (velocity rising quickly)");
-    for (juce::SettableTooltipClient * client : std::initializer_list<juce::SettableTooltipClient *> {
-             &_velocityCurveLabel, &_velocityCurveSlider, _velocityCurveGraph.get() })
-        client->setTooltip(velocityCurveTooltip);
+    updateVelocityCurve();
 
     // Envelope
     juce::StringArray envelopeModeNames = PluginProcessor::getEnvelopeModeNames();
@@ -1523,6 +1538,21 @@ void PluginEditor::updatePlayMode()
         if (getWidth() > 0) // Not while the editor is created
             resized();
     }
+}
+
+void PluginEditor::updateVelocityCurve()
+{
+    double curve = _velocityCurveSlider.getValue();
+    _velocityCurveGraph->setValue(juce::roundToInt(curve));
+
+    // Same tooltip for the label, the slider and the graph, with the current value
+    juce::String tooltip = tr("Velocity curve: linear in the middle, concave to the left (softer velocity), "
+                              "convex to the right (velocity rising quickly)") +
+                           "\n" + juce::String::charToString(TOOLTIP_VALUE_MARK) +
+                           PluginTranslator::arg(tr("Current value: %1"), _velocityCurveSlider.getTextFromValue(curve));
+    for (juce::SettableTooltipClient * client : std::initializer_list<juce::SettableTooltipClient *> {
+             &_velocityCurveLabel, &_velocityCurveSlider, _velocityCurveGraph.get() })
+        client->setTooltip(tooltip);
 }
 
 void PluginEditor::updateEnvelope()
@@ -1842,12 +1872,14 @@ void PluginEditor::resized()
     _soundfontLabel.setBounds(nameArea);
     _messageLabel.setBounds(header);
 
-    // Footer: what is played and buttons, then the keyboard
+    // Footer: what is played, version and buttons, then the keyboard
     juce::Rectangle<int> footer = area.removeFromBottom(36).reduced(8, 4);
     footer.removeFromRight(10); // Corner for resizing the window
     _settingsButton.setBounds(footer.removeFromRight(buttonWidth(_settingsButton, 90)));
     footer.removeFromRight(6);
     _panicButton.setBounds(footer.removeFromRight(buttonWidth(_panicButton, 80)));
+    footer.removeFromRight(6);
+    _versionLabel.setBounds(footer.removeFromRight(getLabelWidth(_versionLabel)));
     _statusLabel.setBounds(footer);
     _keyboard.setBounds(area.removeFromBottom(90).reduced(8, 2));
 
