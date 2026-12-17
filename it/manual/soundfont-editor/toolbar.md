@@ -94,7 +94,7 @@ Pausa
 Riprendi
 : Riprende l'acquisizione in corso.
 
-Sotto questi pulsanti, l'indicatore mostra il livello dei canali, anche quando non si sta registrando: il volume può così essere regolato prima di una registrazione. Il valore alla sua destra è il livello più alto raggiunto dall'inizio della registrazione, mostrato su sfondo rosso se è stato raggiunto il livello massimo, nel qual caso il suono è saturato. Un clic sull'indicatore azzera questo valore. Nella modalità :guilabel:`Segnali MIDI`, l'indicatore mostra la velocità delle note suonate, il che conferma che i segnali vengono ricevuti.
+Sotto questi pulsanti, l'indicatore mostra il livello dei canali, anche quando non si sta registrando: il volume può così essere regolato prima di una registrazione. Su ogni barra, un segno del colore della barra indica per un momento l'ultimo picco, e un segno blu il livello più alto raggiunto dall'inizio della registrazione. Questo livello è scritto anche a destra, su sfondo rosso se è stato raggiunto il livello massimo, nel qual caso il suono è saturato. Un clic sull'indicatore lo azzera. Nella modalità :guilabel:`Segnali MIDI`, l'indicatore mostra la velocità delle note suonate, il che conferma che i segnali vengono ricevuti.
 
 La parte inferiore della finestra elenca le ultime 5 registrazioni, audio o MIDI a seconda della modalità, con la loro dimensione o il numero di note. Un file che non esiste più viene tolto dall'elenco all'apertura della finestra. Un clic seleziona una riga, che mostra allora quattro pulsanti:
 
@@ -144,7 +144,7 @@ Questa finestra genera segnali MIDI:
 * altri segnali MIDI se la **sezione dei controller MIDI** è espansa.
 
 Il banner nella parte superiore della finestra contiene un elenco per scegliere il tipo di tastiera (5 ottave, 6 ottave, 88 tasti o 128 tasti) e mostra la nota, la velocità e l'aftertouch della nota suonata.
-Il menu a destra del banner mostra o nasconde l'[accordatura](#doc_keyboard_tuning), gli [effetti audio](#doc_keyboard_effects) e i [controller MIDI](#doc_keyboard_controllers), visualizzati in quest'ordine sopra la tastiera.
+Il menu a destra del banner mostra o nasconde l'[indicatore di livello](#doc_keyboard_level), l'[accordatura](#doc_keyboard_tuning), gli [effetti audio](#doc_keyboard_effects) e i [controller MIDI](#doc_keyboard_controllers), visualizzati in quest'ordine sopra la tastiera.
 
 La finestra mantiene le proporzioni della tastiera: modificandone la larghezza cambia l'altezza.
 Mostrare o nascondere un'area cambia solo l'altezza della finestra, che si allunga o si accorcia dal lato superiore in modo che la tastiera resti nello stesso punto dello schermo (non è possibile con Wayland su Linux).
@@ -288,6 +288,13 @@ Quando l'opzione :guilabel:`Accordatura` è spuntata nel menu a destra del banne
 Questo pulsante mostra o nasconde il temperamento, la sua tonalità, l'opzione :guilabel:`Suona anche le note non utilizzate` e la tastiera delle intonazioni fini, per un'accordatura microtonale.
 Quando sono nascosti, il pulsante mostra il nome del temperamento o della scala in uso (con la sua tonalità), per non dimenticarlo.
 Una modifica fatta in quest'area viene mostrata nelle impostazioni, e viceversa.
+
+
+### Indicatore di livello {#doc_keyboard_level}
+
+
+Quando l'opzione :guilabel:`Indicatore di livello` è spuntata nel menu a destra del banner, sotto l'elemento suonato compare un indicatore con il livello dell'uscita audio in decibel (0 dB è il livello massimo). Funziona come l'indicatore del [registratore](#doc_recorder): ogni canale ha una barra, su cui un segno del colore della barra indica per un momento l'ultimo picco, e un segno blu il livello più alto raggiunto. Questo livello è scritto anche a destra, su sfondo rosso se è stato raggiunto il livello massimo, nel qual caso il suono è saturato.
+Un clic sull'indicatore azzera il livello più alto, ad esempio prima di suonare un altro preset per confrontarne i volumi.
 
 
 ## Lettore MIDI {#doc_midi_player}

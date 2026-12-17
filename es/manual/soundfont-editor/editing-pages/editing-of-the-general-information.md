@@ -23,7 +23,7 @@ Autor
 : Corresponde al nombre del autor del soundfont.
 
 Fecha
-: Fecha de creación del archivo (un calendario ayuda a elegirla).
+: Fecha de creación del archivo (un calendario ayuda a elegirla, y su botón :guilabel:`Hoy` pone la fecha actual).
 
 Producto
 : Producto para el que está diseñado el soundfont.

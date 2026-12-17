@@ -23,7 +23,7 @@ Author
 : Relates to the author name of the soundfont.
 
 Date
-: Creation date of the file (a calendar helps to choose it).
+: Creation date of the file (a calendar helps to choose it, and its button :guilabel:`Today` sets the current date).
 
 Product
 : Product for which the soundfont is designed.

@@ -94,7 +94,7 @@ Mettre en pause
 Reprendre
 : Reprend l'acquisition en cours.
 
-Sous ces boutons, l'indicateur affiche le niveau des canaux, même lorsque rien n'est enregistré&nbsp;: le volume peut ainsi être réglé avant un enregistrement. La valeur à sa droite est le niveau le plus élevé atteint depuis le début de l'enregistrement, affiché sur fond rouge si le niveau maximal a été atteint, le son étant alors écrêté. Un clic sur l'indicateur réinitialise cette valeur. Dans le mode :guilabel:`Signaux MIDI`, l'indicateur affiche la vélocité des notes jouées, ce qui confirme que les signaux sont reçus.
+Sous ces boutons, l'indicateur affiche le niveau des canaux, même lorsque rien n'est enregistré&nbsp;: le volume peut ainsi être réglé avant un enregistrement. Sur chaque barre, un repère de la couleur de la barre indique un moment le dernier pic, et un repère bleu le niveau le plus élevé atteint depuis le début de l'enregistrement. Ce niveau est aussi écrit à droite, sur fond rouge si le niveau maximal a été atteint, le son étant alors écrêté. Un clic sur l'indicateur le réinitialise. Dans le mode :guilabel:`Signaux MIDI`, l'indicateur affiche la vélocité des notes jouées, ce qui confirme que les signaux sont reçus.
 
 Le bas de la fenêtre liste les 5 derniers enregistrements, audio ou MIDI selon le mode, avec leur taille ou leur nombre de notes. Un fichier qui n'existe plus est retiré de la liste à l'ouverture de la fenêtre. Un clic sélectionne une ligne, qui affiche alors quatre boutons&nbsp;:
 
@@ -144,7 +144,7 @@ Cette fenêtre déclenche des signaux MIDI&nbsp;:
 * d'autres signaux MIDI si la partie **contrôleurs MIDI** est visible.
 
 Le bandeau en haut de la fenêtre contient une liste permettant de choisir le type de clavier (5 octaves, 6 octaves, 88 notes ou 128 notes), et affiche la note, la vélocité et l'aftertouch de la note jouée.
-Le menu à droite du bandeau affiche ou masque, au-dessus du clavier et dans cet ordre, l'[accordage](#doc_keyboard_tuning), les [effets audio](#doc_keyboard_effects) et les [contrôleurs MIDI](#doc_keyboard_controllers).
+Le menu à droite du bandeau affiche ou masque, au-dessus du clavier et dans cet ordre, le [vumètre](#doc_keyboard_level), l'[accordage](#doc_keyboard_tuning), les [effets audio](#doc_keyboard_effects) et les [contrôleurs MIDI](#doc_keyboard_controllers).
 
 La fenêtre conserve les proportions du clavier&nbsp;: modifier sa largeur modifie sa hauteur.
 Afficher ou masquer une zone ne modifie que la hauteur de la fenêtre, qui s'agrandit ou se réduit par le haut afin que le clavier reste à la même place à l'écran (ce n'est pas possible avec Wayland sous Linux).
@@ -288,6 +288,13 @@ Lorsque l'option :guilabel:`Accordage` est cochée dans le menu à droite du ban
 Ce bouton affiche ou masque le tempérament, sa tonalité, l'option :guilabel:`Jouer aussi les notes inutilisées` et le clavier des accords fins, pour un accordage microtonal.
 Lorsqu'ils sont masqués, le bouton indique le nom du tempérament ou de la gamme utilisé (avec sa tonalité), pour qu'il ne soit pas oublié.
 Une modification faite dans cette zone s'affiche dans les préférences, et inversement.
+
+
+### Vumètre {#doc_keyboard_level}
+
+
+Lorsque l'option :guilabel:`Vumètre` est cochée dans le menu à droite du bandeau, un vumètre s'affiche sous l'élément joué, avec le niveau de la sortie audio en décibels (0 dB étant le niveau maximal). Il fonctionne comme l'indicateur du [magnétophone](#doc_recorder)&nbsp;: chaque canal a une barre, sur laquelle un repère de la couleur de la barre indique un moment le dernier pic, et un repère bleu le niveau le plus élevé atteint. Ce niveau est aussi écrit à droite, sur fond rouge si le niveau maximal a été atteint, le son étant alors écrêté.
+Un clic sur le vumètre réinitialise le niveau le plus élevé, par exemple avant de jouer un autre preset pour comparer leurs volumes.
 
 
 ## Lecteur MIDI {#doc_midi_player}

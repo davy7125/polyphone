@@ -94,7 +94,7 @@ Pause
 Fortsetzen
 : Setzt die laufende Aufnahme fort.
 
-Unter diesen Buttons zeigt die Anzeige den Pegel der Kanäle, auch wenn nichts aufgenommen wird: So kann die Lautstärke vor einer Aufnahme eingestellt werden. Der Wert rechts daneben ist der höchste seit Beginn der Aufnahme erreichte Pegel. Er wird auf rotem Hintergrund angezeigt, wenn der maximale Pegel erreicht wurde und der Klang somit übersteuert ist. Ein Klick auf die Anzeige setzt diesen Wert zurück. Im Modus :guilabel:`MIDI-Signale` zeigt die Anzeige den Anschlag der gespielten Noten, was bestätigt, dass die Signale empfangen werden.
+Unter diesen Buttons zeigt die Anzeige den Pegel der Kanäle, auch wenn nichts aufgenommen wird: So kann die Lautstärke vor einer Aufnahme eingestellt werden. Auf jedem Balken zeigt eine Markierung in der Farbe des Balkens kurzzeitig die letzte Spitze und eine blaue Markierung den höchsten seit Beginn der Aufnahme erreichten Pegel. Dieser Pegel steht auch rechts daneben, auf rotem Hintergrund, wenn der maximale Pegel erreicht wurde und der Klang somit übersteuert ist. Ein Klick auf die Anzeige setzt ihn zurück. Im Modus :guilabel:`MIDI-Signale` zeigt die Anzeige den Anschlag der gespielten Noten, was bestätigt, dass die Signale empfangen werden.
 
 Der untere Teil des Fensters listet die letzten 5 Aufnahmen auf, je nach Modus Audio oder MIDI, mit ihrer Größe oder der Anzahl ihrer Noten. Eine Datei, die nicht mehr existiert, wird beim Öffnen des Fensters aus der Liste entfernt. Ein Klick wählt eine Zeile aus, die dann vier Buttons anzeigt:
 
@@ -144,7 +144,7 @@ Dieses Fenster sendet MIDI-Signale:
 * weitere MIDI-Signale, wenn der **Bereich der MIDI-Controller** ausgeklappt ist.
 
 Das Banner oben im Fenster enthält eine Liste zur Auswahl des Tastaturtyps (5 Oktaven, 6 Oktaven, 88 Tasten oder 128 Tasten) und zeigt Taste, Anschlag und Aftertouch der gespielten Note an.
-Das Menü rechts im Banner blendet die [Stimmung](#doc_keyboard_tuning), die [Audioeffekte](#doc_keyboard_effects) und die [MIDI-Controller](#doc_keyboard_controllers) ein oder aus, die in dieser Reihenfolge oberhalb der Klaviatur angezeigt werden.
+Das Menü rechts im Banner blendet die [Pegelanzeige](#doc_keyboard_level), die [Stimmung](#doc_keyboard_tuning), die [Audioeffekte](#doc_keyboard_effects) und die [MIDI-Controller](#doc_keyboard_controllers) ein oder aus, die in dieser Reihenfolge oberhalb der Klaviatur angezeigt werden.
 
 Das Fenster behält die Proportionen der Klaviatur bei: Wird seine Breite geändert, ändert sich seine Höhe.
 Das Ein- oder Ausblenden eines Bereichs ändert nur die Höhe des Fensters, das an seinem oberen Rand wächst oder schrumpft, damit die Klaviatur an derselben Stelle des Bildschirms bleibt (unter Linux mit Wayland nicht möglich).
@@ -288,6 +288,13 @@ Ist die Option :guilabel:`Stimmung` im Menü rechts im Banner angehakt, wird ein
 Diese Schaltfläche blendet die Temperatur, ihre Tonart, die Option :guilabel:`Auch die nicht verwendeten Noten spielen` und die Tastatur der Feinstimmungen für eine mikrotonale Stimmung ein oder aus.
 Sind sie ausgeblendet, zeigt die Schaltfläche den Namen der verwendeten Temperatur oder Tonleiter (mit ihrer Tonart) an, damit sie nicht vergessen wird.
 Eine Änderung in diesem Bereich wird in den Einstellungen angezeigt und umgekehrt.
+
+
+### Pegelanzeige {#doc_keyboard_level}
+
+
+Ist die Option :guilabel:`Pegelanzeige` im Menü rechts im Banner angehakt, wird unter dem gespielten Element eine Anzeige mit dem Pegel des Audioausgangs in Dezibel angezeigt (0 dB ist der maximale Pegel). Sie funktioniert wie die Anzeige des [Rekorders](#doc_recorder): Jeder Kanal hat einen Balken, auf dem eine Markierung in der Farbe des Balkens kurzzeitig die letzte Spitze und eine blaue Markierung den höchsten erreichten Pegel zeigt. Dieser Pegel steht auch rechts, auf rotem Hintergrund, wenn der maximale Pegel erreicht wurde und der Klang somit übersteuert ist.
+Ein Klick auf die Anzeige setzt den höchsten Pegel zurück, zum Beispiel bevor ein anderes Preset gespielt wird, um ihre Lautstärken zu vergleichen.
 
 
 ## MIDI-Player {#doc_midi_player}

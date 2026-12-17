@@ -94,7 +94,7 @@ Pausa
 Reanudar
 : Reanuda la captura en curso.
 
-Debajo de estos botones, el medidor muestra el nivel de los canales, incluso cuando no se graba nada: así se puede ajustar el volumen antes de una grabación. El valor a su derecha es el nivel más alto alcanzado desde el inicio de la grabación, mostrado sobre fondo rojo si se ha alcanzado el nivel máximo, en cuyo caso el sonido está recortado. Un clic en el medidor restablece este valor. En el modo :guilabel:`Señales MIDI`, el medidor muestra la velocidad de las notas tocadas, lo que confirma que las señales se reciben.
+Debajo de estos botones, el medidor muestra el nivel de los canales, incluso cuando no se graba nada: así se puede ajustar el volumen antes de una grabación. En cada barra, una marca del color de la barra indica durante un momento el último pico, y una marca azul el nivel más alto alcanzado desde el inicio de la grabación. Este nivel también se escribe a la derecha, sobre fondo rojo si se ha alcanzado el nivel máximo, en cuyo caso el sonido está recortado. Un clic en el medidor lo restablece. En el modo :guilabel:`Señales MIDI`, el medidor muestra la velocidad de las notas tocadas, lo que confirma que las señales se reciben.
 
 La parte inferior de la ventana lista las 5 últimas grabaciones, de audio o MIDI según el modo, con su tamaño o su número de notas. Un archivo que ya no existe se retira de la lista al abrir la ventana. Un clic selecciona una línea, que entonces muestra cuatro botones:
 
@@ -144,7 +144,7 @@ Esta ventana emite señales MIDI:
 * otras señales MIDI si la **parte de controladores MIDI** está desplegada.
 
 El banner de la parte superior de la ventana contiene una lista para elegir el tipo de teclado (5 octavas, 6 octavas, 88 teclas o 128 teclas) y muestra la nota, la velocidad y la postpulsación (aftertouch) de la nota que se toca.
-El menú a la derecha del banner muestra u oculta, encima del teclado y en este orden, la [afinación](#doc_keyboard_tuning), los [efectos de audio](#doc_keyboard_effects) y los [controladores MIDI](#doc_keyboard_controllers).
+El menú a la derecha del banner muestra u oculta, encima del teclado y en este orden, el [medidor de nivel](#doc_keyboard_level), la [afinación](#doc_keyboard_tuning), los [efectos de audio](#doc_keyboard_effects) y los [controladores MIDI](#doc_keyboard_controllers).
 
 La ventana conserva las proporciones del teclado: al cambiar su anchura cambia su altura.
 Mostrar u ocultar una zona solo cambia la altura de la ventana, que crece o se reduce por arriba para que el teclado se quede en el mismo lugar de la pantalla (no es posible con Wayland en Linux).
@@ -288,6 +288,13 @@ Cuando la opción :guilabel:`Afinación` está marcada en el menú a la derecha 
 Este botón muestra u oculta el temperamento, su tonalidad, la opción :guilabel:`Tocar también las notas no utilizadas` y el teclado de los ajustes finos, para una afinación microtonal.
 Cuando están ocultos, el botón muestra el nombre del temperamento o de la escala en uso (con su tonalidad), para no olvidarlo.
 Un cambio hecho en esta zona se muestra en las preferencias, y a la inversa.
+
+
+### Medidor de nivel {#doc_keyboard_level}
+
+
+Cuando la opción :guilabel:`Medidor de nivel` está marcada en el menú a la derecha del banner, se muestra un medidor debajo del elemento tocado, con el nivel de la salida de audio en decibelios (0 dB es el nivel máximo). Funciona como el medidor de la [grabadora](#doc_recorder): cada canal tiene una barra, en la que una marca del color de la barra indica durante un momento el último pico, y una marca azul el nivel más alto alcanzado. Este nivel también se escribe a la derecha, sobre fondo rojo si se ha alcanzado el nivel máximo, en cuyo caso el sonido está recortado.
+Un clic en el medidor restablece el nivel más alto, por ejemplo antes de tocar otro conjunto para comparar sus volúmenes.
 
 
 ## Reproductor MIDI {#doc_midi_player}

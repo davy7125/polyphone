@@ -94,7 +94,7 @@ Pause
 Resume
 : Resume the current acquisition.
 
-Below these buttons, the meter shows the level of the channels, even when nothing is recorded: the volume can be adjusted before a record. The value on its right is the highest level reached since the beginning of the record, displayed on a red background if the maximum level has been reached, the sound being then clipped. A click on the meter resets this value. In the mode :guilabel:`MIDI signals`, the meter shows the velocity of the notes played, which confirms that the signals are received.
+Below these buttons, the meter shows the level of the channels, even when nothing is recorded: the volume can be adjusted before a record. On each bar, a mark of the color of the bar shows the last peak for a moment, and a blue mark shows the highest level reached since the beginning of the record. This highest level is also written on the right side, on a red background if the maximum level has been reached, the sound being then clipped. A click on the meter resets it. In the mode :guilabel:`MIDI signals`, the meter shows the velocity of the notes played, which confirms that the signals are received.
 
 The bottom of the window lists the last 5 records, audio or MIDI depending on the mode, with their size or their number of notes. A file that no longer exists is removed from the list when the window opens. A click selects a line, which then shows four buttons:
 
@@ -144,7 +144,7 @@ This window triggers MIDI signals:
 * other MIDI signals if the **MIDI controller part** is expanded.
 
 The banner at the top of the window contains a list for choosing the type of keyboard (5 octaves, 6 octaves, 88 keys or 128 keys), and displays the key, the velocity and the aftertouch of the note being played.
-The menu on the right of the banner shows or hides the [tuning](#doc_keyboard_tuning), the [audio effects](#doc_keyboard_effects) and the [MIDI controllers](#doc_keyboard_controllers), displayed above the keyboard in this order.
+The menu on the right of the banner shows or hides the [level meter](#doc_keyboard_level), the [tuning](#doc_keyboard_tuning), the [audio effects](#doc_keyboard_effects) and the [MIDI controllers](#doc_keyboard_controllers), displayed above the keyboard in this order.
 
 The window keeps the proportions of the keyboard: changing its width changes its height.
 Showing or hiding an area only changes the height of the window, which grows or shrinks from its top so that the keyboard stays at the same place on the screen (this is not possible with Wayland on Linux).
@@ -288,6 +288,13 @@ When the option :guilabel:`Tuning` is checked in the menu on the right of the ba
 This button shows or hides the temperament, its tonality, the option :guilabel:`Also play the unused notes` and the keyboard of the fine tunes, for a microtonal tuning.
 When they are hidden, the button shows the name of the temperament or scale in use (with its tonality), so that it is not forgotten.
 A change made in this area is displayed in the settings, and conversely.
+
+
+### Level meter {#doc_keyboard_level}
+
+
+When the option :guilabel:`Level meter` is checked in the menu on the right of the banner, a meter is displayed below the element played, with the level of the audio output in decibels (0 dB being the maximum level). It works as the meter of the [recorder](#doc_recorder): each channel has a bar, on which a mark of the color of the bar shows the last peak for a moment, and a blue mark shows the highest level reached. This highest level is also written on the right side, on a red background if the maximum level has been reached, the sound being then clipped.
+A click on the meter resets the highest level, for instance before playing another preset to compare their volumes.
 
 
 ## MIDI player {#doc_midi_player}

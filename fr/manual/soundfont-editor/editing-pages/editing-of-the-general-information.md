@@ -23,7 +23,7 @@ Auteur
 : Nom de l'auteur de la banque de sons.
 
 Date
-: Date de création du fichier (un calendrier aide à la choisir).
+: Date de création du fichier (un calendrier aide à la choisir, et son bouton :guilabel:`Aujourd'hui` inscrit la date du jour).
 
 Produit
 : Produit pour lequel la banque de sons est conçue.
