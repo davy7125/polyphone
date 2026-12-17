@@ -2118,23 +2118,37 @@ void SoundfontManager::setSoundfontVersion(int sf2Index, bool isSf3)
     if (isSf3 == isCurrentlySf3)
         return;
 
-    AttributeValue value;
     if (isSf3)
     {
         // Compression is possible in soundfont version 3.00, with a bit depth of 16
-        value.sfVerValue.wMajor = 3;
-        value.sfVerValue.wMinor = 0;
-        this->set(id, champ_IFIL, value);
+        this->setFormatVersion(sf2Index, 3, 0);
+        AttributeValue value;
         value.wValue = 16;
         this->set(id, champ_wBpsSave, value);
     }
     else
     {
         // No compression: soundfont version 2.04
-        value.sfVerValue.wMajor = 2;
-        value.sfVerValue.wMinor = 4;
-        this->set(id, champ_IFIL, value);
+        this->setFormatVersion(sf2Index, 2, 4);
     }
+}
+
+void SoundfontManager::setFormatVersion(int sf2Index, quint16 major, quint16 minor)
+{
+    QMutexLocker locker(&_mutex);
+    EltID id(elementSf2, sf2Index);
+    if (!this->isValid(id))
+        return;
+
+    AttributeValue value = this->get(id, champ_IFIL);
+    bool isVersion200 = (value.sfVerValue.wMajor == 2 && value.sfVerValue.wMinor == 0);
+    if (isVersion200 && (major != 2 || minor != 0) && this->get(id, champ_customDefaultMods).wValue == 0 &&
+        this->getVelToFilterType(sf2Index) == VEL_TO_FILTER_NONE)
+        this->addDefaultModulatorCompensation(sf2Index, { VEL_TO_FILTER_2_01, VEL_TO_FILTER_2_04 });
+
+    value.sfVerValue.wMajor = major;
+    value.sfVerValue.wMinor = minor;
+    this->set(id, champ_IFIL, value);
 }
 
 void SoundfontManager::customizeDefaultModulators(int sf2Index, bool isCustom)
@@ -2160,7 +2174,7 @@ void SoundfontManager::customizeDefaultModulators(int sf2Index, bool isCustom)
 
     // Start with the default modulators of the sf2 format
     int number;
-    const ModulatorData * modulators = ModulatorData::getDefaultModulators(CoreSettings::modulatorVelToFilterType(), number);
+    const ModulatorData * modulators = ModulatorData::getDefaultModulators(this->getVelToFilterType(sf2Index), number);
     for (int i = 0; i < number; i++)
     {
         idMod.indexMod = this->add(idMod);
@@ -2193,11 +2207,21 @@ QList<ModulatorData> SoundfontManager::getDefaultModulators(int sf2Index)
     else
     {
         int number;
-        const ModulatorData * modulators = ModulatorData::getDefaultModulators(CoreSettings::modulatorVelToFilterType(), number);
+        const ModulatorData * modulators = ModulatorData::getDefaultModulators(this->getVelToFilterType(sf2Index), number);
         for (int i = 0; i < number; i++)
             result << modulators[i];
     }
     return result;
+}
+
+int SoundfontManager::getVelToFilterType(int sf2Index)
+{
+    int type = CoreSettings::modulatorVelToFilterType();
+    if (type != VEL_TO_FILTER_AUTO)
+        return type;
+    QMutexLocker locker(&_mutex);
+    Soundfont * soundfont = _soundfonts->getSoundfont(sf2Index);
+    return soundfont == nullptr ? VEL_TO_FILTER_2_04 : soundfont->getVelToFilterType();
 }
 
 void SoundfontManager::moveDefaultModulatorsToInstruments(int sf2Index)
@@ -2208,9 +2232,18 @@ void SoundfontManager::moveDefaultModulatorsToInstruments(int sf2Index)
         return;
 
     // Default modulators of the sf2 format in its 3 versions, so that every synthesizer plays the same
-    QList<ModulatorData> ownList = this->getDefaultModulators(sf2Index);
+    this->addDefaultModulatorCompensation(sf2Index, { VEL_TO_FILTER_2_01, VEL_TO_FILTER_2_04, VEL_TO_FILTER_NONE });
+
+    // Back to the default modulators of the sf2 format
+    this->customizeDefaultModulators(sf2Index, false);
+}
+
+void SoundfontManager::addDefaultModulatorCompensation(int sf2Index, const QList<int> &velToFilterTypes)
+{
+    // Current default modulators, and the ones of the sf2 format for each type
+    QList<ModulatorData> currentList = this->getDefaultModulators(sf2Index);
     QList<QList<ModulatorData> > formatLists;
-    for (int type = 0; type < 3; type++)
+    foreach (int type, velToFilterTypes)
     {
         int number;
         const ModulatorData * modulators = ModulatorData::getDefaultModulators(type, number);
@@ -2234,15 +2267,12 @@ void SoundfontManager::moveDefaultModulatorsToInstruments(int sf2Index)
 
         QList<ModulatorData> modulators;
         foreach (const QList<ModulatorData> &formatList, formatLists)
-            foreach (const ModulatorData &modulator, getDefaultModulatorCompensation(ownList, formatList, globalModulators))
+            foreach (const ModulatorData &modulator, getDefaultModulatorCompensation(currentList, formatList, globalModulators))
                 if (!modulators.contains(modulator))
                     modulators << modulator;
         foreach (const ModulatorData &modulator, modulators)
             this->addModulator(idMod, modulator);
     }
-
-    // Back to the default modulators of the sf2 format
-    this->customizeDefaultModulators(sf2Index, false);
 }
 
 int SoundfontManager::groupCommonModulatorsAsDefaults(int sf2Index)

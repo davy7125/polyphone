@@ -558,13 +558,17 @@ void SfzParamList::loadModulators(SoundfontManager *sf2, EltID id)
         modTmp.transOper = SFTransform::linear;
         addModulator(modTmp);
 
-        // Add default modulator: note on velocity to filter cutoff
-        modTmp.srcOper = SFModulator(GeneralController::GC_noteOnVelocity, ModType::typeLinear, true, false);
-        modTmp.destOper = champ_initialFilterFc;
-        modTmp.amount = -2400;
-        modTmp.amtSrcOper = SFModulator(GeneralController::GC_noController, ModType::typeLinear, false, false);
-        modTmp.transOper = SFTransform::linear;
-        addModulator(modTmp);
+        // Add default modulator: note on velocity to filter cutoff, if it applies to the soundfont (the one of the version
+        // 2.01, limited to the velocities under 64, cannot be written in the sfz format)
+        if (sf2->getVelToFilterType(id.indexSf2) == VEL_TO_FILTER_2_04)
+        {
+            modTmp.srcOper = SFModulator(GeneralController::GC_noteOnVelocity, ModType::typeLinear, true, false);
+            modTmp.destOper = champ_initialFilterFc;
+            modTmp.amount = -2400;
+            modTmp.amtSrcOper = SFModulator(GeneralController::GC_noController, ModType::typeLinear, false, false);
+            modTmp.transOper = SFTransform::linear;
+            addModulator(modTmp);
+        }
     }
 }
 

@@ -1,9 +1,12 @@
 polyphone (2.8) UNRELEASED; urgency=low
 
   * (improvement) faster text searches
+  * (improvement) the behavior of the default modulator "velocity to filter cutoff" (SoundFont 2.01, 2.04 or none) is found automatically for each soundfont, in Polyphone and in the plugin
   * (fix) a full disk could leave a truncated soundfont without any error message
   * (fix) samples with the same name could be lost during a wav export
   * (fix) decimal values can be typed again in the table cells without the leading zero (".5" was read as "5")
+  * (fix) the exports to sfz and dls always considered the velocity to filter modulator of SoundFont 2.04: the sound could be too muffled
+  * (fix) the resonance of an open filter was lost during a dls export
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
 

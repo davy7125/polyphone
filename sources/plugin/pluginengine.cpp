@@ -162,6 +162,12 @@ std::string PluginEngine::getSoundfontInfo(const std::string &key)
     return _soundfont == nullptr ? "" : _soundfont->getInfo(key);
 }
 
+int PluginEngine::getVelToFilterType()
+{
+    std::lock_guard<std::mutex> lock(_ownerMutex);
+    return _soundfont == nullptr ? static_cast<int>(VEL_TO_FILTER_2_04) : _soundfont->getVelToFilterType();
+}
+
 std::vector<PluginEngine::Preset> PluginEngine::getPresets()
 {
     std::lock_guard<std::mutex> lock(_ownerMutex);

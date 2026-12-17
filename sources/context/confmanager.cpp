@@ -337,5 +337,5 @@ SynthCoreConfig ConfManager::getSynthConfig()
 
 int ConfManager::getModulatorVelToFilterType()
 {
-    return this->getValue(ConfManager::SECTION_SOUND_ENGINE, "modulator_vel_to_filter", 1).toInt();
+    return this->getValue(ConfManager::SECTION_SOUND_ENGINE, "modulator_vel_to_filter", VEL_TO_FILTER_AUTO).toInt();
 }

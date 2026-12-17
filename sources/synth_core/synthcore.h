@@ -162,7 +162,7 @@ private:
     int playSmpl(int sf2Id, ISynthSample * smpl, int channel, int key, int velocity, bool other,
                  ISynthInstPrst * inst = nullptr, ISynthZone * instZone = nullptr,
                  ISynthInstPrst * prst = nullptr, ISynthZone * prstZone = nullptr,
-                 ISynthZone * defaultModulators = nullptr);
+                 ISynthSoundfont * soundfont = nullptr);
     void configureVoice(Voice * voice);
     void configureVoices();
     struct ReplacedSample;

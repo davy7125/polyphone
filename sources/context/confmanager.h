@@ -89,7 +89,7 @@ public:
     /// Gather all configurations for the synth
     SynthCoreConfig getSynthConfig();
 
-    /// Velocity to filter cutoff among the default modulators: the one of the version 2.01 (0), 2.04 (1) or none (2)
+    /// Velocity to filter cutoff among the default modulators of the sf2 format (VelToFilterType)
     int getModulatorVelToFilterType();
 
 signals:

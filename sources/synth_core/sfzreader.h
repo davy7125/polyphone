@@ -40,8 +40,8 @@ class SfzReader
 public:
     struct Options
     {
-        // Default modulator of the velocity to the filter (see ModulatorData), for not adding the same modulator
-        int velToFilterType = 0;
+        // Default modulator of the velocity to the filter (VelToFilterType), for not adding the same modulator
+        int velToFilterType = VEL_TO_FILTER_2_04;
 
         // Key number of a name in lower case or of a number, -1 if not valid (null: names of the sfz format)
         std::function<int(const std::string &)> getKeyNumber;

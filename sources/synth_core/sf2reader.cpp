@@ -745,6 +745,51 @@ SfVersionTag Sf2Reader::getVersion(const std::string &key) const
     return version;
 }
 
+int Sf2Reader::getVelToFilterType() const
+{
+    // No modulators in the version 2.00, the filter being not changed by the velocity: an editor converting such a file
+    // to a later version (Vienna) disables the default modulator everywhere
+    SfVersionTag version = getVersion("ifil");
+    if (version.wMajor == 2 && version.wMinor == 0)
+        return VEL_TO_FILTER_NONE;
+
+    // Default modulator of each version among the modulators of a zone, 1 for the version 2.01 and 2 for the version 2.04
+    int number;
+    const ModulatorData * const modulators[2] = {
+        &ModulatorData::getDefaultModulators(VEL_TO_FILTER_2_01, number)[1],
+        &ModulatorData::getDefaultModulators(VEL_TO_FILTER_2_04, number)[1]
+    };
+    auto getReplaced = [&modulators](const Zone &zone) {
+        int replaced = 0;
+        for (const ModulatorData &modulator : zone.modulators)
+            for (int i = 0; i < 2; i++)
+                if (modulator == *modulators[i])
+                    replaced |= (1 << i);
+        return replaced;
+    };
+
+    // Zones replacing only one of them: nothing is learnt from the zones replacing both (made for all versions)
+    int counts[4] = { 0, 0, 0, 0 };
+    for (const Element &instrument : _instruments)
+    {
+        int globalReplaced = getReplaced(instrument.globalZone);
+        for (const Zone &zone : instrument.zones)
+            counts[globalReplaced | getReplaced(zone)]++;
+    }
+
+    // A preset adds a modulator to the one of the instruments: the modulator of the version 2.04, without secondary
+    // source, is also the simplest way of adding a filter that depends on the velocity and is not a hint
+    for (const Element &preset : _presets)
+    {
+        int globalReplaced = getReplaced(preset.globalZone);
+        for (const Zone &zone : preset.zones)
+            if ((globalReplaced | getReplaced(zone)) == 1)
+                counts[1]++;
+    }
+
+    return counts[1] > counts[2] ? VEL_TO_FILTER_2_01 : VEL_TO_FILTER_2_04;
+}
+
 /// Text
 
 bool Sf2Reader::isValidUtf8(const char * data, size_t length)

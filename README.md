@@ -134,7 +134,7 @@ The plugin only plays soundfonts: they are created and edited with Polyphone, th
 - Play mode: poly, mono or legato with an adjustable glide, the latest, highest or lowest key held being heard.
 - Envelope: the attack, decay, sustain and release of the instruments (drums excepted) lengthened or shortened (relative mode) or replaced (fixed mode), without changing the soundfont.
 - Tuning: reference pitch, transposition, and the temperaments and scales of Polyphone in any key or your own tuning note by note.
-- Velocity: a curve for a softer or harder touch, and the velocity-to-filter modulator of SoundFont 2.04, of SoundFont 2.01 (for older soundfonts) or none.
+- Velocity: a curve for a softer or harder touch, and the velocity-to-filter modulator found automatically for each soundfont, or forced to the one of SoundFont 2.01, of SoundFont 2.04 or none.
 - Gain, reverb and chorus. The host can automate them, as well as the play mode, the envelope, the transposition, the reference pitch, the temperament and the velocity settings.
 - The soundfont can be stored in the project, which then opens on another computer without the file.
 - A soundfont used by several tracks is loaded in memory only once, and once loaded, nothing is read from the disk while playing.

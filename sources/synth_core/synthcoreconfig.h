@@ -26,6 +26,7 @@
 #define SYNTHCORECONFIG_H
 
 #include "synthconstants.h"
+#include "modulatordata.h"
 
 // Stages of the global envelope (SynthCoreConfig::envelopeChanges)
 enum EnvelopeStage
@@ -61,7 +62,7 @@ public:
         referencePitch(4400),
         temperamentRelativeKey(0),
         temperamentReferenceKey(9),
-        modulatorVelToFilterType(1),
+        modulatorVelToFilterType(VEL_TO_FILTER_AUTO),
         cpuBudget(DEFAULT_CPU_BUDGET)
     {
         for (int i = 0; i < 12; i++)
@@ -98,7 +99,7 @@ public:
     int temperamentRelativeKey;
     int temperamentReferenceKey;
 
-    // Velocity to filter cutoff among the default modulators: the one of the version 2.01 (0), 2.04 (1) or none (2)
+    // Velocity to filter cutoff among the default modulators of the sf2 format (VelToFilterType)
     int modulatorVelToFilterType;
 
     // Global envelope (plugin), applied to the zones of the presets except the drums (bank 128) after their own values

@@ -51,8 +51,9 @@ LV2, AU (macOS) and a standalone application ("Polyphone Player", not distribute
   percussions), reference pitch (frequency of A4), temperament or scale and its tonality (the ones of
   the editor, in categories, then a custom temperament; the notes outside a scale are not played),
   switches of the temperament, of the reverb and of the chorus, velocity: default modulator
-  to the filter cutoff (SoundFont 2.01, SoundFont 2.04 or disabled, as in the editor; its behavior and
-  when to change it explained by an information icon) and curve applied to the velocity of
+  to the filter cutoff (automatic by default: the one of each soundfont, found by
+  `Sf2Reader::getVelToFilterType`; SoundFont 2.01, SoundFont 2.04 or disabled imposed otherwise, as in
+  the editor; its behavior explained by an information icon) and curve applied to the velocity of
   the notes (power 3^(-curve / 100), linear by default), both drawn in a graph. A soundfont with its
   own default modulators (DMOD chunk of an sf2 or sf3 file) uses them instead of the ones of the
   sf2 format: the setting of the default modulator has no effect on it. Play mode: poly (default),
@@ -70,11 +71,16 @@ LV2, AU (macOS) and a standalone application ("Polyphone Player", not distribute
   velocity, then the temperaments and scales, the envelope (mode on the left side of the switch, the
   knobs of the mode, a graph of the envelope with the durations compressed: an example of envelope of
   a soundfont and the one played in relative mode, the stages keeping the soundfont dashed in fixed
-  mode), the reverb and the chorus (side by side if both are enabled or both disabled, the knobs
-  having the same width). These four groups have a switch, also a parameter: off, the group is
+  mode), the reverb and the chorus (the knobs having the same width). These four groups have a switch,
+  also a parameter: off, the group is
   collapsed and its temperament, envelope or effect is not applied (equal temperament with all the
   notes, envelopes of the soundfont, effect level 0), its settings being kept; the switches missing in
   a state saved before them are on for the effects heard and a temperament other than the equal one.
+  The collapsed groups are gathered to save room (`PluginEditor::getGroupRows`): if only one effect is
+  expanded, all the collapsed groups are in a column beside it (the reverb staying on the left, the
+  chorus on the right), below the temperaments and the envelope if they are expanded; otherwise the
+  effects are side by side, as the temperaments and the envelope if both are collapsed, and three
+  collapsed groups share one row.
   The temperaments and scales: temperament, tonality,
   notes not used played anyway (disabled by default) and the fine tunes of the 12 notes, editable (the
   custom temperament). The height of the window follows the groups expanded. The note of the

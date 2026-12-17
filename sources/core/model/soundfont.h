@@ -66,6 +66,7 @@ public:
     Division * getDefaultModulatorDivision() { return _defaultModulators; }
     void setCustomDefaultModulators(bool isCustom) { _customDefaultModulators = isCustom; }
     bool hasCustomDefaultModulators() { return _customDefaultModulators; }
+    void setVelToFilterType(int type) { _velToFilterType = type; }
 
     // Tree model associated to the soundfont
     QAbstractItemModel * getModel() { return _model; }
@@ -79,6 +80,7 @@ public:
     int getPresetCount() override { return _prst.positionCount(); }
     ISynthInstPrst * getPresetAt(int position) override;
     ISynthZone * getDefaultModulators() override;
+    int getVelToFilterType() override { return _velToFilterType; }
 
     // Doc: "max 255 characters except for "comments", ended by 1 or 2 \0 for an even number of bits"
     SfVersionTag _IFIL; // version of the Sound Font RIFF file     e.g. 2.01                                MANDATORY
@@ -110,6 +112,7 @@ private:
     IndexedElementList<InstPrst *> _prst;
     Division * _defaultModulators; // Not in the tree, only its modulators are used
     bool _customDefaultModulators;
+    int _velToFilterType; // Found when the file is opened, not changed afterwards: the sound does not depend on the editing
 
     QAbstractItemModel * _model;
     TreeItemRoot * _rootItem;

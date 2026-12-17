@@ -37,7 +37,8 @@ public:
     /// All samples loaded in memory when a soundfont is opened (player mode)
     static bool loadAllSamples;
 
-    /// Type of the default modulator "velocity => filter cutoff" (settings of the sound engine), used by the sfz import
+    /// Type of the default modulator "velocity => filter cutoff" (settings of the sound engine, VelToFilterType): read it
+    /// with SoundfontManager::getVelToFilterType for an open soundfont
     static std::function<int()> modulatorVelToFilterType;
 
     /// Number of a key from its name in an sfz file, C4 being the middle C (-1 if the name is not valid), possibly

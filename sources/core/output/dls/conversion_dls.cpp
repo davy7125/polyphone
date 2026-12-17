@@ -39,12 +39,12 @@ QString ConversionDls::convert(QString fileName, int sf2Index)
     _waves.clear();
     _listPositions.clear();
 
-    // Default modulators: the ones of the version 2.04, replaced by the ones of the soundfont if it has its own list
+    // Default modulators: the ones of the sf2 format that apply to the soundfont, replaced by its own list if it has one
     // (the others being then kept with an amount of 0 so that they disable the connections implied by the DLS format)
     _defaultModulators.clear();
     bool isCustom = _sm->get(EltID(elementSf2, sf2Index), champ_customDefaultMods).wValue != 0;
     int number;
-    const ModulatorData * defaultModulators = ModulatorData::getDefaultModulators(1, number);
+    const ModulatorData * defaultModulators = ModulatorData::getDefaultModulators(_sm->getVelToFilterType(sf2Index), number);
     for (int i = 0; i < number; i++)
     {
         _defaultModulators << defaultModulators[i];
@@ -389,6 +389,7 @@ QList<Dls::Connection> ConversionDls::getConnections(const QVector<int> &generat
     bool isVibLfoUsed = isUsed(champ_vibLfoToPitch);
     bool isModEnvUsed = isUsed(champ_modEnvToPitch) || isUsed(champ_modEnvToFilterFc);
     bool isFilterUsed = generators[champ_initialFilterFc] < 13500 || modulated.contains(champ_initialFilterFc) ||
+                        isUsed(champ_initialFilterQ) || // The resonance changes the level, even with an open filter
                         isUsed(champ_modLfoToFilterFc) || isUsed(champ_modEnvToFilterFc);
 
     auto addStatic = [&](quint16 destination, double value) {

@@ -71,6 +71,17 @@ private:
     struct RightWidths;
     struct Knob;
 
+    // Groups with a switch, placed in rows: one or several columns, the groups of a column being one below the other
+    enum SwitchedGroup
+    {
+        GROUP_TEMPERAMENTS,
+        GROUP_ENVELOPE,
+        GROUP_REVERB,
+        GROUP_CHORUS,
+        GROUP_COUNT
+    };
+    typedef std::vector<std::vector<SwitchedGroup>> GroupRow;
+
     // List whose item is changed by the mouse wheel, one item per notch
     class WheelComboBox: public juce::ComboBox
     {
@@ -94,6 +105,7 @@ private:
     void fillTemperamentBox(); // Temperaments in the submenus of their categories
     void updateTuning(); // Temperament shown, tonality, note of the reference pitch, temperaments shown or hidden
     void updatePlayMode(); // Glide shown with the legato, play mode enabled except with the MPE
+    void updateVelocityToFilter(); // Graph following the choice, or the soundfont if it is automatic
     void updateVelocityCurve(); // Graph and tooltips following the curve
     void updateEnvelope(); // Knobs of the mode (relative or fixed) shown, graph following the values
     int getEnvelopeModeButtonWidth(int mode);
@@ -103,7 +115,10 @@ private:
     void updateGroups(); // Groups expanded if they are switched on, the window growing or shrinking
     void updateResizeLimits();
     int getGroupHeight(int group) const; // Group with a switch, expanded or not
-    bool areEffectsSideBySide() const; // Both effects expanded or both collapsed
+    static juce::String getGroupTitle(int group);
+    static int getGroupTitleWidth(int group);
+    std::vector<GroupRow> getGroupRows() const; // The collapsed groups being gathered to save room
+    int getRowHeight(const GroupRow &row) const;
     int getRequiredHeight() const; // Height of the window needed by the groups on the right side
     RightWidths getRightWidths(); // Width needed by the groups on the right side (texts in the current language)
     void updateStandaloneTexts();
@@ -144,21 +159,13 @@ private:
 
     // Knobs: gain in the header, effects, envelope (relative mode, then fixed mode)
     std::vector<std::unique_ptr<Knob>> _knobs;
-    juce::Rectangle<int> _reverbArea, _chorusArea;
 
     // Groups with a switch at the right side of their title (temperaments and scales, envelope, reverb, chorus),
     // expanded if it is on (the temperament, the envelope or the effect being then applied)
-    enum SwitchedGroup
-    {
-        GROUP_TEMPERAMENTS,
-        GROUP_ENVELOPE,
-        GROUP_REVERB,
-        GROUP_CHORUS,
-        GROUP_COUNT
-    };
     std::unique_ptr<SwitchButton> _switches[GROUP_COUNT];
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> _switchAttachments[GROUP_COUNT];
     bool _isGroupExpanded[GROUP_COUNT];
+    juce::Rectangle<int> _groupAreas[GROUP_COUNT];
 
     // Note: play mode (polyphonic, monophonic or legato with a priority) with the glide of the legato on its right,
     // reference pitch (note = its frequency, the parameter being the frequency of A4) and transposition, then the
@@ -182,7 +189,7 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> _temperamentKeyAttachment;
     juce::ToggleButton _playUnusedNotesButton;
     std::unique_ptr<PluginTemperamentKeyboard> _temperamentKeyboard;
-    juce::Rectangle<int> _tuningArea, _temperamentsArea;
+    juce::Rectangle<int> _tuningArea;
 
     // Envelope: mode (relative or fixed) on the left side of the switch, attack, decay, sustain and release of the mode,
     // graph of the envelope
@@ -190,14 +197,13 @@ private:
     std::unique_ptr<juce::ParameterAttachment> _envelopeModeAttachment;
     bool _isEnvelopeFixed;
     std::unique_ptr<EnvelopeGraph> _envelopeGraph;
-    juce::Rectangle<int> _envelopeArea;
 
     // Velocity: default modulator to the filter cutoff and curve, with their graphs
     juce::Label _velocityToFilterLabel;
     std::unique_ptr<InfoIcon> _velocityToFilterInfo;
     WheelComboBox _velocityToFilterBox;
     std::unique_ptr<VelocityGraph> _velocityToFilterGraph;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> _velocityToFilterAttachment;
+    std::unique_ptr<juce::ParameterAttachment> _velocityToFilterAttachment; // By identifier: "Auto" at the top
     juce::Label _velocityCurveLabel;
     juce::Slider _velocityCurveSlider;
     std::unique_ptr<VelocityGraph> _velocityCurveGraph;

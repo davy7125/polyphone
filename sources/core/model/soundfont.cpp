@@ -34,7 +34,8 @@ Soundfont::Soundfont(EltID id) :
     _id(id),
     _smpl(IndexedElementList<Smpl *>()),
     _defaultModulators(new Division(nullptr, this, nullptr, id)),
-    _customDefaultModulators(false)
+    _customDefaultModulators(false),
+    _velToFilterType(VEL_TO_FILTER_2_04)
 {
     // Prepare the root items and the model
     _rootItem = new TreeItemRoot(EltID(elementUnknown));

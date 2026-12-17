@@ -25,6 +25,8 @@
 
 #include "inputparsersf.h"
 #include "soundfontmanager.h"
+#include "soundfonts.h"
+#include "soundfont.h"
 #include "sf2filesource.h"
 #include <QFile>
 
@@ -94,6 +96,7 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
     _sm->set(id, champ_wBpsSave, value);
 
     // Default modulators of the soundfont
+    _sm->getSoundfonts()->getSoundfont(sf2Index)->setVelToFilterType(reader.getVelToFilterType());
     if (reader.hasDefaultModulators())
     {
         value.wValue = 1;

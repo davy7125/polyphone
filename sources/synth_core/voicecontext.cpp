@@ -32,7 +32,7 @@ VoiceContext::VoiceContext() :
     _temperamentRelativeKey(0),
     _temperamentReferenceKey(9),
     _temperamentUsedKeys(0xFFF),
-    _modulatorVelToFilterType(1)
+    _modulatorVelToFilterType(VEL_TO_FILTER_AUTO)
 {
     for (int i = 0; i < 12; i++)
         _temperament[i].store(0.0f, std::memory_order_relaxed);
@@ -99,7 +99,8 @@ bool VoiceContext::setEnvelope(const int changes[ENVELOPE_STAGE_COUNT], const in
     return hasChanged;
 }
 
-const ModulatorData * VoiceContext::getDefaultModulators(int &number) const
+const ModulatorData * VoiceContext::getDefaultModulators(int soundfontVelToFilterType, int &number) const
 {
-    return ModulatorData::getDefaultModulators(_modulatorVelToFilterType.load(std::memory_order_relaxed), number);
+    int type = _modulatorVelToFilterType.load(std::memory_order_relaxed);
+    return ModulatorData::getDefaultModulators(type == VEL_TO_FILTER_AUTO ? soundfontVelToFilterType : type, number);
 }

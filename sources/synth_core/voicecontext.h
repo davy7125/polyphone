@@ -50,9 +50,10 @@ public:
     float getTemperamentFineTune(int key) const;
     bool isKeyUsed(int key) const;
 
-    // Default modulators: the velocity to filter cutoff is the one of the version 2.01 (0), 2.04 (1) or none (2)
+    // Default modulators of the sf2 format: type of the velocity to filter cutoff (VelToFilterType), the one of the
+    // soundfont played being used with VEL_TO_FILTER_AUTO
     void setModulatorVelToFilterType(int type);
-    const ModulatorData * getDefaultModulators(int &number) const;
+    const ModulatorData * getDefaultModulators(int soundfontVelToFilterType, int &number) const;
 
     // Global envelope: change (EnvelopeChange) and value of each EnvelopeStage (see SynthCoreConfig), true being
     // returned if something changed

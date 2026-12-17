@@ -40,7 +40,7 @@ void ModulatorGroup::clear()
     _numberOfParameterModulators = 0;
 }
 
-void ModulatorGroup::initialize(int channel, int initialKey, int keyForComputation, int velForComputation, ISynthZone * defaultModulators)
+void ModulatorGroup::initialize(int channel, int initialKey, int keyForComputation, int velForComputation, ISynthSoundfont * soundfont)
 {
     _channel = channel;
     _initialKey = initialKey;
@@ -52,11 +52,13 @@ void ModulatorGroup::initialize(int channel, int initialKey, int keyForComputati
     if (_isPrst)
         return;
 
+    ISynthZone * defaultModulators = (soundfont == nullptr ? nullptr : soundfont->getDefaultModulators());
     if (defaultModulators == nullptr)
     {
         // Default modulators of the sf2 format
         int number;
-        const ModulatorData * const defaultModData = _context->getDefaultModulators(number);
+        const ModulatorData * const defaultModData = _context->getDefaultModulators(
+            soundfont == nullptr ? VEL_TO_FILTER_2_04 : soundfont->getVelToFilterType(), number);
         loadModulators(defaultModData, number);
     }
     else

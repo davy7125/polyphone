@@ -119,6 +119,10 @@ public:
     /// Zone holding the default modulators of the soundfont (DMOD chunk), replacing the ones of the sf2 format
     /// Null if the soundfont has none of its own: the default modulators of the sf2 format are used
     virtual ISynthZone * getDefaultModulators() = 0;
+
+    /// Default modulator of the velocity to the filter cutoff that suits the soundfont, among the default modulators of
+    /// the sf2 format (VelToFilterType, never VEL_TO_FILTER_AUTO): used if nothing else is chosen by the user
+    virtual int getVelToFilterType() = 0;
 };
 
 class ISynthSoundfonts

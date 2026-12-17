@@ -398,7 +398,7 @@ bool DlsArticulation::isDefaultModulator(const ModulatorData &modulator)
             return false;
 
     int number;
-    const ModulatorData * defaultModulators = ModulatorData::getDefaultModulators(1, number);
+    const ModulatorData * defaultModulators = ModulatorData::getDefaultModulators(VEL_TO_FILTER_2_04, number); // Type of a file without hint
     for (int i = 0; i < number; i++)
         if (defaultModulators[i] == modulator && defaultModulators[i].amount == modulator.amount)
             return true;

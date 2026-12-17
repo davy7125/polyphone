@@ -390,9 +390,7 @@ void PageSf2::on_comboBitDepth_currentIndexChanged(int index)
         // Soundfont version is 2.04, no possible compression
         if (100 * _sf2->get(_currentID, champ_IFIL).sfVerValue.wMajor + _sf2->get(_currentID, champ_IFIL).sfVerValue.wMinor != 204)
         {
-            valTmp.sfVerValue.wMajor = 2;
-            valTmp.sfVerValue.wMinor = 4;
-            _sf2->set(_currentID, champ_IFIL, valTmp);
+            _sf2->setFormatVersion(_currentID.indexSf2, 2, 4);
 
             ui->comboCompression->blockSignals(true);
             ui->comboCompression->setCurrentIndex(0);
@@ -416,15 +414,11 @@ void PageSf2::on_comboCompression_currentIndexChanged(int index)
     {
     case 0:
         // No compression: back to soundfont version 2.04
-        valTmp.sfVerValue.wMajor = 2;
-        valTmp.sfVerValue.wMinor = 4;
-        _sf2->set(_currentID, champ_IFIL, valTmp);
+        _sf2->setFormatVersion(_currentID.indexSf2, 2, 4);
         break;
     case 1:
         // Compression is possible in soundfont version 3.00
-        valTmp.sfVerValue.wMajor = 3;
-        valTmp.sfVerValue.wMinor = 0;
-        _sf2->set(_currentID, champ_IFIL, valTmp);
+        _sf2->setFormatVersion(_currentID.indexSf2, 3, 0);
 
         // Bit depth is 16 with this soundfont version
         if (_sf2->get(_currentID, champ_wBpsSave).wValue != 16)

@@ -177,10 +177,10 @@ const ModulatorData * ModulatorData::getDefaultModulators(int velToFilterType, i
     };
     static const DefaultModulators s_defaultModulators;
 
-    // An unknown type is the version 2.04
+    // Version 2.04 if the type is not one of the lists
     if (velToFilterType < 0 || velToFilterType > 2)
-        velToFilterType = 1;
-    number = (velToFilterType == 2 ? 9 : 10);
+        velToFilterType = VEL_TO_FILTER_2_04;
+    number = (velToFilterType == VEL_TO_FILTER_NONE ? 9 : 10);
     return s_defaultModulators.mods[velToFilterType];
 }
 
@@ -190,7 +190,7 @@ void ModulatorData::loadDefaultModulator(uint16_t num, int velToFilterType)
     this->transOper = SFTransform::linear;
     this->index = 65535; // Max so that it has no interaction with possible links
 
-    if (velToFilterType == 2 && num >= 1)
+    if (velToFilterType == VEL_TO_FILTER_NONE && num >= 1)
         num++; // Skip the velocity to filter cutoff
 
     switch (num)
@@ -205,7 +205,7 @@ void ModulatorData::loadDefaultModulator(uint16_t num, int velToFilterType)
     case 1:
         // 2. MIDI Note-On Velocity to Filter Cutoff
         this->srcOper = SFModulator(GC_noteOnVelocity, typeLinear, true, false);
-        this->amtSrcOper = velToFilterType == 0 ? SFModulator(GC_noteOnVelocity, typeSwitch, true, false) : SFModulator();
+        this->amtSrcOper = velToFilterType == VEL_TO_FILTER_2_01 ? SFModulator(GC_noteOnVelocity, typeSwitch, true, false) : SFModulator();
         this->amount = -2400;
         this->destOper = champ_initialFilterFc;
         break;

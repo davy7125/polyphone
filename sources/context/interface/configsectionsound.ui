@@ -123,6 +123,11 @@
      </property>
      <item>
       <property name="text">
+       <string>auto</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
        <string notr="true">SoundFont 2.01</string>
       </property>
      </item>

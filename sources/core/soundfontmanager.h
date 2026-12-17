@@ -115,6 +115,11 @@ public:
     // Set the soundfont version 3.00 (compression allowed, 16 bits) or 2.04 (no compression) if needed
     void setSoundfontVersion(int sf2Index, bool isSf3);
 
+    // Set the version of the sf2 format (champ_IFIL). When the version 2.00 is left, the default modulator "velocity to
+    // filter cutoff", which doesn't exist in this version, is disabled in the instruments: the sound does not change when
+    // the file is opened again.
+    void setFormatVersion(int sf2Index, quint16 major, quint16 minor);
+
     // Default modulators of a soundfont (elementSf2Mod, saved in a DMOD chunk). A soundfont has its own list once it is
     // customized, starting with the default modulators of the sf2 format. Otherwise the list is empty and the default
     // modulators of the sf2 format apply.
@@ -122,6 +127,10 @@ public:
 
     // Default modulators applying in a soundfont: its own list or the one of the sf2 format
     QList<ModulatorData> getDefaultModulators(int sf2Index);
+
+    // Type of the velocity to filter cutoff among the default modulators of the sf2 format: the one chosen in the
+    // settings or the one of the soundfont (VelToFilterType, never VEL_TO_FILTER_AUTO)
+    int getVelToFilterType(int sf2Index);
 
     // Own default modulators of a soundfont moved to the global division of all instruments, the default modulators of
     // the sf2 format applying again. The sound does not change, in every version of the format (velocity to filter
@@ -185,6 +194,10 @@ private:
     void supprGenAndStore(EltID id, int storeAction);
 
     QList<int> undo(QList<Action *> actions);
+
+    /// Modulators added to the global division of the instruments so that they sound the same once the current default
+    /// modulators are replaced by the ones of the sf2 format, for each type of velocity to filter cutoff given
+    void addDefaultModulatorCompensation(int sf2Index, const QList<int> &velToFilterTypes);
 
     // Division order
     int compareKey(EltID idDiv1, EltID idDiv2);

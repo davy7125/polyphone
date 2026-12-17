@@ -1382,23 +1382,23 @@ Premium!</translation>
 <context>
     <name>ConfigSectionSound</name>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="384"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="389"/>
         <source>Reverb</source>
         <translation>Riverbero</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="223"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="228"/>
         <source>Width</source>
         <translation>Ampiezza</translation>
     </message>
     <message>
         <location filename="../../context/interface/configsectionsound.ui" line="22"/>
-        <location filename="../../context/interface/configsectionsound.ui" line="195"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="200"/>
         <source>Level</source>
         <translation>Livello</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="329"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="334"/>
         <source>Default modulator &quot;velocity → filter cutoff&quot;</source>
         <oldsource>Modulator &quot;velocity → filter cutoff&quot;</oldsource>
         <translation>Modulatore predefinito &quot;velocità → frequenza di taglio del filtro&quot;</translation>
@@ -1409,37 +1409,42 @@ Premium!</translation>
         <translation>Volume generale</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="136"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="141"/>
         <source>disabled</source>
         <translation>disattivato</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="238"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="243"/>
         <source>Damp</source>
         <translation>Smorzamento</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="180"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="185"/>
         <source>Room</source>
         <translation>Stanza</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="357"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="126"/>
+        <source>auto</source>
+        <translation>auto</translation>
+    </message>
+    <message>
+        <location filename="../../context/interface/configsectionsound.ui" line="362"/>
         <source>Options</source>
         <translation>Opzioni</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="366"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="371"/>
         <source>Reverb on / off</source>
         <translation>Attiva / disattiva il riverbero</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="408"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="413"/>
         <source>Chorus on / off</source>
         <translation>Attiva / disattiva il chorus</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="426"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="431"/>
         <source>Chorus</source>
         <translation>Chorus</translation>
     </message>
@@ -1454,8 +1459,8 @@ Premium!</translation>
         <translation>Profondità</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.cpp" line="61"/>
-        <location filename="../../context/interface/configsectionsound.cpp" line="155"/>
+        <location filename="../../context/interface/configsectionsound.cpp" line="66"/>
+        <location filename="../../context/interface/configsectionsound.cpp" line="160"/>
         <source>dB</source>
         <comment>unit for decibels</comment>
         <translation>dB</translation>
@@ -3806,12 +3811,12 @@ di un segnale</translation>
 <context>
     <name>InputParserSf</name>
     <message>
-        <location filename="../../core/input/sf/inputparsersf.cpp" line="46"/>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="48"/>
         <source>Cannot find file &quot;%1&quot;.</source>
         <translation>Impossibile trovare il file &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../core/input/sf/inputparsersf.cpp" line="53"/>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="55"/>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation>Accesso negato per la lettura del file &quot;%1&quot;.</translation>
     </message>
@@ -5254,27 +5259,27 @@ per visualizzare gli intervalli delle sue divisioni</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="452"/>
+        <location filename="../../editor/pagesf2.cpp" line="446"/>
         <source>SoundFont format</source>
         <translation>Formato SoundFont</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="457"/>
+        <location filename="../../editor/pagesf2.cpp" line="451"/>
         <source>ROM name</source>
         <translation>Nome della ROM</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="464"/>
+        <location filename="../../editor/pagesf2.cpp" line="458"/>
         <source>ROM version</source>
         <translation>Versione della ROM</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="470"/>
+        <location filename="../../editor/pagesf2.cpp" line="464"/>
         <source>Sound engine</source>
         <translation>Motore sonoro</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="475"/>
+        <location filename="../../editor/pagesf2.cpp" line="469"/>
         <source>Editing software</source>
         <translation>Software di modifica</translation>
     </message>
@@ -6289,154 +6294,147 @@ per visualizzarne il timbro</translation>
         <translation>file danneggiato (pdta)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="424"/>
+        <location filename="../../plugin/plugineditor.cpp" line="430"/>
         <source>Instrument played by the channel, or the one chosen by the program changes it receives</source>
         <translation>Strumento suonato dal canale, o quello scelto dai cambi di programma che riceve</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="427"/>
+        <location filename="../../plugin/plugineditor.cpp" line="433"/>
         <source>Program change (drums)</source>
         <translation>Cambio programma (batteria)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="427"/>
+        <location filename="../../plugin/plugineditor.cpp" line="433"/>
         <source>Program change</source>
         <translation>Cambio programma</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1250"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1262"/>
         <source>(no instrument)</source>
         <translation>(nessuno strumento)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1297"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1309"/>
         <source>Open...</source>
         <translation>Apri...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1298"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1310"/>
         <source>Open a soundfont (sf2, sf3, sfz or dls), which can also be dropped on the window</source>
         <translation>Apri un soundfont (sf2, sf3, sfz o dls), che può anche essere trascinato nella finestra</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1299"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1311"/>
         <source>Recent soundfonts</source>
         <translation>Soundfont recenti</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1300"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>One instrument</source>
         <translation>Uno strumento</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1301"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
         <source>The same instrument is played on all MIDI channels</source>
         <translation>Lo stesso strumento viene suonato su tutti i canali MIDI</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1302"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
         <source>16 channels</source>
         <translation>16 canali</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1303"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Each MIDI channel plays its instrument, or the one chosen by its program changes (General MIDI)</source>
         <translation>Ogni canale MIDI suona il suo strumento, o quello scelto dai suoi cambi di programma (General MIDI)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1317"/>
         <source>The same instrument is played by an MPE controller: each note has its own pitch bend, pressure and timbre (lower zone of 15 channels, or the zones given by the controller)</source>
         <translation>Lo stesso strumento viene suonato da un controller MPE: ogni nota ha il proprio pitch bend, la propria pressione e il proprio timbro (zona inferiore di 15 canali, o le zone indicate dal controller)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1311"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1323"/>
         <source>Gain</source>
         <translation>Guadagno</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1348"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1360"/>
         <source>Play all</source>
         <translation>Suona tutto</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1359"/>
-        <source>Default modulator from the velocity to the filter cutoff frequency: the softer the note, the lower the cutoff (up to 2 octaves lower).
-Change this option if notes sound too muffled: SoundFont 2.01 for an old soundfont made with this version (the notes above the velocity 64 are not filtered), Disabled for a soundfont whose samples already sound softer at low velocities (several velocity layers).</source>
-        <translation>Modulatore predefinito dalla velocità alla frequenza di taglio del filtro: più la nota è debole, più la frequenza di taglio è bassa (fino a 2 ottave sotto).
-Cambiare questa opzione se le note suonano troppo smorzate: SoundFont 2.01 per un vecchio soundfont realizzato con questa versione (le note sopra la velocità 64 non sono filtrate), Disattivato per un soundfont i cui campioni suonano già più morbidi a basse velocità (più livelli di velocità).</translation>
-    </message>
-    <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Level</source>
         <comment>reverb</comment>
         <translation>Livello</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Size</source>
         <comment>reverb</comment>
         <translation>Dimensione</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Width</source>
         <comment>reverb</comment>
         <translation>Ampiezza</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Damping</source>
         <comment>reverb</comment>
         <translation>Smorzamento</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
         <source>Level</source>
         <comment>chorus</comment>
         <translation>Livello</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
         <source>Depth</source>
         <comment>chorus</comment>
         <translation>Profondità</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
         <source>Frequency</source>
         <comment>chorus</comment>
         <translation>Frequenza</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Attack</source>
         <comment>envelope</comment>
         <translation>Attack</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Decay</source>
         <comment>envelope</comment>
         <translation>Decay</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Sustain</source>
         <comment>envelope</comment>
         <translation>Sustain</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Release</source>
         <comment>envelope</comment>
         <translation>Release</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1336"/>
         <source>Poly: the notes are played together.
 Mono: one note at a time, each one starting with its attack.
 Legato: one note at a time, a note played before the previous one is released continuing it without a new attack.
@@ -6447,274 +6445,280 @@ Legato: una nota alla volta; una nota suonata prima del rilascio della precedent
 Quando più tasti sono tenuti, si sente l&apos;ultima nota, la più acuta o la più grave. La batteria e la modalità MPE sono sempre polifoniche.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1329"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1341"/>
         <source>Duration of the pitch glide between two notes played legato</source>
         <translation>Durata del portamento tra due note suonate legato</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1333"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1345"/>
         <source>Reference pitch</source>
         <translation>Intonazione di riferimento</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1334"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1346"/>
         <source>Note sounding at this frequency, whatever the temperament</source>
         <translation>Nota che suona a questa frequenza, qualunque sia il temperamento</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1339"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1351"/>
         <source>Transposition</source>
         <translation>Trasposizione</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1352"/>
         <source>Transposition in semitones of the notes played, except the drums</source>
         <translation>Trasposizione in semitoni delle note suonate, tranne la batteria</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1346"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1358"/>
         <source>Tonality of the temperament (tonic of a scale)</source>
         <translation>Tonalità del temperamento (tonica di una scala)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1362"/>
         <source>Temperament or scale applied (equal temperament otherwise)</source>
         <translation>Temperamento o scala applicato (altrimenti temperamento equabile)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1351"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1363"/>
         <source>Envelope applied to all instruments except the drums (envelopes of the soundfont otherwise)</source>
         <translation>Inviluppo applicato a tutti gli strumenti tranne la batteria (altrimenti inviluppi del soundfont)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1353"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1365"/>
         <source>Reverb enabled</source>
         <translation>Riverbero attivato</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1354"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1366"/>
         <source>Chorus enabled</source>
         <translation>Chorus attivato</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1357"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1369"/>
         <source>Filter cutoff</source>
         <translation>Taglio del filtro</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1368"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1380"/>
         <source>Curve</source>
         <translation>Curva</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1549"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1569"/>
         <source>Velocity curve: linear in the middle, concave to the left (softer velocity), convex to the right (velocity rising quickly)</source>
         <translation>Curva di velocità: lineare al centro, concava verso sinistra (velocità più morbida), convessa verso destra (velocità che sale rapidamente)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1375"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1387"/>
         <source>Durations of the soundfont multiplied and sustain levels raised or lowered: each sound keeps the shape of its envelope. A factor of 1 or a change of 0 dB keeps the soundfont.</source>
         <translation>Durate del soundfont moltiplicate e livelli di sustain alzati o abbassati: ogni suono conserva la forma del suo inviluppo. Un fattore di 1 o una variazione di 0 dB conserva il soundfont.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1378"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1372"/>
+        <source>Default modulator from the velocity to the filter cutoff frequency: the softer the note, the lower the cutoff (up to 2 octaves lower).
+Auto finds the behavior each soundfont has been made for. The other options force one: SoundFont 2.01 (the notes from the velocity 64 are not filtered), SoundFont 2.04 (all the notes are filtered) or Disabled.</source>
+        <translation>Modulatore predefinito dalla velocità alla frequenza di taglio del filtro: più la nota è debole, più la frequenza di taglio è bassa (fino a 2 ottave sotto).
+Auto trova il comportamento per cui ogni soundfont è stato realizzato. Le altre opzioni ne impongono uno: SoundFont 2.01 (le note a partire dalla velocità 64 non sono filtrate), SoundFont 2.04 (tutte le note sono filtrate) o Disattivato.</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="1390"/>
         <source>Durations and sustain level replacing the ones of the soundfont. A knob turned fully to the left keeps the soundfont.</source>
         <translation>Durate e livello di sustain che sostituiscono quelli del soundfont. Una manopola girata completamente a sinistra conserva il soundfont.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1382"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1394"/>
         <source>Panic</source>
         <translation>Panico</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1383"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1395"/>
         <source>Stop all sounds and reset the controllers</source>
         <translation>Ferma tutti i suoni e reimposta i controller</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1384"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1396"/>
         <source>Settings</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1438"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1450"/>
         <source>cannot open the file %1</source>
         <translation>impossibile aprire il file %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1440"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1452"/>
         <source>invalid %1 index</source>
         <translation>indice %1 non valido</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1452"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1464"/>
         <source>No soundfont</source>
         <translation>Nessun soundfont</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1460"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1512"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1472"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1525"/>
         <source>Loading...</source>
         <translation>Caricamento...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1465"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1477"/>
         <source>Cannot read the soundfont: %1</source>
         <translation>Impossibile leggere il soundfont: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1472"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1484"/>
         <source>Open a soundfont or drop it here</source>
         <translation>Apri un soundfont o trascinalo qui</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1509"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1522"/>
         <source>Loading the sounds: %1 %</source>
         <translation>Caricamento dei suoni: %1%</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1511"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1524"/>
         <source>Some sounds may be missing until the loading is complete.</source>
         <translation>Alcuni suoni possono mancare fino al termine del caricamento.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1552"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1572"/>
         <source>Current value: %1</source>
         <translation>Valore attuale: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1583"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1603"/>
         <source>Envelope played, the parts keeping the soundfont being drawn with dashes (as an example). The durations are compressed.</source>
         <translation>Inviluppo suonato; le parti che conservano il soundfont sono tratteggiate (come esempio). Le durate sono compresse.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1585"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1605"/>
         <source>Envelope played (in color) and an example of envelope of the soundfont (dashes). The durations are compressed.</source>
         <translation>Inviluppo suonato (a colori) e un esempio di inviluppo del soundfont (tratteggiato). Le durate sono compresse.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1637"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1657"/>
         <source>Voices: %1</source>
         <translation>Voci: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1638"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1658"/>
         <source>CPU: %1 %</source>
         <translation>CPU: %1%</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1665"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1685"/>
         <source>Open a soundfont</source>
         <translation>Apri un soundfont</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1692"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1712"/>
         <source>No recent soundfont</source>
         <translation>Nessun soundfont recente</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1741"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
         <source>%1 voices</source>
         <translation>%1 voci</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1746"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1766"/>
         <source>Channel %1</source>
         <translation>Canale %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1753"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1773"/>
         <source>System language</source>
         <translation>Lingua di sistema</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1760"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1780"/>
         <source>Polyphony</source>
         <translation>Polifonia</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1781"/>
         <source>Keyboard</source>
         <translation>Tastiera</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1782"/>
         <source>Language</source>
         <translation>Lingua</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1764"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1784"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>Latenza fissa (note suonate nella loro posizione esatta)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1766"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1786"/>
         <source>Clipping to [-1; 1]</source>
         <translation>Clipping a [-1; 1]</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1825"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1847"/>
         <source>Note</source>
         <translation>Nota</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1826"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2098"/>
         <source>Temperaments and scales</source>
         <translation>Temperamenti e scale</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1349"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1361"/>
         <source>Also play the notes not used by the temperament (scale)</source>
         <translation>Suona anche le note non utilizzate dal temperamento (scala)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1344"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1356"/>
         <source>Temperament or scale, transposed to the chosen tonality</source>
         <translation>Temperamento o scala, trasposto nella tonalità scelta</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1345"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1357"/>
         <source>Tonality</source>
         <translation>Tonalità</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1771"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1791"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>Salva il soundfont nel progetto (non possibile con un file sfz)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1772"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1792"/>
         <source>Store the soundfont in the project</source>
         <translation>Salva il soundfont nel progetto</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1778"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>Canali ed effetti sulle proprie uscite (non possibile nell&apos;applicazione autonoma)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1780"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1800"/>
         <source>Channels and effects on their own outputs</source>
         <translation>Canali ed effetti sulle proprie uscite</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1827"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2090"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2100"/>
         <source>Envelope</source>
         <translation>Inviluppo</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1828"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2102"/>
         <source>Reverb</source>
         <translation>Riverbero</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1829"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2104"/>
         <source>Chorus</source>
         <translation>Chorus</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1828"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1848"/>
         <source>Velocity</source>
         <translation>Velocità</translation>
     </message>
@@ -6732,7 +6736,7 @@ Quando più tasti sono tenuti, si sente l&apos;ultima nota, la più acuta o la p
 <context>
     <name>PluginJuce</name>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1422"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1434"/>
         <location filename="../../plugin/plugintranslator.cpp" line="60"/>
         <source>Options</source>
         <translation>Opzioni</translation>
@@ -7240,6 +7244,12 @@ Quando più tasti sono tenuti, si sente l&apos;ultima nota, la più acuta o la p
         <source>Disabled</source>
         <comment>velocity to filter</comment>
         <translation>Disattivato</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <source>Auto</source>
+        <comment>velocity to filter</comment>
+        <translation>Auto</translation>
     </message>
     <message>
         <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
@@ -7787,22 +7797,22 @@ Quando più tasti sono tenuti, si sente l&apos;ultima nota, la più acuta o la p
         <translation>I&amp;gnora tutti</translation>
     </message>
     <message>
-        <location filename="../../core/model/soundfont.cpp" line="47"/>
+        <location filename="../../core/model/soundfont.cpp" line="48"/>
         <source>General</source>
         <translation>Generale</translation>
     </message>
     <message>
-        <location filename="../../core/model/soundfont.cpp" line="48"/>
+        <location filename="../../core/model/soundfont.cpp" line="49"/>
         <source>Samples</source>
         <translation>Campioni</translation>
     </message>
     <message>
-        <location filename="../../core/model/soundfont.cpp" line="49"/>
+        <location filename="../../core/model/soundfont.cpp" line="50"/>
         <source>Instruments</source>
         <translation>Strumenti</translation>
     </message>
     <message>
-        <location filename="../../core/model/soundfont.cpp" line="50"/>
+        <location filename="../../core/model/soundfont.cpp" line="51"/>
         <source>Presets</source>
         <translation>Preset</translation>
     </message>

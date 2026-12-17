@@ -705,6 +705,13 @@ static int runChecks(const juce::String &pluginPath, const juce::String &soundfo
         check(!softVersion201.empty() && softVersion201 == linear,
               "velocity to filter at the velocity 40: 2.01 and 2.04 identical (" +
                   toText(maxDifference(softVersion201, linear)) + ")");
+
+        // Automatic (default): the one found in the soundfont
+        std::vector<float> automatic = renderWith(100, "velocityToFilter", 3.0f, filterPeak);
+        check(!automatic.empty() && automatic == renderWith(100, "velocityCurve", 0.0f, filterPeak) &&
+                  (automatic == version204 || automatic == withoutFilter),
+              juce::String("velocity to filter, automatic by default: ") +
+                  (automatic == version204 ? "2.04 for this soundfont" : "2.01 or none for this soundfont"));
     }
 
     // Tuning: fine tune of a note in a custom temperament (last item of the parameter, a value too high being limited

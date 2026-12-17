@@ -140,6 +140,11 @@ public:
     bool hasDefaultModulators() const { return _hasDefaultModulators; }
     const Zone &getDefaultModulators() const { return _defaultModulators; }
 
+    // Type of the default modulator "velocity to filter cutoff" the soundfont has been made with (VelToFilterType, never
+    // VEL_TO_FILTER_AUTO). The version of the file is not enough: almost all files are in version 2.01, whatever the
+    // synthesizer. The zones replacing this modulator (mostly for disabling it) tell which one they expect.
+    int getVelToFilterType() const;
+
     // True if the samples have 24 bits (sm24 chunk)
     bool has24BitSamples() const { return _sm24Offset > 0; }
 

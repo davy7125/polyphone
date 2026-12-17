@@ -212,7 +212,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createParam
     // Added in a later version (versions of the parameters for AU), after the others for the hosts using their order
     layout.add(std::make_unique<juce::AudioProcessorParameterGroup>(
         "velocity", tr("Velocity"), "|",
-        choice("velocityToFilter", 2, tr("Velocity to filter cutoff"), getVelocityToFilterNames(), 1),
+        choice("velocityToFilter", 2, tr("Velocity to filter cutoff"), getVelocityToFilterNames(), VEL_TO_FILTER_AUTO),
         std::make_unique<juce::AudioParameterInt>(juce::ParameterID("velocityCurve", 2), tr("Velocity curve"), -100,
                                                   100, 0)));
 
@@ -253,6 +253,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createParam
         [](float start, float end, float value) {
             return juce::jlimit(start, end, std::round(value * 100.0f) / 100.0f);
         });
+    factorRange.interval = 0.01f; // Smallest change with a notch of the mouse wheel (same for the ranges below)
     auto factor = [&factorRange](const char * id, const juce::String &name) {
         return std::make_unique<juce::AudioParameterFloat>(
             juce::ParameterID(id, 4), name, factorRange, 1.0f,
@@ -289,6 +290,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createParam
                 value = juce::jlimit(1.0f, end, value);
                 return value < 1000.0f ? std::round(value) : 10.0f * std::round(value / 10.0f);
             });
+        range.interval = 1.0f; // A notch changing the value by a few percent could not go from 1 to 2 ms
         return std::make_unique<juce::AudioParameterFloat>(
             juce::ParameterID(id, 4), name, range, 0.0f,
             juce::AudioParameterFloatAttributes()
@@ -322,6 +324,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createParam
                 return SOUNDFONT_SUSTAIN_LEVEL;
             return juce::jlimit(MIN_SUSTAIN_LEVEL, 0.0f, std::round(value * 10.0f) / 10.0f);
         });
+    sustainLevelRange.interval = 0.1f;
     layout.add(std::make_unique<juce::AudioProcessorParameterGroup>(
         "envelope", tr("Envelope"), "|",
         std::make_unique<juce::AudioParameterBool>(juce::ParameterID("envelopeEnabled", 4), tr("Envelope enabled"),
@@ -356,7 +359,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout PluginProcessor::createParam
 
 juce::StringArray PluginProcessor::getVelocityToFilterNames()
 {
-    return { "SoundFont 2.01", "SoundFont 2.04", tr("Disabled", "velocity to filter") };
+    return { "SoundFont 2.01", "SoundFont 2.04", tr("Disabled", "velocity to filter"), tr("Auto", "velocity to filter") };
 }
 
 juce::StringArray PluginProcessor::getPlayModeNames()
@@ -723,7 +726,7 @@ void PluginProcessor::updateConfiguration()
     }
     configuration.temperamentRelativeKey = juce::jlimit(0, 11, juce::roundToInt(values[11]));
     configuration.temperamentReferenceKey = _referencePitchKey.load(); // Keeps its pitch
-    configuration.modulatorVelToFilterType = juce::jlimit(0, 2, juce::roundToInt(values[12])); // Next notes
+    configuration.modulatorVelToFilterType = juce::jlimit(0, 3, juce::roundToInt(values[12])); // Next notes
 
     // Envelope, switched on: durations multiplied (timecents added) and sustain raised or lowered (attenuation in
     // centibels lowered or raised), or durations and sustain level replacing the ones of the soundfont (fixed)

@@ -77,6 +77,7 @@ public:
     bool setSoundfont(std::shared_ptr<SynthSoundfontFile> soundfont);
     bool hasSoundfont();
     std::string getSoundfontInfo(const std::string &key); // Text of the INFO chunk, "INAM" for the name
+    int getVelToFilterType(); // Type of the velocity to filter cutoff used with VEL_TO_FILTER_AUTO (VelToFilterType)
     std::vector<Preset> getPresets(); // By program
 
     // Presets played: one for all channels, or one for each channel (-1 for the one chosen by the program changes)

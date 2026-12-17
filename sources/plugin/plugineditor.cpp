@@ -114,6 +114,12 @@ static void setSliderTooltip(juce::Slider &slider, const juce::String &tooltip)
 // Beginning of the current value in a tooltip, after the help: drawn in bold (invisible character, a word joiner)
 static const juce::juce_wchar TOOLTIP_VALUE_MARK = 0x2060;
 
+// Titles of the groups
+static juce::Font getTitleFont()
+{
+    return juce::Font(juce::FontOptions(13.0f, juce::Font::bold));
+}
+
 static int getLabelWidth(const juce::Label &label)
 {
     return juce::GlyphArrangement::getStringWidthInt(label.getFont(), label.getText()) + 10;
@@ -522,7 +528,7 @@ class PluginEditor::VelocityGraph: public juce::Component,
 public:
     enum Type
     {
-        TYPE_FILTER, // Value: modulator 2.01 (0), 2.04 (1) or none (2), the cutoff being lowered by up to 2 octaves
+        TYPE_FILTER, // Value: modulator applied (VelToFilterType, not automatic), the cutoff being lowered by up to 2 octaves
         TYPE_CURVE   // Value: curve from -100 to 100 (PluginEngine::getCurvedVelocity)
     };
 
@@ -1144,16 +1150,23 @@ PluginEditor::PluginEditor(PluginProcessor &pluginProcessor) :
     _velocityToFilterInfo.reset(new InfoIcon());
     addAndMakeVisible(_velocityToFilterInfo.get());
     juce::StringArray velocityToFilterNames = PluginProcessor::getVelocityToFilterNames();
-    for (int i = 0; i < velocityToFilterNames.size(); i++)
-        _velocityToFilterBox.addItem(velocityToFilterNames[i], i + 1);
+    for (int type : { VEL_TO_FILTER_AUTO, VEL_TO_FILTER_2_01, VEL_TO_FILTER_2_04, VEL_TO_FILTER_NONE })
+        _velocityToFilterBox.addItem(velocityToFilterNames[type], type + 1);
     addAndMakeVisible(_velocityToFilterBox);
     _velocityToFilterGraph.reset(new VelocityGraph(VelocityGraph::TYPE_FILTER));
     addAndMakeVisible(_velocityToFilterGraph.get());
+    _velocityToFilterAttachment.reset(new juce::ParameterAttachment(
+        *_processor.getParameterState().getParameter("velocityToFilter"), [this](float value) {
+            _velocityToFilterBox.setSelectedId(juce::roundToInt(value) + 1, juce::dontSendNotification);
+            updateVelocityToFilter();
+        }));
     _velocityToFilterBox.onChange = [this] {
-        _velocityToFilterGraph->setValue(_velocityToFilterBox.getSelectedItemIndex());
+        if (_velocityToFilterBox.getSelectedId() > 0)
+            _velocityToFilterAttachment->setValueAsCompleteGesture(
+                static_cast<float>(_velocityToFilterBox.getSelectedId() - 1));
+        updateVelocityToFilter();
     };
-    _velocityToFilterAttachment.reset(new juce::AudioProcessorValueTreeState::ComboBoxAttachment(
-        _processor.getParameterState(), "velocityToFilter", _velocityToFilterBox));
+    _velocityToFilterAttachment->sendInitialUpdate();
     _velocityCurveLabel.setFont(juce::FontOptions(13.0f));
     addAndMakeVisible(_velocityCurveLabel);
     _velocityCurveSlider.setSliderStyle(juce::Slider::LinearHorizontal);
@@ -1168,7 +1181,6 @@ PluginEditor::PluginEditor(PluginProcessor &pluginProcessor) :
     _velocityCurveSlider.onValueChange = [this] { updateVelocityCurve(); };
     _velocityCurveAttachment.reset(new juce::AudioProcessorValueTreeState::SliderAttachment(
         _processor.getParameterState(), "velocityCurve", _velocityCurveSlider));
-    _velocityToFilterGraph->setValue(_velocityToFilterBox.getSelectedItemIndex());
 
     // Envelope: mode (relative or fixed, the knobs shown following it) and graph following the knobs (after
     // the other groups: updateGroups shows or hides their contents)
@@ -1355,13 +1367,13 @@ void PluginEditor::updateTexts()
 
     // Velocity, the tooltips being the same for the label, the control and the graph of a setting
     _velocityToFilterLabel.setText(tr("Filter cutoff"), juce::dontSendNotification);
-    _velocityToFilterBox.changeItemText(3, PluginProcessor::getVelocityToFilterNames()[2]);
+    for (int type : { VEL_TO_FILTER_AUTO, VEL_TO_FILTER_NONE })
+        _velocityToFilterBox.changeItemText(type + 1, PluginProcessor::getVelocityToFilterNames()[type]);
     juce::String velocityToFilterTooltip = tr("Default modulator from the velocity to the filter cutoff frequency: the "
-                                              "softer the note, the lower the cutoff (up to 2 octaves lower).\nChange "
-                                              "this option if notes sound too muffled: SoundFont 2.01 for an old "
-                                              "soundfont made with this version (the notes above the velocity 64 are not "
-                                              "filtered), Disabled for a soundfont whose samples already sound softer at "
-                                              "low velocities (several velocity layers).");
+                                              "softer the note, the lower the cutoff (up to 2 octaves lower).\nAuto "
+                                              "finds the behavior each soundfont has been made for. The other options "
+                                              "force one: SoundFont 2.01 (the notes from the velocity 64 are not "
+                                              "filtered), SoundFont 2.04 (all the notes are filtered) or Disabled.");
     for (juce::SettableTooltipClient * client : std::initializer_list<juce::SettableTooltipClient *> {
              &_velocityToFilterLabel, _velocityToFilterInfo.get(), &_velocityToFilterBox, _velocityToFilterGraph.get() })
         client->setTooltip(velocityToFilterTooltip);
@@ -1493,9 +1505,10 @@ void PluginEditor::refresh()
         row->update(*this, engine.getPlayedProgram(channel), engine.getChannelActivity(channel));
     }
 
-    // Note
+    // Note, filter of the soundfont
     updatePlayMode();
     updateTuning();
+    updateVelocityToFilter();
 }
 
 void PluginEditor::updateLoading()
@@ -1538,6 +1551,13 @@ void PluginEditor::updatePlayMode()
         if (getWidth() > 0) // Not while the editor is created
             resized();
     }
+}
+
+void PluginEditor::updateVelocityToFilter()
+{
+    // Automatic: the graph shows what is applied to the soundfont
+    int type = _velocityToFilterBox.getSelectedId() - 1;
+    _velocityToFilterGraph->setValue(type == VEL_TO_FILTER_AUTO ? _processor.getEngine().getVelToFilterType() : type);
 }
 
 void PluginEditor::updateVelocityCurve()
@@ -1816,23 +1836,24 @@ void PluginEditor::paint(juce::Graphics &g)
     if (_logo.isValid())
         g.drawImage(_logo, juce::Rectangle<float>(12.0f, 8.0f, 44.0f, 44.0f), juce::RectanglePlacement::centred);
 
-    // Groups of parameters
-    struct Group
-    {
-        juce::Rectangle<int> area;
-        juce::String title;
-    };
-    for (const Group &group : { Group { _tuningArea, tr("Note") },
-                                Group { _temperamentsArea, tr("Temperaments and scales") },
-                                Group { _envelopeArea, tr("Envelope") },
-                                Group { _velocityArea, tr("Velocity") }, Group { _reverbArea, tr("Reverb") },
-                                Group { _chorusArea, tr("Chorus") } })
-    {
+    // Groups of parameters: the title is at the top, or beside the switch if there is one (elided if the room is missing)
+    auto drawGroup = [&g](juce::Rectangle<int> area, juce::Rectangle<int> titleArea, const juce::String &title) {
         g.setColour(HEADER_COLOR);
-        g.fillRoundedRectangle(group.area.toFloat(), 6.0f);
+        g.fillRoundedRectangle(area.toFloat(), 6.0f);
         g.setColour(DIM_TEXT_COLOR);
-        g.setFont(juce::FontOptions(13.0f, juce::Font::bold));
-        g.drawText(group.title, group.area.withHeight(22).reduced(10, 0), juce::Justification::centredLeft);
+        g.setFont(getTitleFont());
+        g.drawText(title, titleArea, juce::Justification::centredLeft, true);
+    };
+    drawGroup(_tuningArea, _tuningArea.withHeight(22).reduced(10, 0), tr("Note"));
+    drawGroup(_velocityArea, _velocityArea.withHeight(22).reduced(10, 0), tr("Velocity"));
+    for (int group = 0; group < GROUP_COUNT; group++)
+    {
+        const juce::Rectangle<int> &area = _groupAreas[group];
+        bool hasModes = (group == GROUP_ENVELOPE && _isGroupExpanded[group]);
+        int left = area.getX() + 10;
+        int right = (hasModes ? _envelopeModeButtons[0].getX() : _switches[group]->getX()) - 4;
+        drawGroup(area, juce::Rectangle<int>(left, _switches[group]->getY() - 3, right - left, 22),
+                  getGroupTitle(group));
     }
 }
 
@@ -1883,42 +1904,61 @@ void PluginEditor::resized()
     _statusLabel.setBounds(footer);
     _keyboard.setBounds(area.removeFromBottom(90).reduced(8, 2));
 
-    // Presets on the left, groups on the right from the bottom: effects (side by side if both are expanded or both
-    // collapsed), envelope, temperaments and scales, then the tuning and the velocity side by side in the room left
+    // Presets on the left, groups on the right from the bottom: rows of the groups with a switch, then the tuning and
+    // the velocity side by side in the room left
     RightWidths widths = getRightWidths();
     juce::Rectangle<int> body = area.reduced(8, 8);
     juce::Rectangle<int> left = body.removeFromLeft(juce::jmax(PRESETS_MINIMUM_WIDTH,
                                                                body.getWidth() - 10 - widths.column));
     body.removeFromLeft(10);
     int knobWidth = (body.getWidth() - GROUP_SPACING - 24) / 7; // Effects side by side: 7 knobs of the same width
-    bool areEffectsSideBySide = this->areEffectsSideBySide();
-    if (areEffectsSideBySide)
+    auto layoutColumn = [this](juce::Rectangle<int> columnArea, const std::vector<SwitchedGroup> &groups) {
+        // Groups at the top of the column, 3 groups (beside an effect) being higher to fill it
+        for (size_t i = 0; i < groups.size(); i++)
+        {
+            int remaining = static_cast<int>(groups.size() - i);
+            _groupAreas[groups[i]] = columnArea.removeFromTop(
+                groups.size() < 3 ? getGroupHeight(groups[i]) :
+                                    (columnArea.getHeight() - (remaining - 1) * GROUP_SPACING) / remaining);
+            columnArea.removeFromTop(GROUP_SPACING);
+        }
+    };
+    std::vector<GroupRow> groupRows = getGroupRows();
+    for (auto groupRow = groupRows.rbegin(); groupRow != groupRows.rend(); ++groupRow)
     {
-        // Knobs of the same width: the chorus (3 knobs) narrower than the reverb (4 knobs)
-        juce::Rectangle<int> effects = body.removeFromBottom(getGroupHeight(GROUP_REVERB));
-        _reverbArea = effects.removeFromLeft(4 * knobWidth + 12);
-        effects.removeFromLeft(GROUP_SPACING);
-        _chorusArea = effects;
-    }
-    else
-    {
-        _chorusArea = body.removeFromBottom(getGroupHeight(GROUP_CHORUS));
+        juce::Rectangle<int> rowArea = body.removeFromBottom(getRowHeight(*groupRow));
         body.removeFromBottom(GROUP_SPACING);
-        _reverbArea = body.removeFromBottom(getGroupHeight(GROUP_REVERB));
+
+        // Two columns: as wide as the reverb (4 knobs) and the chorus (3 knobs)
+        // Three columns: same width, the first one being wider if its title is long (temperaments and scales)
+        int columnWidth = rowArea.getWidth();
+        if (groupRow->size() == 2)
+            columnWidth = 4 * knobWidth + 12;
+        else if (groupRow->size() == 3)
+            columnWidth = juce::jmax((rowArea.getWidth() - 2 * GROUP_SPACING) / 3,
+                                     10 + getGroupTitleWidth(groupRow->front().front()) + 12 + 42);
+        for (size_t column = 0; column < groupRow->size(); column++)
+        {
+            if (column > 0)
+            {
+                int remaining = static_cast<int>(groupRow->size() - column);
+                columnWidth = (rowArea.getWidth() - (remaining - 1) * GROUP_SPACING) / remaining;
+            }
+            layoutColumn(rowArea.removeFromLeft(columnWidth), (*groupRow)[column]);
+            rowArea.removeFromLeft(GROUP_SPACING);
+        }
     }
-    body.removeFromBottom(GROUP_SPACING);
-    _envelopeArea = body.removeFromBottom(getGroupHeight(GROUP_ENVELOPE));
-    body.removeFromBottom(GROUP_SPACING);
-    _temperamentsArea = body.removeFromBottom(getGroupHeight(GROUP_TEMPERAMENTS));
-    body.removeFromBottom(GROUP_SPACING);
     _tuningArea = body.removeFromLeft(widths.tuning);
     body.removeFromLeft(GROUP_SPACING);
     _velocityArea = body;
 
-    // Switches on the right side of the titles
-    juce::Rectangle<int> switchedAreas[GROUP_COUNT] = { _temperamentsArea, _envelopeArea, _reverbArea, _chorusArea };
+    // Switches on the right side of the titles (in the middle of a collapsed group, which can be higher than its title)
     for (int group = 0; group < GROUP_COUNT; group++)
-        _switches[group]->setBounds(switchedAreas[group].getRight() - 42, switchedAreas[group].getY() + 3, 34, 20);
+    {
+        const juce::Rectangle<int> &groupArea = _groupAreas[group];
+        int margin = _isGroupExpanded[group] ? 0 : juce::jmax(0, groupArea.getHeight() - COLLAPSED_GROUP_HEIGHT) / 2;
+        _switches[group]->setBounds(groupArea.getRight() - 42, groupArea.getY() + margin + 3, 34, 20);
+    }
 
     // Note: play mode (with the glide on its right in legato), reference pitch (note narrower than the frequency),
     // then the transposition
@@ -1950,7 +1990,7 @@ void PluginEditor::resized()
 
     // Temperaments and scales: temperament, then tonality and the option of the notes not used on the left, the 12
     // notes on the right
-    juce::Rectangle<int> temperaments = _temperamentsArea.reduced(10, 0)
+    juce::Rectangle<int> temperaments = _groupAreas[GROUP_TEMPERAMENTS].reduced(10, 0)
                                             .withTrimmedTop(4 + GROUP_TITLE_HEIGHT + CONTENT_MARGIN)
                                             .withHeight(TEMPERAMENT_KEYBOARD_HEIGHT);
     _temperamentKeyboard->setBounds(temperaments.removeFromRight(_temperamentKeyboard->getIdealWidth()));
@@ -1964,13 +2004,13 @@ void PluginEditor::resized()
     _playUnusedNotesButton.setBounds(row.removeFromRight(
         juce::jmin(row.getWidth(), LookAndFeel::getToggleButtonWidth(_playUnusedNotesButton))));
 
-    // Envelope: mode on the left side of the switch, knobs aligned with the ones of the reverb when the effects are side
-    // by side, then the graph (aligned with the chorus)
-    juce::Rectangle<int> envelopeModes(_envelopeArea.getX(), _envelopeArea.getY() + 3, _envelopeArea.getWidth() - 48,
-                                       20);
+    // Envelope: mode on the left side of the switch, knobs aligned with the ones of the reverb, then the graph (aligned
+    // with the chorus)
+    const juce::Rectangle<int> &envelopeArea = _groupAreas[GROUP_ENVELOPE];
+    juce::Rectangle<int> envelopeModes(envelopeArea.getX(), envelopeArea.getY() + 3, envelopeArea.getWidth() - 48, 20);
     for (int mode = 1; mode >= 0; mode--)
         _envelopeModeButtons[mode].setBounds(envelopeModes.removeFromRight(getEnvelopeModeButtonWidth(mode)));
-    juce::Rectangle<int> envelope = _envelopeArea.reduced(6, 4);
+    juce::Rectangle<int> envelope = envelopeArea.reduced(6, 4);
     envelope.removeFromTop(GROUP_TITLE_HEIGHT + CONTENT_MARGIN);
     for (size_t stage = 0; stage < ENVELOPE_STAGE_COUNT; stage++)
     {
@@ -2024,20 +2064,20 @@ void PluginEditor::resized()
         velocityGraphs[i]->setBounds(column);
     }
 
-    // Effects: 4 slots for both if they are one below the other (knobs aligned)
-    auto layoutKnobs = [this](juce::Rectangle<int> groupArea, size_t first, size_t count, int slots) {
+    // Effects
+    auto layoutKnobs = [this](juce::Rectangle<int> groupArea, size_t first, int count) {
         juce::Rectangle<int> inside = groupArea.reduced(6, 4);
         inside.removeFromTop(GROUP_TITLE_HEIGHT + CONTENT_MARGIN);
-        int width = inside.getWidth() / slots;
-        for (size_t i = first; i < first + count; i++)
+        int width = inside.getWidth() / count;
+        for (size_t i = first; i < first + static_cast<size_t>(count); i++)
         {
             juce::Rectangle<int> cell = inside.removeFromLeft(width);
             _knobs[i]->label.setBounds(cell.removeFromBottom(16));
             _knobs[i]->slider.setBounds(cell.reduced(2, 0));
         }
     };
-    layoutKnobs(_reverbArea, 1, 4, 4);
-    layoutKnobs(_chorusArea, FIRST_CHORUS_KNOB, 3, areEffectsSideBySide ? 3 : 4);
+    layoutKnobs(_groupAreas[GROUP_REVERB], 1, 4);
+    layoutKnobs(_groupAreas[GROUP_CHORUS], FIRST_CHORUS_KNOB, 3);
 }
 
 /// Groups that can be collapsed, tuning
@@ -2050,19 +2090,87 @@ int PluginEditor::getGroupHeight(int group) const
     return COLLAPSED_GROUP_HEIGHT + (group == GROUP_TEMPERAMENTS ? TEMPERAMENTS_CONTENT_HEIGHT : EFFECT_CONTENT_HEIGHT);
 }
 
-bool PluginEditor::areEffectsSideBySide() const
+juce::String PluginEditor::getGroupTitle(int group)
 {
-    return _isGroupExpanded[GROUP_REVERB] == _isGroupExpanded[GROUP_CHORUS];
+    switch (group)
+    {
+    case GROUP_TEMPERAMENTS:
+        return tr("Temperaments and scales");
+    case GROUP_ENVELOPE:
+        return tr("Envelope");
+    case GROUP_REVERB:
+        return tr("Reverb");
+    default:
+        return tr("Chorus");
+    }
+}
+
+int PluginEditor::getGroupTitleWidth(int group)
+{
+    return juce::GlyphArrangement::getStringWidthInt(getTitleFont(), getGroupTitle(group));
+}
+
+std::vector<PluginEditor::GroupRow> PluginEditor::getGroupRows() const
+{
+    bool hasReverb = _isGroupExpanded[GROUP_REVERB];
+    bool hasChorus = _isGroupExpanded[GROUP_CHORUS];
+    std::vector<SwitchedGroup> expanded, collapsed; // Temperaments and envelope
+    for (SwitchedGroup group : { GROUP_TEMPERAMENTS, GROUP_ENVELOPE })
+        (_isGroupExpanded[group] ? expanded : collapsed).push_back(group);
+
+    std::vector<GroupRow> rows;
+    if (hasReverb == hasChorus && (hasReverb || collapsed.size() != 1))
+    {
+        // Effects side by side, below the temperaments and the envelope (side by side if both are collapsed)
+        if (expanded.empty())
+            rows.push_back({ { GROUP_TEMPERAMENTS }, { GROUP_ENVELOPE } });
+        else
+        {
+            rows.push_back({ { GROUP_TEMPERAMENTS } });
+            rows.push_back({ { GROUP_ENVELOPE } });
+        }
+        rows.push_back({ { GROUP_REVERB }, { GROUP_CHORUS } });
+        return rows;
+    }
+
+    // Otherwise all the collapsed groups are together on the last row: in a column beside the only effect expanded, or
+    // side by side
+    for (SwitchedGroup group : expanded)
+        rows.push_back({ { group } });
+    if (!hasReverb)
+        collapsed.push_back(GROUP_REVERB);
+    if (!hasChorus)
+        collapsed.push_back(GROUP_CHORUS);
+    if (hasReverb)
+        rows.push_back({ { GROUP_REVERB }, collapsed });
+    else if (hasChorus)
+        rows.push_back({ collapsed, { GROUP_CHORUS } });
+    else
+        rows.push_back({ { collapsed[0] }, { collapsed[1] }, { collapsed[2] } });
+    return rows;
+}
+
+int PluginEditor::getRowHeight(const GroupRow &row) const
+{
+    // The highest column
+    int rowHeight = 0;
+    for (const std::vector<SwitchedGroup> &column : row)
+    {
+        int columnHeight = (static_cast<int>(column.size()) - 1) * GROUP_SPACING;
+        for (SwitchedGroup group : column)
+            columnHeight += getGroupHeight(group);
+        rowHeight = juce::jmax(rowHeight, columnHeight);
+    }
+    return rowHeight;
 }
 
 int PluginEditor::getRequiredHeight() const
 {
-    // Tuning and velocity, temperaments and scales, envelope, effects (one height if they are side by side)
-    int height = TOP_ROW_HEIGHT + GROUP_SPACING + getGroupHeight(GROUP_TEMPERAMENTS) + GROUP_SPACING +
-                 getGroupHeight(GROUP_ENVELOPE) + GROUP_SPACING + getGroupHeight(GROUP_REVERB);
-    if (!areEffectsSideBySide())
-        height += GROUP_SPACING + getGroupHeight(GROUP_CHORUS);
-    return FIXED_HEIGHT + height;
+    // Tuning and velocity, then the rows of the groups with a switch
+    int height = FIXED_HEIGHT + TOP_ROW_HEIGHT;
+    for (const GroupRow &row : getGroupRows())
+        height += GROUP_SPACING + getRowHeight(row);
+    return height;
 }
 
 PluginEditor::RightWidths PluginEditor::getRightWidths()
@@ -2086,9 +2194,8 @@ PluginEditor::RightWidths PluginEditor::getRightWidths()
     int temperaments = 20 + _temperamentKeyboard->getIdealWidth() + 12 +
                        juce::jmax(160, getLabelWidth(_tonalityLabel) + 60 + 8 +
                                            LookAndFeel::getToggleButtonWidth(_playUnusedNotesButton));
-    juce::Font titleFont(juce::FontOptions(13.0f, juce::Font::bold));
-    int envelopeTitle = 10 + juce::GlyphArrangement::getStringWidthInt(titleFont, tr("Envelope")) + 16 +
-                        getEnvelopeModeButtonWidth(0) + getEnvelopeModeButtonWidth(1) + 48;
+    int envelopeTitle = 10 + getGroupTitleWidth(GROUP_ENVELOPE) + 16 + getEnvelopeModeButtonWidth(0) +
+                        getEnvelopeModeButtonWidth(1) + 48;
     int effects = 7 * KNOB_WIDTH + 24 + GROUP_SPACING;
     widths.column = juce::jmax(topRow, temperaments, envelopeTitle, effects);
     return widths;

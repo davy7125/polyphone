@@ -243,7 +243,7 @@ void RunnableMerger::prepareSmpl(QList<Voice *> &voices, Soundfont * soundfont, 
     // Initialize a voice (the sample data is loaded if needed)
     VoiceParam * voiceParam = new VoiceParam(_context);
     Voice * voice = new Voice(voiceParam);
-    voice->initialize(_idPrst.indexSf2, soundfont->getDefaultModulators(), prst, prstDiv, inst, instDiv, smpl, 0, _key, 127, 0, SAMPLE_RATE, 0, 0);
+    voice->initialize(_idPrst.indexSf2, soundfont, prst, prstDiv, inst, instDiv, smpl, 0, _key, 127, 0, SAMPLE_RATE, 0, 0);
     voices << voice;
 }
 

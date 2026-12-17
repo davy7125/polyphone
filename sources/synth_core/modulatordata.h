@@ -101,6 +101,16 @@ typedef enum
     absolute_value = 2
 } SFTransform;
 
+// Default modulator of the velocity to the filter cutoff: it depends on the version of the sf2 format
+// (stable values, saved in the configuration of the editor and in the states of the plugin)
+enum VelToFilterType: int
+{
+    VEL_TO_FILTER_2_01 = 0, // Cutoff lowered by the velocities under 64 only
+    VEL_TO_FILTER_2_04 = 1, // Cutoff lowered by all velocities
+    VEL_TO_FILTER_NONE = 2,
+    VEL_TO_FILTER_AUTO = 3 // Choice of the user: the type found in each soundfont (ISynthSoundfont::getVelToFilterType)
+};
+
 class ModulatorData
 {
 public:
@@ -110,7 +120,8 @@ public:
         index(0)
     {}
 
-    // Default modulators, the velocity to filter cutoff being the one of the version 2.01 (0), 2.04 (1) or none (2)
+    // Default modulators of the sf2 format with a type of velocity to filter cutoff (VelToFilterType), the one of the
+    // version 2.04 being used if the type does not depend on a soundfont (VEL_TO_FILTER_AUTO)
     static const ModulatorData * getDefaultModulators(int velToFilterType, int &number);
 
     SFModulator srcOper;

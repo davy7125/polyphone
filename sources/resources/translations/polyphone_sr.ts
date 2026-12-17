@@ -1378,23 +1378,23 @@ Premium!</source>
 <context>
     <name>ConfigSectionSound</name>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="384"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="389"/>
         <source>Reverb</source>
         <translation>Јека</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="223"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="228"/>
         <source>Width</source>
         <translation>Ширина</translation>
     </message>
     <message>
         <location filename="../../context/interface/configsectionsound.ui" line="22"/>
-        <location filename="../../context/interface/configsectionsound.ui" line="195"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="200"/>
         <source>Level</source>
         <translation>Ниво</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="329"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="334"/>
         <source>Default modulator &quot;velocity → filter cutoff&quot;</source>
         <translation>Подразумевани модулатор „јачина удара → фреквенција филтера”</translation>
     </message>
@@ -1404,37 +1404,42 @@ Premium!</source>
         <translation>Општа гласноћа</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="136"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="141"/>
         <source>disabled</source>
         <translation>онемогућено</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="238"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="243"/>
         <source>Damp</source>
         <translation>Пригушење</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="180"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="185"/>
         <source>Room</source>
         <translation>Соба</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="357"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="126"/>
+        <source>auto</source>
+        <translation>ауто</translation>
+    </message>
+    <message>
+        <location filename="../../context/interface/configsectionsound.ui" line="362"/>
         <source>Options</source>
         <translation>Опције</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="366"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="371"/>
         <source>Reverb on / off</source>
         <translation>Укључи / искључи јеку</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="408"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="413"/>
         <source>Chorus on / off</source>
         <translation>Укључи / искључи хорус</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.ui" line="426"/>
+        <location filename="../../context/interface/configsectionsound.ui" line="431"/>
         <source>Chorus</source>
         <translation>Хорус</translation>
     </message>
@@ -1449,8 +1454,8 @@ Premium!</source>
         <translation>Дубина</translation>
     </message>
     <message>
-        <location filename="../../context/interface/configsectionsound.cpp" line="61"/>
-        <location filename="../../context/interface/configsectionsound.cpp" line="155"/>
+        <location filename="../../context/interface/configsectionsound.cpp" line="66"/>
+        <location filename="../../context/interface/configsectionsound.cpp" line="160"/>
         <source>dB</source>
         <comment>unit for decibels</comment>
         <translation>dB</translation>
@@ -3799,12 +3804,12 @@ for a signal</source>
 <context>
     <name>InputParserSf</name>
     <message>
-        <location filename="../../core/input/sf/inputparsersf.cpp" line="46"/>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="48"/>
         <source>Cannot find file &quot;%1&quot;.</source>
         <translation>Не могу да пронађем датотеку „%1”.</translation>
     </message>
     <message>
-        <location filename="../../core/input/sf/inputparsersf.cpp" line="53"/>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="55"/>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation>Приступ одбијен за читање датотеке „%1”.</translation>
     </message>
@@ -5226,27 +5231,27 @@ to display its division ranges</source>
         </translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="452"/>
+        <location filename="../../editor/pagesf2.cpp" line="446"/>
         <source>SoundFont format</source>
         <translation>SoundFont формат</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="457"/>
+        <location filename="../../editor/pagesf2.cpp" line="451"/>
         <source>ROM name</source>
         <translation>Назив ROM</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="464"/>
+        <location filename="../../editor/pagesf2.cpp" line="458"/>
         <source>ROM version</source>
         <translation>Верзија ROM</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="470"/>
+        <location filename="../../editor/pagesf2.cpp" line="464"/>
         <source>Sound engine</source>
         <translation>Звучни покретач</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="475"/>
+        <location filename="../../editor/pagesf2.cpp" line="469"/>
         <source>Editing software</source>
         <translation>Програмски уређивач</translation>
     </message>
@@ -6263,154 +6268,147 @@ to display its timbre</source>
         <translation>оштећена датотека (pdta)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="424"/>
+        <location filename="../../plugin/plugineditor.cpp" line="430"/>
         <source>Instrument played by the channel, or the one chosen by the program changes it receives</source>
         <translation>Инструмент који свира канал, или онај који бирају примљене промене програма</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="427"/>
+        <location filename="../../plugin/plugineditor.cpp" line="433"/>
         <source>Program change (drums)</source>
         <translation>Промена програма (бубњеви)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="427"/>
+        <location filename="../../plugin/plugineditor.cpp" line="433"/>
         <source>Program change</source>
         <translation>Промена програма</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1250"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1262"/>
         <source>(no instrument)</source>
         <translation>(нема инструмента)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1297"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1309"/>
         <source>Open...</source>
         <translation>Отвори...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1298"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1310"/>
         <source>Open a soundfont (sf2, sf3, sfz or dls), which can also be dropped on the window</source>
         <translation>Отвори звукотеку (sf2, sf3, sfz или dls), која се може и превући на прозор</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1299"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1311"/>
         <source>Recent soundfonts</source>
         <translation>Недавне звукотеке</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1300"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
         <source>One instrument</source>
         <translation>Један инструмент</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1301"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
         <source>The same instrument is played on all MIDI channels</source>
         <translation>Исти инструмент се свира на свим MIDI каналима</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1302"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
         <source>16 channels</source>
         <translation>16 канала</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1303"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
         <source>Each MIDI channel plays its instrument, or the one chosen by its program changes (General MIDI)</source>
         <translation>Сваки MIDI канал свира свој инструмент, или онај који бирају његове промене програма (General MIDI)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1305"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1317"/>
         <source>The same instrument is played by an MPE controller: each note has its own pitch bend, pressure and timbre (lower zone of 15 channels, or the zones given by the controller)</source>
         <translation>Исти инструмент свира MPE контролер: свака нота има сопствени pitch bend, притисак и боју тона (доња зона од 15 канала, или зоне које задаје контролер)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1311"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1323"/>
         <source>Gain</source>
         <translation>Појачање</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1348"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1360"/>
         <source>Play all</source>
         <translation>Свирај све</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1359"/>
-        <source>Default modulator from the velocity to the filter cutoff frequency: the softer the note, the lower the cutoff (up to 2 octaves lower).
-Change this option if notes sound too muffled: SoundFont 2.01 for an old soundfont made with this version (the notes above the velocity 64 are not filtered), Disabled for a soundfont whose samples already sound softer at low velocities (several velocity layers).</source>
-        <translation>Подразумевани модулатор од јачине удара ка граничној фреквенцији филтера: што је нота тиша, гранична фреквенција је нижа (до 2 октаве ниже).
-Промените ову опцију ако ноте звуче превише пригушено: SoundFont 2.01 за стару звукотеку прављену са овом верзијом (ноте изнад јачине 64 се не филтрирају), Искључено за звукотеку чији узорци већ звуче тише при малој јачини удара (више слојева јачине).</translation>
-    </message>
-    <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Level</source>
         <comment>reverb</comment>
         <translation>Ниво</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Size</source>
         <comment>reverb</comment>
         <translation>Величина</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Width</source>
         <comment>reverb</comment>
         <translation>Ширина</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1312"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
         <source>Damping</source>
         <comment>reverb</comment>
         <translation>Пригушење</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
         <source>Level</source>
         <comment>chorus</comment>
         <translation>Ниво</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
         <source>Depth</source>
         <comment>chorus</comment>
         <translation>Дубина</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1313"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1325"/>
         <source>Frequency</source>
         <comment>chorus</comment>
         <translation>Учестаност</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Attack</source>
         <comment>envelope</comment>
         <translation>Пораст</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Decay</source>
         <comment>envelope</comment>
         <translation>Пад</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Sustain</source>
         <comment>envelope</comment>
         <translation>Задршка</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1314"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1315"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1326"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1327"/>
         <source>Release</source>
         <comment>envelope</comment>
         <translation>Стишавање</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1324"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1336"/>
         <source>Poly: the notes are played together.
 Mono: one note at a time, each one starting with its attack.
 Legato: one note at a time, a note played before the previous one is released continuing it without a new attack.
@@ -6421,274 +6419,280 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
 Када се држи више тастера, чује се последњи, највиши или најнижи. Бубњеви и MPE режим су увек полифони.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1329"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1341"/>
         <source>Duration of the pitch glide between two notes played legato</source>
         <translation>Трајање клизања висине тона између две ноте одсвиране легато</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1333"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1345"/>
         <source>Reference pitch</source>
         <translation>Референтни тон</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1334"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1346"/>
         <source>Note sounding at this frequency, whatever the temperament</source>
         <translation>Нота која звучи на овој фреквенцији, без обзира на темперамент</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1339"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1351"/>
         <source>Transposition</source>
         <translation>Транспозиција</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1340"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1352"/>
         <source>Transposition in semitones of the notes played, except the drums</source>
         <translation>Транспоновање одсвираних нота у полустепенима, осим бубњева</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1346"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1358"/>
         <source>Tonality of the temperament (tonic of a scale)</source>
         <translation>Тоналитет темперамента (тоника лествице)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1350"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1362"/>
         <source>Temperament or scale applied (equal temperament otherwise)</source>
         <translation>Примењен темперамент или лествица (иначе једнако темперовање)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1351"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1363"/>
         <source>Envelope applied to all instruments except the drums (envelopes of the soundfont otherwise)</source>
         <translation>Анвелопа примењена на све инструменте осим бубњева (иначе анвелопе звукотеке)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1353"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1365"/>
         <source>Reverb enabled</source>
         <translation>Јека укључена</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1354"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1366"/>
         <source>Chorus enabled</source>
         <translation>Хорус укључен</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1357"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1369"/>
         <source>Filter cutoff</source>
         <translation>Фреквенција филтера</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1368"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1380"/>
         <source>Curve</source>
         <translation>Крива</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1549"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1569"/>
         <source>Velocity curve: linear in the middle, concave to the left (softer velocity), convex to the right (velocity rising quickly)</source>
         <translation>Крива јачине удара: линеарна у средини, конкавна улево (мекша јачина удара), конвексна удесно (јачина удара брзо расте)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1375"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1387"/>
         <source>Durations of the soundfont multiplied and sustain levels raised or lowered: each sound keeps the shape of its envelope. A factor of 1 or a change of 0 dB keeps the soundfont.</source>
         <translation>Трајања звукотеке помножена и нивои задршке подигнути или спуштени: сваки звук задржава облик своје анвелопе. Чинилац 1 или промена од 0 dB задржава звукотеку.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1378"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1372"/>
+        <source>Default modulator from the velocity to the filter cutoff frequency: the softer the note, the lower the cutoff (up to 2 octaves lower).
+Auto finds the behavior each soundfont has been made for. The other options force one: SoundFont 2.01 (the notes from the velocity 64 are not filtered), SoundFont 2.04 (all the notes are filtered) or Disabled.</source>
+        <translation>Подразумевани модулатор од јачине удара ка граничној фреквенцији филтера: што је нота тиша, гранична фреквенција је нижа (до 2 октаве ниже).
+Ауто проналази понашање за које је свака звукотека прављена. Остале опције намећу једно: SoundFont 2.01 (ноте од јачине 64 се не филтрирају), SoundFont 2.04 (све ноте се филтрирају) или Искључено.</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="1390"/>
         <source>Durations and sustain level replacing the ones of the soundfont. A knob turned fully to the left keeps the soundfont.</source>
         <translation>Трајања и ниво задршке замењују вредности звукотеке. Дугме окренуто скроз улево задржава звукотеку.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1382"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1394"/>
         <source>Panic</source>
         <translation>Паника</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1383"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1395"/>
         <source>Stop all sounds and reset the controllers</source>
         <translation>Заустави све звукове и врати контролере на почетне вредности</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1384"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1396"/>
         <source>Settings</source>
         <translation>Подешавања</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1438"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1450"/>
         <source>cannot open the file %1</source>
         <translation>не могу да отворим датотеку %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1440"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1452"/>
         <source>invalid %1 index</source>
         <translation>неисправан индекс %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1452"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1464"/>
         <source>No soundfont</source>
         <translation>Нема звукотеке</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1460"/>
-        <location filename="../../plugin/plugineditor.cpp" line="1512"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1472"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1525"/>
         <source>Loading...</source>
         <translation>Учитавање...</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1465"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1477"/>
         <source>Cannot read the soundfont: %1</source>
         <translation>Не могу да прочитам звукотеку: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1472"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1484"/>
         <source>Open a soundfont or drop it here</source>
         <translation>Отворите звукотеку или је превуците овде</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1509"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1522"/>
         <source>Loading the sounds: %1 %</source>
         <translation>Учитавање звукова: %1 %</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1511"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1524"/>
         <source>Some sounds may be missing until the loading is complete.</source>
         <translation>Неки звуци могу недостајати док се учитавање не заврши.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1552"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1572"/>
         <source>Current value: %1</source>
         <translation>Тренутна вредност: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1583"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1603"/>
         <source>Envelope played, the parts keeping the soundfont being drawn with dashes (as an example). The durations are compressed.</source>
         <translation>Свирана анвелопа; делови који задржавају звукотеку цртају се испрекидано (као пример). Трајања су приказана сабијено.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1585"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1605"/>
         <source>Envelope played (in color) and an example of envelope of the soundfont (dashes). The durations are compressed.</source>
         <translation>Свирана анвелопа (у боји) и пример анвелопе звукотеке (испрекидано). Трајања су приказана сабијено.</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1637"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1657"/>
         <source>Voices: %1</source>
         <translation>Гласови: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1638"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1658"/>
         <source>CPU: %1 %</source>
         <translation>Процесор: %1 %</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1665"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1685"/>
         <source>Open a soundfont</source>
         <translation>Отвори звукотеку</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1692"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1712"/>
         <source>No recent soundfont</source>
         <translation>Нема недавних звукотека</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1741"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
         <source>%1 voices</source>
         <translation>Гласова: %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1746"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1766"/>
         <source>Channel %1</source>
         <translation>Канал %1</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1753"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1773"/>
         <source>System language</source>
         <translation>Језик система</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1760"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1780"/>
         <source>Polyphony</source>
         <translation>Полифонија</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1761"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1781"/>
         <source>Keyboard</source>
         <translation>Клавијатура</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1762"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1782"/>
         <source>Language</source>
         <translation>Језик</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1764"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1784"/>
         <source>Fixed latency (notes played at their exact position)</source>
         <translation>Фиксно кашњење (ноте свиране на свом тачном положају)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1766"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1786"/>
         <source>Clipping to [-1; 1]</source>
         <translation>Одсецање на [-1; 1]</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1825"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1847"/>
         <source>Note</source>
         <translation>Нота</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1826"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2098"/>
         <source>Temperaments and scales</source>
         <translation>Темпераменти и лествице</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1349"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1361"/>
         <source>Also play the notes not used by the temperament (scale)</source>
         <translation>Свирај и ноте које темперамент (лествица) не користи</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1344"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1356"/>
         <source>Temperament or scale, transposed to the chosen tonality</source>
         <translation>Темперамент или лествица, транспоновани у изабрани тоналитет</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1345"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1357"/>
         <source>Tonality</source>
         <translation>Тоналитет</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1771"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1791"/>
         <source>Store the soundfont in the project (not possible with an sfz file)</source>
         <translation>Сачувај звукотеку у пројекту (није могуће са sfz датотеком)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1772"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1792"/>
         <source>Store the soundfont in the project</source>
         <translation>Сачувај звукотеку у пројекту</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1778"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1798"/>
         <source>Channels and effects on their own outputs (not possible in the standalone application)</source>
         <translation>Канали и ефекти на сопственим излазима (није могуће у самосталној апликацији)</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1780"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1800"/>
         <source>Channels and effects on their own outputs</source>
         <translation>Канали и ефекти на сопственим излазима</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1827"/>
-        <location filename="../../plugin/plugineditor.cpp" line="2090"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2100"/>
         <source>Envelope</source>
         <translation>Анвелопа</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1828"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2102"/>
         <source>Reverb</source>
         <translation>Јека</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1829"/>
+        <location filename="../../plugin/plugineditor.cpp" line="2104"/>
         <source>Chorus</source>
         <translation>Хорус</translation>
     </message>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1828"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1848"/>
         <source>Velocity</source>
         <translation>Јачина удара</translation>
     </message>
@@ -6706,7 +6710,7 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
 <context>
     <name>PluginJuce</name>
     <message>
-        <location filename="../../plugin/plugineditor.cpp" line="1422"/>
+        <location filename="../../plugin/plugineditor.cpp" line="1434"/>
         <location filename="../../plugin/plugintranslator.cpp" line="60"/>
         <source>Options</source>
         <translation>Опције</translation>
@@ -7214,6 +7218,12 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
         <source>Disabled</source>
         <comment>velocity to filter</comment>
         <translation>Искључено</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <source>Auto</source>
+        <comment>velocity to filter</comment>
+        <translation>Ауто</translation>
     </message>
     <message>
         <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
@@ -7753,22 +7763,22 @@ When several keys are held, the latest, the highest or the lowest one is heard. 
         <translation>Занемари с&amp;ве</translation>
     </message>
     <message>
-        <location filename="../../core/model/soundfont.cpp" line="47"/>
+        <location filename="../../core/model/soundfont.cpp" line="48"/>
         <source>General</source>
         <translation>Опште</translation>
     </message>
     <message>
-        <location filename="../../core/model/soundfont.cpp" line="48"/>
+        <location filename="../../core/model/soundfont.cpp" line="49"/>
         <source>Samples</source>
         <translation>Узорци</translation>
     </message>
     <message>
-        <location filename="../../core/model/soundfont.cpp" line="49"/>
+        <location filename="../../core/model/soundfont.cpp" line="50"/>
         <source>Instruments</source>
         <translation>Инструменти</translation>
     </message>
     <message>
-        <location filename="../../core/model/soundfont.cpp" line="50"/>
+        <location filename="../../core/model/soundfont.cpp" line="51"/>
         <source>Presets</source>
         <translation>Поставке</translation>
     </message>

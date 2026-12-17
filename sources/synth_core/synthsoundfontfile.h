@@ -52,11 +52,11 @@ public:
     // must stay valid until all samples are read: null in case of error (described by error). velToFilterType is the
     // default modulator of the velocity to the filter of the synth (see ModulatorData), the sfz files not adding the same
     // one.
-    static SynthSoundfontFile * open(const std::filesystem::path &filePath, std::string &error, int velToFilterType = 1);
+    static SynthSoundfontFile * open(const std::filesystem::path &filePath, std::string &error, int velToFilterType = VEL_TO_FILTER_2_04);
     static SynthSoundfontFile * open(const char * data, size_t length, std::string &error);
 
     // Structure and all sample data read at once
-    static SynthSoundfontFile * load(const std::filesystem::path &filePath, std::string &error, int velToFilterType = 1);
+    static SynthSoundfontFile * load(const std::filesystem::path &filePath, std::string &error, int velToFilterType = VEL_TO_FILTER_2_04);
     static SynthSoundfontFile * load(const char * data, size_t length, std::string &error);
 
     // Extensions of the files that can be read (lower case, with the dot)
@@ -113,6 +113,7 @@ public:
     int getPresetCount() override;
     ISynthInstPrst * getPresetAt(int position) override;
     ISynthZone * getDefaultModulators() override;
+    int getVelToFilterType() override { return _velToFilterType; }
 
 private:
     class Sample;
@@ -147,6 +148,7 @@ private:
     std::vector<std::unique_ptr<Element>> _instruments;
     std::vector<std::unique_ptr<Element>> _presets;
     std::unique_ptr<Zone> _defaultModulators; // Null without DMOD chunk
+    int _velToFilterType;
 
     // Reading of the sample data: the source is read by one thread at a time, and released once everything is read
     SourceType _sourceType;

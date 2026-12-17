@@ -41,8 +41,8 @@ public:
     ~VoiceParam();
 
     // Initialize a set of parameters (prst and inst can be unknown)
-    // defaultModulators: ISynthSoundfont::getDefaultModulators of the soundfont
-    void initialize(int sf2Id, ISynthZone * defaultModulators, ISynthInstPrst * prst, ISynthZone * prstZone, ISynthInstPrst * inst, ISynthZone * instZone,
+    // soundfont: gives the default modulators (can be null for a sample played alone)
+    void initialize(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPrst * prst, ISynthZone * prstZone, ISynthInstPrst * inst, ISynthZone * instZone,
                     ISynthSample * smpl, int8_t channel, int8_t key, int8_t vel, int8_t type);
 
     void setPan(float val);

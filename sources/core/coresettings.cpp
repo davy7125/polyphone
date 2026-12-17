@@ -23,11 +23,12 @@
 ***************************************************************************/
 
 #include "coresettings.h"
+#include "modulatordata.h"
 
 bool CoreSettings::loadAllSamples = false;
 
 std::function<int()> CoreSettings::modulatorVelToFilterType = []() {
-    return 1;
+    return VEL_TO_FILTER_AUTO;
 };
 
 std::function<int(QString)> CoreSettings::sfzKeyNumber = [](QString keyName) {

@@ -349,14 +349,14 @@ void SynthCore::playInst(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPrst 
             ISynthSample * smpl = soundfont->getSynthSample(getAttribute(instZone, champ_sampleID).wValue);
             if (smpl != nullptr)
                 this->playSmpl(sf2Id, smpl, channel, key, velocity, false,
-                               inst, instZone, prst, prstZone, soundfont->getDefaultModulators());
+                               inst, instZone, prst, prstZone, soundfont);
         }
     }
 }
 
 int SynthCore::playSmpl(int sf2Id, ISynthSample * smpl, int channel, int key, int velocity, bool other,
                         ISynthInstPrst * inst, ISynthZone * instZone,
-                        ISynthInstPrst * prst, ISynthZone * prstZone, ISynthZone * defaultModulators)
+                        ISynthInstPrst * prst, ISynthZone * prstZone, ISynthSoundfont * soundfont)
 {
     // Legato: a voice of the previous key playing the same zones continues with this key
     if (_legato.isActive && instZone != nullptr)
@@ -386,7 +386,7 @@ int SynthCore::playSmpl(int sf2Id, ISynthSample * smpl, int channel, int key, in
         return currentToken;
 
     // Configure it
-    voice->initialize(sf2Id, defaultModulators, prst, prstZone, inst, instZone, smpl,
+    voice->initialize(sf2Id, soundfont, prst, prstZone, inst, instZone, smpl,
                       channel, key, velocity, inst == nullptr ? (other ? 2 : 1) : 0,
                       _sampleRate, currentToken, _noteId);
     configureVoice(voice);

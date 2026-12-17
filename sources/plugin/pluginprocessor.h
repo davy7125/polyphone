@@ -122,8 +122,8 @@ public:
     static juce::String getTemperamentName(size_t index); // Translated, the custom temperament included
     static juce::StringArray getTemperamentCategory(size_t index); // Levels, translated (empty: top level)
 
-    // Default modulators of the velocity to the filter cutoff (SynthCoreConfig::modulatorVelToFilterType): SoundFont
-    // 2.01, SoundFont 2.04 and disabled (translated)
+    // Default modulators of the velocity to the filter cutoff (SynthCoreConfig::modulatorVelToFilterType) in the order
+    // of VelToFilterType: SoundFont 2.01, SoundFont 2.04, disabled and automatic (translated)
     static juce::StringArray getVelocityToFilterNames();
 
     // Play modes (parameter "playMode", translated): polyphonic, then monophonic and legato with the priority of the

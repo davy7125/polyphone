@@ -42,6 +42,11 @@ ConfigSectionSound::ConfigSectionSound(QWidget *parent) :
                                   ui->dialChoNiveau, ui->dialChoAmplitude, ui->dialChoFrequence})
         dial->setValueBubbleEnabled(true);
 
+    // Default modulator "velocity => filter cutoff" of each item
+    const int velToFilterTypes[] = { VEL_TO_FILTER_AUTO, VEL_TO_FILTER_2_01, VEL_TO_FILTER_2_04, VEL_TO_FILTER_NONE };
+    for (int i = 0; i < ui->comboVelToFilter->count(); i++)
+        ui->comboVelToFilter->setItemData(i, velToFilterTypes[i]);
+
     // The effects and the volume can also be changed in the virtual keyboard
     connect(ContextManager::configuration(), SIGNAL(soundEngineConfigurationChanged()), this, SLOT(initialize()));
 }
@@ -100,7 +105,7 @@ void ConfigSectionSound::initialize()
 
     // Other
     ui->comboVelToFilter->blockSignals(true);
-    ui->comboVelToFilter->setCurrentIndex(ContextManager::configuration()->getValue(ConfManager::SECTION_SOUND_ENGINE, "modulator_vel_to_filter", 1).toInt());
+    ui->comboVelToFilter->setCurrentIndex(ui->comboVelToFilter->findData(ContextManager::configuration()->getModulatorVelToFilterType()));
     ui->comboVelToFilter->blockSignals(false);
 }
 
@@ -157,5 +162,6 @@ void ConfigSectionSound::on_sliderGain_valueChanged(int value)
 
 void ConfigSectionSound::on_comboVelToFilter_currentIndexChanged(int index)
 {
-    ContextManager::configuration()->setValue(ConfManager::SECTION_SOUND_ENGINE, "modulator_vel_to_filter", index);
+    ContextManager::configuration()->setValue(ConfManager::SECTION_SOUND_ENGINE, "modulator_vel_to_filter",
+                                              ui->comboVelToFilter->itemData(index).toInt());
 }
