@@ -117,10 +117,11 @@ Se è collegata una tastiera esterna, il volume generale può essere modificato 
 Un LED a sinistra di :guilabel:`Riverbero` e di :guilabel:`Chorus` attiva o disattiva ciascun effetto senza perderne le impostazioni.
 Queste impostazioni si possono modificare anche nella finestra della [tastiera virtuale](manual/soundfont-editor/toolbar.md#doc_keyboard_effects) mentre si suona: una modifica è progressiva e non interrompe le note in corso.
 
-Poiché il modulatore predefinito che modifica la frequenza di taglio del filtro è cambiato tra le versioni 2.01 e 2.04 della specifica sf2, qui si può stabilire quale versione usare:
+Poiché il modulatore predefinito che modifica la frequenza di taglio del filtro è cambiato tra le versioni 2.01 e 2.04 della specifica sf2, qui si può stabilire quale comportamento usare:
 
+* :guilabel:`auto` (predefinito): il comportamento per cui ogni soundfont è stato realizzato viene trovato all'apertura. La ricerca si basa sui modulatori che sostituiscono questo modulatore predefinito negli strumenti e nei preset, non sulla versione scritta nel file. Se nulla permette di decidere, viene usato SoundFont 2.04. Il modulatore non viene impostato per un file in versione 2.00, che non lo prevede;
 * :guilabel:`SoundFont 2.01`: usa la regola «abbassa la frequenza del filtro in base alla velocità SE la velocità è inferiore a 64» (tra le velocità 63 e 64 si sente un salto netto e problematico);
-* :guilabel:`SoundFont 2.04` (predefinito): usa la regola «abbassa la frequenza del filtro in base alla velocità» (nessun salto);
+* :guilabel:`SoundFont 2.04`: usa la regola «abbassa la frequenza del filtro in base alla velocità» (nessun salto);
 * :guilabel:`disattivato`: questo modulatore predefinito non viene impostato.
 
 Questa impostazione non ha effetto su un soundfont che ha i propri [modulatori predefiniti](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod).

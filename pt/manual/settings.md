@@ -117,10 +117,11 @@ O volume geral pode ser alterado com o controlador MIDI de volume se um teclado 
 Um LED à esquerda de :guilabel:`Reverberação` e de :guilabel:`Chorus` liga ou desliga cada efeito sem perder suas configurações.
 Essas configurações também podem ser alteradas na janela do [teclado virtual](manual/soundfont-editor/toolbar.md#doc_keyboard_effects) enquanto se toca: uma alteração é progressiva e não interrompe as notas que estão sendo tocadas.
 
-Como o modulador padrão que modifica a frequência de corte do filtro mudou entre as versões 2.01 e 2.04 das especificações sf2, é possível definir aqui qual versão usar:
+Como o modulador padrão que modifica a frequência de corte do filtro mudou entre as versões 2.01 e 2.04 das especificações sf2, é possível definir aqui qual comportamento usar:
 
+* :guilabel:`auto` (padrão): o comportamento para o qual cada soundfont foi feita é encontrado ao abri-la. A busca se baseia nos moduladores que substituem esse modulador padrão nos instrumentos e presets, e não na versão escrita no arquivo. SoundFont 2.04 é usado se nada permitir decidir. O modulador não é definido para um arquivo na versão 2.00, que não o possui;
 * :guilabel:`SoundFont 2.01`: usa a regra “baixar a frequência do filtro levando em conta a velocidade SE a velocidade for menor que 64” (uma lacuna clara e problemática pode ser ouvida entre as velocidades 63 e 64);
-* :guilabel:`SoundFont 2.04` (padrão): usa a regra “baixar a frequência do filtro levando em conta a velocidade” (sem lacuna);
+* :guilabel:`SoundFont 2.04`: usa a regra “baixar a frequência do filtro levando em conta a velocidade” (sem lacuna);
 * :guilabel:`desativado`: esse modulador padrão não é definido.
 
 Esta configuração não tem efeito em uma soundfont que tenha seus próprios [moduladores padrão](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod).

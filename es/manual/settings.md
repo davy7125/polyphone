@@ -117,10 +117,11 @@ El volumen general se puede cambiar con el controlador MIDI de volumen si hay un
 Un LED a la izquierda de :guilabel:`Reverberación` y de :guilabel:`Coro` activa o desactiva cada efecto sin perder sus ajustes.
 Estos ajustes también se pueden cambiar en la ventana del [teclado virtual](manual/soundfont-editor/toolbar.md#doc_keyboard_effects) mientras se toca: un cambio es progresivo y no interrumpe las notas que se están tocando.
 
-Como el modulador por defecto que modifica la frecuencia de corte del filtro cambió entre las versiones 2.01 y 2.04 de las especificaciones sf2, aquí se puede elegir qué versión usar:
+Como el modulador por defecto que modifica la frecuencia de corte del filtro cambió entre las versiones 2.01 y 2.04 de las especificaciones sf2, aquí se puede elegir qué comportamiento usar:
 
+* :guilabel:`auto` (por defecto): el comportamiento para el que se hizo cada soundfont se encuentra al abrirlo. La búsqueda se basa en los moduladores que sustituyen a este modulador por defecto en los instrumentos y presets, no en la versión escrita en el archivo. Se usa SoundFont 2.04 si nada permite decidir. El modulador no se define para un archivo en versión 2.00, que no lo tiene;
 * :guilabel:`SoundFont 2.01`: usa la regla «bajar la frecuencia del filtro teniendo en cuenta la velocidad SI la velocidad es inferior a 64» (se oye un salto claro y molesto entre las velocidades 63 y 64);
-* :guilabel:`SoundFont 2.04` (por defecto): usa la regla «bajar la frecuencia del filtro teniendo en cuenta la velocidad» (ya sin salto);
+* :guilabel:`SoundFont 2.04`: usa la regla «bajar la frecuencia del filtro teniendo en cuenta la velocidad» (ya sin salto);
 * :guilabel:`deshabilitado`: este modulador por defecto no se define.
 
 Este ajuste no tiene efecto en un soundfont que tenga sus propios [moduladores por defecto](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod).

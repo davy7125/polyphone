@@ -117,10 +117,11 @@ Le volume général peut aussi être modifié avec le contrôleur MIDI du volume
 Une led à gauche de :guilabel:`Réverbération` et de :guilabel:`Chorus` active ou désactive chaque effet sans perdre ses réglages.
 Ces réglages peuvent aussi être modifiés dans la fenêtre du [clavier virtuel](manual/soundfont-editor/toolbar.md#doc_keyboard_effects) tout en jouant&nbsp;: une modification est progressive et n'interrompt pas les notes en cours.
 
-Le modulateur par défaut modifiant la fréquence de coupure du filtre ayant été modifié entre les versions 2.01 et 2.04 des spécifications sf2, il est possible de définir ici quelle version utiliser&nbsp;:
+Le modulateur par défaut modifiant la fréquence de coupure du filtre ayant été modifié entre les versions 2.01 et 2.04 des spécifications sf2, il est possible de définir ici quel comportement utiliser&nbsp;:
 
+* :guilabel:`auto` (par défaut)&nbsp;: le comportement pour lequel chaque banque de sons a été faite est trouvé à l'ouverture. La recherche se base sur les modulateurs qui remplacent ce modulateur par défaut dans les instruments et les presets, et non sur la version inscrite dans le fichier. SoundFont 2.04 est utilisé si rien ne permet de trancher. Le modulateur n'est pas défini pour un fichier en version 2.00, qui ne le comporte pas&nbsp;;
 * :guilabel:`SoundFont 2.01`&nbsp;: utilisation de la règle «&nbsp;abaisser la fréquence du filtre en tenant compte de la vélocité SI la vélocité est inférieure à 64&nbsp;» (on entend ici un écart net et problématique entre les vélocités 63 et 64)&nbsp;;
-* :guilabel:`SoundFont 2.04` (par défaut)&nbsp;: utilisation de la règle «&nbsp;abaisser la fréquence du filtre en tenant compte de la vélocité&nbsp;» (plus d'écart)&nbsp;;
+* :guilabel:`SoundFont 2.04`&nbsp;: utilisation de la règle «&nbsp;abaisser la fréquence du filtre en tenant compte de la vélocité&nbsp;» (plus d'écart)&nbsp;;
 * :guilabel:`désactivé`&nbsp;: ce modulateur par défaut n'est pas défini.
 
 Ce réglage n'a pas d'effet sur une banque de sons ayant ses propres [modulateurs par défaut](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod).

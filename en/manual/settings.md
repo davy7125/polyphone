@@ -117,10 +117,11 @@ The general volume may be changed with the volume MIDI controller if an external
 A led on the left of :guilabel:`Reverb` and :guilabel:`Chorus` switches each effect on or off without losing its settings.
 These settings can also be changed in the window of the [virtual keyboard](manual/soundfont-editor/toolbar.md#doc_keyboard_effects) while playing: a change is progressive and doesn't interrupt the notes being played.
 
-Since the default modulator modifying the filter cutoff frequency has been changed between versions 2.01 and 2.04 of the sf2 specifications, it is possible to define here which version to use:
+Since the default modulator modifying the filter cutoff frequency has been changed between versions 2.01 and 2.04 of the sf2 specifications, it is possible to define here which behavior to use:
 
+* :guilabel:`auto` (default): the behavior each soundfont has been made for is found when the soundfont is opened. This is based on the modulators that replace this default modulator in the instruments and presets, not on the version written in the file. SoundFont 2.04 is used if nothing allows to decide. The modulator is not set for a file in version 2.00, which doesn't have it;
 * :guilabel:`SoundFont 2.01`: use the rule “lower the filter frequency taking into account the velocity IF the velocity is less than 64” (a clear and problematic gap can be heard between velocities 63 and 64);
-* :guilabel:`SoundFont 2.04` (default): use the rule “lower the filter frequency taking into account the velocity” (no more gap);
+* :guilabel:`SoundFont 2.04`: use the rule “lower the filter frequency taking into account the velocity” (no more gap);
 * :guilabel:`disabled`: this default modulator is not set.
 
 This setting has no effect on a soundfont having its own [default modulators](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod).

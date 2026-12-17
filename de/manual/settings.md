@@ -117,10 +117,11 @@ Ist eine externe Tastatur angeschlossen, kann die Gesamtlautstärke mit dem MIDI
 Eine LED links neben :guilabel:`Halleffekt` und :guilabel:`Chorus` schaltet den jeweiligen Effekt ein oder aus, ohne seine Einstellungen zu verlieren.
 Diese Einstellungen lassen sich während des Spielens auch im Fenster der [virtuellen Tastatur](manual/soundfont-editor/toolbar.md#doc_keyboard_effects) ändern: Eine Änderung erfolgt schrittweise und unterbricht die gespielten Noten nicht.
 
-Da der Standardmodulator, der die Grenzfrequenz des Filters ändert, zwischen den Versionen 2.01 und 2.04 der sf2-Spezifikation geändert wurde, kann hier festgelegt werden, welche Version verwendet werden soll:
+Da der Standardmodulator, der die Grenzfrequenz des Filters ändert, zwischen den Versionen 2.01 und 2.04 der sf2-Spezifikation geändert wurde, kann hier festgelegt werden, welches Verhalten verwendet werden soll:
 
+* :guilabel:`auto` (Standard): Das Verhalten, für das jeder Soundfont erstellt wurde, wird beim Öffnen ermittelt. Grundlage sind die Modulatoren, die diesen Standardmodulator in den Instrumenten und Presets ersetzen, nicht die in der Datei angegebene Version. Lässt sich nichts ableiten, wird SoundFont 2.04 verwendet. Bei einer Datei der Version 2.00, die diesen Modulator nicht kennt, wird er nicht gesetzt;
 * :guilabel:`SoundFont 2.01`: verwendet die Regel „senke die Filterfrequenz in Abhängigkeit vom Anschlag, WENN der Anschlag kleiner als 64 ist“ (zwischen den Anschlagswerten 63 und 64 ist ein deutlicher und störender Sprung zu hören);
-* :guilabel:`SoundFont 2.04` (Standard): verwendet die Regel „senke die Filterfrequenz in Abhängigkeit vom Anschlag“ (kein Sprung mehr);
+* :guilabel:`SoundFont 2.04`: verwendet die Regel „senke die Filterfrequenz in Abhängigkeit vom Anschlag“ (kein Sprung mehr);
 * :guilabel:`deaktiviert`: dieser Standardmodulator wird nicht gesetzt.
 
 Diese Einstellung hat keine Wirkung auf einen Soundfont mit eigenen [Standardmodulatoren](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod).
