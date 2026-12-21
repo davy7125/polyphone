@@ -62,6 +62,7 @@ public:
     float getBendSensitivityValue(int channel) override;
     int getMonoPressure(int channel) override;
     int getPolyPressure(int channel, int key) override;
+    int getNoteOffVelocity(int channel, int key) override;
 
     // Value of a controller as long as it has not been received
     int getDefaultControllerValue(int channel, int controllerNumber);
@@ -69,7 +70,7 @@ public:
     // Process MIDI signals
     void processMidiMessage(const unsigned char * message, size_t length);
     void processKeyOn(int channel, int key, int vel);
-    void processKeyOff(int channel, int key);
+    void processKeyOff(int channel, int key, int vel = MidiProcessor::DEFAULT_NOTE_OFF_VELOCITY);
     void processPolyPressureChanged(int channel, int key, int pressure);
     void processMonoPressureChanged(int channel, int value);
     void processControllerChanged(bool external, int channel, int num, int value);

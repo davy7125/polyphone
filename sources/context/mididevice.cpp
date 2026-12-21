@@ -231,10 +231,10 @@ void MidiDevice::processKeyOn(int channel, int key, int vel)
     _processor.processKeyOn(channel, key, vel);
 }
 
-void MidiDevice::processKeyOff(int channel, int key)
+void MidiDevice::processKeyOff(int channel, int key, int vel)
 {
-    _recorder.processMessage(getStatus(0x80, channel), static_cast<quint8>(key), 0);
-    _processor.processKeyOff(channel, key);
+    _recorder.processMessage(getStatus(0x80, channel), static_cast<quint8>(key), static_cast<quint8>(vel));
+    _processor.processKeyOff(channel, key, vel);
 }
 
 void MidiDevice::processPolyPressureChanged(int channel, int key, int pressure)
@@ -307,6 +307,11 @@ int MidiDevice::getMonoPressure(int channel)
 int MidiDevice::getPolyPressure(int channel, int key)
 {
     return _processor.getPolyPressure(channel, key);
+}
+
+int MidiDevice::getNoteOffVelocity(int channel, int key)
+{
+    return _processor.getNoteOffVelocity(channel, key);
 }
 
 void MidiDevice::addListener(IMidiListener * listener, int priority)

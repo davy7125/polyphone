@@ -54,6 +54,7 @@ void MidiProcessor::resetChannels()
             midiState->_controllerValueIsRelative[i] = true; // Default is true, until an "absolute" value is encountered
             midiState->_controllerValueIsRelativeCounter[i] = 0;
             midiState->_polyPressureValues[i] = 0;
+            midiState->_noteOffVelocities[i] = -1;
         }
         midiState->_bendValue = 0.0f;
         midiState->_bendSensitivityValue = 2.0f;
@@ -192,15 +193,15 @@ void MidiProcessor::processMidiMessage(const unsigned char * message, size_t len
     switch (message[0] & 0xF0)
     {
     case 0x80: // NOTE OFF
-        // First message is the note
-        processKeyOff(channel, message[1]);
+        // First message is the note, second is velocity
+        processKeyOff(channel, message[1], length >= 3 ? message[2] : DEFAULT_NOTE_OFF_VELOCITY);
         break;
     case 0x90: // NOTE ON
         // First message is the note, second is velocity
         if (length < 3)
             return;
         if (message[2] == 0)
-            processKeyOff(channel, message[1]);
+            processKeyOff(channel, message[1], DEFAULT_NOTE_OFF_VELOCITY);
         else
             processKeyOn(channel, message[1], message[2]);
         break;
@@ -363,7 +364,7 @@ void MidiProcessor::processControllerChanged(bool external, int channel, int num
 
                     // And release them if they are not currently triggered or held by the sostenuto
                     if (!sustainState->_currentKeys[key] && !sustainState->_sostenutoMemoryKeys[key])
-                        processKeyOff(channel, key);
+                        releaseKey(channel, key, -1);
                 }
             }
             endKeyBatch(channel);
@@ -394,7 +395,7 @@ void MidiProcessor::processControllerChanged(bool external, int channel, int num
 
                     // And release them if they are not currently triggered or activated by the sustain
                     if (!sustainState->_currentKeys[key] && !sustainState->_sustainedKeys[key])
-                        processKeyOff(channel, key);
+                        releaseKey(channel, key, -1);
                 }
             }
             endKeyBatch(channel);
@@ -419,7 +420,7 @@ void MidiProcessor::processControllerChanged(bool external, int channel, int num
         // All sound off: clear the sustain state and stop all notes
         beginKeyBatch(channel);
         for (int key = 0; key < 128; key++)
-            processKeyOff(channel, key);
+            releaseKey(channel, key, -1);
         endKeyBatch(channel);
     }
     else if (numController == 123)
@@ -429,7 +430,7 @@ void MidiProcessor::processControllerChanged(bool external, int channel, int num
         for (int key = 0; key < 128; key++)
         {
             if (!sustainState->_sostenutoMemoryKeys[key] && !sustainState->_sustainedKeys[key])
-                processKeyOff(channel, key);
+                releaseKey(channel, key, -1);
         }
         endKeyBatch(channel);
     }
@@ -450,8 +451,9 @@ void MidiProcessor::processKeyOn(int channel, int key, int vel)
 {
     Sustain_State * sustainState = &_sustainStates[channel + 1];
 
-    // Initialize the poly pressure value
+    // Initialize the poly pressure value, no note-off yet
     _midiStates[channel + 1]._polyPressureValues[key] = vel;
+    _midiStates[channel + 1]._noteOffVelocities[key] = -1;
 
     // Possibly stop the sound if the key is already on: still pressed (as FluidSynth, otherwise the notes would pile
     // up), or held by the sustain or the sostenuto pedal
@@ -487,7 +489,14 @@ void MidiProcessor::endKeyBatch(int channel)
         _listener->endKeyBatch(channel);
 }
 
-void MidiProcessor::processKeyOff(int channel, int key)
+void MidiProcessor::processKeyOff(int channel, int key, int vel)
+{
+    // Velocity of the note-off, kept until the key is pressed again (also when a pedal holds the key)
+    _midiStates[channel + 1]._noteOffVelocities[key] = vel;
+    releaseKey(channel, key, vel);
+}
+
+void MidiProcessor::releaseKey(int channel, int key, int vel)
 {
     Sustain_State * sustainState = &_sustainStates[channel + 1];
 
@@ -501,7 +510,12 @@ void MidiProcessor::processKeyOff(int channel, int key)
 
     // And possibly update channel -1 if the change has not been consumed
     if (channel != -1 && !consumed)
-        processKeyOff(-1, key);
+    {
+        if (vel >= 0)
+            processKeyOff(-1, key, vel);
+        else
+            releaseKey(-1, key, -1);
+    }
 }
 
 void MidiProcessor::processPolyPressureChanged(int channel, int key, int pressure)
@@ -615,7 +629,7 @@ void MidiProcessor::stopAll()
     // Release all keys sustained or held by the sostenuto
     memset((Sustain_State *)_sustainStates, 0, 17 * sizeof(Sustain_State));
     for (int key = 0; key < 128; key++)
-        processKeyOff(-1, key);
+        releaseKey(-1, key, -1);
 }
 
 int MidiProcessor::getDefaultControllerValue(int channel, int controllerNumber)
@@ -663,4 +677,9 @@ int MidiProcessor::getMonoPressure(int channel)
 int MidiProcessor::getPolyPressure(int channel, int key)
 {
     return _midiStates[channel + 1]._polyPressureValues[key];
+}
+
+int MidiProcessor::getNoteOffVelocity(int channel, int key)
+{
+    return _midiStates[channel + 1]._noteOffVelocities[key];
 }

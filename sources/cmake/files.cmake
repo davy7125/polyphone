@@ -362,6 +362,10 @@ set(POLYPHONE_APP_FILES
     editor/graphics/graphicssimpletextitem.h
     editor/graphics/graphicsviewenvelop.cpp
     editor/graphics/graphicsviewenvelop.h
+    editor/graphics/graphicsviewfilter.cpp
+    editor/graphics/graphicsviewfilter.h
+    editor/graphics/graphicsviewlfo.cpp
+    editor/graphics/graphicsviewlfo.h
     editor/graphics/graphicsviewrange.cpp
     editor/graphics/graphicsviewrange.h
     editor/graphics/graphicswave.cpp
@@ -414,7 +418,6 @@ set(POLYPHONE_APP_FILES
     editor/pagedefaultmod.ui
     editor/pageenvelope.cpp
     editor/pageenvelope.h
-    editor/pageenvelope.ui
     editor/pageinst.cpp
     editor/pageinst.h
     editor/pageinst.ui
@@ -745,6 +748,8 @@ set(POLYPHONE_APP_FILES
     editor/widgets/styledlineedit.h
     editor/widgets/styledlineeditwithcalendar.cpp
     editor/widgets/styledlineeditwithcalendar.h
+    editor/widgets/tablecornerwidget.cpp
+    editor/widgets/tablecornerwidget.h
     editor/widgets/tabledelegate.cpp
     editor/widgets/tabledelegate.h
     editor/widgets/tableheaderview.cpp

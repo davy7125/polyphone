@@ -44,362 +44,362 @@
 <context>
     <name>Attribute</name>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="51"/>
+        <location filename="../../core/types/attribute.cpp" line="73"/>
         <source>unknown</source>
         <translation>nieznany</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="56"/>
+        <location filename="../../core/types/attribute.cpp" line="78"/>
         <source>Sample start offset</source>
         <translation>Przesunięcie początku próbki</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="59"/>
+        <location filename="../../core/types/attribute.cpp" line="81"/>
         <source>Sample start offset (× 32768)</source>
         <translation>Przesunięcie początku próbki (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="62"/>
+        <location filename="../../core/types/attribute.cpp" line="84"/>
         <source>Sample end offset</source>
         <translation>Przesunięcie końca próbki</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="65"/>
+        <location filename="../../core/types/attribute.cpp" line="87"/>
         <source>Sample end offset (× 32768)</source>
         <translation>Przesunięcie końca próbki (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="68"/>
+        <location filename="../../core/types/attribute.cpp" line="90"/>
         <source>Loop start offset</source>
         <translation>Przesunięcie początku pętli</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="71"/>
+        <location filename="../../core/types/attribute.cpp" line="93"/>
         <source>Loop start offset (× 32768)</source>
         <translation>Przesunięcie początku pętli (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="74"/>
+        <location filename="../../core/types/attribute.cpp" line="96"/>
         <source>Loop end offset</source>
         <translation>Przesunięcie końca pętli</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="77"/>
+        <location filename="../../core/types/attribute.cpp" line="99"/>
         <source>Loop end offset (× 32768)</source>
         <translation>Przesunięcie końca pętli (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="80"/>
+        <location filename="../../core/types/attribute.cpp" line="102"/>
         <source>Mod LFO → pitch (c)</source>
         <translation>Osc. modulacji → wysokość (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="83"/>
+        <location filename="../../core/types/attribute.cpp" line="105"/>
         <source>Vib LFO → pitch (c)</source>
         <translation>Osc. vibrato → wysokość (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="86"/>
+        <location filename="../../core/types/attribute.cpp" line="108"/>
         <source>Mod env → pitch (c)</source>
         <translation>Obwiednia modulacji → wysokość (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="89"/>
+        <location filename="../../core/types/attribute.cpp" line="111"/>
         <source>Filter, cutoff (×)</source>
         <translation>Częstotliwość graniczna (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="90"/>
+        <location filename="../../core/types/attribute.cpp" line="112"/>
         <source>Filter, cutoff (Hz)</source>
         <translation>Częstotliwość graniczna (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="93"/>
+        <location filename="../../core/types/attribute.cpp" line="115"/>
         <source>Filter, resonance (dB)</source>
         <translation>Rezonans filtra (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="96"/>
+        <location filename="../../core/types/attribute.cpp" line="118"/>
         <source>Mod LFO → filter (c)</source>
         <translation>Osc. modulacji → filtr (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="99"/>
+        <location filename="../../core/types/attribute.cpp" line="121"/>
         <source>Mod env → filter (c)</source>
         <translation>Obwiednia modulacji → filtr (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="102"/>
+        <location filename="../../core/types/attribute.cpp" line="124"/>
         <source>Mod LFO → volume (dB)</source>
         <translation>Osc. modulacji → głośność (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="105"/>
+        <location filename="../../core/types/attribute.cpp" line="127"/>
         <source>Chorus (%)</source>
         <translation>Chorus (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="108"/>
+        <location filename="../../core/types/attribute.cpp" line="130"/>
         <source>Reverb (%)</source>
         <translation>Pogłos (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="111"/>
+        <location filename="../../core/types/attribute.cpp" line="133"/>
         <source>Pan [-100;100]</source>
         <translation>Panorama [-100;100]</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="112"/>
+        <location filename="../../core/types/attribute.cpp" line="134"/>
         <source>Pan [-50;50]</source>
         <translation>Panorama [-50;50]</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="115"/>
+        <location filename="../../core/types/attribute.cpp" line="137"/>
         <source>Mod LFO delay (×)</source>
         <translation>Opóźn. osc. modulacji (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="116"/>
+        <location filename="../../core/types/attribute.cpp" line="138"/>
         <source>Mod LFO delay (s)</source>
         <translation>Opóźn. osc. modulacji (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="119"/>
+        <location filename="../../core/types/attribute.cpp" line="141"/>
         <source>Mod LFO freq (×)</source>
         <translation>Częst. osc. modulacji (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="120"/>
+        <location filename="../../core/types/attribute.cpp" line="142"/>
         <source>Mod LFO freq (Hz)</source>
         <translation>Częst. osc. modulacji (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="123"/>
+        <location filename="../../core/types/attribute.cpp" line="145"/>
         <source>Vib LFO delay (×)</source>
         <translation>Opóźn. osc. vibrato (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="124"/>
+        <location filename="../../core/types/attribute.cpp" line="146"/>
         <source>Vib LFO delay (s)</source>
         <translation>Opóźn. osc. vibrato (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="127"/>
+        <location filename="../../core/types/attribute.cpp" line="149"/>
         <source>Vib LFO freq (×)</source>
         <translation>Częst. osc. vibrato (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="128"/>
+        <location filename="../../core/types/attribute.cpp" line="150"/>
         <source>Vib LFO freq (Hz)</source>
         <translation>Częst. osc. vibrato (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="131"/>
+        <location filename="../../core/types/attribute.cpp" line="153"/>
         <source>Mod env delay (×)</source>
         <translation>Opóźnienie obw. mod. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="132"/>
+        <location filename="../../core/types/attribute.cpp" line="154"/>
         <source>Mod env delay (s)</source>
         <translation>Opóźnienie obw. mod. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="135"/>
+        <location filename="../../core/types/attribute.cpp" line="157"/>
         <source>Mod env attack (×)</source>
         <translation>Atak obw. mod. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="136"/>
+        <location filename="../../core/types/attribute.cpp" line="158"/>
         <source>Mod env attack (s)</source>
         <translation>Atak obw. mod. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="139"/>
+        <location filename="../../core/types/attribute.cpp" line="161"/>
         <source>Mod env hold (×)</source>
         <translation>Utrzymanie obw. mod. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="140"/>
+        <location filename="../../core/types/attribute.cpp" line="162"/>
         <source>Mod env hold (s)</source>
         <translation>Utrzymanie obw. mod. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="143"/>
+        <location filename="../../core/types/attribute.cpp" line="165"/>
         <source>Mod env decay (×)</source>
         <translation>Upadek obw. mod. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="144"/>
+        <location filename="../../core/types/attribute.cpp" line="166"/>
         <source>Mod env decay (s)</source>
         <translation>Upadek obw. mod. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="147"/>
+        <location filename="../../core/types/attribute.cpp" line="169"/>
         <source>Mod env sustain (%)</source>
         <translation>Wybrzmiewanie obw. mod. (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="150"/>
+        <location filename="../../core/types/attribute.cpp" line="172"/>
         <source>Mod env release (×)</source>
         <translation>Wyciszenie obw. mod. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="151"/>
+        <location filename="../../core/types/attribute.cpp" line="173"/>
         <source>Mod env release (s)</source>
         <translation>Wyciszenie obw. mod. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="154"/>
+        <location filename="../../core/types/attribute.cpp" line="176"/>
         <source>Key → Mod env hold (c)</source>
         <translation>Klaw. → Utrzymanie obw. mod. (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="157"/>
+        <location filename="../../core/types/attribute.cpp" line="179"/>
         <source>Key → Mod env decay (c)</source>
         <translation>Klaw. → Upadek obw. mod. (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="160"/>
+        <location filename="../../core/types/attribute.cpp" line="182"/>
         <source>Vol env delay (×)</source>
         <translation>Opóźnienie obw. głośń. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="161"/>
+        <location filename="../../core/types/attribute.cpp" line="183"/>
         <source>Vol env delay (s)</source>
         <translation>Opóźnienie obw. głośń. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="164"/>
+        <location filename="../../core/types/attribute.cpp" line="186"/>
         <source>Vol env attack (×)</source>
         <translation>Atak obw. głośń. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="165"/>
+        <location filename="../../core/types/attribute.cpp" line="187"/>
         <source>Vol env attack (s)</source>
         <translation>Atak obw. głośń. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="168"/>
+        <location filename="../../core/types/attribute.cpp" line="190"/>
         <source>Vol env hold (×)</source>
         <translation>Utrzymanie obw. głośń. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="169"/>
+        <location filename="../../core/types/attribute.cpp" line="191"/>
         <source>Vol env hold (s)</source>
         <translation>Utrzymanie obw. głośń. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="172"/>
+        <location filename="../../core/types/attribute.cpp" line="194"/>
         <source>Vol env decay (×)</source>
         <translation>Upadek obw. głośń. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="173"/>
+        <location filename="../../core/types/attribute.cpp" line="195"/>
         <source>Vol env decay (s)</source>
         <translation>Upadek obw. głośń. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="176"/>
+        <location filename="../../core/types/attribute.cpp" line="198"/>
         <source>Vol env sustain (dB)</source>
         <translation>Wybrzmiewanie obw. głośń. (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="179"/>
+        <location filename="../../core/types/attribute.cpp" line="201"/>
         <source>Vol env release (×)</source>
         <translation>Wyciszenie obw. głośń. (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="180"/>
+        <location filename="../../core/types/attribute.cpp" line="202"/>
         <source>Vol env release (s)</source>
         <translation>Wyciszenie obw. głośń. (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="183"/>
+        <location filename="../../core/types/attribute.cpp" line="205"/>
         <source>Key → Vol env hold (c)</source>
         <translation>Klaw. → Utrzymanie obw. głośń. (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="186"/>
+        <location filename="../../core/types/attribute.cpp" line="208"/>
         <source>Key → Vol env decay (c)</source>
         <translation>Klaw. → Upadek obw. głośń. (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="189"/>
+        <location filename="../../core/types/attribute.cpp" line="211"/>
         <source>Key range</source>
         <translation>Zakres klawiszy</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="192"/>
+        <location filename="../../core/types/attribute.cpp" line="214"/>
         <source>Velocity range</source>
         <translation>Zakres siły klawiszy</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="195"/>
+        <location filename="../../core/types/attribute.cpp" line="217"/>
         <source>Fixed key</source>
         <translation>Stały klawisz</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="198"/>
+        <location filename="../../core/types/attribute.cpp" line="220"/>
         <source>Fixed velocity</source>
         <translation>Stała siła klawisza</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="201"/>
+        <location filename="../../core/types/attribute.cpp" line="223"/>
         <source>Attenuation (dB)</source>
         <translation>Tłumienie (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="204"/>
+        <location filename="../../core/types/attribute.cpp" line="226"/>
         <source>Tuning (semi-tones)</source>
         <translation>Dostrajanie (półtony)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="207"/>
+        <location filename="../../core/types/attribute.cpp" line="229"/>
         <source>Tuning (cents)</source>
         <translation>Dostrajanie (centy)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="210"/>
+        <location filename="../../core/types/attribute.cpp" line="232"/>
         <source>Loop playback</source>
         <translation>Zapętlanie</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="213"/>
+        <location filename="../../core/types/attribute.cpp" line="235"/>
         <source>Scale tuning</source>
         <translation>Dostrajanie skalowane</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="216"/>
+        <location filename="../../core/types/attribute.cpp" line="238"/>
         <source>Exclusive class</source>
         <translation>Unikalna klasa</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="219"/>
+        <location filename="../../core/types/attribute.cpp" line="241"/>
         <source>Root key</source>
         <translation>Pierwotny klawisz</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="222"/>
+        <location filename="../../core/types/attribute.cpp" line="244"/>
         <source>Sample root key</source>
         <translation>Oryginalny klawisz próbki</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="225"/>
+        <location filename="../../core/types/attribute.cpp" line="247"/>
         <source>Sample length</source>
         <translation>Długość próbki</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="228"/>
+        <location filename="../../core/types/attribute.cpp" line="250"/>
         <source>Loop start</source>
         <translation>Początek pętli</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="231"/>
+        <location filename="../../core/types/attribute.cpp" line="253"/>
         <source>Loop end</source>
         <translation>Koniec pętli</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="234"/>
+        <location filename="../../core/types/attribute.cpp" line="256"/>
         <source>Pitch correction (cents)</source>
         <translation>Korekcja wysokości (centy)</translation>
     </message>
@@ -1097,8 +1097,8 @@
     </message>
     <message>
         <location filename="../../context/interface/configsectioninterface.ui" line="695"/>
-        <source>Instruments - first instrument - Envelopes</source>
-        <translation>Instrumenty - pierwszy instrument - Obwiednie</translation>
+        <source>Instruments - first instrument - Envelopes, LFOs, filter</source>
+        <translation>Instrumenty - pierwszy instrument - Obwiednie, LFO, filtr</translation>
     </message>
     <message>
         <location filename="../../context/interface/configsectioninterface.ui" line="700"/>
@@ -3751,10 +3751,44 @@ na sygnał</translation>
 <context>
     <name>GraphicsViewEnvelop</name>
     <message>
-        <location filename="../../editor/graphics/graphicsviewenvelop.cpp" line="458"/>
+        <location filename="../../editor/graphics/graphicsviewenvelop.cpp" line="460"/>
         <source>s</source>
         <comment>unit for seconds</comment>
         <translation>s</translation>
+    </message>
+</context>
+<context>
+    <name>GraphicsViewFilter</name>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="237"/>
+        <source>Hz</source>
+        <comment>unit for hertz</comment>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="249"/>
+        <source>kHz</source>
+        <comment>unit for kilohertz</comment>
+        <translation>kHz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="292"/>
+        <source>dB</source>
+        <comment>unit for decibels</comment>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="359"/>
+        <source>At %1 s: %2</source>
+        <translation>Po %1 s: %2</translation>
+    </message>
+</context>
+<context>
+    <name>GraphicsViewLfo</name>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewlfo.cpp" line="210"/>
+        <source>Period</source>
+        <translation>Okres</translation>
     </message>
 </context>
 <context>
@@ -4080,23 +4114,23 @@ na sygnał</translation>
 <context>
     <name>MidiFile</name>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="111"/>
+        <location filename="../../midi_player/midifile.cpp" line="112"/>
         <source>Cannot read file &quot;%1&quot;.</source>
         <translation>Nie można odczytać pliku &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="116"/>
-        <location filename="../../midi_player/midifile.cpp" line="218"/>
+        <location filename="../../midi_player/midifile.cpp" line="117"/>
+        <location filename="../../midi_player/midifile.cpp" line="219"/>
         <source>This is not a MIDI file.</source>
         <translation>To nie jest plik MIDI.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="178"/>
+        <location filename="../../midi_player/midifile.cpp" line="179"/>
         <source>This MIDI file contains no notes.</source>
         <translation>Ten plik MIDI nie zawiera żadnych nut.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="237"/>
+        <location filename="../../midi_player/midifile.cpp" line="238"/>
         <source>The time division of this MIDI file is not valid.</source>
         <translation>Podział czasu w tym pliku MIDI jest nieprawidłowy.</translation>
     </message>
@@ -4280,6 +4314,29 @@ domyślnego mod.</translation>
     </message>
 </context>
 <context>
+    <name>ModulatorComboCurve</name>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="253"/>
+        <source>Linear</source>
+        <translation>Liniowa</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="254"/>
+        <source>Concave</source>
+        <translation>Wklęsła</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="255"/>
+        <source>Convex</source>
+        <translation>Wypukła</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="256"/>
+        <source>Switch</source>
+        <translation>Przełącznik</translation>
+    </message>
+</context>
+<context>
     <name>ModulatorComboDest</name>
     <message>
         <location filename="../../editor/modulator/modulatorcombodest.cpp" line="86"/>
@@ -4340,6 +4397,19 @@ domyślnego mod.</translation>
         <location filename="../../editor/modulator/modulatorcombosrc.cpp" line="283"/>
         <source>Pitch wheel sensitivity</source>
         <translation>Czułość koła wysokości</translation>
+    </message>
+</context>
+<context>
+    <name>ModulatorCurvePopup</name>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="118"/>
+        <source>Unipolar</source>
+        <translation>Unipolarne</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="118"/>
+        <source>Bipolar</source>
+        <translation>Bipolarne</translation>
     </message>
 </context>
 <context>
@@ -4815,87 +4885,145 @@ domyślnego mod.</translation>
 <context>
     <name>PageEnvelope</name>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="128"/>
+        <location filename="../../editor/pageenvelope.cpp" line="209"/>
         <source>Decay</source>
         <translation>Upadek</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="138"/>
+        <location filename="../../editor/pageenvelope.cpp" line="211"/>
         <source>Release</source>
         <translation>Wyciszenie</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="162"/>
-        <location filename="../../editor/pageenvelope.ui" line="205"/>
-        <location filename="../../editor/pageenvelope.ui" line="224"/>
-        <location filename="../../editor/pageenvelope.ui" line="339"/>
-        <location filename="../../editor/pageenvelope.ui" line="401"/>
+        <location filename="../../editor/pageenvelope.cpp" line="439"/>
         <source> s</source>
         <comment>unit for second</comment>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="181"/>
+        <location filename="../../editor/pageenvelope.cpp" line="213"/>
         <source>Key → Decay</source>
         <translation>Klaw. → Upadek</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="263"/>
+        <location filename="../../editor/pageenvelope.cpp" line="208"/>
         <source>Hold</source>
         <translation>Przytrzymanie</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="279"/>
+        <location filename="../../editor/pageenvelope.cpp" line="206"/>
         <source>Delay</source>
         <translation>Opóźnienie</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="329"/>
+        <location filename="../../editor/pageenvelope.cpp" line="251"/>
+        <source>Restore the default value</source>
+        <translation>Przywróć wartość domyślną</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="207"/>
         <source>Attack</source>
         <translation>Atak</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="372"/>
+        <location filename="../../editor/pageenvelope.cpp" line="85"/>
+        <source>Volume</source>
+        <translation>Głośność</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="86"/>
+        <location filename="../../editor/pageenvelope.cpp" line="96"/>
+        <source>Modulation</source>
+        <translation>Modulacja</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="90"/>
+        <source>Envelope</source>
+        <translation>Obwiednia</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="97"/>
+        <source>Vibrato</source>
+        <translation>Vibrato</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="101"/>
+        <source>LFO</source>
+        <translation>Oscylator</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="105"/>
+        <source>Filter</source>
+        <translation>Filtr</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="214"/>
+        <source>→ Pitch</source>
+        <translation>→ Wysokość</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="215"/>
+        <source>→ Filter</source>
+        <translation>→ Filtr</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="216"/>
+        <source>Frequency</source>
+        <translation>Częstotliwość</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="217"/>
+        <source>→ Volume</source>
+        <translation>→ Głośność</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="218"/>
+        <source>Cutoff</source>
+        <translation>Częstotliwość graniczna</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="219"/>
+        <source>Resonance</source>
+        <translation>Rezonans</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="441"/>
         <source> dB</source>
         <comment>unit for decibels</comment>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="391"/>
+        <location filename="../../editor/pageenvelope.cpp" line="445"/>
+        <source> Hz</source>
+        <comment>unit for hertz</comment>
+        <translation> Hz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="448"/>
+        <source> c</source>
+        <comment>unit for cents</comment>
+        <translation> c</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="212"/>
         <source>Key → Hold</source>
         <translation>Klaw. → Przytrzymanie</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="420"/>
+        <location filename="../../editor/pageenvelope.cpp" line="210"/>
         <source>Sustain</source>
         <translation>Wybrzmiewanie</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="458"/>
-        <source>Volume envelope</source>
-        <translation>Obwiednia głośności</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.ui" line="477"/>
-        <source>Modulation envelope</source>
-        <translation>Obwiednia modulacji</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.cpp" line="122"/>
-        <source>dB</source>
-        <comment>unit for decibels</comment>
-        <translation>dB</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.cpp" line="135"/>
+        <location filename="../../editor/pageenvelope.cpp" line="443"/>
         <source>%</source>
         <comment>percentage</comment>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.h" line="46"/>
-        <source>Envelopes</source>
-        <translation>Obwiednie</translation>
+        <location filename="../../editor/pageenvelope.h" line="53"/>
+        <source>Envelopes, LFOs, filter</source>
+        <translation>Obwiednie, LFO, filtr</translation>
     </message>
 </context>
 <context>
@@ -5193,22 +5321,52 @@ aby wyświetlić zakresy jego przedziałów</translation>
         <translation>Data...</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="189"/>
+        <location filename="../../editor/pagesf2.ui" line="175"/>
+        <source>Format</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.ui" line="199"/>
         <source>Product</source>
         <translation>Produkt</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="213"/>
+        <location filename="../../editor/pagesf2.ui" line="223"/>
         <source>Copyright</source>
         <translation>Prawa autorskie</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="196"/>
+        <location filename="../../editor/pagesf2.ui" line="516"/>
+        <source>Compressed</source>
+        <translation>Skompresowane</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.ui" line="206"/>
         <source>Comments</source>
         <translation>Opis</translation>
     </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="128"/>
+        <source>Standard (.sf2)</source>
+        <translation>Standardowy (.sf2)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="129"/>
+        <source>Read by all players. Samples with 16 or 24 bits.</source>
+        <translation>Odczytywany przez wszystkie odtwarzacze. Próbki 16- lub 24-bitowe.</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="130"/>
+        <source>Compressed (.sf3)</source>
+        <translation>Skompresowany (.sf3)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="131"/>
+        <source>Samples compressed one by one, for a much smaller file. Read by some players.</source>
+        <translation>Próbki kompresowane pojedynczo, dla znacznie mniejszego pliku. Odczytywany przez niektóre odtwarzacze.</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="202"/>
+        <location filename="../../editor/pagesf2.cpp" line="282"/>
         <source>unused: %n</source>
         <translation>
             <numerusform>nieużywany: %n</numerusform>
@@ -5217,7 +5375,7 @@ aby wyświetlić zakresy jego przedziałów</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="204"/>
+        <location filename="../../editor/pagesf2.cpp" line="284"/>
         <source>duplicates: %n</source>
         <translation>
             <numerusform>duplikat: %n</numerusform>
@@ -5226,103 +5384,98 @@ aby wyświetlić zakresy jego przedziałów</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="446"/>
+        <location filename="../../editor/pagesf2.cpp" line="517"/>
+        <source>The samples of a compressed soundfont have 16 bits.</source>
+        <translation>Próbki skompresowanego pliku SoundFont mają 16 bitów.</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="534"/>
+        <source>%1 of %2</source>
+        <translation>%1 z %2</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="544"/>
         <source>SoundFont format</source>
         <translation>Format SoundFont</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="451"/>
+        <location filename="../../editor/pagesf2.cpp" line="549"/>
         <source>ROM name</source>
         <translation>Nazwa ROM</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="458"/>
+        <location filename="../../editor/pagesf2.cpp" line="556"/>
         <source>ROM version</source>
         <translation>Wersja ROM</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="464"/>
+        <location filename="../../editor/pagesf2.cpp" line="562"/>
         <source>Sound engine</source>
         <translation>System dźwięku</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="469"/>
+        <location filename="../../editor/pagesf2.cpp" line="567"/>
         <source>Editing software</source>
         <translation>Edytor</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="317"/>
+        <location filename="../../editor/pagesf2.ui" line="327"/>
         <source>Presets</source>
         <translation>Presety</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="339"/>
-        <location filename="../../editor/pagesf2.ui" line="453"/>
-        <location filename="../../editor/pagesf2.ui" line="794"/>
+        <location filename="../../editor/pagesf2.ui" line="349"/>
+        <location filename="../../editor/pagesf2.ui" line="463"/>
+        <location filename="../../editor/pagesf2.ui" line="791"/>
         <source>Details</source>
         <translation>Szczegóły</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="431"/>
+        <location filename="../../editor/pagesf2.ui" line="441"/>
         <source>Samples</source>
         <translation>Próbki</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="506"/>
-        <source>Compression</source>
-        <translation>Kompresja</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="513"/>
-        <location filename="../../editor/pagesf2.ui" line="602"/>
-        <location filename="../../editor/pagesf2.ui" line="665"/>
+        <location filename="../../editor/pagesf2.ui" line="523"/>
+        <location filename="../../editor/pagesf2.ui" line="599"/>
+        <location filename="../../editor/pagesf2.ui" line="662"/>
         <source>Count</source>
         <translation>Liczba</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="527"/>
-        <source>Bit depth</source>
-        <translation>Głębia bitowa</translation>
+        <location filename="../../editor/pagesf2.ui" line="537"/>
+        <source>Resolution</source>
+        <translation>Rozdzielczość</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="541"/>
+        <location filename="../../editor/pagesf2.ui" line="551"/>
         <source>16 bits</source>
         <translation>16 bitów</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="546"/>
+        <location filename="../../editor/pagesf2.ui" line="556"/>
         <source>24 bits</source>
         <translation>24 bity</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="561"/>
-        <source>no</source>
-        <translation>nie</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="566"/>
-        <source>possible</source>
-        <translation>możliwa</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="595"/>
-        <location filename="../../editor/pagesf2.ui" line="693"/>
+        <location filename="../../editor/pagesf2.ui" line="592"/>
+        <location filename="../../editor/pagesf2.ui" line="690"/>
         <source>Modulators</source>
         <translation>Modulatory</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="623"/>
-        <location filename="../../editor/pagesf2.ui" line="658"/>
+        <location filename="../../editor/pagesf2.ui" line="620"/>
+        <location filename="../../editor/pagesf2.ui" line="655"/>
         <source>Parameters</source>
         <translation>Parametry</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="772"/>
+        <location filename="../../editor/pagesf2.ui" line="769"/>
         <source>Instruments</source>
         <translation>Instrumenty</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="217"/>
+        <location filename="../../editor/pagesf2.cpp" line="297"/>
         <source>%1 (unused: %n)</source>
         <translation>
             <numerusform>%1 (nieużywany: %n)</numerusform>
@@ -5533,7 +5686,7 @@ Uwaga: jakość zostanie obniżona, a pętla może zostać zmieniona</translatio
         <translation>Globalny</translation>
     </message>
     <message>
-        <location filename="../../editor/pagetable.cpp" line="1143"/>
+        <location filename="../../editor/pagetable.cpp" line="1054"/>
         <source>absolute value</source>
         <translation>wartość bezwzględna</translation>
     </message>
@@ -6692,12 +6845,12 @@ Auto znajduje zachowanie, dla którego stworzono każdy SoundFont. Pozostałe op
         <translation>Siła klawisza</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="485"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="488"/>
         <source>too many soundfonts are still playing, try again in a moment</source>
         <translation>wciąż gra zbyt wiele SoundFontów, spróbuj ponownie za chwilę</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="1062"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>nie znaleziono pliku</translation>
     </message>
@@ -7154,140 +7307,140 @@ Auto znajduje zachowanie, dla którego stworzono każdy SoundFont. Pozostałe op
         <translation>Czas portamento</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="326"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
         <source>Envelope</source>
         <translation>Obwiednia</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="327"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
         <source>Envelope enabled</source>
         <translation>Obwiednia włączona</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
         <source>Envelope mode</source>
         <translation>Tryb obwiedni</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="333"/>
         <source>Attack factor</source>
         <translation>Współczynnik ataku</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="333"/>
         <source>Decay factor</source>
         <translation>Współczynnik upadku</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="335"/>
         <source>Sustain change</source>
         <translation>Zmiana wybrzmiewania</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="340"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="343"/>
         <source>Release factor</source>
         <translation>Współczynnik wyciszenia</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="341"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
         <source>Attack time</source>
         <translation>Czas ataku</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="342"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="345"/>
         <source>Decay time</source>
         <translation>Czas upadku</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="347"/>
         <source>Sustain level</source>
         <translation>Poziom wybrzmiewania</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="353"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="356"/>
         <source>Release time</source>
         <translation>Czas wyciszenia</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="362"/>
         <source>Disabled</source>
         <comment>velocity to filter</comment>
         <translation>Wyłączony</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="362"/>
         <source>Auto</source>
         <comment>velocity to filter</comment>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Poly</source>
         <translation>Poli</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (latest)</source>
         <translation>Mono (ostatnia)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (highest)</source>
         <translation>Mono (najwyższa)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (lowest)</source>
         <translation>Mono (najniższa)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Legato (latest)</source>
         <translation>Legato (ostatnia)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="368"/>
         <source>Legato (highest)</source>
         <translation>Legato (najwyższa)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="368"/>
         <source>Legato (lowest)</source>
         <translation>Legato (najniższa)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="373"/>
         <source>Relative</source>
         <comment>envelope</comment>
         <translation>Względny</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="373"/>
         <source>Fixed</source>
         <comment>envelope</comment>
         <translation>Stały</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="387"/>
-        <location filename="../../plugin/pluginprocessor.cpp" line="396"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="390"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="399"/>
         <source>Soundfont</source>
         <comment>envelope value kept</comment>
         <translation>SoundFont</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="413"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="416"/>
         <source>Off</source>
         <comment>glide</comment>
         <translation>Brak</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="439"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="442"/>
         <source>Equal</source>
         <comment>Equal musical temperament</comment>
         <translation>Równomierny</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="441"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="444"/>
         <source>Custom</source>
         <comment>custom temperament</comment>
         <translation>Niestandardowy</translation>
@@ -8928,6 +9081,34 @@ pobrać zawartości</translation>
     </message>
 </context>
 <context>
+    <name>TableCornerWidget</name>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="33"/>
+        <source>All</source>
+        <translation>Wszystkie</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="35"/>
+        <source>Display all parameters</source>
+        <translation>Wyświetl wszystkie parametry</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="36"/>
+        <source>Used</source>
+        <translation>Użyte</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="38"/>
+        <source>Display only the parameters having a value</source>
+        <translation>Wyświetl tylko parametry mające wartość</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="41"/>
+        <source>Display another parameter</source>
+        <translation>Wyświetl inny parametr</translation>
+    </message>
+</context>
+<context>
     <name>TableHeaderView</name>
     <message>
         <location filename="../../editor/widgets/tableheaderview.cpp" line="55"/>
@@ -8951,14 +9132,57 @@ pobrać zawartości</translation>
     </message>
 </context>
 <context>
+    <name>TableWidget</name>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="168"/>
+        <source>General</source>
+        <translation>Ogólne</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="170"/>
+        <source>Tuning</source>
+        <translation>Dostrajanie</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="172"/>
+        <source>Filter</source>
+        <translation>Filtr</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="174"/>
+        <source>Volume envelope</source>
+        <translation>Obwiednia głośności</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="176"/>
+        <source>Modulation envelope</source>
+        <translation>Obwiednia modulacji</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="178"/>
+        <source>LFOs</source>
+        <translation>LFO</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="180"/>
+        <source>Other</source>
+        <translation>Inne</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="182"/>
+        <source>Sample</source>
+        <translation>Próbka</translation>
+    </message>
+</context>
+<context>
     <name>TableWidgetInst</name>
     <message>
-        <location filename="../../editor/pageinst.cpp" line="121"/>
+        <location filename="../../editor/pageinst.cpp" line="89"/>
         <source>Loop</source>
         <translation>Pętla</translation>
     </message>
     <message>
-        <location filename="../../editor/pageinst.cpp" line="132"/>
+        <location filename="../../editor/pageinst.cpp" line="93"/>
         <source>Values on this row are expressed in real dB.
 Other soundfont editors might display other units.</source>
         <translation>Wartości w tym wierszu są wyrażone w rzeczywistych decybelach.
@@ -8968,7 +9192,7 @@ Inne edytory SoundFontów mogą wyświetlać inne jednostki.</translation>
 <context>
     <name>TableWidgetPrst</name>
     <message>
-        <location filename="../../editor/pageprst.cpp" line="103"/>
+        <location filename="../../editor/pageprst.cpp" line="84"/>
         <source>Values on this row are expressed in real dB.
 Other soundfont editors might display other units.</source>
         <translation>Wartości w tym wierszu są wyrażone w rzeczywistych decybelach.

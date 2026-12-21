@@ -44,362 +44,362 @@
 <context>
     <name>Attribute</name>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="51"/>
+        <location filename="../../core/types/attribute.cpp" line="73"/>
         <source>unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="56"/>
+        <location filename="../../core/types/attribute.cpp" line="78"/>
         <source>Sample start offset</source>
         <translation>采样起点偏移</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="62"/>
+        <location filename="../../core/types/attribute.cpp" line="84"/>
         <source>Sample end offset</source>
         <translation>采样终点偏移</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="68"/>
+        <location filename="../../core/types/attribute.cpp" line="90"/>
         <source>Loop start offset</source>
         <translation>循环起点偏移</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="74"/>
+        <location filename="../../core/types/attribute.cpp" line="96"/>
         <source>Loop end offset</source>
         <translation>循环终点偏移</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="71"/>
+        <location filename="../../core/types/attribute.cpp" line="93"/>
         <source>Loop start offset (× 32768)</source>
         <translation>循环起点偏移 (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="80"/>
+        <location filename="../../core/types/attribute.cpp" line="102"/>
         <source>Mod LFO → pitch (c)</source>
         <translation>Mod LFO → 音高 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="83"/>
+        <location filename="../../core/types/attribute.cpp" line="105"/>
         <source>Vib LFO → pitch (c)</source>
         <translation>Vib LFO → 音高 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="86"/>
+        <location filename="../../core/types/attribute.cpp" line="108"/>
         <source>Mod env → pitch (c)</source>
         <translation>Mod 包络 → 音高 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="89"/>
+        <location filename="../../core/types/attribute.cpp" line="111"/>
         <source>Filter, cutoff (×)</source>
         <translation>滤波器，截止 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="90"/>
+        <location filename="../../core/types/attribute.cpp" line="112"/>
         <source>Filter, cutoff (Hz)</source>
         <translation>滤波器，截止 (赫兹)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="93"/>
+        <location filename="../../core/types/attribute.cpp" line="115"/>
         <source>Filter, resonance (dB)</source>
         <translation>滤波器，共振 (分贝)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="96"/>
+        <location filename="../../core/types/attribute.cpp" line="118"/>
         <source>Mod LFO → filter (c)</source>
         <translation>Mod LFO → 滤波器 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="99"/>
+        <location filename="../../core/types/attribute.cpp" line="121"/>
         <source>Mod env → filter (c)</source>
         <translation>Mod 包络 → 滤波器 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="65"/>
+        <location filename="../../core/types/attribute.cpp" line="87"/>
         <source>Sample end offset (× 32768)</source>
         <translation>采样终点偏移 (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="59"/>
+        <location filename="../../core/types/attribute.cpp" line="81"/>
         <source>Sample start offset (× 32768)</source>
         <translation>采样起点偏移 (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="102"/>
+        <location filename="../../core/types/attribute.cpp" line="124"/>
         <source>Mod LFO → volume (dB)</source>
         <translation>Mod LFO → 音量 (分贝)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="105"/>
+        <location filename="../../core/types/attribute.cpp" line="127"/>
         <source>Chorus (%)</source>
         <translation>合唱(%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="108"/>
+        <location filename="../../core/types/attribute.cpp" line="130"/>
         <source>Reverb (%)</source>
         <translation>混响(%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="111"/>
+        <location filename="../../core/types/attribute.cpp" line="133"/>
         <source>Pan [-100;100]</source>
         <translation>声像 [-100;100]</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="112"/>
+        <location filename="../../core/types/attribute.cpp" line="134"/>
         <source>Pan [-50;50]</source>
         <translation>声像 [-50;50]</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="115"/>
+        <location filename="../../core/types/attribute.cpp" line="137"/>
         <source>Mod LFO delay (×)</source>
         <translation>Mod LFO 延迟 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="116"/>
+        <location filename="../../core/types/attribute.cpp" line="138"/>
         <source>Mod LFO delay (s)</source>
         <translation>Mod LFO 延迟 (秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="119"/>
+        <location filename="../../core/types/attribute.cpp" line="141"/>
         <source>Mod LFO freq (×)</source>
         <translation>Mod LFO 频率 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="120"/>
+        <location filename="../../core/types/attribute.cpp" line="142"/>
         <source>Mod LFO freq (Hz)</source>
         <translation>Mod LFO 频率 (赫兹)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="123"/>
+        <location filename="../../core/types/attribute.cpp" line="145"/>
         <source>Vib LFO delay (×)</source>
         <translation>Vib LFO 延迟 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="124"/>
+        <location filename="../../core/types/attribute.cpp" line="146"/>
         <source>Vib LFO delay (s)</source>
         <translation>Vib LFO 延迟 (秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="127"/>
+        <location filename="../../core/types/attribute.cpp" line="149"/>
         <source>Vib LFO freq (×)</source>
         <translation>Vib LFO 频率 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="128"/>
+        <location filename="../../core/types/attribute.cpp" line="150"/>
         <source>Vib LFO freq (Hz)</source>
         <translation>Vib LFO 频率 (赫兹)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="131"/>
+        <location filename="../../core/types/attribute.cpp" line="153"/>
         <source>Mod env delay (×)</source>
         <translation>调制包络延迟(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="132"/>
+        <location filename="../../core/types/attribute.cpp" line="154"/>
         <source>Mod env delay (s)</source>
         <translation>调制包络延迟(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="135"/>
+        <location filename="../../core/types/attribute.cpp" line="157"/>
         <source>Mod env attack (×)</source>
         <translation>调制包络起音(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="136"/>
+        <location filename="../../core/types/attribute.cpp" line="158"/>
         <source>Mod env attack (s)</source>
         <translation>调制包络起音(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="139"/>
+        <location filename="../../core/types/attribute.cpp" line="161"/>
         <source>Mod env hold (×)</source>
         <translation>调制包络保持(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="140"/>
+        <location filename="../../core/types/attribute.cpp" line="162"/>
         <source>Mod env hold (s)</source>
         <translation>调制包络保持(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="143"/>
+        <location filename="../../core/types/attribute.cpp" line="165"/>
         <source>Mod env decay (×)</source>
         <translation>调制包络衰减(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="144"/>
+        <location filename="../../core/types/attribute.cpp" line="166"/>
         <source>Mod env decay (s)</source>
         <translation>调制包络衰减(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="147"/>
+        <location filename="../../core/types/attribute.cpp" line="169"/>
         <source>Mod env sustain (%)</source>
         <translation>调制包络延音(%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="150"/>
+        <location filename="../../core/types/attribute.cpp" line="172"/>
         <source>Mod env release (×)</source>
         <translation>调制包络释音(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="151"/>
+        <location filename="../../core/types/attribute.cpp" line="173"/>
         <source>Mod env release (s)</source>
         <translation>调制包络释音(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="154"/>
+        <location filename="../../core/types/attribute.cpp" line="176"/>
         <source>Key → Mod env hold (c)</source>
         <translation>音符 → Mod 包络保持 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="157"/>
+        <location filename="../../core/types/attribute.cpp" line="179"/>
         <source>Key → Mod env decay (c)</source>
         <translation>音符 → Mod 包络衰减 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="160"/>
+        <location filename="../../core/types/attribute.cpp" line="182"/>
         <source>Vol env delay (×)</source>
         <translation>音量包络延迟(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="161"/>
+        <location filename="../../core/types/attribute.cpp" line="183"/>
         <source>Vol env delay (s)</source>
         <translation>音量包络延迟(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="164"/>
+        <location filename="../../core/types/attribute.cpp" line="186"/>
         <source>Vol env attack (×)</source>
         <translation>音量包络起音(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="165"/>
+        <location filename="../../core/types/attribute.cpp" line="187"/>
         <source>Vol env attack (s)</source>
         <translation>音量包络起音(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="168"/>
+        <location filename="../../core/types/attribute.cpp" line="190"/>
         <source>Vol env hold (×)</source>
         <translation>音量包络保持(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="169"/>
+        <location filename="../../core/types/attribute.cpp" line="191"/>
         <source>Vol env hold (s)</source>
         <translation>音量包络保持(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="172"/>
+        <location filename="../../core/types/attribute.cpp" line="194"/>
         <source>Vol env decay (×)</source>
         <translation>音量包络衰减(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="173"/>
+        <location filename="../../core/types/attribute.cpp" line="195"/>
         <source>Vol env decay (s)</source>
         <translation>音量包络衰减(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="176"/>
+        <location filename="../../core/types/attribute.cpp" line="198"/>
         <source>Vol env sustain (dB)</source>
         <translation>音量包络延音(分贝)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="179"/>
+        <location filename="../../core/types/attribute.cpp" line="201"/>
         <source>Vol env release (×)</source>
         <translation>音量包络释音(×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="180"/>
+        <location filename="../../core/types/attribute.cpp" line="202"/>
         <source>Vol env release (s)</source>
         <translation>音量包络释音(秒)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="183"/>
+        <location filename="../../core/types/attribute.cpp" line="205"/>
         <source>Key → Vol env hold (c)</source>
         <translation>音符 → 音量包络保持 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="186"/>
+        <location filename="../../core/types/attribute.cpp" line="208"/>
         <source>Key → Vol env decay (c)</source>
         <translation>音符 → 音量包络衰减 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="189"/>
+        <location filename="../../core/types/attribute.cpp" line="211"/>
         <source>Key range</source>
         <translation>音符范围</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="192"/>
+        <location filename="../../core/types/attribute.cpp" line="214"/>
         <source>Velocity range</source>
         <translation>力度范围</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="195"/>
+        <location filename="../../core/types/attribute.cpp" line="217"/>
         <source>Fixed key</source>
         <translation>固定音符</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="198"/>
+        <location filename="../../core/types/attribute.cpp" line="220"/>
         <source>Fixed velocity</source>
         <translation>固定力度</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="201"/>
+        <location filename="../../core/types/attribute.cpp" line="223"/>
         <source>Attenuation (dB)</source>
         <translation>衰减(分贝)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="222"/>
+        <location filename="../../core/types/attribute.cpp" line="244"/>
         <source>Sample root key</source>
         <translation>采样根音</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="225"/>
+        <location filename="../../core/types/attribute.cpp" line="247"/>
         <source>Sample length</source>
         <translation>采样长度</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="228"/>
+        <location filename="../../core/types/attribute.cpp" line="250"/>
         <source>Loop start</source>
         <translation>循环起始点</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="231"/>
+        <location filename="../../core/types/attribute.cpp" line="253"/>
         <source>Loop end</source>
         <translation>循环结束点</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="234"/>
+        <location filename="../../core/types/attribute.cpp" line="256"/>
         <source>Pitch correction (cents)</source>
         <translation>音高修正 (音分)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="77"/>
+        <location filename="../../core/types/attribute.cpp" line="99"/>
         <source>Loop end offset (× 32768)</source>
         <translation>循环终点偏移(× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="204"/>
+        <location filename="../../core/types/attribute.cpp" line="226"/>
         <source>Tuning (semi-tones)</source>
         <translation>调音(半音)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="207"/>
+        <location filename="../../core/types/attribute.cpp" line="229"/>
         <source>Tuning (cents)</source>
         <translation>调音(音分)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="210"/>
+        <location filename="../../core/types/attribute.cpp" line="232"/>
         <source>Loop playback</source>
         <translation>循环播放</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="213"/>
+        <location filename="../../core/types/attribute.cpp" line="235"/>
         <source>Scale tuning</source>
         <translation>音阶调音</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="216"/>
+        <location filename="../../core/types/attribute.cpp" line="238"/>
         <source>Exclusive class</source>
         <translation>独占类</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="219"/>
+        <location filename="../../core/types/attribute.cpp" line="241"/>
         <source>Root key</source>
         <translation>根音符</translation>
     </message>
@@ -1000,8 +1000,8 @@
     </message>
     <message>
         <location filename="../../context/interface/configsectioninterface.ui" line="695"/>
-        <source>Instruments - first instrument - Envelopes</source>
-        <translation>乐器 - 第一个乐器 - 包络</translation>
+        <source>Instruments - first instrument - Envelopes, LFOs, filter</source>
+        <translation>乐器 - 第一个乐器 - 包络、LFO、滤波器</translation>
     </message>
     <message>
         <location filename="../../context/interface/configsectioninterface.ui" line="700"/>
@@ -3725,10 +3725,44 @@ for a signal</source>
 <context>
     <name>GraphicsViewEnvelop</name>
     <message>
-        <location filename="../../editor/graphics/graphicsviewenvelop.cpp" line="458"/>
+        <location filename="../../editor/graphics/graphicsviewenvelop.cpp" line="460"/>
         <source>s</source>
         <comment>unit for seconds</comment>
         <translation>秒</translation>
+    </message>
+</context>
+<context>
+    <name>GraphicsViewFilter</name>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="237"/>
+        <source>Hz</source>
+        <comment>unit for hertz</comment>
+        <translation>赫兹</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="249"/>
+        <source>kHz</source>
+        <comment>unit for kilohertz</comment>
+        <translation>千赫</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="292"/>
+        <source>dB</source>
+        <comment>unit for decibels</comment>
+        <translation>分贝</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="359"/>
+        <source>At %1 s: %2</source>
+        <translation>%1 秒时：%2</translation>
+    </message>
+</context>
+<context>
+    <name>GraphicsViewLfo</name>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewlfo.cpp" line="210"/>
+        <source>Period</source>
+        <translation>周期</translation>
     </message>
 </context>
 <context>
@@ -4050,23 +4084,23 @@ for a signal</source>
 <context>
     <name>MidiFile</name>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="111"/>
+        <location filename="../../midi_player/midifile.cpp" line="112"/>
         <source>Cannot read file &quot;%1&quot;.</source>
         <translation>无法读取文件 &quot;%1&quot;。</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="116"/>
-        <location filename="../../midi_player/midifile.cpp" line="218"/>
+        <location filename="../../midi_player/midifile.cpp" line="117"/>
+        <location filename="../../midi_player/midifile.cpp" line="219"/>
         <source>This is not a MIDI file.</source>
         <translation>这不是 MIDI 文件。</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="178"/>
+        <location filename="../../midi_player/midifile.cpp" line="179"/>
         <source>This MIDI file contains no notes.</source>
         <translation>此 MIDI 文件不包含音符。</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="237"/>
+        <location filename="../../midi_player/midifile.cpp" line="238"/>
         <source>The time division of this MIDI file is not valid.</source>
         <translation>此 MIDI 文件的时间分辨率无效。</translation>
     </message>
@@ -4250,6 +4284,29 @@ default mod.</source>
     </message>
 </context>
 <context>
+    <name>ModulatorComboCurve</name>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="253"/>
+        <source>Linear</source>
+        <translation>线性</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="254"/>
+        <source>Concave</source>
+        <translation>凹形</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="255"/>
+        <source>Convex</source>
+        <translation>凸形</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="256"/>
+        <source>Switch</source>
+        <translation>开关</translation>
+    </message>
+</context>
+<context>
     <name>ModulatorComboDest</name>
     <message>
         <location filename="../../editor/modulator/modulatorcombodest.cpp" line="86"/>
@@ -4310,6 +4367,19 @@ default mod.</source>
         <location filename="../../editor/modulator/modulatorcombosrc.cpp" line="283"/>
         <source>Pitch wheel sensitivity</source>
         <translation>弯音轮灵敏度</translation>
+    </message>
+</context>
+<context>
+    <name>ModulatorCurvePopup</name>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="118"/>
+        <source>Unipolar</source>
+        <translation>单极性</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="118"/>
+        <source>Bipolar</source>
+        <translation>双极性</translation>
     </message>
 </context>
 <context>
@@ -4783,87 +4853,145 @@ default mod.</source>
 <context>
     <name>PageEnvelope</name>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="128"/>
+        <location filename="../../editor/pageenvelope.cpp" line="209"/>
         <source>Decay</source>
         <translation>衰减(Decay)</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="138"/>
+        <location filename="../../editor/pageenvelope.cpp" line="211"/>
         <source>Release</source>
         <translation>释音(Release)</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="162"/>
-        <location filename="../../editor/pageenvelope.ui" line="205"/>
-        <location filename="../../editor/pageenvelope.ui" line="224"/>
-        <location filename="../../editor/pageenvelope.ui" line="339"/>
-        <location filename="../../editor/pageenvelope.ui" line="401"/>
+        <location filename="../../editor/pageenvelope.cpp" line="439"/>
         <source> s</source>
         <comment>unit for second</comment>
         <translation> 秒</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="181"/>
+        <location filename="../../editor/pageenvelope.cpp" line="213"/>
         <source>Key → Decay</source>
         <translation>音符 → 衰减</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="263"/>
+        <location filename="../../editor/pageenvelope.cpp" line="208"/>
         <source>Hold</source>
         <translation>保持(Hold)</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="279"/>
+        <location filename="../../editor/pageenvelope.cpp" line="206"/>
         <source>Delay</source>
         <translation>延迟(Delay)</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="329"/>
+        <location filename="../../editor/pageenvelope.cpp" line="251"/>
+        <source>Restore the default value</source>
+        <translation>恢复默认值</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="207"/>
         <source>Attack</source>
         <translation>起音(Attack)</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="372"/>
+        <location filename="../../editor/pageenvelope.cpp" line="85"/>
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="86"/>
+        <location filename="../../editor/pageenvelope.cpp" line="96"/>
+        <source>Modulation</source>
+        <translation>调制</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="90"/>
+        <source>Envelope</source>
+        <translation>包络</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="97"/>
+        <source>Vibrato</source>
+        <translation>颤音</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="101"/>
+        <source>LFO</source>
+        <translation>LFO</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="105"/>
+        <source>Filter</source>
+        <translation>滤波器</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="214"/>
+        <source>→ Pitch</source>
+        <translation>→ 音高</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="215"/>
+        <source>→ Filter</source>
+        <translation>→ 滤波器</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="216"/>
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="217"/>
+        <source>→ Volume</source>
+        <translation>→ 音量</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="218"/>
+        <source>Cutoff</source>
+        <translation>截止频率</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="219"/>
+        <source>Resonance</source>
+        <translation>共振</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="441"/>
         <source> dB</source>
         <comment>unit for decibels</comment>
         <translation> 分贝</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="391"/>
+        <location filename="../../editor/pageenvelope.cpp" line="445"/>
+        <source> Hz</source>
+        <comment>unit for hertz</comment>
+        <translation> 赫兹</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="448"/>
+        <source> c</source>
+        <comment>unit for cents</comment>
+        <translation> 音分</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="212"/>
         <source>Key → Hold</source>
         <translation>音符 → 保持</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="420"/>
+        <location filename="../../editor/pageenvelope.cpp" line="210"/>
         <source>Sustain</source>
         <translation>延音(Sustain)</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="458"/>
-        <source>Volume envelope</source>
-        <translation>音量包络</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.ui" line="477"/>
-        <source>Modulation envelope</source>
-        <translation>调制包络</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.cpp" line="122"/>
-        <source>dB</source>
-        <comment>unit for decibels</comment>
-        <translation>分贝</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.cpp" line="135"/>
+        <location filename="../../editor/pageenvelope.cpp" line="443"/>
         <source>%</source>
         <comment>percentage</comment>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.h" line="46"/>
-        <source>Envelopes</source>
-        <translation>包络</translation>
+        <location filename="../../editor/pageenvelope.h" line="53"/>
+        <source>Envelopes, LFOs, filter</source>
+        <translation>包络、LFO、滤波器</translation>
     </message>
 </context>
 <context>
@@ -5154,132 +5282,157 @@ to display its division ranges</source>
         <translation>日期...</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="189"/>
+        <location filename="../../editor/pagesf2.ui" line="175"/>
+        <source>Format</source>
+        <translation>格式</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.ui" line="199"/>
         <source>Product</source>
         <translation>产品</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="213"/>
+        <location filename="../../editor/pagesf2.ui" line="223"/>
         <source>Copyright</source>
         <translation>版权</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="196"/>
+        <location filename="../../editor/pagesf2.ui" line="516"/>
+        <source>Compressed</source>
+        <translation>已压缩</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.ui" line="206"/>
         <source>Comments</source>
         <translation>备注</translation>
     </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="128"/>
+        <source>Standard (.sf2)</source>
+        <translation>标准 (.sf2)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="129"/>
+        <source>Read by all players. Samples with 16 or 24 bits.</source>
+        <translation>所有播放器均可读取。16 位或 24 位采样。</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="130"/>
+        <source>Compressed (.sf3)</source>
+        <translation>压缩 (.sf3)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="131"/>
+        <source>Samples compressed one by one, for a much smaller file. Read by some players.</source>
+        <translation>采样逐个压缩，文件小得多。部分播放器可读取。</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="202"/>
+        <location filename="../../editor/pagesf2.cpp" line="282"/>
         <source>unused: %n</source>
         <translation>
             <numerusform>未使用：%n</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="204"/>
+        <location filename="../../editor/pagesf2.cpp" line="284"/>
         <source>duplicates: %n</source>
         <translation>
             <numerusform>重复：%n</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="446"/>
+        <location filename="../../editor/pagesf2.cpp" line="517"/>
+        <source>The samples of a compressed soundfont have 16 bits.</source>
+        <translation>压缩音色库的采样为 16 位。</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="534"/>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="544"/>
         <source>SoundFont format</source>
         <translation>SoundFont 格式</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="451"/>
+        <location filename="../../editor/pagesf2.cpp" line="549"/>
         <source>ROM name</source>
         <translation>ROM 名称</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="458"/>
+        <location filename="../../editor/pagesf2.cpp" line="556"/>
         <source>ROM version</source>
         <translation>ROM 版本</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="464"/>
+        <location filename="../../editor/pagesf2.cpp" line="562"/>
         <source>Sound engine</source>
         <translation>音频引擎</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="469"/>
+        <location filename="../../editor/pagesf2.cpp" line="567"/>
         <source>Editing software</source>
         <translation>编辑软件</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="317"/>
+        <location filename="../../editor/pagesf2.ui" line="327"/>
         <source>Presets</source>
         <translation>预设</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="339"/>
-        <location filename="../../editor/pagesf2.ui" line="453"/>
-        <location filename="../../editor/pagesf2.ui" line="794"/>
+        <location filename="../../editor/pagesf2.ui" line="349"/>
+        <location filename="../../editor/pagesf2.ui" line="463"/>
+        <location filename="../../editor/pagesf2.ui" line="791"/>
         <source>Details</source>
         <translation>详细信息</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="431"/>
+        <location filename="../../editor/pagesf2.ui" line="441"/>
         <source>Samples</source>
         <translation>采样</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="506"/>
-        <source>Compression</source>
-        <translation>压缩</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="513"/>
-        <location filename="../../editor/pagesf2.ui" line="602"/>
-        <location filename="../../editor/pagesf2.ui" line="665"/>
+        <location filename="../../editor/pagesf2.ui" line="523"/>
+        <location filename="../../editor/pagesf2.ui" line="599"/>
+        <location filename="../../editor/pagesf2.ui" line="662"/>
         <source>Count</source>
         <translation>计数</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="527"/>
-        <source>Bit depth</source>
-        <translation>位深</translation>
+        <location filename="../../editor/pagesf2.ui" line="537"/>
+        <source>Resolution</source>
+        <translation>分辨率</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="541"/>
+        <location filename="../../editor/pagesf2.ui" line="551"/>
         <source>16 bits</source>
         <translation>16 位</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="546"/>
+        <location filename="../../editor/pagesf2.ui" line="556"/>
         <source>24 bits</source>
         <translation>24 位</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="561"/>
-        <source>no</source>
-        <translation>否</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="566"/>
-        <source>possible</source>
-        <translation>可能</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="595"/>
-        <location filename="../../editor/pagesf2.ui" line="693"/>
+        <location filename="../../editor/pagesf2.ui" line="592"/>
+        <location filename="../../editor/pagesf2.ui" line="690"/>
         <source>Modulators</source>
         <translation>调制器</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="623"/>
-        <location filename="../../editor/pagesf2.ui" line="658"/>
+        <location filename="../../editor/pagesf2.ui" line="620"/>
+        <location filename="../../editor/pagesf2.ui" line="655"/>
         <source>Parameters</source>
         <translation>参数</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="772"/>
+        <location filename="../../editor/pagesf2.ui" line="769"/>
         <source>Instruments</source>
         <translation>乐器</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="217"/>
+        <location filename="../../editor/pagesf2.cpp" line="297"/>
         <source>%1 (unused: %n)</source>
         <translation>
             <numerusform>%1 (未使用：%n)</numerusform>
@@ -5488,7 +5641,7 @@ Warning: quality will be reduced and the loop may be altered</source>
         <translation>全局</translation>
     </message>
     <message>
-        <location filename="../../editor/pagetable.cpp" line="1143"/>
+        <location filename="../../editor/pagetable.cpp" line="1054"/>
         <source>absolute value</source>
         <translation>绝对值</translation>
     </message>
@@ -6639,12 +6792,12 @@ Auto finds the behavior each soundfont has been made for. The other options forc
         <translation>力度</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="485"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="488"/>
         <source>too many soundfonts are still playing, try again in a moment</source>
         <translation>仍有过多音色库正在播放，请稍后再试</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="1062"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>找不到文件</translation>
     </message>
@@ -7101,140 +7254,140 @@ Auto finds the behavior each soundfont has been made for. The other options forc
         <translation>滑音时间</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="326"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
         <source>Envelope</source>
         <translation>包络</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="327"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
         <source>Envelope enabled</source>
         <translation>启用包络</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
         <source>Envelope mode</source>
         <translation>包络模式</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="333"/>
         <source>Attack factor</source>
         <translation>起音倍数</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="333"/>
         <source>Decay factor</source>
         <translation>衰减倍数</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="335"/>
         <source>Sustain change</source>
         <translation>延音变化</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="340"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="343"/>
         <source>Release factor</source>
         <translation>释音倍数</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="341"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
         <source>Attack time</source>
         <translation>起音时间</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="342"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="345"/>
         <source>Decay time</source>
         <translation>衰减时间</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="347"/>
         <source>Sustain level</source>
         <translation>延音电平</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="353"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="356"/>
         <source>Release time</source>
         <translation>释音时间</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="362"/>
         <source>Disabled</source>
         <comment>velocity to filter</comment>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="362"/>
         <source>Auto</source>
         <comment>velocity to filter</comment>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Poly</source>
         <translation>复音</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (latest)</source>
         <translation>单音（最后）</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (highest)</source>
         <translation>单音（最高）</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (lowest)</source>
         <translation>单音（最低）</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Legato (latest)</source>
         <translation>连奏（最后）</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="368"/>
         <source>Legato (highest)</source>
         <translation>连奏（最高）</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="368"/>
         <source>Legato (lowest)</source>
         <translation>连奏（最低）</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="373"/>
         <source>Relative</source>
         <comment>envelope</comment>
         <translation>相对</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="373"/>
         <source>Fixed</source>
         <comment>envelope</comment>
         <translation>固定</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="387"/>
-        <location filename="../../plugin/pluginprocessor.cpp" line="396"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="390"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="399"/>
         <source>Soundfont</source>
         <comment>envelope value kept</comment>
         <translation>音色库</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="413"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="416"/>
         <source>Off</source>
         <comment>glide</comment>
         <translation>关</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="439"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="442"/>
         <source>Equal</source>
         <comment>Equal musical temperament</comment>
         <translation>平均律</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="441"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="444"/>
         <source>Custom</source>
         <comment>custom temperament</comment>
         <translation>自定义</translation>
@@ -8874,6 +9027,34 @@ download content</source>
     </message>
 </context>
 <context>
+    <name>TableCornerWidget</name>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="33"/>
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="35"/>
+        <source>Display all parameters</source>
+        <translation>显示所有参数</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="36"/>
+        <source>Used</source>
+        <translation>已使用</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="38"/>
+        <source>Display only the parameters having a value</source>
+        <translation>仅显示有值的参数</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="41"/>
+        <source>Display another parameter</source>
+        <translation>显示另一个参数</translation>
+    </message>
+</context>
+<context>
     <name>TableHeaderView</name>
     <message>
         <location filename="../../editor/widgets/tableheaderview.cpp" line="55"/>
@@ -8897,14 +9078,57 @@ download content</source>
     </message>
 </context>
 <context>
+    <name>TableWidget</name>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="168"/>
+        <source>General</source>
+        <translation>通用</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="170"/>
+        <source>Tuning</source>
+        <translation>调音</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="172"/>
+        <source>Filter</source>
+        <translation>滤波器</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="174"/>
+        <source>Volume envelope</source>
+        <translation>音量包络</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="176"/>
+        <source>Modulation envelope</source>
+        <translation>调制包络</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="178"/>
+        <source>LFOs</source>
+        <translation>LFO</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="180"/>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="182"/>
+        <source>Sample</source>
+        <translation>采样</translation>
+    </message>
+</context>
+<context>
     <name>TableWidgetInst</name>
     <message>
-        <location filename="../../editor/pageinst.cpp" line="121"/>
+        <location filename="../../editor/pageinst.cpp" line="89"/>
         <source>Loop</source>
         <translation>循环</translation>
     </message>
     <message>
-        <location filename="../../editor/pageinst.cpp" line="132"/>
+        <location filename="../../editor/pageinst.cpp" line="93"/>
         <source>Values on this row are expressed in real dB.
 Other soundfont editors might display other units.</source>
         <translation>此行中的值以实际分贝表示。
@@ -8914,7 +9138,7 @@ Other soundfont editors might display other units.</source>
 <context>
     <name>TableWidgetPrst</name>
     <message>
-        <location filename="../../editor/pageprst.cpp" line="103"/>
+        <location filename="../../editor/pageprst.cpp" line="84"/>
         <source>Values on this row are expressed in real dB.
 Other soundfont editors might display other units.</source>
         <translation>此行中的值以实际分贝表示。

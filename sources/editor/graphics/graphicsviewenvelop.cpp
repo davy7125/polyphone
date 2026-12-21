@@ -57,6 +57,8 @@ GraphicsViewEnvelop::GraphicsViewEnvelop(QWidget *parent) : QWidget(parent),
     _posXinit(.5),
     _bFromExt(false),
     _qScrollX(nullptr),
+    _externalNavigation(false),
+    _timeCursor(-1),
     _mouseInside(false),
     _hoveredEnvelop(-1),
     _hoveredHandle(Envelop::HANDLE_NONE),
@@ -469,8 +471,18 @@ void GraphicsViewEnvelop::paintEvent(QPaintEvent *event)
         painter.drawImage(width - qMin(width, width - posReleaseLine) / 2 - _imageNoteOff.width() / 2,
                           15, _imageNoteOff);
 
+    // Time pointed in another graph
+    if (_timeCursor >= 0)
+    {
+        int posCursor = qRound((_timeCursor - offsetX) / etendueX * width);
+        QColor cursorColor = _textColor;
+        cursorColor.setAlpha(110);
+        painter.setPen(QPen(cursorColor, 1));
+        painter.drawLine(posCursor, 0, posCursor, height);
+    }
+
     // Zoom line, horizontal since only the horizontal axis is zoomed
-    if (_zoomFlag && _x != _xInit)
+    if (_zoomFlag && !_externalNavigation && _x != _xInit)
     {
         painter.setPen(_zoomLinePen);
         painter.drawLine(QPointF(_xInit * this->width(), _yInit * this->height()),
@@ -490,6 +502,63 @@ void GraphicsViewEnvelop::paintEvent(QPaintEvent *event)
         _qScrollX->setRange(0, static_cast<qint32>(10000. - _qScrollX->pageStep()));
         _qScrollX->setValue(static_cast<qint32>(_qScrollX->maximum() * _posX));
         _qScrollX->blockSignals(false);
+    }
+
+    // Graphs sharing the time axis
+    QList<double> displayedRange;
+    displayedRange << offsetX << etendueX << tickStep << _triggeredKeyDuration;
+    if (displayedRange != _lastDisplayedRange)
+    {
+        _lastDisplayedRange = displayedRange;
+        emit displayedRangeChanged(offsetX, etendueX, tickStep, _triggeredKeyDuration);
+    }
+}
+
+void GraphicsViewEnvelop::startNavigation(int x, bool isZoom)
+{
+    if (_editedEnvelop != -1 || _zoomFlag || _dragFlag)
+        return;
+    _xInit = static_cast<double>(x) / this->width();
+    _zoomXinit = _zoomX;
+    _posXinit = _posX;
+    _externalNavigation = true;
+    if (isZoom)
+        _zoomFlag = true;
+    else
+        _dragFlag = true;
+}
+
+void GraphicsViewEnvelop::navigate(int x)
+{
+    if (!_externalNavigation)
+        return;
+    if (_zoomFlag)
+        this->zoom(QPoint(x, 0));
+    else if (_dragFlag)
+        this->drag(QPoint(x, 0));
+}
+
+void GraphicsViewEnvelop::stopNavigation()
+{
+    if (!_externalNavigation)
+        return;
+    _externalNavigation = false;
+    _zoomFlag = false;
+    _dragFlag = false;
+    this->repaint();
+}
+
+void GraphicsViewEnvelop::scrollFromWheel(QWheelEvent * event)
+{
+    this->wheelEvent(event);
+}
+
+void GraphicsViewEnvelop::setTimeCursor(double time)
+{
+    if (time != _timeCursor)
+    {
+        _timeCursor = time;
+        this->update();
     }
 }
 
@@ -567,6 +636,13 @@ void GraphicsViewEnvelop::mouseMoveEvent(QMouseEvent *event)
 #endif
     _mousePos = event->pos();
     _mouseInside = this->rect().contains(_mousePos);
+
+    // Time pointed, for the graphs sharing the time axis
+    {
+        double offset, range;
+        getDisplayedRange(offset, range);
+        emit timeHovered(_mouseInside ? qMax(0., offset + range * _mousePos.x() / qMax(1, this->width())) : -1.);
+    }
 
     if (_editedEnvelop != -1)
     {
@@ -690,6 +766,7 @@ void GraphicsViewEnvelop::leaveEvent(QEvent *event)
 {
     Q_UNUSED(event)
     _mouseInside = false;
+    emit timeHovered(-1);
     if (_editedEnvelop == -1)
     {
         QString previousState = getHoverState();

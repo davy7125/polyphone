@@ -43,6 +43,9 @@ public:
     // Textual description
     static QString getDescription(AttributeType champ, bool isPrst);
 
+    // Number of decimals for displaying or editing the real value
+    static int getDecimals(AttributeType champ, bool isPrst);
+
     // Modulators
     static QList<AttributeType> getAttributeListForMod(bool isPrst);
     static bool isValidAttributeForMod(AttributeType attribute, bool isPrst);

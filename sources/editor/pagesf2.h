@@ -91,7 +91,7 @@ private slots:
     void on_pushViewInstruments_clicked();
     void on_pushViewPresets_clicked();
     void on_comboBitDepth_currentIndexChanged(int index);
-    void on_comboCompression_currentIndexChanged(int index);
+    void on_comboFormat_currentIndexChanged(int index);
 
 protected:
     // Update the interface
@@ -105,6 +105,7 @@ private:
     void countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int &usedInst, int &usedPrst,
                        int &instGen, int &prstGen, int &instMod, int &prstMod);
     void updateInfo();
+    void updateSampleFormat();
 };
 
 #endif // PAGE_SF2_H

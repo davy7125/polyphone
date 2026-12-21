@@ -44,362 +44,362 @@
 <context>
     <name>Attribute</name>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="51"/>
+        <location filename="../../core/types/attribute.cpp" line="73"/>
         <source>unknown</source>
         <translation>알 수 없음</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="56"/>
+        <location filename="../../core/types/attribute.cpp" line="78"/>
         <source>Sample start offset</source>
         <translation>샘플 시작 여백</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="62"/>
+        <location filename="../../core/types/attribute.cpp" line="84"/>
         <source>Sample end offset</source>
         <translation>샘플 끝 여백</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="68"/>
+        <location filename="../../core/types/attribute.cpp" line="90"/>
         <source>Loop start offset</source>
         <translation>루프 시작 여백</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="74"/>
+        <location filename="../../core/types/attribute.cpp" line="96"/>
         <source>Loop end offset</source>
         <translation>루프 끝 여백</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="71"/>
+        <location filename="../../core/types/attribute.cpp" line="93"/>
         <source>Loop start offset (× 32768)</source>
         <translation>루프 시작 여백 (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="80"/>
+        <location filename="../../core/types/attribute.cpp" line="102"/>
         <source>Mod LFO → pitch (c)</source>
         <translation>모듈레이션 LFO → 피치 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="83"/>
+        <location filename="../../core/types/attribute.cpp" line="105"/>
         <source>Vib LFO → pitch (c)</source>
         <translation>비브라토 LFO → 피치 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="86"/>
+        <location filename="../../core/types/attribute.cpp" line="108"/>
         <source>Mod env → pitch (c)</source>
         <translation>모듈레이션 엔벨로프 → 피치 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="89"/>
+        <location filename="../../core/types/attribute.cpp" line="111"/>
         <source>Filter, cutoff (×)</source>
         <translation>필터, 컷오프 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="90"/>
+        <location filename="../../core/types/attribute.cpp" line="112"/>
         <source>Filter, cutoff (Hz)</source>
         <translation>필터, 컷오프 (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="93"/>
+        <location filename="../../core/types/attribute.cpp" line="115"/>
         <source>Filter, resonance (dB)</source>
         <translation>필터, 레조넌스 (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="96"/>
+        <location filename="../../core/types/attribute.cpp" line="118"/>
         <source>Mod LFO → filter (c)</source>
         <translation>모듈레이션 LFO → 필터 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="99"/>
+        <location filename="../../core/types/attribute.cpp" line="121"/>
         <source>Mod env → filter (c)</source>
         <translation>모듈레이션 엔벨로프 → 필터 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="65"/>
+        <location filename="../../core/types/attribute.cpp" line="87"/>
         <source>Sample end offset (× 32768)</source>
         <translation>샘플 끝 여백 (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="59"/>
+        <location filename="../../core/types/attribute.cpp" line="81"/>
         <source>Sample start offset (× 32768)</source>
         <translation>샘플 시작 여백 (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="102"/>
+        <location filename="../../core/types/attribute.cpp" line="124"/>
         <source>Mod LFO → volume (dB)</source>
         <translation>모듈레이션 LFO → 볼륨 (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="105"/>
+        <location filename="../../core/types/attribute.cpp" line="127"/>
         <source>Chorus (%)</source>
         <translation>코러스 (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="108"/>
+        <location filename="../../core/types/attribute.cpp" line="130"/>
         <source>Reverb (%)</source>
         <translation>리버브 (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="111"/>
+        <location filename="../../core/types/attribute.cpp" line="133"/>
         <source>Pan [-100;100]</source>
         <translation>팬 [-100;100]</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="112"/>
+        <location filename="../../core/types/attribute.cpp" line="134"/>
         <source>Pan [-50;50]</source>
         <translation>팬 [-50;50]</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="115"/>
+        <location filename="../../core/types/attribute.cpp" line="137"/>
         <source>Mod LFO delay (×)</source>
         <translation>모듈레이션 LFO 딜레이 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="116"/>
+        <location filename="../../core/types/attribute.cpp" line="138"/>
         <source>Mod LFO delay (s)</source>
         <translation>모듈레이션 LFO 딜레이 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="119"/>
+        <location filename="../../core/types/attribute.cpp" line="141"/>
         <source>Mod LFO freq (×)</source>
         <translation>모듈레이션 LFO 주파수 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="120"/>
+        <location filename="../../core/types/attribute.cpp" line="142"/>
         <source>Mod LFO freq (Hz)</source>
         <translation>모듈레이션 LFO 주파수 (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="123"/>
+        <location filename="../../core/types/attribute.cpp" line="145"/>
         <source>Vib LFO delay (×)</source>
         <translation>비브라토 LFO 딜레이 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="124"/>
+        <location filename="../../core/types/attribute.cpp" line="146"/>
         <source>Vib LFO delay (s)</source>
         <translation>비브라토 LFO 딜레이 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="127"/>
+        <location filename="../../core/types/attribute.cpp" line="149"/>
         <source>Vib LFO freq (×)</source>
         <translation>비브라토 LFO 주파수 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="128"/>
+        <location filename="../../core/types/attribute.cpp" line="150"/>
         <source>Vib LFO freq (Hz)</source>
         <translation>비브라토 LFO 주파수 (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="131"/>
+        <location filename="../../core/types/attribute.cpp" line="153"/>
         <source>Mod env delay (×)</source>
         <translation>모듈레이션 엔벨로프 딜레이 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="132"/>
+        <location filename="../../core/types/attribute.cpp" line="154"/>
         <source>Mod env delay (s)</source>
         <translation>모듈레이션 엔벨로프 딜레이 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="135"/>
+        <location filename="../../core/types/attribute.cpp" line="157"/>
         <source>Mod env attack (×)</source>
         <translation>모듈레이션 엔벨로프 어택 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="136"/>
+        <location filename="../../core/types/attribute.cpp" line="158"/>
         <source>Mod env attack (s)</source>
         <translation>모듈레이션 엔벨로프 어택 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="139"/>
+        <location filename="../../core/types/attribute.cpp" line="161"/>
         <source>Mod env hold (×)</source>
         <translation>모듈레이션 엔벨로프 홀드 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="140"/>
+        <location filename="../../core/types/attribute.cpp" line="162"/>
         <source>Mod env hold (s)</source>
         <translation>모듈레이션 엔벨로프 홀드 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="143"/>
+        <location filename="../../core/types/attribute.cpp" line="165"/>
         <source>Mod env decay (×)</source>
         <translation>모듈레이션 엔벨로프 디케이 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="144"/>
+        <location filename="../../core/types/attribute.cpp" line="166"/>
         <source>Mod env decay (s)</source>
         <translation>모듈레이션 엔벨로프 디케이 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="147"/>
+        <location filename="../../core/types/attribute.cpp" line="169"/>
         <source>Mod env sustain (%)</source>
         <translation>모듈레이션 엔벨로프 서스테인 (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="150"/>
+        <location filename="../../core/types/attribute.cpp" line="172"/>
         <source>Mod env release (×)</source>
         <translation>모듈레이션 엔벨로프 릴리즈 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="151"/>
+        <location filename="../../core/types/attribute.cpp" line="173"/>
         <source>Mod env release (s)</source>
         <translation>모듈레이션 엔벨로프 릴리즈 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="154"/>
+        <location filename="../../core/types/attribute.cpp" line="176"/>
         <source>Key → Mod env hold (c)</source>
         <translation>키 → 모듈레이션 엔벨로프 홀드 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="157"/>
+        <location filename="../../core/types/attribute.cpp" line="179"/>
         <source>Key → Mod env decay (c)</source>
         <translation>키 → 모듈레이션 엔벨로프 디케이 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="160"/>
+        <location filename="../../core/types/attribute.cpp" line="182"/>
         <source>Vol env delay (×)</source>
         <translation>볼륨 엔벨로프 딜레이 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="161"/>
+        <location filename="../../core/types/attribute.cpp" line="183"/>
         <source>Vol env delay (s)</source>
         <translation>볼륨 엔벨로프 딜레이 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="164"/>
+        <location filename="../../core/types/attribute.cpp" line="186"/>
         <source>Vol env attack (×)</source>
         <translation>볼륨 엔벨로프 어택 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="165"/>
+        <location filename="../../core/types/attribute.cpp" line="187"/>
         <source>Vol env attack (s)</source>
         <translation>볼륨 엔벨로프 어택 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="168"/>
+        <location filename="../../core/types/attribute.cpp" line="190"/>
         <source>Vol env hold (×)</source>
         <translation>볼륨 엔벨로프 홀드 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="169"/>
+        <location filename="../../core/types/attribute.cpp" line="191"/>
         <source>Vol env hold (s)</source>
         <translation>볼륨 엔벨로프 홀드 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="172"/>
+        <location filename="../../core/types/attribute.cpp" line="194"/>
         <source>Vol env decay (×)</source>
         <translation>볼륨 엔벨로프 디케이 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="173"/>
+        <location filename="../../core/types/attribute.cpp" line="195"/>
         <source>Vol env decay (s)</source>
         <translation>볼륨 엔벨로프 디케이 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="176"/>
+        <location filename="../../core/types/attribute.cpp" line="198"/>
         <source>Vol env sustain (dB)</source>
         <translation>볼륨 엔벨로프 서스테인 (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="179"/>
+        <location filename="../../core/types/attribute.cpp" line="201"/>
         <source>Vol env release (×)</source>
         <translation>볼륨 엔벨로프 릴리즈 (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="180"/>
+        <location filename="../../core/types/attribute.cpp" line="202"/>
         <source>Vol env release (s)</source>
         <translation>볼륨 엔벨로프 릴리즈 (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="183"/>
+        <location filename="../../core/types/attribute.cpp" line="205"/>
         <source>Key → Vol env hold (c)</source>
         <translation>키 → 볼륨 엔벨로프 홀드 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="186"/>
+        <location filename="../../core/types/attribute.cpp" line="208"/>
         <source>Key → Vol env decay (c)</source>
         <translation>키 → 볼륨 엔벨로프 디케이 (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="189"/>
+        <location filename="../../core/types/attribute.cpp" line="211"/>
         <source>Key range</source>
         <translation>키 범위</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="192"/>
+        <location filename="../../core/types/attribute.cpp" line="214"/>
         <source>Velocity range</source>
         <translation>벨로시티 범위</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="195"/>
+        <location filename="../../core/types/attribute.cpp" line="217"/>
         <source>Fixed key</source>
         <translation>고정 키</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="198"/>
+        <location filename="../../core/types/attribute.cpp" line="220"/>
         <source>Fixed velocity</source>
         <translation>고정 벨로시티</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="201"/>
+        <location filename="../../core/types/attribute.cpp" line="223"/>
         <source>Attenuation (dB)</source>
         <translation>감쇠 (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="222"/>
+        <location filename="../../core/types/attribute.cpp" line="244"/>
         <source>Sample root key</source>
         <translation>샘플 루트 키</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="225"/>
+        <location filename="../../core/types/attribute.cpp" line="247"/>
         <source>Sample length</source>
         <translation>샘플 길이</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="228"/>
+        <location filename="../../core/types/attribute.cpp" line="250"/>
         <source>Loop start</source>
         <translation>루프 시작</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="231"/>
+        <location filename="../../core/types/attribute.cpp" line="253"/>
         <source>Loop end</source>
         <translation>루프 종료</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="234"/>
+        <location filename="../../core/types/attribute.cpp" line="256"/>
         <source>Pitch correction (cents)</source>
         <translation>피치 보정 (센트)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="77"/>
+        <location filename="../../core/types/attribute.cpp" line="99"/>
         <source>Loop end offset (× 32768)</source>
         <translation>루프 엔드 오프셋 (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="204"/>
+        <location filename="../../core/types/attribute.cpp" line="226"/>
         <source>Tuning (semi-tones)</source>
         <translation>튜닝 (반음)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="207"/>
+        <location filename="../../core/types/attribute.cpp" line="229"/>
         <source>Tuning (cents)</source>
         <translation>튜닝 (센트)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="210"/>
+        <location filename="../../core/types/attribute.cpp" line="232"/>
         <source>Loop playback</source>
         <translation>루프 재생</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="213"/>
+        <location filename="../../core/types/attribute.cpp" line="235"/>
         <source>Scale tuning</source>
         <translation>스케일 튜닝</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="216"/>
+        <location filename="../../core/types/attribute.cpp" line="238"/>
         <source>Exclusive class</source>
         <translation>단독 클래스</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="219"/>
+        <location filename="../../core/types/attribute.cpp" line="241"/>
         <source>Root key</source>
         <translation>루트 키</translation>
     </message>
@@ -1004,8 +1004,8 @@
     </message>
     <message>
         <location filename="../../context/interface/configsectioninterface.ui" line="695"/>
-        <source>Instruments - first instrument - Envelopes</source>
-        <translation>악기들 - 첫 번째 악기 - 엔벨로프</translation>
+        <source>Instruments - first instrument - Envelopes, LFOs, filter</source>
+        <translation>악기들 - 첫 번째 악기 - 엔벨로프, LFO, 필터</translation>
     </message>
     <message>
         <location filename="../../context/interface/configsectioninterface.ui" line="700"/>
@@ -3743,10 +3743,44 @@ for a signal</source>
 <context>
     <name>GraphicsViewEnvelop</name>
     <message>
-        <location filename="../../editor/graphics/graphicsviewenvelop.cpp" line="458"/>
+        <location filename="../../editor/graphics/graphicsviewenvelop.cpp" line="460"/>
         <source>s</source>
         <comment>unit for seconds</comment>
         <translation>초</translation>
+    </message>
+</context>
+<context>
+    <name>GraphicsViewFilter</name>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="237"/>
+        <source>Hz</source>
+        <comment>unit for hertz</comment>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="249"/>
+        <source>kHz</source>
+        <comment>unit for kilohertz</comment>
+        <translation>kHz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="292"/>
+        <source>dB</source>
+        <comment>unit for decibels</comment>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="359"/>
+        <source>At %1 s: %2</source>
+        <translation>%1초: %2</translation>
+    </message>
+</context>
+<context>
+    <name>GraphicsViewLfo</name>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewlfo.cpp" line="210"/>
+        <source>Period</source>
+        <translation>주기</translation>
     </message>
 </context>
 <context>
@@ -4072,23 +4106,23 @@ for a signal</source>
 <context>
     <name>MidiFile</name>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="111"/>
+        <location filename="../../midi_player/midifile.cpp" line="112"/>
         <source>Cannot read file &quot;%1&quot;.</source>
         <translation>&quot;%1&quot; 파일을 읽을 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="116"/>
-        <location filename="../../midi_player/midifile.cpp" line="218"/>
+        <location filename="../../midi_player/midifile.cpp" line="117"/>
+        <location filename="../../midi_player/midifile.cpp" line="219"/>
         <source>This is not a MIDI file.</source>
         <translation>MIDI 파일이 아닙니다.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="178"/>
+        <location filename="../../midi_player/midifile.cpp" line="179"/>
         <source>This MIDI file contains no notes.</source>
         <translation>이 MIDI 파일에는 음표가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="237"/>
+        <location filename="../../midi_player/midifile.cpp" line="238"/>
         <source>The time division of this MIDI file is not valid.</source>
         <translation>이 MIDI 파일의 시간 분할이 올바르지 않습니다.</translation>
     </message>
@@ -4273,6 +4307,29 @@ default mod.</source>
     </message>
 </context>
 <context>
+    <name>ModulatorComboCurve</name>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="253"/>
+        <source>Linear</source>
+        <translation>선형</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="254"/>
+        <source>Concave</source>
+        <translation>오목</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="255"/>
+        <source>Convex</source>
+        <translation>볼록</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="256"/>
+        <source>Switch</source>
+        <translation>스위치</translation>
+    </message>
+</context>
+<context>
     <name>ModulatorComboDest</name>
     <message>
         <location filename="../../editor/modulator/modulatorcombodest.cpp" line="86"/>
@@ -4333,6 +4390,19 @@ default mod.</source>
         <location filename="../../editor/modulator/modulatorcombosrc.cpp" line="283"/>
         <source>Pitch wheel sensitivity</source>
         <translation>피치 휠 감도</translation>
+    </message>
+</context>
+<context>
+    <name>ModulatorCurvePopup</name>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="118"/>
+        <source>Unipolar</source>
+        <translation>단극성</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="118"/>
+        <source>Bipolar</source>
+        <translation>양극성</translation>
     </message>
 </context>
 <context>
@@ -4807,87 +4877,145 @@ default mod.</source>
 <context>
     <name>PageEnvelope</name>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="128"/>
+        <location filename="../../editor/pageenvelope.cpp" line="209"/>
         <source>Decay</source>
         <translation>디케이</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="138"/>
+        <location filename="../../editor/pageenvelope.cpp" line="211"/>
         <source>Release</source>
         <translation>릴리즈</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="162"/>
-        <location filename="../../editor/pageenvelope.ui" line="205"/>
-        <location filename="../../editor/pageenvelope.ui" line="224"/>
-        <location filename="../../editor/pageenvelope.ui" line="339"/>
-        <location filename="../../editor/pageenvelope.ui" line="401"/>
+        <location filename="../../editor/pageenvelope.cpp" line="439"/>
         <source> s</source>
         <comment>unit for second</comment>
         <translation> 초</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="181"/>
+        <location filename="../../editor/pageenvelope.cpp" line="213"/>
         <source>Key → Decay</source>
         <translation>키 → 디케이</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="263"/>
+        <location filename="../../editor/pageenvelope.cpp" line="208"/>
         <source>Hold</source>
         <translation>홀드</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="279"/>
+        <location filename="../../editor/pageenvelope.cpp" line="206"/>
         <source>Delay</source>
         <translation>딜레이</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="329"/>
+        <location filename="../../editor/pageenvelope.cpp" line="251"/>
+        <source>Restore the default value</source>
+        <translation>기본값으로 복원</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="207"/>
         <source>Attack</source>
         <translation>어택</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="372"/>
+        <location filename="../../editor/pageenvelope.cpp" line="85"/>
+        <source>Volume</source>
+        <translation>볼륨</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="86"/>
+        <location filename="../../editor/pageenvelope.cpp" line="96"/>
+        <source>Modulation</source>
+        <translation>모듈레이션</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="90"/>
+        <source>Envelope</source>
+        <translation>엔벨로프</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="97"/>
+        <source>Vibrato</source>
+        <translation>비브라토</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="101"/>
+        <source>LFO</source>
+        <translation>LFO</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="105"/>
+        <source>Filter</source>
+        <translation>필터</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="214"/>
+        <source>→ Pitch</source>
+        <translation>→ 피치</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="215"/>
+        <source>→ Filter</source>
+        <translation>→ 필터</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="216"/>
+        <source>Frequency</source>
+        <translation>주파수</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="217"/>
+        <source>→ Volume</source>
+        <translation>→ 볼륨</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="218"/>
+        <source>Cutoff</source>
+        <translation>컷오프</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="219"/>
+        <source>Resonance</source>
+        <translation>레조넌스</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="441"/>
         <source> dB</source>
         <comment>unit for decibels</comment>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="391"/>
+        <location filename="../../editor/pageenvelope.cpp" line="445"/>
+        <source> Hz</source>
+        <comment>unit for hertz</comment>
+        <translation> Hz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="448"/>
+        <source> c</source>
+        <comment>unit for cents</comment>
+        <translation> c</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="212"/>
         <source>Key → Hold</source>
         <translation>키 → 홀드</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="420"/>
+        <location filename="../../editor/pageenvelope.cpp" line="210"/>
         <source>Sustain</source>
         <translation>서스테인</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="458"/>
-        <source>Volume envelope</source>
-        <translation>볼륨 엔벨로프</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.ui" line="477"/>
-        <source>Modulation envelope</source>
-        <translation>모듈레이션 엔벨로프</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.cpp" line="122"/>
-        <source>dB</source>
-        <comment>unit for decibels</comment>
-        <translation>dB</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.cpp" line="135"/>
+        <location filename="../../editor/pageenvelope.cpp" line="443"/>
         <source>%</source>
         <comment>percentage</comment>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.h" line="46"/>
-        <source>Envelopes</source>
-        <translation>엔벨로프</translation>
+        <location filename="../../editor/pageenvelope.h" line="53"/>
+        <source>Envelopes, LFOs, filter</source>
+        <translation>엔벨로프, LFO, 필터</translation>
     </message>
 </context>
 <context>
@@ -5186,132 +5314,157 @@ to display its division ranges</source>
         <translation>날짜...</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="189"/>
+        <location filename="../../editor/pagesf2.ui" line="175"/>
+        <source>Format</source>
+        <translation>형식</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.ui" line="199"/>
         <source>Product</source>
         <translation>제품</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="213"/>
+        <location filename="../../editor/pagesf2.ui" line="223"/>
         <source>Copyright</source>
         <translation>저작권</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="196"/>
+        <location filename="../../editor/pagesf2.ui" line="516"/>
+        <source>Compressed</source>
+        <translation>압축됨</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.ui" line="206"/>
         <source>Comments</source>
         <translation>코멘트</translation>
     </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="128"/>
+        <source>Standard (.sf2)</source>
+        <translation>표준 (.sf2)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="129"/>
+        <source>Read by all players. Samples with 16 or 24 bits.</source>
+        <translation>모든 플레이어에서 읽을 수 있습니다. 16비트 또는 24비트 샘플.</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="130"/>
+        <source>Compressed (.sf3)</source>
+        <translation>압축 (.sf3)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="131"/>
+        <source>Samples compressed one by one, for a much smaller file. Read by some players.</source>
+        <translation>샘플을 하나씩 압축하여 파일이 훨씬 작아집니다. 일부 플레이어에서 읽을 수 있습니다.</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="202"/>
+        <location filename="../../editor/pagesf2.cpp" line="282"/>
         <source>unused: %n</source>
         <translation>
             <numerusform>사용 안 함: %n개</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="204"/>
+        <location filename="../../editor/pagesf2.cpp" line="284"/>
         <source>duplicates: %n</source>
         <translation>
             <numerusform>중복: %n개</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="446"/>
+        <location filename="../../editor/pagesf2.cpp" line="517"/>
+        <source>The samples of a compressed soundfont have 16 bits.</source>
+        <translation>압축된 사운드폰트의 샘플은 16비트입니다.</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="534"/>
+        <source>%1 of %2</source>
+        <translation>%2개 중 %1개</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="544"/>
         <source>SoundFont format</source>
         <translation>SoundFont 형식</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="451"/>
+        <location filename="../../editor/pagesf2.cpp" line="549"/>
         <source>ROM name</source>
         <translation>ROM 이름</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="458"/>
+        <location filename="../../editor/pagesf2.cpp" line="556"/>
         <source>ROM version</source>
         <translation>ROM 버전</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="464"/>
+        <location filename="../../editor/pagesf2.cpp" line="562"/>
         <source>Sound engine</source>
         <translation>사운드 엔진</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="469"/>
+        <location filename="../../editor/pagesf2.cpp" line="567"/>
         <source>Editing software</source>
         <translation>편집 소프트웨어</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="317"/>
+        <location filename="../../editor/pagesf2.ui" line="327"/>
         <source>Presets</source>
         <translation>프리셋들</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="339"/>
-        <location filename="../../editor/pagesf2.ui" line="453"/>
-        <location filename="../../editor/pagesf2.ui" line="794"/>
+        <location filename="../../editor/pagesf2.ui" line="349"/>
+        <location filename="../../editor/pagesf2.ui" line="463"/>
+        <location filename="../../editor/pagesf2.ui" line="791"/>
         <source>Details</source>
         <translation>세부사항</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="431"/>
+        <location filename="../../editor/pagesf2.ui" line="441"/>
         <source>Samples</source>
         <translation>샘플들</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="506"/>
-        <source>Compression</source>
-        <translation>압축</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="513"/>
-        <location filename="../../editor/pagesf2.ui" line="602"/>
-        <location filename="../../editor/pagesf2.ui" line="665"/>
+        <location filename="../../editor/pagesf2.ui" line="523"/>
+        <location filename="../../editor/pagesf2.ui" line="599"/>
+        <location filename="../../editor/pagesf2.ui" line="662"/>
         <source>Count</source>
         <translation>개수</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="527"/>
-        <source>Bit depth</source>
-        <translation>비트 깊이</translation>
+        <location filename="../../editor/pagesf2.ui" line="537"/>
+        <source>Resolution</source>
+        <translation>해상도</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="541"/>
+        <location filename="../../editor/pagesf2.ui" line="551"/>
         <source>16 bits</source>
         <translation>16 비트</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="546"/>
+        <location filename="../../editor/pagesf2.ui" line="556"/>
         <source>24 bits</source>
         <translation>24 비트</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="561"/>
-        <source>no</source>
-        <translation>아니오</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="566"/>
-        <source>possible</source>
-        <translation>가능</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="595"/>
-        <location filename="../../editor/pagesf2.ui" line="693"/>
+        <location filename="../../editor/pagesf2.ui" line="592"/>
+        <location filename="../../editor/pagesf2.ui" line="690"/>
         <source>Modulators</source>
         <translation>모듈레이터들</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="623"/>
-        <location filename="../../editor/pagesf2.ui" line="658"/>
+        <location filename="../../editor/pagesf2.ui" line="620"/>
+        <location filename="../../editor/pagesf2.ui" line="655"/>
         <source>Parameters</source>
         <translation>매개변수들</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="772"/>
+        <location filename="../../editor/pagesf2.ui" line="769"/>
         <source>Instruments</source>
         <translation>악기들</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="217"/>
+        <location filename="../../editor/pagesf2.cpp" line="297"/>
         <source>%1 (unused: %n)</source>
         <translation>
             <numerusform>%1 (사용 안 함: %n개)</numerusform>
@@ -5522,7 +5675,7 @@ Warning: quality will be reduced and the loop may be altered</source>
         <translation>전역</translation>
     </message>
     <message>
-        <location filename="../../editor/pagetable.cpp" line="1143"/>
+        <location filename="../../editor/pagetable.cpp" line="1054"/>
         <source>absolute value</source>
         <translation>절댓값</translation>
     </message>
@@ -6674,12 +6827,12 @@ Auto finds the behavior each soundfont has been made for. The other options forc
         <translation>벨로시티</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="485"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="488"/>
         <source>too many soundfonts are still playing, try again in a moment</source>
         <translation>아직 너무 많은 사운드폰트가 재생 중입니다. 잠시 후 다시 시도하세요</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="1062"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>파일을 찾을 수 없음</translation>
     </message>
@@ -7136,140 +7289,140 @@ Auto finds the behavior each soundfont has been made for. The other options forc
         <translation>글라이드 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="326"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
         <source>Envelope</source>
         <translation>엔벨로프</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="327"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
         <source>Envelope enabled</source>
         <translation>엔벨로프 사용</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
         <source>Envelope mode</source>
         <translation>엔벨로프 모드</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="333"/>
         <source>Attack factor</source>
         <translation>어택 배율</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="333"/>
         <source>Decay factor</source>
         <translation>디케이 배율</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="335"/>
         <source>Sustain change</source>
         <translation>서스테인 변화량</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="340"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="343"/>
         <source>Release factor</source>
         <translation>릴리즈 배율</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="341"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
         <source>Attack time</source>
         <translation>어택 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="342"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="345"/>
         <source>Decay time</source>
         <translation>디케이 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="347"/>
         <source>Sustain level</source>
         <translation>서스테인 레벨</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="353"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="356"/>
         <source>Release time</source>
         <translation>릴리즈 시간</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="362"/>
         <source>Disabled</source>
         <comment>velocity to filter</comment>
         <translation>사용 안 함</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="362"/>
         <source>Auto</source>
         <comment>velocity to filter</comment>
         <translation>자동</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Poly</source>
         <translation>폴리</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (latest)</source>
         <translation>모노 (마지막)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (highest)</source>
         <translation>모노 (최고음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (lowest)</source>
         <translation>모노 (최저음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Legato (latest)</source>
         <translation>레가토 (마지막)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="368"/>
         <source>Legato (highest)</source>
         <translation>레가토 (최고음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="368"/>
         <source>Legato (lowest)</source>
         <translation>레가토 (최저음)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="373"/>
         <source>Relative</source>
         <comment>envelope</comment>
         <translation>상대</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="373"/>
         <source>Fixed</source>
         <comment>envelope</comment>
         <translation>고정</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="387"/>
-        <location filename="../../plugin/pluginprocessor.cpp" line="396"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="390"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="399"/>
         <source>Soundfont</source>
         <comment>envelope value kept</comment>
         <translation>사운드폰트</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="413"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="416"/>
         <source>Off</source>
         <comment>glide</comment>
         <translation>끔</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="439"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="442"/>
         <source>Equal</source>
         <comment>Equal musical temperament</comment>
         <translation>평균율</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="441"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="444"/>
         <source>Custom</source>
         <comment>custom temperament</comment>
         <translation>사용자 정의</translation>
@@ -8911,6 +9064,34 @@ download content</source>
     </message>
 </context>
 <context>
+    <name>TableCornerWidget</name>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="33"/>
+        <source>All</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="35"/>
+        <source>Display all parameters</source>
+        <translation>모든 매개변수 표시</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="36"/>
+        <source>Used</source>
+        <translation>사용됨</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="38"/>
+        <source>Display only the parameters having a value</source>
+        <translation>값이 있는 매개변수만 표시</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="41"/>
+        <source>Display another parameter</source>
+        <translation>다른 매개변수 표시</translation>
+    </message>
+</context>
+<context>
     <name>TableHeaderView</name>
     <message>
         <location filename="../../editor/widgets/tableheaderview.cpp" line="55"/>
@@ -8934,14 +9115,57 @@ download content</source>
     </message>
 </context>
 <context>
+    <name>TableWidget</name>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="168"/>
+        <source>General</source>
+        <translation>일반</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="170"/>
+        <source>Tuning</source>
+        <translation>튜닝</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="172"/>
+        <source>Filter</source>
+        <translation>필터</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="174"/>
+        <source>Volume envelope</source>
+        <translation>볼륨 엔벨로프</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="176"/>
+        <source>Modulation envelope</source>
+        <translation>모듈레이션 엔벨로프</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="178"/>
+        <source>LFOs</source>
+        <translation>LFO</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="180"/>
+        <source>Other</source>
+        <translation>기타</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="182"/>
+        <source>Sample</source>
+        <translation>샘플</translation>
+    </message>
+</context>
+<context>
     <name>TableWidgetInst</name>
     <message>
-        <location filename="../../editor/pageinst.cpp" line="121"/>
+        <location filename="../../editor/pageinst.cpp" line="89"/>
         <source>Loop</source>
         <translation>루프</translation>
     </message>
     <message>
-        <location filename="../../editor/pageinst.cpp" line="132"/>
+        <location filename="../../editor/pageinst.cpp" line="93"/>
         <source>Values on this row are expressed in real dB.
 Other soundfont editors might display other units.</source>
         <translation>이 행의 값은 실제 dB로 표시됩니다.
@@ -8951,7 +9175,7 @@ Other soundfont editors might display other units.</source>
 <context>
     <name>TableWidgetPrst</name>
     <message>
-        <location filename="../../editor/pageprst.cpp" line="103"/>
+        <location filename="../../editor/pageprst.cpp" line="84"/>
         <source>Values on this row are expressed in real dB.
 Other soundfont editors might display other units.</source>
         <translation>이 행의 값은 실제 dB로 표시됩니다.

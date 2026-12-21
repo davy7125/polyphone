@@ -58,13 +58,7 @@ public:
     TableWidgetPrst(QWidget *parent = nullptr);
     ~TableWidgetPrst();
 
-    // Association champ - ligne
-    AttributeType getChamp(int row) override;
-    int getRow(AttributeType champ) override;
     bool isInstrumentLevel() override;
-
-private:
-    QList<AttributeType> _fieldList;
 };
 
 #endif // PAGE_PRST_H

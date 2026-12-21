@@ -22,18 +22,25 @@
 **             Date: 01.01.2013                                           **
 ***************************************************************************/
 
+
 #ifndef PAGEENVELOPE_H
 #define PAGEENVELOPE_H
 
 #include "page.h"
 #include "soundfontmanager.h"
-#include "graphicsviewenvelop.h"
 #include "envelop.h"
+class GraphicsViewEnvelop;
+class GraphicsViewLfo;
+class GraphicsViewFilter;
+class QDoubleSpinBox;
+class QPushButton;
+class QToolButton;
+class QScrollBar;
+class QFrame;
+class QTableWidget;
+class QTableWidgetItem;
 
-namespace Ui {
-class PageEnvelope;
-}
-
+// Page with three sections sharing the width: the envelopes, the LFOs (same time axis) and the filter
 class PageEnvelope : public Page
 {
     Q_OBJECT
@@ -43,54 +50,106 @@ public:
     ~PageEnvelope();
 
     bool isSuitableFor(ElementType elementType) override { return elementType == elementInst || elementType == elementInstSmpl; }
-    QString getLabel() override { return tr("Envelopes"); }
+    QString getLabel() override { return tr("Envelopes, LFOs, filter"); }
     QString getIconName() override { return ":/icons/adsr.svg"; }
-
-    void init(SoundfontManager * sf2);
 
 protected:
     void updateInterface(QString editingSource) override;
 
 private slots:
-    void on_pushVolume_clicked();
-    void on_pushModulation_clicked();
-    void populate();
-    void on_doubleSpinDelay_editingFinished();
-    void on_doubleSpinAttack_editingFinished();
-    void on_doubleSpinHold_editingFinished();
-    void on_doubleSpinDecay_editingFinished();
-    void on_doubleSpinSustain_editingFinished();
-    void on_doubleSpinRelease_editingFinished();
-    void on_spinKeyHold_editingFinished();
-    void on_spinKeyDecay_editingFinished();
-    void on_pushAttack_clicked();
-    void on_pushDelay_clicked();
-    void on_pushHold_clicked();
-    void on_pushKeyHold_clicked();
-    void on_pushSustain_clicked();
-    void on_pushRelease_clicked();
-    void on_pushDecay_clicked();
-    void on_pushKeyDecay_clicked();
+    void onEnvelopeTypeClicked();
+    void onLfoTypeClicked();
+    void onFieldEdited();
+    void onFieldResetClicked();
     void onGraphValuesEdited(QList<int> valueTypes);
     void onGraphEditionFinished();
     void onGraphEditionCancelled();
     void onGraphResetRequested(QList<int> valueTypes);
+    void onLfoValuesEdited(QList<int> valueTypes, QList<double> values);
+    void onLfoResetRequested(QList<int> valueTypes);
+    void onFilterValuesEdited(QList<int> valueTypes, QList<double> values);
+    void onFilterResetRequested(QList<int> valueTypes);
+    void onEnvelopeTimeHovered(double time);
+    void onLfoTimeHovered(double time);
+    void onDisplayedRangeChanged(double offset, double range, double tickStep, double releaseTime);
 
 private:
-    Ui::PageEnvelope *ui;
-    bool _isVolume;
-    QMap<int, EltID> _mainEnvelops; // Envelops that can be edited in the graph
+    // Fields on the right of the graphs, the attribute edited depending on the envelope and LFO displayed
+    enum FieldRole
+    {
+        ENVELOPE_DELAY,
+        ENVELOPE_ATTACK,
+        ENVELOPE_HOLD,
+        ENVELOPE_DECAY,
+        ENVELOPE_SUSTAIN,
+        ENVELOPE_RELEASE,
+        ENVELOPE_KEY_TO_HOLD,
+        ENVELOPE_KEY_TO_DECAY,
+        ENVELOPE_TO_PITCH,
+        ENVELOPE_TO_FILTER,
+        LFO_DELAY,
+        LFO_FREQUENCY,
+        LFO_TO_PITCH,
+        LFO_TO_FILTER,
+        LFO_TO_VOLUME,
+        FILTER_CUTOFF,
+        FILTER_RESONANCE
+    };
 
+    // Row of a table on the right of the graphs
+    struct Field
+    {
+        FieldRole role;
+        QTableWidget * table;
+        int row;
+        QTableWidgetItem * label;
+        QDoubleSpinBox * spinBox;
+        QToolButton * resetButton;
+    };
+
+    QFrame * createPanel(QString title, QList<QPushButton *> typeButtons, QList<FieldRole> roles);
+    void createField(QTableWidget * table, int row, FieldRole role);
+    QString getFieldName(FieldRole role);
+    QPushButton * createTypeButton(QString text, QColor color);
+    QFrame * createSeparator();
+    int getPanelWidth(QFrame * panel);
+    void configureFields();
+    void populate();
+    void fillEditor();
     void enableEditor(bool isEnabled);
     void stopSignals(bool isStopped);
-    void fillEditor();
-    void addEnvelop(EltID id, bool isVolume, bool isMain);
-    QString getName(EltID id);
+    AttributeType getAttribute(FieldRole role);
     AttributeType getAttribute(Envelop::ValueType valueType);
+    QString getSuffix(AttributeType champ);
+    void addEnvelop(EltID id, bool isVolume, bool isMain);
     void addSample(EltID idInstSmpl);
+    void addLfos(EltID id, bool isMain);
+    void addFilter(EltID id, bool isMain);
+    void getKeyRange(EltID id, int &keyMin, int &keyMax);
+    QString getName(EltID id);
     double computeValue(EltID id, AttributeType champ, bool &isOverridden);
+    double computeValue(EltID id, AttributeType champ);
     void processEdit(AttributeType champ, double value);
     void processClear(AttributeType champ);
+    void processGraphEdit(QList<AttributeType> champs, QList<double> values);
+    void processGraphReset(QList<AttributeType> champs);
+    void getRealLimits(AttributeType champ, double &min, double &max);
+    AttributeType getLfoAttribute(int valueType);
+    AttributeType getFilterAttribute(int valueType);
+
+    GraphicsViewEnvelop * _graphEnvelope;
+    GraphicsViewLfo * _graphLfo;
+    GraphicsViewFilter * _graphFilter;
+    QScrollBar * _scrollBar;
+    QPushButton * _pushVolume;
+    QPushButton * _pushModulation;
+    QPushButton * _pushModLfo;
+    QPushButton * _pushVibLfo;
+    QList<Field> _fields;
+    bool _isVolume;
+    bool _isModLfo;
+    QColor _modLfoColor, _vibLfoColor;
+    QMap<int, EltID> _mainEnvelops; // Envelops that can be edited in the graph
 };
 
 #endif // PAGEENVELOPE_H

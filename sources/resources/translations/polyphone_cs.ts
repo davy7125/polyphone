@@ -44,362 +44,362 @@
 <context>
     <name>Attribute</name>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="51"/>
+        <location filename="../../core/types/attribute.cpp" line="73"/>
         <source>unknown</source>
         <translation>neznámá</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="56"/>
+        <location filename="../../core/types/attribute.cpp" line="78"/>
         <source>Sample start offset</source>
         <translation>Posun začátku vzorku</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="62"/>
+        <location filename="../../core/types/attribute.cpp" line="84"/>
         <source>Sample end offset</source>
         <translation>Posun konce vzorku</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="68"/>
+        <location filename="../../core/types/attribute.cpp" line="90"/>
         <source>Loop start offset</source>
         <translation>Posun začátku smyčky</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="74"/>
+        <location filename="../../core/types/attribute.cpp" line="96"/>
         <source>Loop end offset</source>
         <translation>Posun konce smyčky</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="71"/>
+        <location filename="../../core/types/attribute.cpp" line="93"/>
         <source>Loop start offset (× 32768)</source>
         <translation>Posun začátku smyčky (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="80"/>
+        <location filename="../../core/types/attribute.cpp" line="102"/>
         <source>Mod LFO → pitch (c)</source>
         <translation>Mod LFO → výška tónu (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="83"/>
+        <location filename="../../core/types/attribute.cpp" line="105"/>
         <source>Vib LFO → pitch (c)</source>
         <translation>Vib LFO → výška tónu (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="86"/>
+        <location filename="../../core/types/attribute.cpp" line="108"/>
         <source>Mod env → pitch (c)</source>
         <translation>Mod env → výška tónu (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="89"/>
+        <location filename="../../core/types/attribute.cpp" line="111"/>
         <source>Filter, cutoff (×)</source>
         <translation>Filtr, odstřihnutí (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="90"/>
+        <location filename="../../core/types/attribute.cpp" line="112"/>
         <source>Filter, cutoff (Hz)</source>
         <translation>Filtr, odstřihnutí (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="93"/>
+        <location filename="../../core/types/attribute.cpp" line="115"/>
         <source>Filter, resonance (dB)</source>
         <translation>Filtr, rezonance (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="96"/>
+        <location filename="../../core/types/attribute.cpp" line="118"/>
         <source>Mod LFO → filter (c)</source>
         <translation>Mod LFO → filtr (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="99"/>
+        <location filename="../../core/types/attribute.cpp" line="121"/>
         <source>Mod env → filter (c)</source>
         <translation>Mod env → filtr (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="65"/>
+        <location filename="../../core/types/attribute.cpp" line="87"/>
         <source>Sample end offset (× 32768)</source>
         <translation>Posun konce vzorku (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="59"/>
+        <location filename="../../core/types/attribute.cpp" line="81"/>
         <source>Sample start offset (× 32768)</source>
         <translation>Posun začátku vzorku (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="102"/>
+        <location filename="../../core/types/attribute.cpp" line="124"/>
         <source>Mod LFO → volume (dB)</source>
         <translation>Mod LFO → hlasitost (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="105"/>
+        <location filename="../../core/types/attribute.cpp" line="127"/>
         <source>Chorus (%)</source>
         <translation>Sborový efekt (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="108"/>
+        <location filename="../../core/types/attribute.cpp" line="130"/>
         <source>Reverb (%)</source>
         <translation>Dozvuk (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="111"/>
+        <location filename="../../core/types/attribute.cpp" line="133"/>
         <source>Pan [-100;100]</source>
         <translation>Vyvážení [-100;100]</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="112"/>
+        <location filename="../../core/types/attribute.cpp" line="134"/>
         <source>Pan [-50;50]</source>
         <translation>Vyvážení [-50;50]</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="115"/>
+        <location filename="../../core/types/attribute.cpp" line="137"/>
         <source>Mod LFO delay (×)</source>
         <translation>Mod LFO zpoždění (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="116"/>
+        <location filename="../../core/types/attribute.cpp" line="138"/>
         <source>Mod LFO delay (s)</source>
         <translation>Mod LFO zpoždění (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="119"/>
+        <location filename="../../core/types/attribute.cpp" line="141"/>
         <source>Mod LFO freq (×)</source>
         <translation>Mod LFO kmitočet (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="120"/>
+        <location filename="../../core/types/attribute.cpp" line="142"/>
         <source>Mod LFO freq (Hz)</source>
         <translation>Mod LFO kmitočet (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="123"/>
+        <location filename="../../core/types/attribute.cpp" line="145"/>
         <source>Vib LFO delay (×)</source>
         <translation>Vib LFO zpoždění (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="124"/>
+        <location filename="../../core/types/attribute.cpp" line="146"/>
         <source>Vib LFO delay (s)</source>
         <translation>Vib LFO zpoždění (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="127"/>
+        <location filename="../../core/types/attribute.cpp" line="149"/>
         <source>Vib LFO freq (×)</source>
         <translation>Vib LFO kmitočet (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="128"/>
+        <location filename="../../core/types/attribute.cpp" line="150"/>
         <source>Vib LFO freq (Hz)</source>
         <translation>Vib LFO kmitočet (Hz)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="131"/>
+        <location filename="../../core/types/attribute.cpp" line="153"/>
         <source>Mod env delay (×)</source>
         <translation>Mod env zpoždění (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="132"/>
+        <location filename="../../core/types/attribute.cpp" line="154"/>
         <source>Mod env delay (s)</source>
         <translation>Mod env zpoždění (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="135"/>
+        <location filename="../../core/types/attribute.cpp" line="157"/>
         <source>Mod env attack (×)</source>
         <translation>Mod env náběh (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="136"/>
+        <location filename="../../core/types/attribute.cpp" line="158"/>
         <source>Mod env attack (s)</source>
         <translation>Mod env náběh (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="139"/>
+        <location filename="../../core/types/attribute.cpp" line="161"/>
         <source>Mod env hold (×)</source>
         <translation>Mod env držení (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="140"/>
+        <location filename="../../core/types/attribute.cpp" line="162"/>
         <source>Mod env hold (s)</source>
         <translation>Mod env držení (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="143"/>
+        <location filename="../../core/types/attribute.cpp" line="165"/>
         <source>Mod env decay (×)</source>
         <translation>Mod env pokles (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="144"/>
+        <location filename="../../core/types/attribute.cpp" line="166"/>
         <source>Mod env decay (s)</source>
         <translation>Mod env pokles (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="147"/>
+        <location filename="../../core/types/attribute.cpp" line="169"/>
         <source>Mod env sustain (%)</source>
         <translation>Mod env držení tónu (%)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="150"/>
+        <location filename="../../core/types/attribute.cpp" line="172"/>
         <source>Mod env release (×)</source>
         <translation>Mod env uvolnění (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="151"/>
+        <location filename="../../core/types/attribute.cpp" line="173"/>
         <source>Mod env release (s)</source>
         <translation>Mod env uvolnění (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="154"/>
+        <location filename="../../core/types/attribute.cpp" line="176"/>
         <source>Key → Mod env hold (c)</source>
         <translation>Nota → Mod env držení (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="157"/>
+        <location filename="../../core/types/attribute.cpp" line="179"/>
         <source>Key → Mod env decay (c)</source>
         <translation>Nota → Mod env pokles (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="160"/>
+        <location filename="../../core/types/attribute.cpp" line="182"/>
         <source>Vol env delay (×)</source>
         <translation>Vol env zpoždění (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="161"/>
+        <location filename="../../core/types/attribute.cpp" line="183"/>
         <source>Vol env delay (s)</source>
         <translation>Vol env zpoždění (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="164"/>
+        <location filename="../../core/types/attribute.cpp" line="186"/>
         <source>Vol env attack (×)</source>
         <translation>Vol env náběh (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="165"/>
+        <location filename="../../core/types/attribute.cpp" line="187"/>
         <source>Vol env attack (s)</source>
         <translation>Vol env náběh (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="168"/>
+        <location filename="../../core/types/attribute.cpp" line="190"/>
         <source>Vol env hold (×)</source>
         <translation>Vol env držení (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="169"/>
+        <location filename="../../core/types/attribute.cpp" line="191"/>
         <source>Vol env hold (s)</source>
         <translation>Vol env držení (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="172"/>
+        <location filename="../../core/types/attribute.cpp" line="194"/>
         <source>Vol env decay (×)</source>
         <translation>Vol env pokles (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="173"/>
+        <location filename="../../core/types/attribute.cpp" line="195"/>
         <source>Vol env decay (s)</source>
         <translation>Vol env pokles (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="176"/>
+        <location filename="../../core/types/attribute.cpp" line="198"/>
         <source>Vol env sustain (dB)</source>
         <translation>Vol env držení tónu (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="179"/>
+        <location filename="../../core/types/attribute.cpp" line="201"/>
         <source>Vol env release (×)</source>
         <translation>Vol env uvolnění (×)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="180"/>
+        <location filename="../../core/types/attribute.cpp" line="202"/>
         <source>Vol env release (s)</source>
         <translation>Vol env uvolnění (s)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="183"/>
+        <location filename="../../core/types/attribute.cpp" line="205"/>
         <source>Key → Vol env hold (c)</source>
         <translation>Nota → Vol env držení (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="186"/>
+        <location filename="../../core/types/attribute.cpp" line="208"/>
         <source>Key → Vol env decay (c)</source>
         <translation>Nota → Vol env pokles (c)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="189"/>
+        <location filename="../../core/types/attribute.cpp" line="211"/>
         <source>Key range</source>
         <translation>Rozsah not</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="192"/>
+        <location filename="../../core/types/attribute.cpp" line="214"/>
         <source>Velocity range</source>
         <translation>Rozsah dynamiky</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="195"/>
+        <location filename="../../core/types/attribute.cpp" line="217"/>
         <source>Fixed key</source>
         <translation>Pevná nota</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="198"/>
+        <location filename="../../core/types/attribute.cpp" line="220"/>
         <source>Fixed velocity</source>
         <translation>Pevná dynamika</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="201"/>
+        <location filename="../../core/types/attribute.cpp" line="223"/>
         <source>Attenuation (dB)</source>
         <translation>Zeslabení (dB)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="222"/>
+        <location filename="../../core/types/attribute.cpp" line="244"/>
         <source>Sample root key</source>
         <translation>Základní nota vzorku</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="225"/>
+        <location filename="../../core/types/attribute.cpp" line="247"/>
         <source>Sample length</source>
         <translation>Délka vzorku</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="228"/>
+        <location filename="../../core/types/attribute.cpp" line="250"/>
         <source>Loop start</source>
         <translation>Začátek smyčky</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="231"/>
+        <location filename="../../core/types/attribute.cpp" line="253"/>
         <source>Loop end</source>
         <translation>Konec smyčky</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="234"/>
+        <location filename="../../core/types/attribute.cpp" line="256"/>
         <source>Pitch correction (cents)</source>
         <translation>Korekce výšky tónu (centy)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="77"/>
+        <location filename="../../core/types/attribute.cpp" line="99"/>
         <source>Loop end offset (× 32768)</source>
         <translation>Posun konce smyčky (× 32768)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="204"/>
+        <location filename="../../core/types/attribute.cpp" line="226"/>
         <source>Tuning (semi-tones)</source>
         <translation>Ladění (půltóny)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="207"/>
+        <location filename="../../core/types/attribute.cpp" line="229"/>
         <source>Tuning (cents)</source>
         <translation>Ladění (setiny)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="210"/>
+        <location filename="../../core/types/attribute.cpp" line="232"/>
         <source>Loop playback</source>
         <translation>Přehrávání ve smyčce</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="213"/>
+        <location filename="../../core/types/attribute.cpp" line="235"/>
         <source>Scale tuning</source>
         <translation>Ladění (stupnice)</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="216"/>
+        <location filename="../../core/types/attribute.cpp" line="238"/>
         <source>Exclusive class</source>
         <translation>Výhradní třída</translation>
     </message>
     <message>
-        <location filename="../../core/types/attribute.cpp" line="219"/>
+        <location filename="../../core/types/attribute.cpp" line="241"/>
         <source>Root key</source>
         <translation>Základní nota</translation>
     </message>
@@ -1004,8 +1004,8 @@
     </message>
     <message>
         <location filename="../../context/interface/configsectioninterface.ui" line="695"/>
-        <source>Instruments - first instrument - Envelopes</source>
-        <translation>Nástroje - první nástroj - Obálky</translation>
+        <source>Instruments - first instrument - Envelopes, LFOs, filter</source>
+        <translation>Nástroje - první nástroj - Obálky, LFO, filtr</translation>
     </message>
     <message>
         <location filename="../../context/interface/configsectioninterface.ui" line="700"/>
@@ -3762,10 +3762,44 @@ na signál</translation>
 <context>
     <name>GraphicsViewEnvelop</name>
     <message>
-        <location filename="../../editor/graphics/graphicsviewenvelop.cpp" line="458"/>
+        <location filename="../../editor/graphics/graphicsviewenvelop.cpp" line="460"/>
         <source>s</source>
         <comment>unit for seconds</comment>
         <translation>s</translation>
+    </message>
+</context>
+<context>
+    <name>GraphicsViewFilter</name>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="237"/>
+        <source>Hz</source>
+        <comment>unit for hertz</comment>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="249"/>
+        <source>kHz</source>
+        <comment>unit for kilohertz</comment>
+        <translation>kHz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="292"/>
+        <source>dB</source>
+        <comment>unit for decibels</comment>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewfilter.cpp" line="359"/>
+        <source>At %1 s: %2</source>
+        <translation>V čase %1 s: %2</translation>
+    </message>
+</context>
+<context>
+    <name>GraphicsViewLfo</name>
+    <message>
+        <location filename="../../editor/graphics/graphicsviewlfo.cpp" line="210"/>
+        <source>Period</source>
+        <translation>Perioda</translation>
     </message>
 </context>
 <context>
@@ -4091,23 +4125,23 @@ na signál</translation>
 <context>
     <name>MidiFile</name>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="111"/>
+        <location filename="../../midi_player/midifile.cpp" line="112"/>
         <source>Cannot read file &quot;%1&quot;.</source>
         <translation>Nelze přečíst soubor &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="116"/>
-        <location filename="../../midi_player/midifile.cpp" line="218"/>
+        <location filename="../../midi_player/midifile.cpp" line="117"/>
+        <location filename="../../midi_player/midifile.cpp" line="219"/>
         <source>This is not a MIDI file.</source>
         <translation>Toto není soubor MIDI.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="178"/>
+        <location filename="../../midi_player/midifile.cpp" line="179"/>
         <source>This MIDI file contains no notes.</source>
         <translation>Tento soubor MIDI neobsahuje žádné noty.</translation>
     </message>
     <message>
-        <location filename="../../midi_player/midifile.cpp" line="237"/>
+        <location filename="../../midi_player/midifile.cpp" line="238"/>
         <source>The time division of this MIDI file is not valid.</source>
         <translation>Časové dělení tohoto souboru MIDI není platné.</translation>
     </message>
@@ -4294,6 +4328,29 @@ výchozího mod.</translation>
     </message>
 </context>
 <context>
+    <name>ModulatorComboCurve</name>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="253"/>
+        <source>Linear</source>
+        <translation>Lineární</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="254"/>
+        <source>Concave</source>
+        <translation>Konkávní</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="255"/>
+        <source>Convex</source>
+        <translation>Konvexní</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="256"/>
+        <source>Switch</source>
+        <translation>Spínač</translation>
+    </message>
+</context>
+<context>
     <name>ModulatorComboDest</name>
     <message>
         <location filename="../../editor/modulator/modulatorcombodest.cpp" line="86"/>
@@ -4354,6 +4411,19 @@ výchozího mod.</translation>
         <location filename="../../editor/modulator/modulatorcombosrc.cpp" line="283"/>
         <source>Pitch wheel sensitivity</source>
         <translation>Citlivost pitch bendu</translation>
+    </message>
+</context>
+<context>
+    <name>ModulatorCurvePopup</name>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="118"/>
+        <source>Unipolar</source>
+        <translation>Unipolární</translation>
+    </message>
+    <message>
+        <location filename="../../editor/modulator/modulatorcombocurve.cpp" line="118"/>
+        <source>Bipolar</source>
+        <translation>Bipolární</translation>
     </message>
 </context>
 <context>
@@ -4829,87 +4899,145 @@ výchozího mod.</translation>
 <context>
     <name>PageEnvelope</name>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="128"/>
+        <location filename="../../editor/pageenvelope.cpp" line="209"/>
         <source>Decay</source>
         <translation>Pokles</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="138"/>
+        <location filename="../../editor/pageenvelope.cpp" line="211"/>
         <source>Release</source>
         <translation>Uvolnění</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="162"/>
-        <location filename="../../editor/pageenvelope.ui" line="205"/>
-        <location filename="../../editor/pageenvelope.ui" line="224"/>
-        <location filename="../../editor/pageenvelope.ui" line="339"/>
-        <location filename="../../editor/pageenvelope.ui" line="401"/>
+        <location filename="../../editor/pageenvelope.cpp" line="439"/>
         <source> s</source>
         <comment>unit for second</comment>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="181"/>
+        <location filename="../../editor/pageenvelope.cpp" line="213"/>
         <source>Key → Decay</source>
         <translation>Nota → Pokles</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="263"/>
+        <location filename="../../editor/pageenvelope.cpp" line="208"/>
         <source>Hold</source>
         <translation>Držení</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="279"/>
+        <location filename="../../editor/pageenvelope.cpp" line="206"/>
         <source>Delay</source>
         <translation>Zpoždění</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="329"/>
+        <location filename="../../editor/pageenvelope.cpp" line="251"/>
+        <source>Restore the default value</source>
+        <translation>Obnovit výchozí hodnotu</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="207"/>
         <source>Attack</source>
         <translation>Náběh</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="372"/>
+        <location filename="../../editor/pageenvelope.cpp" line="85"/>
+        <source>Volume</source>
+        <translation>Hlasitost</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="86"/>
+        <location filename="../../editor/pageenvelope.cpp" line="96"/>
+        <source>Modulation</source>
+        <translation>Modulace</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="90"/>
+        <source>Envelope</source>
+        <translation>Obálka</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="97"/>
+        <source>Vibrato</source>
+        <translation>Vibrato</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="101"/>
+        <source>LFO</source>
+        <translation>LFO</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="105"/>
+        <source>Filter</source>
+        <translation>Filtr</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="214"/>
+        <source>→ Pitch</source>
+        <translation>→ Výška tónu</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="215"/>
+        <source>→ Filter</source>
+        <translation>→ Filtr</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="216"/>
+        <source>Frequency</source>
+        <translation>Frekvence</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="217"/>
+        <source>→ Volume</source>
+        <translation>→ Hlasitost</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="218"/>
+        <source>Cutoff</source>
+        <translation>Odstřihnutí</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="219"/>
+        <source>Resonance</source>
+        <translation>Rezonance</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="441"/>
         <source> dB</source>
         <comment>unit for decibels</comment>
         <translation> dB</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="391"/>
+        <location filename="../../editor/pageenvelope.cpp" line="445"/>
+        <source> Hz</source>
+        <comment>unit for hertz</comment>
+        <translation> Hz</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="448"/>
+        <source> c</source>
+        <comment>unit for cents</comment>
+        <translation> c</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pageenvelope.cpp" line="212"/>
         <source>Key → Hold</source>
         <translation>Nota → Držení</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="420"/>
+        <location filename="../../editor/pageenvelope.cpp" line="210"/>
         <source>Sustain</source>
         <translation>Držení tónu</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.ui" line="458"/>
-        <source>Volume envelope</source>
-        <translation>Obálka hlasitosti</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.ui" line="477"/>
-        <source>Modulation envelope</source>
-        <translation>Modulační obálka</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.cpp" line="122"/>
-        <source>dB</source>
-        <comment>unit for decibels</comment>
-        <translation>dB</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pageenvelope.cpp" line="135"/>
+        <location filename="../../editor/pageenvelope.cpp" line="443"/>
         <source>%</source>
         <comment>percentage</comment>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../../editor/pageenvelope.h" line="46"/>
-        <source>Envelopes</source>
-        <translation>Obálky</translation>
+        <location filename="../../editor/pageenvelope.h" line="53"/>
+        <source>Envelopes, LFOs, filter</source>
+        <translation>Obálky, LFO, filtr</translation>
     </message>
 </context>
 <context>
@@ -5221,22 +5349,52 @@ pro zobrazení rozsahů jeho divizí</translation>
         <translation>Datum...</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="189"/>
+        <location filename="../../editor/pagesf2.ui" line="175"/>
+        <source>Format</source>
+        <translation>Formát</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.ui" line="199"/>
         <source>Product</source>
         <translation>Výrobek</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="213"/>
+        <location filename="../../editor/pagesf2.ui" line="223"/>
         <source>Copyright</source>
         <translation>Autorské právo</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="196"/>
+        <location filename="../../editor/pagesf2.ui" line="516"/>
+        <source>Compressed</source>
+        <translation>Komprimované</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.ui" line="206"/>
         <source>Comments</source>
         <translation>Poznámky</translation>
     </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="128"/>
+        <source>Standard (.sf2)</source>
+        <translation>Standardní (.sf2)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="129"/>
+        <source>Read by all players. Samples with 16 or 24 bits.</source>
+        <translation>Čtou jej všechny přehrávače. Vzorky s 16 nebo 24 bity.</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="130"/>
+        <source>Compressed (.sf3)</source>
+        <translation>Komprimovaný (.sf3)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="131"/>
+        <source>Samples compressed one by one, for a much smaller file. Read by some players.</source>
+        <translation>Vzorky komprimované jeden po druhém, pro mnohem menší soubor. Čtou jej některé přehrávače.</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="202"/>
+        <location filename="../../editor/pagesf2.cpp" line="282"/>
         <source>unused: %n</source>
         <translation>
             <numerusform>nepoužíváno: %n</numerusform>
@@ -5245,7 +5403,7 @@ pro zobrazení rozsahů jeho divizí</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="204"/>
+        <location filename="../../editor/pagesf2.cpp" line="284"/>
         <source>duplicates: %n</source>
         <translation>
             <numerusform>duplikát: %n</numerusform>
@@ -5254,103 +5412,98 @@ pro zobrazení rozsahů jeho divizí</translation>
         </translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="446"/>
+        <location filename="../../editor/pagesf2.cpp" line="517"/>
+        <source>The samples of a compressed soundfont have 16 bits.</source>
+        <translation>Vzorky komprimované zvukové banky mají 16 bitů.</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="534"/>
+        <source>%1 of %2</source>
+        <translation>%1 z %2</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="544"/>
         <source>SoundFont format</source>
         <translation>Formát SoundFont</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="451"/>
+        <location filename="../../editor/pagesf2.cpp" line="549"/>
         <source>ROM name</source>
         <translation>Název ROM</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="458"/>
+        <location filename="../../editor/pagesf2.cpp" line="556"/>
         <source>ROM version</source>
         <translation>Verze ROM</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="464"/>
+        <location filename="../../editor/pagesf2.cpp" line="562"/>
         <source>Sound engine</source>
         <translation>Zvukový stroj</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.cpp" line="469"/>
+        <location filename="../../editor/pagesf2.cpp" line="567"/>
         <source>Editing software</source>
         <translation>Program na úpravy</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="317"/>
+        <location filename="../../editor/pagesf2.ui" line="327"/>
         <source>Presets</source>
         <translation>Přednastavení</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="339"/>
-        <location filename="../../editor/pagesf2.ui" line="453"/>
-        <location filename="../../editor/pagesf2.ui" line="794"/>
+        <location filename="../../editor/pagesf2.ui" line="349"/>
+        <location filename="../../editor/pagesf2.ui" line="463"/>
+        <location filename="../../editor/pagesf2.ui" line="791"/>
         <source>Details</source>
         <translation>Podrobnosti</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="431"/>
+        <location filename="../../editor/pagesf2.ui" line="441"/>
         <source>Samples</source>
         <translation>Vzorky</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="506"/>
-        <source>Compression</source>
-        <translation>Komprese</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="513"/>
-        <location filename="../../editor/pagesf2.ui" line="602"/>
-        <location filename="../../editor/pagesf2.ui" line="665"/>
+        <location filename="../../editor/pagesf2.ui" line="523"/>
+        <location filename="../../editor/pagesf2.ui" line="599"/>
+        <location filename="../../editor/pagesf2.ui" line="662"/>
         <source>Count</source>
         <translation>Počet</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="527"/>
-        <source>Bit depth</source>
-        <translation>Bitová hloubka</translation>
+        <location filename="../../editor/pagesf2.ui" line="537"/>
+        <source>Resolution</source>
+        <translation>Rozlišení</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="541"/>
+        <location filename="../../editor/pagesf2.ui" line="551"/>
         <source>16 bits</source>
         <translation>16 bitů</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="546"/>
+        <location filename="../../editor/pagesf2.ui" line="556"/>
         <source>24 bits</source>
         <translation>24 bitů</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="561"/>
-        <source>no</source>
-        <translation>ne</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="566"/>
-        <source>possible</source>
-        <translation>možné</translation>
-    </message>
-    <message>
-        <location filename="../../editor/pagesf2.ui" line="595"/>
-        <location filename="../../editor/pagesf2.ui" line="693"/>
+        <location filename="../../editor/pagesf2.ui" line="592"/>
+        <location filename="../../editor/pagesf2.ui" line="690"/>
         <source>Modulators</source>
         <translation>Modulátory</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="623"/>
-        <location filename="../../editor/pagesf2.ui" line="658"/>
+        <location filename="../../editor/pagesf2.ui" line="620"/>
+        <location filename="../../editor/pagesf2.ui" line="655"/>
         <source>Parameters</source>
         <translation>Parametry</translation>
     </message>
     <message>
-        <location filename="../../editor/pagesf2.ui" line="772"/>
+        <location filename="../../editor/pagesf2.ui" line="769"/>
         <source>Instruments</source>
         <translation>Nástroje</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../editor/pagesf2.cpp" line="217"/>
+        <location filename="../../editor/pagesf2.cpp" line="297"/>
         <source>%1 (unused: %n)</source>
         <translation>
             <numerusform>%1 (nepoužíváno: %n)</numerusform>
@@ -5563,7 +5716,7 @@ Upozornění: kvalita bude snížena a smyčka může být změněna</translatio
         <translation>Celkové</translation>
     </message>
     <message>
-        <location filename="../../editor/pagetable.cpp" line="1143"/>
+        <location filename="../../editor/pagetable.cpp" line="1054"/>
         <source>absolute value</source>
         <translation>absolutní hodnota</translation>
     </message>
@@ -6723,12 +6876,12 @@ Auto najde chování, pro které byla každá zvuková banka vytvořena. Ostatn�
         <translation>Dynamika</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="485"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="488"/>
         <source>too many soundfonts are still playing, try again in a moment</source>
         <translation>stále hraje příliš mnoho zvukových bank, zkuste to znovu za chvíli</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="1062"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>soubor nebyl nalezen</translation>
     </message>
@@ -7185,140 +7338,140 @@ Auto najde chování, pro které byla každá zvuková banka vytvořena. Ostatn�
         <translation>Doba portamenta</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="326"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
         <source>Envelope</source>
         <translation>Obálka</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="327"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
         <source>Envelope enabled</source>
         <translation>Obálka zapnuta</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="329"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
         <source>Envelope mode</source>
         <translation>Režim obálky</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="333"/>
         <source>Attack factor</source>
         <translation>Činitel náběhu</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="330"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="333"/>
         <source>Decay factor</source>
         <translation>Činitel poklesu</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="332"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="335"/>
         <source>Sustain change</source>
         <translation>Změna držení tónu</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="340"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="343"/>
         <source>Release factor</source>
         <translation>Činitel uvolnění</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="341"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
         <source>Attack time</source>
         <translation>Doba náběhu</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="342"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="345"/>
         <source>Decay time</source>
         <translation>Doba poklesu</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="344"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="347"/>
         <source>Sustain level</source>
         <translation>Úroveň držení tónu</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="353"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="356"/>
         <source>Release time</source>
         <translation>Doba uvolnění</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="362"/>
         <source>Disabled</source>
         <comment>velocity to filter</comment>
         <translation>Vypnuto</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="359"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="362"/>
         <source>Auto</source>
         <comment>velocity to filter</comment>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Poly</source>
         <translation>Poly</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (latest)</source>
         <translation>Mono (poslední)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (highest)</source>
         <translation>Mono (nejvyšší)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Mono (lowest)</source>
         <translation>Mono (nejnižší)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="364"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="367"/>
         <source>Legato (latest)</source>
         <translation>Legato (poslední)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="368"/>
         <source>Legato (highest)</source>
         <translation>Legato (nejvyšší)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="365"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="368"/>
         <source>Legato (lowest)</source>
         <translation>Legato (nejnižší)</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="373"/>
         <source>Relative</source>
         <comment>envelope</comment>
         <translation>Relativní</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="370"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="373"/>
         <source>Fixed</source>
         <comment>envelope</comment>
         <translation>Pevný</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="387"/>
-        <location filename="../../plugin/pluginprocessor.cpp" line="396"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="390"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="399"/>
         <source>Soundfont</source>
         <comment>envelope value kept</comment>
         <translation>Původ</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="413"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="416"/>
         <source>Off</source>
         <comment>glide</comment>
         <translation>Vypnuto</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="439"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="442"/>
         <source>Equal</source>
         <comment>Equal musical temperament</comment>
         <translation>Temperované</translation>
     </message>
     <message>
-        <location filename="../../plugin/pluginprocessor.cpp" line="441"/>
+        <location filename="../../plugin/pluginprocessor.cpp" line="444"/>
         <source>Custom</source>
         <comment>custom temperament</comment>
         <translation>Vlastní</translation>
@@ -8960,6 +9113,34 @@ Nelze stáhnout obsah</translation>
     </message>
 </context>
 <context>
+    <name>TableCornerWidget</name>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="33"/>
+        <source>All</source>
+        <translation>Vše</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="35"/>
+        <source>Display all parameters</source>
+        <translation>Zobrazit všechny parametry</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="36"/>
+        <source>Used</source>
+        <translation>Použité</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="38"/>
+        <source>Display only the parameters having a value</source>
+        <translation>Zobrazit pouze parametry s hodnotou</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablecornerwidget.cpp" line="41"/>
+        <source>Display another parameter</source>
+        <translation>Zobrazit další parametr</translation>
+    </message>
+</context>
+<context>
     <name>TableHeaderView</name>
     <message>
         <location filename="../../editor/widgets/tableheaderview.cpp" line="55"/>
@@ -8983,14 +9164,57 @@ Nelze stáhnout obsah</translation>
     </message>
 </context>
 <context>
+    <name>TableWidget</name>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="168"/>
+        <source>General</source>
+        <translation>Obecné</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="170"/>
+        <source>Tuning</source>
+        <translation>Ladění</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="172"/>
+        <source>Filter</source>
+        <translation>Filtr</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="174"/>
+        <source>Volume envelope</source>
+        <translation>Obálka hlasitosti</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="176"/>
+        <source>Modulation envelope</source>
+        <translation>Modulační obálka</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="178"/>
+        <source>LFOs</source>
+        <translation>LFO</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="180"/>
+        <source>Other</source>
+        <translation>Ostatní</translation>
+    </message>
+    <message>
+        <location filename="../../editor/widgets/tablewidget.cpp" line="182"/>
+        <source>Sample</source>
+        <translation>Vzorek</translation>
+    </message>
+</context>
+<context>
     <name>TableWidgetInst</name>
     <message>
-        <location filename="../../editor/pageinst.cpp" line="121"/>
+        <location filename="../../editor/pageinst.cpp" line="89"/>
         <source>Loop</source>
         <translation>Smyčka</translation>
     </message>
     <message>
-        <location filename="../../editor/pageinst.cpp" line="132"/>
+        <location filename="../../editor/pageinst.cpp" line="93"/>
         <source>Values on this row are expressed in real dB.
 Other soundfont editors might display other units.</source>
         <translation>Hodnoty v tomto řádku jsou vyjádřeny ve skutečných dB.
@@ -9000,7 +9224,7 @@ Jiné editory soundfontů mohou zobrazovat jiné jednotky.</translation>
 <context>
     <name>TableWidgetPrst</name>
     <message>
-        <location filename="../../editor/pageprst.cpp" line="103"/>
+        <location filename="../../editor/pageprst.cpp" line="84"/>
         <source>Values on this row are expressed in real dB.
 Other soundfont editors might display other units.</source>
         <translation>Hodnoty v tomto řádku jsou vyjádřeny ve skutečných dB.

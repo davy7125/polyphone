@@ -36,6 +36,10 @@ public:
     virtual float getBendSensitivityValue(int channel) = 0;
     virtual int getMonoPressure(int channel) = 0;
     virtual int getPolyPressure(int channel, int key) = 0;
+
+    // Velocity of the last note-off of a key (0 to 127), received even if a pedal still holds the key, or -1 if the key
+    // has not been released by a note-off since it has been pressed
+    virtual int getNoteOffVelocity(int channel, int key) = 0;
 };
 
 class DummyMidiDevice: public IMidiValues
@@ -46,6 +50,7 @@ public:
     float getBendSensitivityValue(int) override { return 0.f; }
     int getMonoPressure(int) override { return 0; }
     int getPolyPressure(int, int) override { return 0; }
+    int getNoteOffVelocity(int, int) override { return -1; }
 };
 
 #endif // IMIDIVALUES_H

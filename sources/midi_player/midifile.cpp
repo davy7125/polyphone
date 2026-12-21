@@ -23,6 +23,7 @@
 ***************************************************************************/
 
 #include "midifile.h"
+#include "midiprocessor.h"
 #include <QFile>
 #include <cmath>
 #include <cstring>
@@ -349,7 +350,11 @@ int MidiFile::readTrack(const QByteArray &data, int start, int end, quint64 firs
             if ((status & 0xF0) == 0x90)
             {
                 if (event.data2 == 0)
-                    event.status = 0x80 | (status & 0x0F); // Note off
+                {
+                    // Note off, with the velocity of a note off without velocity
+                    event.status = 0x80 | (status & 0x0F);
+                    event.data2 = MidiProcessor::DEFAULT_NOTE_OFF_VELOCITY;
+                }
                 else
                     channels |= static_cast<quint16>(1 << (status & 0x0F));
             }

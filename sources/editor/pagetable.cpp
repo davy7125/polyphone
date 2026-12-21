@@ -87,10 +87,10 @@ void PageTable::updateInterface(QString editingSource)
     // Show or hide the modulator section
     _modulatorEditor->setVisible(_currentParentIds.count() == 1);
 
-    this->afficheTable(justSelection);
+    this->afficheTable(justSelection, sameElement);
 }
 
-void PageTable::afficheTable(bool justSelection)
+void PageTable::afficheTable(bool justSelection, bool sameElement)
 {
     int posV = _table->verticalScrollBar()->value();
     _sortType = ContextManager::configuration()->getValue(ConfManager::SECTION_DISPLAY, "division_sort", 0).toInt();
@@ -141,6 +141,9 @@ void PageTable::afficheTable(bool justSelection)
     // Mods
     _modulatorEditor->setIds(_currentIds);
     this->displayModInTable();
+
+    // Rows displayed (all or only those used), nothing moves while editing the same element
+    _table->updateRowVisibility(_currentParentIds.count() > 1, sameElement);
 
     // Fin de la préparation
     this->reselect();
@@ -309,130 +312,38 @@ void PageTable::formatTable(bool multiGlobal)
     QColor alternateColor = ContextManager::theme()->getColor(ThemeManager::LIST_ALTERNATIVE_BACKGROUND);
     QBrush brush1(TableWidget::getPixMap(color, alternateColor));
     QBrush brush2(TableWidget::getPixMap(alternateColor, color));
-    if (this->contenant == elementInst)
-    {
-        // Rows with the alternate color
-        for (int i = multiGlobal ? 0 : 1; i < _table->columnCount(); i++)
-        {
-            for (int j = 0; j < _table->rowCount(); j++)
-            {
-                if (j < 6) {}
-                else if (j < 10)
-                    _table->item(j, i)->setBackground(alternateColor);
-                else if (j < 13) {}
-                else if (j < 21)
-                    _table->item(j, i)->setBackground(alternateColor);
-                else if (j < 31) {}
-                else if (j < 39)
-                    _table->item(j, i)->setBackground(alternateColor);
-                else if (j < 44) {}
-                else
-                    _table->item(j, i)->setBackground(alternateColor);
-                _table->item(j, i)->setTextAlignment(Qt::AlignVCenter | Qt::AlignRight);
-            }
-        }
 
-        if (multiGlobal)
-        {
-            // Hide rows champ_byOriginalPitch, champ_dwLength and champ_dwStartLoop
-            _table->hideRow(6);
-            _table->hideRow(44);
-            _table->hideRow(47);
-        }
-        else
-        {
-            // First column with a hatching pattern
-            for (int j = 0; j < _table->rowCount(); j++)
-            {
-                if (j < 6)
-                    _table->item(j, 0)->setBackground(brush1);
-                else if (j < 10)
-                    _table->item(j, 0)->setBackground(brush2);
-                else if (j < 13)
-                    _table->item(j, 0)->setBackground(brush1);
-                else if (j < 21)
-                    _table->item(j, 0)->setBackground(brush2);
-                else if (j < 31)
-                    _table->item(j, 0)->setBackground(brush1);
-                else if (j < 39)
-                    _table->item(j, 0)->setBackground(brush2);
-                else if (j < 44)
-                    _table->item(j, 0)->setBackground(brush1);
-                else
-                    _table->item(j, 0)->setBackground(brush2);
-                _table->item(j, 0)->setTextAlignment(Qt::AlignVCenter | Qt::AlignRight);
-            }
-
-            // Style of rows champ_byOriginalPitch, champ_dwLength and champ_dwStartLoop
-            styleFixedRow(6);
-            styleFixedRow(44);
-            styleFixedRow(47);
-        }
-    }
-    else
-    {
-        // First column with a hatching pattern
-        if (!multiGlobal)
-        {
-            for (int j = 0; j < _table->rowCount(); j++)
-            {
-                if (j < 5)
-                    _table->item(j, 0)->setBackground(brush1);
-                else if (j < 8)
-                    _table->item(j, 0)->setBackground(brush2);
-                else if (j < 10)
-                    _table->item(j, 0)->setBackground(brush1);
-                else if (j < 18)
-                    _table->item(j, 0)->setBackground(brush2);
-                else if (j < 28)
-                    _table->item(j, 0)->setBackground(brush1);
-                else if (j < 36)
-                    _table->item(j, 0)->setBackground(brush2);
-                else
-                    _table->item(j, 0)->setBackground(brush1);
-                _table->item(j, 0)->setTextAlignment(Qt::AlignVCenter | Qt::AlignRight);
-            }
-        }
-
-        // Yellow rows
-        for (int i = multiGlobal ? 0 : 1; i < _table->columnCount(); i++)
-        {
-            for (int j = 0; j < _table->rowCount(); j++)
-            {
-                if (j < 5) {}
-                else if (j < 8)
-                    _table->item(j, i)->setBackground(alternateColor);
-                else if (j < 10) {}
-                else if (j < 18)
-                    _table->item(j, i)->setBackground(alternateColor);
-                else if (j < 28) {}
-                else if (j < 36)
-                    _table->item(j, i)->setBackground(alternateColor);
-                _table->item(j, i)->setTextAlignment(Qt::AlignVCenter | Qt::AlignRight);
-            }
-        }
-    }
-    _table->hideRow(0);
-}
-
-void PageTable::styleFixedRow(int numRow)
-{
-    // Color, font
-    QFont font(this->font().family(), this->font().pointSize() * 0.9, QFont::Normal, true);
+    // Style of the fixed rows (information about the samples)
+    QFont fixedFont(this->font().family(), this->font().pointSize() * 0.9, QFont::Normal, true);
     QColor fixedColor = ThemeManager::mix(ContextManager::theme()->getColor(ThemeManager::LIST_TEXT),
                                           ContextManager::theme()->getColor(ThemeManager::LIST_BACKGROUND), 0.35);
 
-    // Style the cells
-    for (int i = 0; i < _table->columnCount(); i++)
+    for (int row = 0; row < _table->rowCount(); row++)
     {
-        _table->item(numRow, i)->setFont(font);
-        _table->item(numRow, i)->setForeground(fixedColor);
-        _table->item(numRow, i)->setFlags(Qt::NoItemFlags);
-    }
+        const TableRow &description = _table->getRowDescription(row);
+        for (int col = 0; col < _table->columnCount(); col++)
+        {
+            QTableWidgetItem * item = _table->item(row, col);
+            if (col == 0 && !multiGlobal)
+            {
+                // First column with a hatching pattern
+                item->setBackground(description.isAlternate ? brush2 : brush1);
+            }
+            else if (description.isAlternate)
+                item->setBackground(alternateColor);
+            item->setTextAlignment(Qt::AlignVCenter | Qt::AlignRight);
 
-    // Visibility of the row
-    _table->showRow(numRow);
-    _table->setRowHeight(numRow, QFontMetrics(font).height() + 6);
+            if (description.isFixed && !multiGlobal)
+            {
+                item->setFont(fixedFont);
+                item->setForeground(fixedColor);
+                item->setFlags(Qt::NoItemFlags);
+            }
+        }
+
+        if (description.isFixed)
+            _table->setRowHeight(row, QFontMetrics(fixedFont).height() + 6);
+    }
 }
 
 void PageTable::resetChamp(int colonne, AttributeType champ1, AttributeType champ2)
@@ -696,7 +607,7 @@ void PageTable::select(EltID id)
             if (max / _table->columnCount() > 62)
                 _table->horizontalScrollBar()->setValue((max*(i-1)) / _table->columnCount());
             else
-                _table->scrollToItem(_table->item(7, i), QAbstractItemView::PositionAtCenter);
+                _table->scrollToItem(_table->item(0, i), QAbstractItemView::PositionAtCenter); // Row 0 is visible during the reselection
         }
     }
     _preparingPage = false;
@@ -1072,7 +983,7 @@ void PageTable::displayModInTable()
 
 void PageTable::divisionSortChanged()
 {
-    this->afficheTable(false);
+    this->afficheTable(false, true);
 }
 
 void PageTable::onModSelectionChanged(QList<AttributeType> attributes)

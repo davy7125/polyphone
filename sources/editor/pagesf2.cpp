@@ -28,6 +28,67 @@
 #include "infobutton.h"
 #include <QDateTime>
 #include "latinvalidator.h"
+#include <QStyledItemDelegate>
+#include <QPainter>
+#include <QAbstractItemView>
+#include <QApplication>
+#include "sound.h"
+
+// Items of the format list on two lines: the name, then what the format allows
+class FormatItemDelegate : public QStyledItemDelegate
+{
+public:
+    FormatItemDelegate(QObject * parent) : QStyledItemDelegate(parent) {}
+
+    void paint(QPainter * painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override
+    {
+        // Background and selection, without the text
+        QStyleOptionViewItem opt(option);
+        initStyleOption(&opt, index);
+        opt.text = "";
+        QStyle * style = opt.widget ? opt.widget->style() : QApplication::style();
+        style->drawControl(QStyle::CE_ItemViewItem, &opt, painter, opt.widget);
+
+        // Name in bold, then the description
+        bool isSelected = (opt.state & QStyle::State_Selected);
+        QColor textColor = opt.palette.color(isSelected ? QPalette::HighlightedText : QPalette::Text);
+        QRect rect = opt.rect.adjusted(MARGIN, MARGIN, -MARGIN, -MARGIN);
+        QFont boldFont = opt.font;
+        boldFont.setBold(true);
+        int nameHeight = QFontMetrics(boldFont).height();
+        painter->save();
+        painter->setFont(boldFont);
+        painter->setPen(textColor);
+        painter->drawText(QRect(rect.left(), rect.top(), rect.width(), nameHeight), Qt::AlignLeft | Qt::AlignVCenter,
+                          index.data(Qt::DisplayRole).toString());
+        textColor.setAlpha(isSelected ? 220 : 170);
+        painter->setFont(getDescriptionFont(opt.font));
+        painter->setPen(textColor);
+        painter->drawText(QRect(rect.left(), rect.top() + nameHeight, rect.width(), rect.height() - nameHeight),
+                          Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap, index.data(Qt::UserRole + 1).toString());
+        painter->restore();
+    }
+
+    QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override
+    {
+        QFont boldFont = option.font;
+        boldFont.setBold(true);
+        QRect descriptionRect = QFontMetrics(getDescriptionFont(option.font)).boundingRect(
+                    QRect(0, 0, WIDTH - 2 * MARGIN, 1000), Qt::TextWordWrap, index.data(Qt::UserRole + 1).toString());
+        return QSize(WIDTH, QFontMetrics(boldFont).height() + descriptionRect.height() + 2 * MARGIN);
+    }
+
+    static const int WIDTH = 340;
+
+private:
+    static QFont getDescriptionFont(QFont font)
+    {
+        font.setPointSizeF(font.pointSizeF() * 0.9);
+        return font;
+    }
+
+    static const int MARGIN = 6;
+};
 
 PageSf2::PageSf2(QWidget * parent) :
     Page(parent, "page:sf2"),
@@ -62,6 +123,25 @@ PageSf2::PageSf2(QWidget * parent) :
     ui->labelInstrument->setPixmap(ContextManager::theme()->getColoredSvg(":/icons/instrument.svg", QSize(16, 16), ThemeManager::HIGHLIGHTED_TEXT));
     ui->labelPreset->setPixmap(ContextManager::theme()->getColoredSvg(":/icons/preset.svg", QSize(16, 16), ThemeManager::HIGHLIGHTED_TEXT));
 
+    // Formats, with what they allow
+    ui->comboFormat->blockSignals(true);
+    ui->comboFormat->addItem(tr("Standard (.sf2)"));
+    ui->comboFormat->setItemData(0, tr("Read by all players. Samples with 16 or 24 bits."), Qt::UserRole + 1);
+    ui->comboFormat->addItem(tr("Compressed (.sf3)"));
+    ui->comboFormat->setItemData(1, tr("Samples compressed one by one, for a much smaller file. Read by some players."), Qt::UserRole + 1);
+    ui->comboFormat->setItemDelegate(new FormatItemDelegate(ui->comboFormat));
+    ui->comboFormat->view()->setMinimumWidth(FormatItemDelegate::WIDTH);
+    ui->comboFormat->blockSignals(false);
+
+    // The row of the compressed samples, hidden in the standard format, keeps its space: the rows of the samples stay
+    // aligned with those of the instruments and presets
+    foreach (QWidget * widget, QList<QWidget *>() << ui->labelCompression << ui->label_nbCompressed)
+    {
+        QSizePolicy policy = widget->sizePolicy();
+        policy.setRetainSizeWhenHidden(true);
+        widget->setSizePolicy(policy);
+    }
+
     // Text validator
     ui->lineEdit_name->setValidator(new LatinValidator(ui->lineEdit_name));
     ui->lineEdit_author->setValidator(new LatinValidator(ui->lineEdit_author));
@@ -84,11 +164,11 @@ void PageSf2::updateInterface(QString editingSource)
     _currentID = _currentIds.getFirstId(elementSf2);
     this->countElements();
 
-    // 24-bit samples?
-    ui->comboBitDepth->setCurrentIndex(_sf2->get(_currentID, champ_wBpsSave).wValue == 24 ? 1 : 0);
-
-    // Compression possible?
-    ui->comboCompression->setCurrentIndex(_sf2->get(_currentID, champ_IFIL).sfVerValue.wMajor == 3 ? 1 : 0);
+    // Format: compressed soundfont (sf3) or not
+    ui->comboFormat->blockSignals(true);
+    ui->comboFormat->setCurrentIndex(_sf2->get(_currentID, champ_IFIL).sfVerValue.wMajor == 3 ? 1 : 0);
+    ui->comboFormat->blockSignals(false);
+    updateSampleFormat();
 
     ui->lineEdit_name->setTextToElide(_sf2->getQstr(_currentID, champ_name));
     ui->lineEdit_copyright->setText(_sf2->getQstr(_currentID, champ_ICOP));
@@ -387,24 +467,18 @@ void PageSf2::on_comboBitDepth_currentIndexChanged(int index)
         valTmp.wValue = 24;
         _sf2->set(_currentID, champ_wBpsSave, valTmp);
 
-        // Soundfont version is 2.04, no possible compression
+        // 24-bit samples need the version 2.04
         if (100 * _sf2->get(_currentID, champ_IFIL).sfVerValue.wMajor + _sf2->get(_currentID, champ_IFIL).sfVerValue.wMinor != 204)
-        {
             _sf2->setFormatVersion(_currentID.indexSf2, 2, 4);
-
-            ui->comboCompression->blockSignals(true);
-            ui->comboCompression->setCurrentIndex(0);
-            ui->comboCompression->blockSignals(false);
-            updateInfo();
-        }
         break;
     default:
         return;
     }
     _sf2->endEditing(_editingSource);
+    updateInfo();
 }
 
-void PageSf2::on_comboCompression_currentIndexChanged(int index)
+void PageSf2::on_comboFormat_currentIndexChanged(int index)
 {
     if (_preparingPage)
         return;
@@ -413,28 +487,52 @@ void PageSf2::on_comboCompression_currentIndexChanged(int index)
     switch (index)
     {
     case 0:
-        // No compression: back to soundfont version 2.04
+        // Standard: soundfont version 2.04
         _sf2->setFormatVersion(_currentID.indexSf2, 2, 4);
         break;
     case 1:
-        // Compression is possible in soundfont version 3.00
+        // Compressed: soundfont version 3.00, with 16-bit samples
         _sf2->setFormatVersion(_currentID.indexSf2, 3, 0);
-
-        // Bit depth is 16 with this soundfont version
         if (_sf2->get(_currentID, champ_wBpsSave).wValue != 16)
         {
             valTmp.wValue = 16;
             _sf2->set(_currentID, champ_wBpsSave, valTmp);
-            ui->comboBitDepth->blockSignals(true);
-            ui->comboBitDepth->setCurrentIndex(0);
-            ui->comboBitDepth->blockSignals(false);
         }
         break;
     default:
         return;
     }
     _sf2->endEditing(_editingSource);
+    updateSampleFormat();
     updateInfo();
+}
+
+void PageSf2::updateSampleFormat()
+{
+    // Bit depth: 16 or 24 bits in a standard soundfont, 16 bits in a compressed one
+    bool isCompressed = (_sf2->get(_currentID, champ_IFIL).sfVerValue.wMajor == 3);
+    ui->comboBitDepth->blockSignals(true);
+    ui->comboBitDepth->setCurrentIndex(!isCompressed && _sf2->get(_currentID, champ_wBpsSave).wValue == 24 ? 1 : 0);
+    ui->comboBitDepth->setEnabled(!isCompressed);
+    ui->comboBitDepth->setToolTip(isCompressed ? tr("The samples of a compressed soundfont have 16 bits.") : "");
+    ui->comboBitDepth->blockSignals(false);
+
+    // Number of compressed samples
+    ui->labelCompression->setVisible(isCompressed);
+    ui->label_nbCompressed->setVisible(isCompressed);
+    if (isCompressed)
+    {
+        int compressedCount = 0;
+        EltID idSmpl(elementSmpl, _currentID.indexSf2);
+        QList<int> sampleIndexes = _sf2->getSiblings(idSmpl);
+        foreach (int i, sampleIndexes)
+        {
+            idSmpl.indexElt = i;
+            if (_sf2->getSound(idSmpl)->isRawDataUnchanged())
+                compressedCount++;
+        }
+        ui->label_nbCompressed->setText(tr("%1 of %2").arg(compressedCount).arg(sampleIndexes.count()));
+    }
 }
 
 void PageSf2::updateInfo()

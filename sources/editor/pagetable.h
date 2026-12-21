@@ -49,7 +49,7 @@ public slots:
 
 protected:
     void updateInterface(QString editingSource) override;
-    void afficheTable(bool justSelection);
+    void afficheTable(bool justSelection, bool sameElement);
     void keyPlayedInternal(int key, int velocity) override;
 
     IdList _currentParentIds;
@@ -86,7 +86,6 @@ private:
     int limit(int iVal, AttributeType champ, EltID id);
     void resetChamp(int colonne, AttributeType champ1, AttributeType champ2);
     void setOffset(int ligne, int colonne, AttributeType champ1, AttributeType champ2);
-    void styleFixedRow(int numRow);
     bool isPlayingInInst(int key, int vel, EltID idInst);
 
     // Attribute <-> string conversion

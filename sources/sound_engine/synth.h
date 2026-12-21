@@ -140,6 +140,7 @@ private:
         float getBendSensitivityValue(int channel) override;
         int getMonoPressure(int channel) override;
         int getPolyPressure(int channel, int key) override;
+        int getNoteOffVelocity(int channel, int key) override;
 
     private:
         IMidiValues * getValues(int &channel);

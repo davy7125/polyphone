@@ -113,7 +113,7 @@ static void audioThread(SynthSoundfontSet * soundfonts, SynthQueue<Command> * qu
                 if (command.velocity > 0)
                     processor.processKeyOn(command.channel, command.key, command.velocity);
                 else
-                    processor.processKeyOff(command.channel, command.key);
+                    processor.processKeyOff(command.channel, command.key, MidiProcessor::DEFAULT_NOTE_OFF_VELOCITY);
             }
             else
             {
@@ -139,7 +139,7 @@ static void audioThread(SynthSoundfontSet * soundfonts, SynthQueue<Command> * qu
             if (choice < 45)
                 processor.processKeyOn(channel, key, std::uniform_int_distribution<int>(1, 127)(random));
             else if (choice < 90)
-                processor.processKeyOff(channel, key);
+                processor.processKeyOff(channel, key, std::uniform_int_distribution<int>(0, 127)(random));
             else if (choice < 93)
                 processor.processProgramChanged(channel, static_cast<uint8_t>(key));
             else if (choice < 96)

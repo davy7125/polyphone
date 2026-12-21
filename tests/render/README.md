@@ -110,7 +110,7 @@ the soundfont, from 0.
 |---|---|
 | `program <channel> <bank> <preset>` | preset played by a channel (mandatory before its notes; bank 128 on the channel 9 only) |
 | `on <channel> <key> <velocity>` | note on (a velocity of 0 is a note off) |
-| `off <channel> <key>` | note off |
+| `off <channel> <key> [velocity]` | note off, velocity 64 if omitted |
 | `cc <channel> <controller> <value>` | controller change |
 | `bend <channel> <value>` | pitch bend, from -1 to 1 |
 | `bendrange <channel> <semitones>` | pitch bend range (RPN 0) |

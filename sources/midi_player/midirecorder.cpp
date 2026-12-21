@@ -23,6 +23,7 @@
 ***************************************************************************/
 
 #include "midirecorder.h"
+#include "midiprocessor.h"
 #include <QFile>
 #include <QMutexLocker>
 #include <QtEndian>
@@ -99,7 +100,8 @@ void MidiRecorder::releaseKeys(qint64 time)
             if (_heldKeys[channel][key])
             {
                 _heldKeys[channel][key] = false;
-                _events << Event{time, static_cast<quint8>(0x80 | channel), static_cast<quint8>(key), 0};
+                _events << Event{time, static_cast<quint8>(0x80 | channel), static_cast<quint8>(key),
+                                 static_cast<quint8>(MidiProcessor::DEFAULT_NOTE_OFF_VELOCITY)};
                 _lastEventTime = time;
             }
         }
@@ -195,7 +197,12 @@ void MidiRecorder::processMessage(quint8 status, quint8 data1, quint8 data2)
     {
         _heldKeyCount--;
         _heldKeys[channel][data1 & 0x7F] = false;
-        status = 0x80 | channel;
+        if (type == 0x90)
+        {
+            // Note-on with a velocity of 0
+            status = 0x80 | channel;
+            data2 = MidiProcessor::DEFAULT_NOTE_OFF_VELOCITY;
+        }
     }
 
     _lastEventTime = getTime();

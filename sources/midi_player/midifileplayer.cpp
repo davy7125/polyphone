@@ -387,7 +387,7 @@ void MidiFilePlayer::dispatch(MidiProcessor &processor, const MidiFile::Event &e
     switch (event.status & 0xF0)
     {
     case 0x80:
-        processor.processKeyOff(channel, event.data1);
+        processor.processKeyOff(channel, event.data1, event.data2);
         break;
     case 0x90:
         processor.processKeyOn(channel, event.data1, event.data2);

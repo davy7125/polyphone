@@ -38,6 +38,7 @@ public:
     bool isEditing() { return _isEditing; }
     void resetModDisplay();
     void updateModDisplay(int column, QList<int> rows);
+    bool hasModDisplay(int row) const;
 
 protected:
     QWidget * createEditor(QWidget *parent, const QStyleOptionViewItem &option, const QModelIndex &index) const;

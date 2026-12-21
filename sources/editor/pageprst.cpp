@@ -57,69 +57,37 @@ PagePrst::~PagePrst()
 // TableWidgetPrst
 TableWidgetPrst::TableWidgetPrst(QWidget *parent) : TableWidget(parent)
 {
-    _fieldList << champ_keyRange
-               << champ_velRange
-               << champ_initialAttenuation
-               << champ_pan
-               << champ_coarseTune
-               << champ_fineTune
-               << champ_scaleTuning
-               << champ_initialFilterFc
-               << champ_initialFilterQ
-               << champ_delayVolEnv
-               << champ_attackVolEnv
-               << champ_holdVolEnv
-               << champ_decayVolEnv
-               << champ_sustainVolEnv
-               << champ_releaseVolEnv
-               << champ_keynumToVolEnvHold
-               << champ_keynumToVolEnvDecay
-               << champ_delayModEnv
-               << champ_attackModEnv
-               << champ_holdModEnv
-               << champ_decayModEnv
-               << champ_sustainModEnv
-               << champ_releaseModEnv
-               << champ_modEnvToPitch
-               << champ_modEnvToFilterFc
-               << champ_keynumToModEnvHold
-               << champ_keynumToModEnvDecay
-               << champ_delayModLFO
-               << champ_freqModLFO
-               << champ_modLfoToPitch
-               << champ_modLfoToFilterFc
-               << champ_modLfoToVolume
-               << champ_delayVibLFO
-               << champ_freqVibLFO
-               << champ_vibLfoToPitch
-               << champ_chorusEffectsSend
-               << champ_reverbEffectsSend;
-
-    this->setRowCount(_fieldList.count() + 1);
-    for (int i = 1; i < this->rowCount(); i++)
-        this->setVerticalHeaderItem(i, new QTableWidgetItem(Attribute::getDescription(_fieldList[i - 1], true)));
+    // Rows in their display order, by group
+    TableRowGroups groups;
+    groups << qMakePair(TableRow::GROUP_GENERAL, QList<AttributeType>()
+                        << champ_keyRange << champ_velRange << champ_initialAttenuation << champ_pan)
+           << qMakePair(TableRow::GROUP_TUNING, QList<AttributeType>()
+                        << champ_coarseTune << champ_fineTune << champ_scaleTuning)
+           << qMakePair(TableRow::GROUP_FILTER, QList<AttributeType>()
+                        << champ_initialFilterFc << champ_initialFilterQ)
+           << qMakePair(TableRow::GROUP_VOLUME_ENVELOPE, QList<AttributeType>()
+                        << champ_delayVolEnv << champ_attackVolEnv << champ_holdVolEnv << champ_decayVolEnv
+                        << champ_sustainVolEnv << champ_releaseVolEnv << champ_keynumToVolEnvHold << champ_keynumToVolEnvDecay)
+           << qMakePair(TableRow::GROUP_MODULATION_ENVELOPE, QList<AttributeType>()
+                        << champ_delayModEnv << champ_attackModEnv << champ_holdModEnv << champ_decayModEnv
+                        << champ_sustainModEnv << champ_releaseModEnv << champ_modEnvToPitch << champ_modEnvToFilterFc
+                        << champ_keynumToModEnvHold << champ_keynumToModEnvDecay)
+           << qMakePair(TableRow::GROUP_LFOS, QList<AttributeType>()
+                        << champ_delayModLFO << champ_freqModLFO << champ_modLfoToPitch << champ_modLfoToFilterFc
+                        << champ_modLfoToVolume << champ_delayVibLFO << champ_freqVibLFO << champ_vibLfoToPitch)
+           << qMakePair(TableRow::GROUP_OTHER, QList<AttributeType>()
+                        << champ_chorusEffectsSend << champ_reverbEffectsSend);
+    this->setRows(groups, true);
 
     // Unit warning
-    this->verticalHeaderItem(3)->setToolTip(tr("Values on this row are expressed in real dB.\nOther soundfont editors might display other units."));
-    this->verticalHeaderItem(3)->setData(Qt::DecorationRole,
-                                         ContextManager::theme()->getColoredSvg(":/icons/info.svg", QSize(12, 12),
-                                                                                ThemeManager::HIGHLIGHTED_BACKGROUND));
+    int row = this->getRow(champ_initialAttenuation);
+    this->verticalHeaderItem(row)->setToolTip(tr("Values on this row are expressed in real dB.\nOther soundfont editors might display other units."));
+    this->verticalHeaderItem(row)->setData(Qt::DecorationRole,
+                                           ContextManager::theme()->getColoredSvg(":/icons/info.svg", QSize(12, 12),
+                                                                                  ThemeManager::HIGHLIGHTED_BACKGROUND));
 }
 
 TableWidgetPrst::~TableWidgetPrst() {}
-
-int TableWidgetPrst::getRow(AttributeType champ)
-{
-    return _fieldList.indexOf(champ) + 1;
-}
-
-AttributeType TableWidgetPrst::getChamp(int row)
-{
-    row--;
-    if (row >= 0 && row < _fieldList.count())
-        return _fieldList[row];
-    return champ_unknown;
-}
 
 bool TableWidgetPrst::isInstrumentLevel()
 {

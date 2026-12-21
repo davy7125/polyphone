@@ -75,10 +75,28 @@ public:
     // Return true if values have been changed
     bool abortEdition();
 
+    // Navigation from another graph sharing the time axis and the width (x: position in pixels)
+    void startNavigation(int x, bool isZoom);
+    void navigate(int x);
+    void stopNavigation();
+    void scrollFromWheel(QWheelEvent * event);
+
+    // Time pointed in another graph sharing the time axis (negative: none)
+    void setTimeCursor(double time);
+
+    // Time of the key release
+    double getReleaseTime() { return _triggeredKeyDuration; }
+
 public slots:
     void setPosX(int _posX);
 
 signals:
+    // Visible part of the time axis (seconds), step of the grid and time of the key release
+    void displayedRangeChanged(double offset, double range, double tickStep, double releaseTime);
+
+    // Time under the mouse (negative when the mouse leaves)
+    void timeHovered(double time);
+
     // The values of all main envelops are being changed by dragging a point
     void valuesEdited(QList<int> valueTypes);
     void editionFinished();
@@ -145,6 +163,9 @@ private:
     double _zoomXinit, _posXinit;
     bool _bFromExt;
     QScrollBar * _qScrollX;
+    bool _externalNavigation;
+    double _timeCursor;
+    QList<double> _lastDisplayedRange;
 
     // Hovered point
     QPoint _mousePos;

@@ -301,7 +301,7 @@ WEBPLAYER_EXPORT void pp_note_on(int key, int velocity)
 WEBPLAYER_EXPORT void pp_note_off(int key)
 {
     if (s_player != nullptr)
-        sendMidi(0x80, key, 0);
+        sendMidi(0x80, key, MidiProcessor::DEFAULT_NOTE_OFF_VELOCITY);
 }
 
 WEBPLAYER_EXPORT void pp_all_notes_off()

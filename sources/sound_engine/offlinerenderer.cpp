@@ -276,8 +276,10 @@ bool OfflineRenderer::readEvent(double time, QStringList words, int line)
     }
     else if (name == "off")
     {
+        // Velocity optional
         event.type = EVENT_NOTE_OFF;
-        expectedCount = 2;
+        event.value = MidiProcessor::DEFAULT_NOTE_OFF_VELOCITY;
+        expectedCount = (words.count() == 3 ? 3 : 2);
     }
     else if (name == "cc")
     {
@@ -312,7 +314,8 @@ bool OfflineRenderer::readEvent(double time, QStringList words, int line)
 
     if (words.count() != expectedCount)
     {
-        _error = QString("line %1: %2 values expected after \"%3\"").arg(line).arg(expectedCount).arg(name);
+        _error = QString("line %1: %2 values expected after \"%3\"").arg(line)
+                     .arg(event.type == EVENT_NOTE_OFF ? QString("2 or 3") : QString::number(expectedCount)).arg(name);
         return false;
     }
 
@@ -332,7 +335,8 @@ bool OfflineRenderer::readEvent(double time, QStringList words, int line)
         ok = readInt(words[1], 0, 127, event.number, line) && readInt(words[2], 0, 127, event.value, line);
         break;
     case EVENT_NOTE_OFF:
-        ok = readInt(words[1], 0, 127, event.number, line);
+        ok = readInt(words[1], 0, 127, event.number, line) &&
+             (expectedCount < 3 || readInt(words[2], 0, 127, event.value, line));
         break;
     case EVENT_BEND:
         ok = readFloat(words[1], -1.f, 1.f, event.floatValue, line);
@@ -793,9 +797,10 @@ void OfflineRenderer::processEvents(T * synth, MidiProcessor * midiProcessor, in
                 break;
             }
             // A velocity of 0 is a note off
-            Q_FALLTHROUGH();
+            midiProcessor->processKeyOff(event.channel, event.number, MidiProcessor::DEFAULT_NOTE_OFF_VELOCITY);
+            break;
         case EVENT_NOTE_OFF:
-            midiProcessor->processKeyOff(event.channel, event.number);
+            midiProcessor->processKeyOff(event.channel, event.number, event.value);
             break;
         case EVENT_CONTROLLER:
             midiProcessor->processControllerChanged(false, event.channel, event.number, event.value);

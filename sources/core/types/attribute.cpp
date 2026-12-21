@@ -46,6 +46,28 @@ QList<AttributeType> Attribute::s_attributesForInstMod = QList<AttributeType>()
         << champ_startAddrsOffset << champ_startAddrsCoarseOffset << champ_endAddrsOffset << champ_endAddrsCoarseOffset
         << champ_startloopAddrsOffset << champ_startloopAddrsCoarseOffset << champ_endloopAddrsOffset << champ_endloopAddrsCoarseOffset;
 
+int Attribute::getDecimals(AttributeType champ, bool isPrst)
+{
+    switch (champ)
+    {
+    case champ_initialAttenuation:
+        return 2;
+    case champ_pan: case champ_initialFilterQ: case champ_modLfoToVolume:
+    case champ_sustainVolEnv: case champ_sustainModEnv:
+    case champ_chorusEffectsSend: case champ_reverbEffectsSend:
+        return 1;
+    case champ_delayVolEnv: case champ_attackVolEnv: case champ_holdVolEnv: case champ_decayVolEnv: case champ_releaseVolEnv:
+    case champ_delayModEnv: case champ_attackModEnv: case champ_holdModEnv: case champ_decayModEnv: case champ_releaseModEnv:
+    case champ_delayModLFO: case champ_freqModLFO: case champ_delayVibLFO: case champ_freqVibLFO:
+        return 3;
+    case champ_initialFilterFc:
+        return isPrst ? 3 : 0;
+    default:
+        break;
+    }
+    return 0;
+}
+
 QString Attribute::getDescription(AttributeType champ, bool isPrst)
 {
     QString result = tr("unknown");

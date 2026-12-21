@@ -331,6 +331,11 @@ int Synth::MidiValues::getPolyPressure(int channel, int key)
     return getValues(channel)->getPolyPressure(channel, key);
 }
 
+int Synth::MidiValues::getNoteOffVelocity(int channel, int key)
+{
+    return getValues(channel)->getNoteOffVelocity(channel, key);
+}
+
 void Synth::setSampleGain(double gain)
 {
     _core.setSampleGain(gain);

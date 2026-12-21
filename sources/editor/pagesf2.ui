@@ -170,6 +170,16 @@
       </spacer>
      </item>
      <item>
+      <widget class="QLabel" name="labelFormat">
+       <property name="text">
+        <string>Format</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboFormat"/>
+     </item>
+     <item>
       <widget class="InfoButton" name="toolButtonInfo">
        <property name="text">
         <string notr="true"/>
@@ -503,7 +513,7 @@
          <item row="2" column="0">
           <widget class="QLabel" name="labelCompression">
            <property name="text">
-            <string>Compression</string>
+            <string>Compressed</string>
            </property>
           </widget>
          </item>
@@ -524,7 +534,7 @@
          <item row="1" column="0">
           <widget class="QLabel" name="labelBitDepth">
            <property name="text">
-            <string>Bit depth</string>
+            <string>Resolution</string>
            </property>
           </widget>
          </item>
@@ -549,23 +559,10 @@
           </widget>
          </item>
          <item row="2" column="1">
-          <widget class="QComboBox" name="comboCompression">
-           <property name="maximumSize">
-            <size>
-             <width>16777215</width>
-             <height>20</height>
-            </size>
+          <widget class="QLabel" name="label_nbCompressed">
+           <property name="text">
+            <string notr="true">TextLabel</string>
            </property>
-           <item>
-            <property name="text">
-             <string>no</string>
-            </property>
-           </item>
-           <item>
-            <property name="text">
-             <string>possible</string>
-            </property>
-           </item>
           </widget>
          </item>
         </layout>
@@ -832,12 +829,12 @@
   <tabstop>lineEdit_name</tabstop>
   <tabstop>lineEdit_author</tabstop>
   <tabstop>lineEdit_date</tabstop>
+  <tabstop>comboFormat</tabstop>
   <tabstop>lineEdit_product</tabstop>
   <tabstop>lineEdit_copyright</tabstop>
   <tabstop>textEdit_Com</tabstop>
   <tabstop>pushViewSamples</tabstop>
   <tabstop>comboBitDepth</tabstop>
-  <tabstop>comboCompression</tabstop>
   <tabstop>pushViewInstruments</tabstop>
   <tabstop>pushViewPresets</tabstop>
  </tabstops>

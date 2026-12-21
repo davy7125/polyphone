@@ -44,9 +44,12 @@ public:
     // detected and converted; the ones of a host or of a file are always absolute.
     void processMidiMessage(const unsigned char * message, size_t length, bool external = true);
 
+    // Velocity of a note-off when none is given (MIDI convention), also for a note-on with a velocity of 0
+    static const int DEFAULT_NOTE_OFF_VELOCITY = 64;
+
     // MIDI events, external being true for the controllers of a device (whose relative values are detected)
     void processKeyOn(int channel, int key, int vel);
-    void processKeyOff(int channel, int key);
+    void processKeyOff(int channel, int key, int vel);
     void processPolyPressureChanged(int channel, int key, int pressure);
     void processMonoPressureChanged(int channel, int value);
     void processControllerChanged(bool external, int channel, int numController, int value);
@@ -83,8 +86,13 @@ public:
     float getBendSensitivityValue(int channel) override;
     int getMonoPressure(int channel) override;
     int getPolyPressure(int channel, int key) override;
+    int getNoteOffVelocity(int channel, int key) override;
 
 private:
+    // Key released, by a note-off of velocity vel or otherwise (-1: pedal released, all notes off...), if no pedal holds
+    // it: the listener is notified
+    void releaseKey(int channel, int key, int vel);
+
     // Several keys released at once (IMidiListener)
     void beginKeyBatch(int channel);
     void endKeyBatch(int channel);
@@ -112,6 +120,7 @@ private:
         volatile float _bendSensitivityValue;
         volatile int _monoPressureValue;
         volatile int _polyPressureValues[128];
+        volatile int _noteOffVelocities[128];
 
         // RPN memory
         unsigned char _rpnMSBparameter;

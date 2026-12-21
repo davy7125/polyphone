@@ -60,95 +60,43 @@ PageInst::~PageInst()
 // TableWidgetInst
 TableWidgetInst::TableWidgetInst(QWidget *parent) : TableWidget(parent)
 {
-    _fieldList << champ_keyRange
-               << champ_velRange
-               << champ_initialAttenuation
-               << champ_pan
-               << champ_sampleModes
-               << champ_byOriginalPitch
-               << champ_overridingRootKey
-               << champ_coarseTune
-               << champ_fineTune
-               << champ_scaleTuning
-               << champ_initialFilterFc
-               << champ_initialFilterQ
-               << champ_delayVolEnv
-               << champ_attackVolEnv
-               << champ_holdVolEnv
-               << champ_decayVolEnv
-               << champ_sustainVolEnv
-               << champ_releaseVolEnv
-               << champ_keynumToVolEnvHold
-               << champ_keynumToVolEnvDecay
-               << champ_delayModEnv
-               << champ_attackModEnv
-               << champ_holdModEnv
-               << champ_decayModEnv
-               << champ_sustainModEnv
-               << champ_releaseModEnv
-               << champ_modEnvToPitch
-               << champ_modEnvToFilterFc
-               << champ_keynumToModEnvHold
-               << champ_keynumToModEnvDecay
-               << champ_delayModLFO
-               << champ_freqModLFO
-               << champ_modLfoToPitch
-               << champ_modLfoToFilterFc
-               << champ_modLfoToVolume
-               << champ_delayVibLFO
-               << champ_freqVibLFO
-               << champ_vibLfoToPitch
-               << champ_exclusiveClass
-               << champ_chorusEffectsSend
-               << champ_reverbEffectsSend
-               << champ_keynum
-               << champ_velocity
-               << champ_dwLength
-               << champ_startAddrsOffset
-               << champ_endAddrsOffset
-               << champ_dwStartLoop
-               << champ_startloopAddrsOffset
-               << champ_endloopAddrsOffset;
-
-    // Vertical header
-    QColor fixedColor = ThemeManager::mix(ContextManager::theme()->getColor(ThemeManager::LIST_TEXT),
-                                          ContextManager::theme()->getColor(ThemeManager::LIST_BACKGROUND), 0.35);
-    QFont font(this->font().family(), this->font().pointSize() - 1, QFont::Normal, true);
-    this->setRowCount(_fieldList.count() + 1);
-    for (int i = 1; i < this->rowCount(); i++)
-    {
-        QTableWidgetItem * item = new QTableWidgetItem(
-                    _fieldList[i - 1] == champ_dwStartLoop ? tr("Loop") : Attribute::getDescription(_fieldList[i - 1], false));
-        if (i == 6 || i == 44 || i == 47)
-        {
-            // Different style for the fixed elements
-            item->setFont(font);
-            item->setForeground(fixedColor);
-        }
-        this->setVerticalHeaderItem(i, item);
-    }
+    // Rows in their display order, by group
+    TableRowGroups groups;
+    groups << qMakePair(TableRow::GROUP_GENERAL, QList<AttributeType>()
+                        << champ_keyRange << champ_velRange << champ_initialAttenuation << champ_pan << champ_sampleModes)
+           << qMakePair(TableRow::GROUP_TUNING, QList<AttributeType>()
+                        << champ_byOriginalPitch << champ_overridingRootKey << champ_coarseTune << champ_fineTune
+                        << champ_scaleTuning)
+           << qMakePair(TableRow::GROUP_FILTER, QList<AttributeType>()
+                        << champ_initialFilterFc << champ_initialFilterQ)
+           << qMakePair(TableRow::GROUP_VOLUME_ENVELOPE, QList<AttributeType>()
+                        << champ_delayVolEnv << champ_attackVolEnv << champ_holdVolEnv << champ_decayVolEnv
+                        << champ_sustainVolEnv << champ_releaseVolEnv << champ_keynumToVolEnvHold << champ_keynumToVolEnvDecay)
+           << qMakePair(TableRow::GROUP_MODULATION_ENVELOPE, QList<AttributeType>()
+                        << champ_delayModEnv << champ_attackModEnv << champ_holdModEnv << champ_decayModEnv
+                        << champ_sustainModEnv << champ_releaseModEnv << champ_modEnvToPitch << champ_modEnvToFilterFc
+                        << champ_keynumToModEnvHold << champ_keynumToModEnvDecay)
+           << qMakePair(TableRow::GROUP_LFOS, QList<AttributeType>()
+                        << champ_delayModLFO << champ_freqModLFO << champ_modLfoToPitch << champ_modLfoToFilterFc
+                        << champ_modLfoToVolume << champ_delayVibLFO << champ_freqVibLFO << champ_vibLfoToPitch)
+           << qMakePair(TableRow::GROUP_OTHER, QList<AttributeType>()
+                        << champ_exclusiveClass << champ_chorusEffectsSend << champ_reverbEffectsSend
+                        << champ_keynum << champ_velocity)
+           << qMakePair(TableRow::GROUP_SAMPLE, QList<AttributeType>()
+                        << champ_dwLength << champ_startAddrsOffset << champ_endAddrsOffset
+                        << champ_dwStartLoop << champ_startloopAddrsOffset << champ_endloopAddrsOffset);
+    this->setRows(groups, false);
+    this->setRowLabel(champ_dwStartLoop, tr("Loop"));
 
     // Unit warning
-    this->verticalHeaderItem(3)->setToolTip(tr("Values on this row are expressed in real dB.\nOther soundfont editors might display other units."));
-    this->verticalHeaderItem(3)->setData(Qt::DecorationRole,
-                                         ContextManager::theme()->getColoredSvg(":/icons/info.svg", QSize(12, 12),
-                                                                                ThemeManager::HIGHLIGHTED_BACKGROUND));
+    int row = this->getRow(champ_initialAttenuation);
+    this->verticalHeaderItem(row)->setToolTip(tr("Values on this row are expressed in real dB.\nOther soundfont editors might display other units."));
+    this->verticalHeaderItem(row)->setData(Qt::DecorationRole,
+                                           ContextManager::theme()->getColoredSvg(":/icons/info.svg", QSize(12, 12),
+                                                                                  ThemeManager::HIGHLIGHTED_BACKGROUND));
 }
 
 TableWidgetInst::~TableWidgetInst() {}
-
-int TableWidgetInst::getRow(AttributeType champ)
-{
-    return _fieldList.indexOf(champ) + 1;
-}
-
-AttributeType TableWidgetInst::getChamp(int row)
-{
-    row--;
-    if (row >= 0 && row < _fieldList.count())
-        return _fieldList[row];
-    return champ_unknown;
-}
 
 bool TableWidgetInst::isInstrumentLevel()
 {

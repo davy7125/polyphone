@@ -283,80 +283,14 @@ void TableDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option,
 void TableDelegate::getType(int numRow, bool &isNumeric, bool &isKey, int &nbDecimales, bool &isLoop,
                             bool &isFixed, bool &isAttenuation) const
 {
-    isNumeric = true;
-    isKey = false;
-    isLoop = false;
-    isFixed = false;
-    isAttenuation = false;
-    nbDecimales = 0;
-
-    if (_table->isInstrumentLevel())
-    {
-        // Table instrument
-        switch (numRow - 1)
-        {
-        case 0:
-            isNumeric = false;
-            isKey = true;
-            break;
-        case 1:
-            isNumeric = false;
-            break;
-        case 2:
-            isAttenuation = true;
-            nbDecimales = 2;
-            break;
-        case 3: case 11: case 16: case 24: case 34: case 39: case 40:
-            nbDecimales = 1;
-            break;
-        case 12: case 13: case 14: case 15: case 17:
-        case 20: case 21: case 22: case 23: case 25:
-        case 30: case 31: case 35: case 36:
-            nbDecimales = 3;
-            break;
-        case 5:
-            isKey = true;
-            isFixed = true;
-            break;
-        case 41: case 6:
-            isKey = true;
-            break;
-        case 4:
-            // Loop mode
-            isLoop = true;
-            break;
-        case 43: case 46:
-            isFixed = true;
-            isNumeric = false;
-            break;
-        }
-    }
-    else
-    {
-        // Table preset
-        switch (numRow - 1)
-        {
-        case 0:
-            isNumeric = false;
-            isKey = true;
-            break;
-        case 1:
-            isNumeric = false;
-            break;
-        case 2:
-            isAttenuation = true;
-            nbDecimales = 2;
-            break;
-        case 3: case 8: case 13: case 21: case 31: case 35: case 36:
-            nbDecimales = 1;
-            break;
-        case 7: case 9: case 10: case 11: case 12: case 14:
-        case 17: case 18: case 19: case 20: case 22: case 27:
-        case 28: case 32: case 33:
-            nbDecimales = 3;
-            break;
-        }
-    }
+    const TableRow &row = _table->getRowDescription(numRow);
+    isNumeric = row.editor != TableRow::EDITOR_KEY_RANGE && row.editor != TableRow::EDITOR_VELOCITY_RANGE &&
+                row.editor != TableRow::EDITOR_TEXT;
+    isKey = row.editor == TableRow::EDITOR_KEY || row.editor == TableRow::EDITOR_KEY_RANGE;
+    isLoop = row.editor == TableRow::EDITOR_LOOP_MODE;
+    isFixed = row.isFixed;
+    isAttenuation = row.isAttenuation;
+    nbDecimales = row.decimals;
 }
 
 void TableDelegate::getLimits(int numRow, int &min, int &max) const
@@ -401,6 +335,14 @@ void TableDelegate::getLimits(int numRow, double &min, double &max) const
 
     val.shValue = rawMax;
     max = Attribute::toRealValue(champ, isPrst, val);
+}
+
+bool TableDelegate::hasModDisplay(int row) const
+{
+    foreach (QList<int> rows, _modDisplay)
+        if (rows.contains(row))
+            return true;
+    return false;
 }
 
 void TableDelegate::resetModDisplay()

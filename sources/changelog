@@ -2,6 +2,9 @@ polyphone (2.8) UNRELEASED; urgency=low
 
   * (improvement) faster text searches
   * (improvement) the behavior of the default modulator "velocity to filter cutoff" (SoundFont 2.01, 2.04 or none) is found automatically for each soundfont, in Polyphone and in the plugin
+  * (improvement) the table of the instruments and presets can show only the parameters having a value (button "Used"), another one being added with "+"
+  * (improvement) the page of the envelopes becomes "Envelopes, LFOs, filter": the LFOs are drawn on the time axis of the envelopes and the response of the filter shows the range swept by the modulation envelope and LFO
+  * (improvement) the delay and the frequency of the LFOs, the cutoff and the resonance of the filter can be changed by moving points in the graphs
   * (fix) a full disk could leave a truncated soundfont without any error message
   * (fix) samples with the same name could be lost during a wav export
   * (fix) decimal values can be typed again in the table cells without the leading zero (".5" was read as "5")
