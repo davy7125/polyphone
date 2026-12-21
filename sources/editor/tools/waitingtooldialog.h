@@ -25,13 +25,14 @@
 #ifndef WAITINGTOOLDIALOG_H
 #define WAITINGTOOLDIALOG_H
 
-#include <QDialog>
+#include "delayeddialog.h"
 
 namespace Ui {
 class WaitingToolDialog;
 }
 
-class WaitingToolDialog : public QDialog
+// Progress of a process, with the possibility to cancel it
+class WaitingToolDialog : public DelayedDialog
 {
     Q_OBJECT
 
@@ -49,6 +50,7 @@ signals:
 
 protected:
     void closeEvent(QCloseEvent *event) override;
+    void onDisplayExtended() override;
 
 private slots:
     void on_pushCancel_clicked();

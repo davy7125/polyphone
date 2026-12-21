@@ -27,7 +27,7 @@
 #include <QCloseEvent>
 
 WaitingToolDialog::WaitingToolDialog(QString title, quint32 stepNumber, QWidget *parent) :
-    QDialog(parent),
+    DelayedDialog(parent),
     ui(new Ui::WaitingToolDialog),
     _stepNumber(stepNumber),
     _isCanceled(false)
@@ -35,7 +35,6 @@ WaitingToolDialog::WaitingToolDialog(QString title, quint32 stepNumber, QWidget 
     ui->setupUi(this);
     this->setWindowTitle(title);
     this->setWindowFlags((windowFlags() & ~Qt::WindowContextHelpButtonHint));
-    this->setWindowModality(Qt::WindowModal);
     this->setFixedWidth(350);
 
     // Progress bar
@@ -46,6 +45,12 @@ WaitingToolDialog::WaitingToolDialog(QString title, quint32 stepNumber, QWidget 
 WaitingToolDialog::~WaitingToolDialog()
 {
     delete ui;
+}
+
+void WaitingToolDialog::onDisplayExtended()
+{
+    // Nothing more to cancel
+    ui->pushCancel->setEnabled(false);
 }
 
 void WaitingToolDialog::on_pushCancel_clicked()
@@ -74,7 +79,7 @@ void WaitingToolDialog::reject()
 
 void WaitingToolDialog::cancel()
 {
-    if (_isCanceled)
+    if (_isCanceled || this->isFinished())
         return;
 
     ui->progressBar->setValue(0);

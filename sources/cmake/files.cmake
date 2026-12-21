@@ -259,6 +259,8 @@ set(POLYPHONE_APP_FILES
     context/translationmanager.h
     context/tuningprogrammanager.cpp
     context/tuningprogrammanager.h
+    dialogs/delayeddialog.cpp
+    dialogs/delayeddialog.h
     dialogs/dialog_about.cpp
     dialogs/dialog_about.h
     dialogs/dialog_about.ui

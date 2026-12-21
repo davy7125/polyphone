@@ -26,6 +26,7 @@
 #define SOUNDFONTVIEWER_H
 
 #include "tab.h"
+#include <functional>
 class SoundfontFilter;
 class UrlReader;
 class UploadingDialog;
@@ -61,6 +62,9 @@ private slots:
     void onRefreshReady(QString error);
 
 private:
+    // Close the upload dialog if there is one, "onClosed" being then called
+    void closeWaitingDialog(std::function<void()> onClosed = nullptr);
+
     Ui::SoundfontViewer *ui;
     UrlReader * _urlReader;
     int _soundfontId;

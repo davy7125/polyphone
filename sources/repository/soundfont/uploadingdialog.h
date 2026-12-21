@@ -25,13 +25,14 @@
 #ifndef UPLOADINGDIALOG_H
 #define UPLOADINGDIALOG_H
 
-#include <QDialog>
+#include "delayeddialog.h"
 
 namespace Ui {
 class UploadingDialog;
 }
 
-class UploadingDialog : public QDialog
+// Progress of an upload, with the possibility to cancel it
+class UploadingDialog : public DelayedDialog
 {
     Q_OBJECT
 
@@ -45,7 +46,8 @@ signals:
     void canceled();
 
 protected:
-    void closeEvent(QCloseEvent *event);
+    void closeEvent(QCloseEvent *event) override;
+    void onDisplayExtended() override;
 
 private slots:
     void on_pushCancel_clicked();

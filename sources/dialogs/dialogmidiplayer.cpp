@@ -691,7 +691,7 @@ void DialogMidiPlayer::onExportTriggered()
     // Rendering in another thread, the window waiting for it (the soundfonts cannot be edited meanwhile)
     _exportDialog = new WaitingToolDialog(tr("Export audio"), 1000, this);
     connect(_exportDialog, SIGNAL(canceled()), this, SLOT(onExportCanceled()));
-    _exportDialog->show();
+    _exportDialog->start();
     _isExportFinished = false;
     std::shared_ptr<const MidiFile> file = _file;
     MidiFileRenderer * renderer = _renderer;
@@ -728,10 +728,12 @@ void DialogMidiPlayer::onExportTimeout()
     QString error = _renderer->getError();
     delete _renderer;
     _renderer = nullptr;
-    delete _exportDialog;
+    // The possible error is displayed once the waiting dialog is closed
+    _exportDialog->finish(this, [this, error]() {
+        if (!error.isEmpty())
+            QMessageBox::warning(this, tr("Warning"), error);
+    });
     _exportDialog = nullptr;
-    if (!error.isEmpty())
-        QMessageBox::warning(this, tr("Warning"), error);
 }
 
 void DialogMidiPlayer::showEvent(QShowEvent * event)

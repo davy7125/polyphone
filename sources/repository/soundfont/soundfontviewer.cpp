@@ -118,8 +118,7 @@ void SoundfontViewer::initialize(int soundfontId, bool forceReload)
     SoundfontInformation * soundfontInfo = RepositoryManager::getInstance()->getSoundfontInformation(soundfontId);
     if (soundfontInfo == nullptr) // Invalid id
     {
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
+        closeWaitingDialog();
         ui->stackedWidget->setCurrentIndex(2);
         return;
     }
@@ -136,8 +135,7 @@ void SoundfontViewer::onDetailsReady(int soundfontId)
         return;
 
     // A dialog can be open
-    delete _waitingDialog;
-    _waitingDialog = nullptr;
+    closeWaitingDialog();
 
     // Get the details
     SoundfontDetails * sd = DetailsManager::getInstance()->getDetails(_soundfontId);
@@ -162,6 +160,8 @@ void SoundfontViewer::onDetailsFailed(int soundfontId, QString error)
     if (soundfontId != _soundfontId)
         return;
 
+    // A dialog can be open (page refreshed after an upload)
+    closeWaitingDialog();
     ui->stackedWidget->setCurrentIndex(2);
 }
 
@@ -237,7 +237,7 @@ void SoundfontViewer::on_pushSave_clicked()
     if (_waitingDialog != nullptr)
         delete _waitingDialog;
     _waitingDialog = new UploadingDialog(100, this);
-    _waitingDialog->show();
+    _waitingDialog->start();
     connect(_waitingDialog, SIGNAL(canceled()), this, SLOT(onUploadCancel()));
 }
 
@@ -246,14 +246,26 @@ void SoundfontViewer::onUploadCancel()
     // Stop the query
     _urlReader->stop();
 
-    // Delete the waiting dialog
-    delete _waitingDialog;
-    _waitingDialog = nullptr;
+    // Close the waiting dialog
+    closeWaitingDialog();
+}
+
+void SoundfontViewer::closeWaitingDialog(std::function<void()> onClosed)
+{
+    if (_waitingDialog != nullptr)
+    {
+        // Closed when it has been displayed long enough
+        _waitingDialog->finish(this, onClosed);
+        _waitingDialog = nullptr;
+    }
+    else if (onClosed)
+        onClosed();
 }
 
 void SoundfontViewer::postProgressChanged(int progress)
 {
-    _waitingDialog->setValue(progress);
+    if (_waitingDialog != nullptr)
+        _waitingDialog->setValue(progress);
 }
 
 void SoundfontViewer::postCompleted(QString error)
@@ -281,10 +293,10 @@ void SoundfontViewer::postCompleted(QString error)
     }
     else
     {
-        // Delete the dialog and notify that the upload failed
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
-        QMessageBox::warning(this, tr("Warning"), tr("The upload failed: %1").arg(error));
+        // Close the dialog and notify that the upload failed
+        closeWaitingDialog([this, error]() {
+            QMessageBox::warning(this, tr("Warning"), tr("The upload failed: %1").arg(error));
+        });
     }
 }
 
@@ -298,8 +310,6 @@ void SoundfontViewer::onRefreshReady(QString error)
     else
     {
         // The page cannot be refreshed
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
         onDetailsFailed(_soundfontId, error);
     }
 }

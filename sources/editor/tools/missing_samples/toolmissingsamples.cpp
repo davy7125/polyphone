@@ -179,7 +179,7 @@ void ToolMissingSamples::runInternal(SoundfontManager * sm, QWidget * parent, Id
     _processedCount = 0;
     delete _waitingDialog;
     _waitingDialog = new WaitingToolDialog(this->getLabel(), static_cast<quint32>(_run->jobs.size()), parent);
-    _waitingDialog->show();
+    _waitingDialog->start();
     connect(_waitingDialog, SIGNAL(canceled()), this, SLOT(onCancel()));
 
     // Computation in several threads, the soundfont being modified at the end
@@ -208,23 +208,22 @@ void ToolMissingSamples::onJobProcessed(int runId)
 
     if (_run->canceled.loadRelaxed())
     {
-        // Nothing has been written in the soundfont
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
+        // Nothing has been written in the soundfont, the end being notified once the waiting dialog is closed
         _runId++; // The next notifications of this run are ignored
         _nothingToDo.clear();
         _ignoredKeys.clear();
-        emit finished(false);
+        _waitingDialog->finish(this, [this]() { emit finished(false); });
+        _waitingDialog = nullptr;
         return;
     }
 
     _waitingDialog->setValue(++_processedCount);
     if (_processedCount >= static_cast<int>(_run->jobs.size()))
     {
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
+        // The end is notified once the waiting dialog is closed
         finish(SoundfontManager::getInstance());
-        emit finished(true);
+        _waitingDialog->finish(this, [this]() { emit finished(true); });
+        _waitingDialog = nullptr;
     }
 }
 

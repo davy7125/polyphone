@@ -121,13 +121,13 @@ void AbstractToolIterating::runInternal(SoundfontManager * sm, QWidget * parent,
         this->beforeProcess(_idsToProcess);
 
         _waitingDialog = new WaitingToolDialog(this->getLabel(), _steps, parent);
-        _waitingDialog->show();
+        _waitingDialog->start();
         connect(_waitingDialog, SIGNAL(canceled()), this, SLOT(onCancel()));
     }
     else
     {
         _waitingDialog = new WaitingToolDialog(this->getLabel(), _steps, parent);
-        _waitingDialog->show();
+        _waitingDialog->start();
         connect(_waitingDialog, SIGNAL(canceled()), this, SLOT(onCancel()));
 
         this->beforeProcess(_idsToProcess);
@@ -191,21 +191,18 @@ void AbstractToolIterating::onElementProcessed()
         if (_currentStep < _startedCount)
             return;
 
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
-
-        // Revert everything that has been done until now
+        // Revert everything that has been done until now, the end being notified once the waiting dialog is closed
         SoundfontManager::getInstance()->revertNewEditing();
-        emit finished(false);
+        _waitingDialog->finish(this, [this]() { emit finished(false); });
+        _waitingDialog = nullptr;
     }
     else
     {
         _waitingDialog->setValue(_currentStep);
         if (_currentStep >= _steps)
         {
-            delete _waitingDialog;
+            _waitingDialog->finish(this, [this]() { emit finished(true); });
             _waitingDialog = nullptr;
-            emit finished(true);
         }
         else if (!_async && !_idsToProcess.empty())
         {

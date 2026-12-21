@@ -71,7 +71,7 @@ void AbstractToolOneStep::runInternal(SoundfontManager * sm, QWidget * parent, I
         delete _waitingDialog;
 
     _waitingDialog = new WaitingToolDialog(this->getLabel(), 0, parent);
-    _waitingDialog->show();
+    _waitingDialog->start();
     connect(_waitingDialog, SIGNAL(canceled()), this, SLOT(onCancel()));
 
     // Process the ids
@@ -89,16 +89,13 @@ void AbstractToolOneStep::onProcessed()
 {
     if (_waitingDialog == nullptr)
         return; // Just in case
-    delete _waitingDialog;
-    _waitingDialog = nullptr;
 
+    // The end is notified once the waiting dialog is closed
+    bool updateNeeded = !_canceled;
     if (_canceled)
-    {
         SoundfontManager::getInstance()->revertNewEditing();
-        emit finished(false);
-    }
-    else
-        emit finished(true);
+    _waitingDialog->finish(this, [this, updateNeeded]() { emit finished(updateNeeded); });
+    _waitingDialog = nullptr;
 }
 
 void AbstractToolOneStep::onCancel()

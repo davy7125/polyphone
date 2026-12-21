@@ -27,14 +27,13 @@
 #include <QCloseEvent>
 
 UploadingDialog::UploadingDialog(quint32 stepNumber, QWidget *parent) :
-    QDialog(parent),
+    DelayedDialog(parent),
     ui(new Ui::UploadingDialog),
     _stepNumber(stepNumber),
     _isCanceled(false)
 {
     ui->setupUi(this);
     this->setWindowFlags((windowFlags() & ~Qt::WindowContextHelpButtonHint));
-    this->setWindowModality(Qt::WindowModal);
     this->setFixedWidth(350);
 
     // Progress bar
@@ -45,6 +44,12 @@ UploadingDialog::UploadingDialog(quint32 stepNumber, QWidget *parent) :
 UploadingDialog::~UploadingDialog()
 {
     delete ui;
+}
+
+void UploadingDialog::onDisplayExtended()
+{
+    // Nothing more to cancel
+    ui->pushCancel->setEnabled(false);
 }
 
 void UploadingDialog::on_pushCancel_clicked()
@@ -68,7 +73,7 @@ void UploadingDialog::closeEvent(QCloseEvent *event)
 
 void UploadingDialog::cancel()
 {
-    if (_isCanceled)
+    if (_isCanceled || this->isFinished())
         return;
 
     ui->progressBar->setValue(0);

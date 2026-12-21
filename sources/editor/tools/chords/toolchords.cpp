@@ -100,7 +100,7 @@ void ToolChords::runInternal(SoundfontManager * sm, QWidget * parent, IdList ids
     if (_waitingDialog != nullptr)
         delete _waitingDialog;
     _waitingDialog = new WaitingToolDialog(this->getLabel(), _steps, parent);
-    _waitingDialog->show();
+    _waitingDialog->start();
     connect(_waitingDialog, SIGNAL(canceled()), this, SLOT(onCancel()));
 
     // For each division
@@ -137,15 +137,12 @@ void ToolChords::onElementProcessed(EltID idSmpl, quint32 key, quint32 minKey, d
     _waitingDialog->setValue(static_cast<int>(++_currentStep));
     if (_currentStep >= _steps)
     {
-        delete _waitingDialog;
-        _waitingDialog = nullptr;
+        // The end is notified once the waiting dialog is closed
+        bool updateNeeded = !_canceled;
         if (_canceled)
-        {
             SoundfontManager::getInstance()->revertNewEditing();
-            emit finished(false);
-        }
-        else
-            emit finished(true);
+        _waitingDialog->finish(this, [this, updateNeeded]() { emit finished(updateNeeded); });
+        _waitingDialog = nullptr;
     }
 }
 
