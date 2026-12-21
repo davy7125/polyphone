@@ -104,15 +104,12 @@ PageEnvelope::PageEnvelope(QWidget *parent) :
     // Filter panel, with only one curve
     QFrame * filterPanel = createPanel(tr("Filter"), QList<QPushButton *>(), QList<FieldRole>() << FILTER_CUTOFF << FILTER_RESONANCE);
 
-    // Same width for the panels, so that the graphs on the left share the time axis
+    // Same width for the panels and their columns
     // (computed with the units and ranges of the modulation envelope, which has the most fields)
     _isVolume = false;
     configureFields();
     _isVolume = true;
-    int panelWidth = qMax(getPanelWidth(envelopePanel), qMax(getPanelWidth(lfoPanel), getPanelWidth(filterPanel)));
-    envelopePanel->setFixedWidth(panelWidth);
-    lfoPanel->setFixedWidth(panelWidth);
-    filterPanel->setFixedWidth(panelWidth);
+    alignPanels(QList<QFrame *>() << envelopePanel << lfoPanel << filterPanel);
 
     // Sections
     QWidget * envelopeSection = new QWidget(this);
@@ -314,24 +311,19 @@ QFrame * PageEnvelope::createPanel(QString title, QList<QPushButton *> typeButto
     table->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     table->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
     table->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
-    QFont fontB = table->font();
-    fontB.setBold(true);
-    int nameWidth = 0;
     for (int row = 0; row < roles.count(); row++)
-    {
         createField(table, row, roles[row]);
-        nameWidth = qMax(nameWidth, QFontMetrics(fontB).horizontalAdvance(_fields.last().label->text()));
-    }
 
-    // Sizes of the columns and rows, the name being possibly in bold
+    // Sizes of the rows and of the last column, the others being set by alignPanels()
+    // (the last column stretches: it includes the room for the vertical scroll bar if it is hidden)
     const Field &field = _fields.last();
     int rowHeight = qMax(field.spinBox->sizeHint().height(), field.resetButton->sizeHint().height()) + 1;
     table->verticalHeader()->setSectionResizeMode(QHeaderView::Fixed);
     table->verticalHeader()->setDefaultSectionSize(rowHeight);
+    table->horizontalHeader()->setMinimumSectionSize(0);
     table->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Fixed);
-    table->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
-    table->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Fixed);
-    table->setColumnWidth(0, nameWidth + 12);
+    table->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Fixed);
+    table->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
     table->setColumnWidth(2, qMax(rowHeight, field.resetButton->sizeHint().width() + 1));
     table->setMinimumHeight(2 * rowHeight);
     layout->addWidget(table, 1);
@@ -339,17 +331,42 @@ QFrame * PageEnvelope::createPanel(QString title, QList<QPushButton *> typeButto
     return panel;
 }
 
-int PageEnvelope::getPanelWidth(QFrame * panel)
+void PageEnvelope::alignPanels(QList<QFrame *> panels)
 {
-    // Widest value, and room for the vertical scroll bar so that it never hides the values
-    QWidget * header = panel->findChild<QWidget *>("header");
-    QTableWidget * table = panel->findChild<QTableWidget *>();
+    // Columns shared by all tables: widest name (possibly in bold), widest value, button for removing the value
+    QTableWidget * firstTable = _fields.first().table;
+    QFont fontB = firstTable->font();
+    fontB.setBold(true);
+    int nameWidth = 0;
     int valueWidth = 0;
     foreach (Field field, _fields)
-        if (field.table == table)
-            valueWidth = qMax(valueWidth, field.spinBox->sizeHint().width());
-    int contentWidth = table->columnWidth(0) + valueWidth + table->columnWidth(2) + table->verticalScrollBar()->sizeHint().width();
-    return qMax(header->sizeHint().width(), contentWidth) + panel->layout()->contentsMargins().left();
+    {
+        nameWidth = qMax(nameWidth, QFontMetrics(fontB).horizontalAdvance(field.label->text()));
+        valueWidth = qMax(valueWidth, field.spinBox->sizeHint().width());
+    }
+    nameWidth += 12;
+    int resetWidth = firstTable->columnWidth(2);
+    int scrollBarWidth = firstTable->verticalScrollBar()->sizeHint().width();
+
+    // Same width for the panels, so that the graphs on the left share the time axis,
+    // with room for the vertical scroll bar so that it never hides the values
+    int leftMargin = panels.first()->layout()->contentsMargins().left();
+    int panelWidth = nameWidth + valueWidth + resetWidth + scrollBarWidth;
+    foreach (QFrame * panel, panels)
+        panelWidth = qMax(panelWidth, panel->findChild<QWidget *>("header")->sizeHint().width());
+    panelWidth += leftMargin;
+
+    // The value column takes the extra width; the room for the scroll bar is on the right of the reset buttons,
+    // in the last column: the columns are aligned whether a table scrolls or not
+    foreach (QFrame * panel, panels)
+    {
+        panel->setFixedWidth(panelWidth);
+        QTableWidget * table = panel->findChild<QTableWidget *>();
+        table->setColumnWidth(0, nameWidth);
+        table->setColumnWidth(1, panelWidth - leftMargin - nameWidth - resetWidth - scrollBarWidth);
+    }
+    foreach (Field field, _fields)
+        field.resetButton->setFixedWidth(resetWidth - 1); // Without the grid line, on the left of the cell
 }
 
 QFrame * PageEnvelope::createSeparator()

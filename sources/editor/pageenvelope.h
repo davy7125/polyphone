@@ -112,7 +112,7 @@ private:
     QString getFieldName(FieldRole role);
     QPushButton * createTypeButton(QString text, QColor color);
     QFrame * createSeparator();
-    int getPanelWidth(QFrame * panel);
+    void alignPanels(QList<QFrame *> panels);
     void configureFields();
     void populate();
     void fillEditor();
