@@ -27,6 +27,7 @@
 #define GRAPHICSVIEWLFO_H
 
 #include <QWidget>
+#include <QMap>
 #include <QPen>
 class GraphicsViewEnvelop;
 

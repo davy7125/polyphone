@@ -27,6 +27,7 @@
 #define GRAPHICSVIEWFILTER_H
 
 #include <QWidget>
+#include <QMap>
 
 // Graph of the low-pass filter response, possibly at a given time of the note
 class GraphicsViewFilter : public QWidget
