@@ -663,7 +663,6 @@ bool Sf2Reader::createElements(const Parts &parts, bool isPreset)
             element.morphology = headers[i].morphology;
         }
 
-        uint16_t modulatorIndex = 0;
         uint16_t bagMin = headers[i].bagIndex;
         uint16_t bagMax = headers[i + 1].bagIndex;
         for (int j = bagMin; j < bagMax; j++)
@@ -720,7 +719,8 @@ bool Sf2Reader::createElements(const Parts &parts, bool isPreset)
                     return false;
                 }
 
-                zone->modulators.push_back(Parts::toModulatorData(modulators[k], modulatorIndex++));
+                // Numbered from 0 in each zone, as the links (relative to the first modulator of the zone)
+                zone->modulators.push_back(Parts::toModulatorData(modulators[k], static_cast<uint16_t>(k - modMin)));
             }
         }
     }

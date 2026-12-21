@@ -99,7 +99,7 @@ public:
         uint32_t start24; // Position of the 8 least significant bits of 24-bit data, 0 if there are none
     };
 
-    // Attributes as they are in a division of the editor, modulators numbered from 0 in each element (for the links)
+    // Attributes as they are in a division of the editor, modulators numbered from 0 in each zone (for the links)
     struct Zone
     {
         Zone();

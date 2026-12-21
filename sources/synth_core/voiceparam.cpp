@@ -231,20 +231,26 @@ void VoiceParam::readZoneAttributes(ISynthZone * globalZone, ISynthZone * zone, 
     }
 }
 
+// Modulators of a zone, loaded at once: a link refers to another modulator of the same zone, which the group only finds
+// among the modulators of the same call
+static void loadZoneModulators(ModulatorGroup * modulatorGroup, ISynthZone * zone)
+{
+    ModulatorData modData[MAX_NUMBER_OF_PARAMETER_MODULATORS];
+    int number = 0;
+    ModulatorData * modulatorData;
+    for (int i = 0; i < zone->getModulatorCount() && number < MAX_NUMBER_OF_PARAMETER_MODULATORS; i++)
+        if ((modulatorData = zone->getModulatorData(i)) != nullptr)
+            modData[number++] = *modulatorData;
+    modulatorGroup->loadModulators(modData, number);
+}
+
 void VoiceParam::readZoneModulators(ISynthZone * globalZone, ISynthZone * zone, bool isPrst)
 {
     ModulatorGroup * modulatorGroup = isPrst ? &_modulatorGroupPrst : &_modulatorGroupInst;
 
-    // Load global modulators
-    ModulatorData * modulatorData;
-    for (int i = 0; i < globalZone->getModulatorCount(); i++)
-        if ((modulatorData = globalZone->getModulatorData(i)) != nullptr)
-            modulatorGroup->loadModulators(modulatorData, 1);
-
-    // Load zone modulators
-    for (int i = 0; i < zone->getModulatorCount(); i++)
-        if ((modulatorData = zone->getModulatorData(i)) != nullptr)
-            modulatorGroup->loadModulators(modulatorData, 1);
+    // Modulators of the global zone, then the ones of the zone
+    loadZoneModulators(modulatorGroup, globalZone);
+    loadZoneModulators(modulatorGroup, zone);
 }
 
 void VoiceParam::prepareForSmpl(int key, SFSampleLink link)

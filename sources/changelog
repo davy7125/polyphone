@@ -10,6 +10,7 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (fix) decimal values can be typed again in the table cells without the leading zero (".5" was read as "5")
   * (fix) the exports to sfz and dls always considered the velocity to filter modulator of SoundFont 2.04: the sound could be too muffled
   * (fix) the resonance of an open filter was lost during a dls export
+  * (fix) linked modulators had no effect since version 2.4, and their input now covers the whole range (0 to 1 or -1 to 1)
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
 

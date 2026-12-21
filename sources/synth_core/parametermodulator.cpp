@@ -182,20 +182,24 @@ bool ParameterModulator::computeOutput()
 
     // Compute input1
     double input1;
+    bool noRange = false;
     if (_inputNumber > 0)
     {
-        // Normalize the external inputs between 0 and 127
-        input1 = _minSum != _maxSum ? 127.0 * (_input1 - _minSum) / (_maxSum - _minSum) : 0;
+        // Sum of the outputs of the linked modulators, rescaled from its whole possible range to the input range of the
+        // shapes (0 to 128, the end that the shapes turn into 1): the source then gives a value from 0 to 1 or from -1
+        // to 1 according to its polarity. No modulation if the range is empty (amounts of 0).
+        noRange = (_maxSum <= _minSum);
+        input1 = noRange ? 0 : 128.0 * (_input1 - _minSum) / (_maxSum - _minSum);
     }
     else
         input1 = _input1;
 
     // Apply shapes
-    input1 = input1 < 0 ? 0 : _data.srcOper.applyShape(_input1);
+    input1 = input1 < 0 ? 0 : _data.srcOper.applyShape(input1);
     double input2 = _input2 < 0 ? 0 : _data.amtSrcOper.applyShape(_input2);
 
     // Compute data
-    double result = input1 * input2 * _data.amount;
+    double result = noRange ? 0 : input1 * input2 * _data.amount;
     if (_data.transOper == SFTransform::absolute_value && result < 0)
         result = -result;
 
