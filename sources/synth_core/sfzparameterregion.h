@@ -39,7 +39,12 @@ class SfzParameterRegion
 public:
     // Load
     SfzParameterRegion() {}
-    void operator << (const SfzParameter &param) { _listeParam.push_back(param); }
+    void operator << (const SfzParameter &param)
+    {
+        // The last value is kept if an opcode is written twice
+        removeOpCode(param.getOpCode());
+        _listeParam.push_back(param);
+    }
     void mergeIfNotDefined(SfzParameterRegion &groupToMerge);
 
     // Decode (velToFilterType: default modulator of the velocity to the filter, see ModulatorData)
