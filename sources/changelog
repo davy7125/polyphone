@@ -13,6 +13,7 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (fix) linked modulators had no effect since version 2.4, and their input now covers the whole range (0 to 1 or -1 to 1)
   * (fix) volumes in sfz files: differences lost if a volume was positive, volume of a group ignored with stereo samples, volume written twice in a region added
   * (fix) volumes in sfz files: a region using the amplitude LFO (amplfo_depth) was made louder by the LFO depth during an import, and could be made quieter during an export
+  * (fix) sfz import: opcodes were lost when separated by tabs or written right after a header ("<region>sample=...")
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
 
