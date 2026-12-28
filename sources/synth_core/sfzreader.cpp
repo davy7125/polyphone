@@ -121,9 +121,6 @@ bool SfzReader::read(const std::string &fileName, ISoundfontBuilder &builder, bo
         _presetList[i].moveKeynumInSamples(SfzParameter::op_fileg_holdcc133, SfzParameter::op_fileg_hold);
         _presetList[i].adjustCorrection(path);
 
-        // Adapt the volume if a volume modulation applies
-        _presetList[i].adjustModulationVolume();
-
         // Process / reject filters
         _presetList[i].checkFilter();
         _presetList[i].checkKeyTrackedFilter();

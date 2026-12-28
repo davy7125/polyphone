@@ -145,7 +145,7 @@ void SfzParameterGroup::moveModInSamples(const std::vector<SfzParameter::OpCode>
 
 void SfzParameterGroup::adjustVolume(double offset)
 {
-    _paramGlobaux.adjustVolume(offset);
+    // The volume of the group has been moved in the regions (moveOpcodeInSamples): the global division keeps none
     for (size_t i = 0; i < _regionList.size(); i++)
         _regionList[i].adjustVolume(offset);
 }
@@ -155,23 +155,6 @@ void SfzParameterGroup::adjustCorrection(const std::string &path)
     int defaultCorrection = _paramGlobaux.getIntValue(SfzParameter::op_tuningFine);
     for (size_t i = 0; i < _regionList.size(); i++)
         _regionList[i].adjustCorrection(path, defaultCorrection);
-}
-
-void SfzParameterGroup::adjustModulationVolume()
-{
-    double correctionGlobale = 0;
-    if (_paramGlobaux.isDefined(SfzParameter::op_modLFOtoVolume))
-        correctionGlobale = std::abs(_paramGlobaux.getDoubleValue(SfzParameter::op_modLFOtoVolume));
-    for (size_t i = 0; i < _regionList.size(); i++)
-    {
-        double correction;
-        if (_regionList.at(i).isDefined(SfzParameter::op_modLFOtoVolume))
-            correction = std::abs(_regionList.at(i).getDoubleValue(SfzParameter::op_modLFOtoVolume));
-        else
-            correction = correctionGlobale;
-        if (correction != 0)
-            _regionList[i].adjustVolume(-correction);
-    }
 }
 
 void SfzParameterGroup::checkSampleValid(const std::string &path)
@@ -204,7 +187,7 @@ bool SfzParameterGroup::isChannel10()
 
 double SfzParameterGroup::getAmpliMax()
 {
-    double ampliMax = _paramGlobaux.getDoubleValue(SfzParameter::op_volume);
+    double ampliMax = 0; // No volume in the global division (moved in the regions)
     for (size_t i = 0; i < _regionList.size(); i++)
         ampliMax = std::max(ampliMax, _regionList.at(i).getDoubleValue(SfzParameter::op_volume));
     return ampliMax;

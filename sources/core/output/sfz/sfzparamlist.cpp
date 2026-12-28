@@ -267,24 +267,6 @@ SfzParamList::SfzParamList(SoundfontManager * sf2, SfzParamList * paramPrst, Elt
     for (int i = 0; i < _attributes.size(); i++)
         _attributeValues[i] = limit(_attributeValues.at(i), _attributes.at(i));
 
-    // Volume correction if modLfoToVolume is on
-    double correction = 0;
-    idInst.typeElement = elementInst;
-    if (_attributes.contains(champ_modLfoToVolume))
-        correction = qAbs(_attributeValues.at(_attributes.indexOf(champ_modLfoToVolume)));
-    else if (sf2->isSet(idInst, champ_modLfoToVolume))
-        correction = qAbs((double)sf2->get(idInst, champ_modLfoToVolume).shValue / 10.);
-    if (correction != 0)
-    {
-        if (_attributes.contains(champ_initialAttenuation))
-            _attributeValues[_attributes.indexOf(champ_initialAttenuation)] += correction;
-        else
-        {
-            _attributes << champ_initialAttenuation;
-            _attributeValues << correction / DB_SF2_TO_REAL_DB;
-        }
-    }
-
     // Modulator velocity => filter cutoff must be ascending
     processDescendingVelocityModulators();
 

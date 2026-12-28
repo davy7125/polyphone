@@ -65,7 +65,6 @@ public:
     void checkFilter();
     void checkKeyTrackedFilter();
     void adjustCorrection(const std::string &path);
-    void adjustModulationVolume();
     bool isChannel10();
     double getAmpliMax();
     void adjustVolume(double offset);
