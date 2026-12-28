@@ -161,10 +161,7 @@ void SfzParameterGroup::adjustModulationVolume()
 {
     double correctionGlobale = 0;
     if (_paramGlobaux.isDefined(SfzParameter::op_modLFOtoVolume))
-    {
         correctionGlobale = std::abs(_paramGlobaux.getDoubleValue(SfzParameter::op_modLFOtoVolume));
-        _paramGlobaux.adjustVolume(-correctionGlobale);
-    }
     for (size_t i = 0; i < _regionList.size(); i++)
     {
         double correction;

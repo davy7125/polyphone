@@ -105,7 +105,8 @@ bool SfzReader::read(const std::string &fileName, ISoundfontBuilder &builder, bo
         _presetList[i].moveOpcodeInSamples(SfzParameter::op_loop_mode, SfzParameterGroup::VALUE_STRING);
         _presetList[i].moveOpcodeInSamples(SfzParameter::op_trigger, SfzParameterGroup::VALUE_STRING);
 
-        // Same for pan, samples, off_by et group
+        // Same for volume, pan, samples, off_by et group
+        _presetList[i].moveOpcodeInSamples(SfzParameter::op_volume, SfzParameterGroup::VALUE_DOUBLE);
         _presetList[i].moveOpcodeInSamples(SfzParameter::op_pan, SfzParameterGroup::VALUE_DOUBLE);
         _presetList[i].moveOpcodeInSamples(SfzParameter::op_width, SfzParameterGroup::VALUE_DOUBLE);
         _presetList[i].moveOpcodeInSamples(SfzParameter::op_position, SfzParameterGroup::VALUE_DOUBLE);
@@ -134,10 +135,10 @@ bool SfzReader::read(const std::string &fileName, ISoundfontBuilder &builder, bo
         isChannel10 &= _presetList[i].isChannel10();
     }
 
-    // Adapt the volume if the max amplification is > 0
+    // Lower all volumes if the max amplification is > 0 (an attenuation cannot be negative)
     if (ampliMax > 0)
         for (size_t i = 0; i < _presetList.size(); i++)
-            _presetList[i].adjustVolume(-ampliMax);
+            _presetList[i].adjustVolume(ampliMax);
 
     // Create a soundfont
     createSf2(builder, fileName, isNewSoundfont, isChannel10);
