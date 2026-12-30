@@ -66,6 +66,12 @@ static bool startsWithThreeDigits(const std::string &text)
            isdigit(static_cast<unsigned char>(text[1])) && isdigit(static_cast<unsigned char>(text[2]));
 }
 
+// Beginning of an element that a line can contain several times ("#define $LOW 0 #define $HIGH 63")
+static bool isDirective(const std::string &text)
+{
+    return text.rfind("#define", 0) == 0 || text.rfind("#include", 0) == 0;
+}
+
 bool SfzReader::read(const std::string &fileName, ISoundfontBuilder &builder, bool isNewSoundfont, const Options &options)
 {
     _options = options;
@@ -189,7 +195,8 @@ bool SfzReader::parseFile(const std::string &filename)
         int length = static_cast<int>(list.size());
         for (int i = length - 1; i >= 1; i--)
         {
-            if (list.at(static_cast<size_t>(i)).find_first_of("<>=") == std::string::npos)
+            if (list.at(static_cast<size_t>(i)).find_first_of("<>=") == std::string::npos &&
+                !isDirective(list.at(static_cast<size_t>(i))))
             {
                 list[static_cast<size_t>(i - 1)] += " " + list[static_cast<size_t>(i)];
                 list.erase(list.begin() + i);
@@ -225,7 +232,7 @@ bool SfzReader::parseFile(const std::string &filename)
             if (str.rfind("#include", 0) == 0)
             {
                 // Read another file, returning immediately in case of error
-                std::string otherFile = getFilePathFromInclude(str);
+                std::string otherFile = getFilePathFromInclude(applyReplacements(str));
                 if (!this->parseFile(otherFile))
                     return false;
             }

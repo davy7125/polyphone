@@ -15,6 +15,7 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (fix) volumes in sfz files: a region using the amplitude LFO (amplfo_depth) was made louder by the LFO depth during an import, and could be made quieter during an export
   * (fix) sfz import: opcodes were lost when separated by tabs or written right after a header ("<region>sample=...")
   * (fix) sfz import: the opcodes of <master> were ignored, and those of several <global> were mixed
+  * (fix) sfz import: several #define or #include on the same line were not understood, and variables were not replaced in the path of an #include
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
 
