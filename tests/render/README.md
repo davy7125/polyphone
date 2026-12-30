@@ -6,24 +6,24 @@ before the change are kept as references, and the renderings of the new version 
 
 ## Usage
 
-1. Gather the soundfonts of the cases in a directory (see below).
-2. Before changing the engine, build Polyphone and render the references, outside the repository:
+1. Gather the soundfonts of the cases in `tests/render/data/soundfonts` (see below).
+2. Before changing the engine, build Polyphone and render the references, in `tests/render/data` (ignored by git):
    ```bash
-   tests/render/render.sh <polyphone executable> <soundfont directory> ~/polyphone-render/reference
+   tests/render/render.sh <polyphone executable> tests/render/data/soundfonts tests/render/data/reference
    ```
 3. After a change, render again and compare, with the synth core (`sources/synth_core`), with the
    synth core next to a second one, with the synth of the editor, which computes the voices with
    several threads, and with the synth core playing the soundfont read without the editor (as the
    plugin does):
    ```bash
-   tests/render/render.sh <polyphone executable> <soundfont directory> ~/polyphone-render/core
-   tests/render/compare.py ~/polyphone-render/reference ~/polyphone-render/core
-   tests/render/render.sh <polyphone executable> <soundfont directory> ~/polyphone-render/two two_cores
-   tests/render/compare.py ~/polyphone-render/reference ~/polyphone-render/two
-   tests/render/render.sh <polyphone executable> <soundfont directory> ~/polyphone-render/threaded threaded
-   tests/render/compare.py ~/polyphone-render/reference ~/polyphone-render/threaded
-   tests/render/render.sh <polyphone executable> <soundfont directory> ~/polyphone-render/file file
-   tests/render/compare.py ~/polyphone-render/reference ~/polyphone-render/file
+   tests/render/render.sh <polyphone executable> tests/render/data/soundfonts tests/render/data/core
+   tests/render/compare.py tests/render/data/reference tests/render/data/core
+   tests/render/render.sh <polyphone executable> tests/render/data/soundfonts tests/render/data/two two_cores
+   tests/render/compare.py tests/render/data/reference tests/render/data/two
+   tests/render/render.sh <polyphone executable> tests/render/data/soundfonts tests/render/data/threaded threaded
+   tests/render/compare.py tests/render/data/reference tests/render/data/threaded
+   tests/render/render.sh <polyphone executable> tests/render/data/soundfonts tests/render/data/file file
+   tests/render/compare.py tests/render/data/reference tests/render/data/file
    ```
 
 `compare.py` fails when a rendering is missing, has another format or length, or when two samples
@@ -41,7 +41,7 @@ Polyphone built with a Qt that is not the one of the system (Qt Creator, `~/Qt`)
 
 ## Soundfonts
 
-They are not in the repository. Put them (or links to them) in one directory:
+They are not in the repository. Put them (or links to them) in `tests/render/data/soundfonts`, ignored by git:
 
 | File | License | Where to find it |
 |---|---|---|

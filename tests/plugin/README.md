@@ -18,12 +18,12 @@ presets with the program changes), offline. The renderings are compared with the
 by the editor (see `tests/render/README.md`):
 
 ```bash
-tests/render/render.sh <polyphone> <soundfont directory> ~/polyphone-render/reference
+tests/render/render.sh <polyphone> tests/render/data/soundfonts tests/render/data/reference
 host=build/plugin_tests/plugin_host_artefacts/Release/plugin_host
 plugins=build/plugin/PolyphonePlugin_artefacts/Release
-tests/plugin/run_cases.sh $host $plugins/VST3/Polyphone.vst3 <soundfont directory> ~/polyphone-render/reference ~/polyphone-render/vst3
-tests/plugin/run_cases.sh $host $plugins/LV2/Polyphone.lv2 <soundfont directory> ~/polyphone-render/reference ~/polyphone-render/lv2
-tests/plugin/run_cases.sh $host $plugins/CLAP/Polyphone.clap <soundfont directory> ~/polyphone-render/reference ~/polyphone-render/clap
+tests/plugin/run_cases.sh $host $plugins/VST3/Polyphone.vst3 tests/render/data/soundfonts tests/render/data/reference tests/render/data/vst3
+tests/plugin/run_cases.sh $host $plugins/LV2/Polyphone.lv2 tests/render/data/soundfonts tests/render/data/reference tests/render/data/lv2
+tests/plugin/run_cases.sh $host $plugins/CLAP/Polyphone.clap tests/render/data/soundfonts tests/render/data/reference tests/render/data/clap
 ```
 
 The renderings are the ones of the editor bit for bit, built by the same compiler, except the cases
