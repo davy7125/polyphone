@@ -207,7 +207,7 @@ bool ParameterModulator::computeOutput()
     if (_outputModulator != nullptr)
     {
         // Compute min / max
-        int16_t min, max;
+        int min, max;
         _data.getRange(min, max);
 
         // Send the value to another modulator
@@ -227,7 +227,7 @@ bool ParameterModulator::computeOutput()
     return true;
 }
 
-void ParameterModulator::setInput(double value, int16_t min, int16_t max)
+void ParameterModulator::setInput(double value, int min, int max)
 {
     _input1 += value;
     _minSum += min;

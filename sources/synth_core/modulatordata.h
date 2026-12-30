@@ -132,7 +132,7 @@ public:
     uint16_t index; // Global index of the modulator that may be referenced by others
 
     // Get the range of the output values, allowing a normalization
-    void getRange(int16_t &min, int16_t &max);
+    void getRange(int &min, int &max);
 
     bool operator== (const ModulatorData &other) const
     {

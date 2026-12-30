@@ -70,7 +70,7 @@ public:
 
 private:
     // Input coming from another modulator
-    void setInput(double value, int16_t min, int16_t max);
+    void setInput(double value, int min, int max);
 
     // Add 1 to the number of input to wait before computing the result
     void waitForAnInput() { _inputNumber++; }
