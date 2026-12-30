@@ -907,13 +907,6 @@ std::string SfzParameterRegion::getName(const std::string &name, int maxCharacte
     return utf16Left(name, maxCharacters - suffixNumSize - suffixSize) + suffix + "-" + suffixNum;
 }
 
-void SfzParameterRegion::mergeIfNotDefined(SfzParameterRegion &groupToMerge)
-{
-    for (const SfzParameter &param : groupToMerge._listeParam)
-        if (!this->isDefined(param.getOpCode()))
-            _listeParam.push_back(param);
-}
-
 void SfzParameterRegion::addModulator(ModulatorData modData)
 {
     // Store the modulator only if it's not already defined

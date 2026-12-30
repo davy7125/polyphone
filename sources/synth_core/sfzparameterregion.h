@@ -45,7 +45,6 @@ public:
         removeOpCode(param.getOpCode());
         _listeParam.push_back(param);
     }
-    void mergeIfNotDefined(SfzParameterRegion &groupToMerge);
 
     // Decode (velToFilterType: default modulator of the velocity to the filter, see ModulatorData)
     void decode(ISoundfontBuilder * sf2, ISoundfontBuilder::Id idElt, int velToFilterType);

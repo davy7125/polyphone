@@ -74,6 +74,7 @@ private:
         BLOC_UNKNOWN,
         BLOC_CONTROL,
         BLOC_GLOBAL,
+        BLOC_MASTER,
         BLOC_GROUP,
         BLOC_REGION
     };
@@ -91,7 +92,9 @@ private:
     SfzContext _context;
     std::vector<SfzParameterGroup> _presetList;
     Bloc _currentBloc;
-    SfzParameterRegion _globalZone;
+    SfzParameterGroup _globalOpcodes; // Opcodes of the current <global>
+    SfzParameterGroup _masterOpcodes; // Same, with the opcodes of the current <master>: beginning of the next groups
+    bool _isGroupStarted;             // False if the next <region> begins a group
     std::vector<std::string> _openFilePaths;
     std::string _rootDir;
     std::map<std::string, std::string> _replacements;

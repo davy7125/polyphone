@@ -49,7 +49,6 @@ public:
         else
             _regionList.back() << SfzParameter(opcode, valeur, &context);
     }
-    void moveOpcodesInGlobal(SfzParameterRegion &globalZone);
     void moveKeynumInSamples(SfzParameter::OpCode opCodeKeynum, SfzParameter::OpCode opCodeBase);
     enum ValueType
     {
