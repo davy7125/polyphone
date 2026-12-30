@@ -182,7 +182,8 @@ bool SfzReader::parseFile(const std::string &filename)
         if (comment != std::string::npos)
             line = line.substr(0, comment);
 
-        // Cut the line
+        // Cut the line, the elements being separated by spaces or tabs
+        line = replaceAll(line, "\t", " ");
         std::vector<std::string> list = split(line, " ", true);
         int length = static_cast<int>(list.size());
         for (int i = length - 1; i >= 1; i--)
@@ -206,11 +207,19 @@ bool SfzReader::parseFile(const std::string &filename)
         }
 
         // Store elements
-        for (const std::string &str : list)
+        for (std::string str : list)
         {
             // Valid?
             if (utf16Length(str) <= 2)
                 continue;
+
+            // Headers, possibly followed by an opcode without a space ("<region>sample=...")
+            while (!str.empty() && str.front() == '<' && str.find('>') != std::string::npos)
+            {
+                size_t end = str.find('>');
+                changeBloc(str.substr(1, end - 1));
+                str = trimmed(str.substr(end + 1));
+            }
 
             if (str.rfind("#include", 0) == 0)
             {
@@ -225,8 +234,6 @@ bool SfzReader::parseFile(const std::string &filename)
                 if (splitTmp.size() == 3)
                     _replacements[splitTmp[1]] = splitTmp[2];
             }
-            else if (str.front() == '<' && str.back() == '>')
-                changeBloc(str.substr(1, str.size() - 2));
             else if (str.find('=') != std::string::npos)
             {
                 size_t index = str.find('=');
