@@ -73,7 +73,9 @@ bool SfzReader::read(const std::string &fileName, ISoundfontBuilder &builder, bo
     _context.getKeyNumber = options.getKeyNumber;
     _context.onUnsupportedOpcode = options.onUnsupportedOpcode;
     _presetList.clear();
-    _globalZone = SfzParameterRegion();
+    _globalOpcodes = SfzParameterGroup();
+    _masterOpcodes = SfzParameterGroup();
+    _isGroupStarted = false;
     _openFilePaths.clear();
     _replacements.clear();
     _error = ERROR_NONE;
@@ -93,7 +95,6 @@ bool SfzReader::read(const std::string &fileName, ISoundfontBuilder &builder, bo
     for (size_t i = 0; i < _presetList.size(); i++)
     {
         // All samples must be valid
-        _presetList[i].moveOpcodesInGlobal(_globalZone);
         _presetList[i].moveOpcodeInSamples(SfzParameter::op_sample, SfzParameterGroup::VALUE_STRING);
         _presetList[i].checkSampleValid(path);
 
@@ -278,17 +279,30 @@ void SfzReader::changeBloc(const std::string &bloc)
     if (bloc == "control")
         _currentBloc = BLOC_CONTROL;
     else if (bloc == "global")
+    {
         _currentBloc = BLOC_GLOBAL;
+        _globalOpcodes = SfzParameterGroup();
+        _masterOpcodes = _globalOpcodes;
+        _isGroupStarted = false;
+    }
+    else if (bloc == "master")
+    {
+        _currentBloc = BLOC_MASTER;
+        _masterOpcodes = _globalOpcodes;
+        _isGroupStarted = false;
+    }
     else if (bloc == "group")
     {
         _currentBloc = BLOC_GROUP;
-        _presetList.push_back(SfzParameterGroup());
+        _presetList.push_back(_masterOpcodes);
+        _isGroupStarted = true;
     }
     else if (bloc == "region")
     {
         _currentBloc = BLOC_REGION;
-        if (_presetList.empty())
-            _presetList.push_back(SfzParameterGroup());
+        if (!_isGroupStarted)
+            _presetList.push_back(_masterOpcodes);
+        _isGroupStarted = true;
         _presetList.back().newGroup();
     }
     else
@@ -318,7 +332,11 @@ void SfzReader::addOpcode(const std::string &opcode, std::string value)
         }
         break;
     case BLOC_GLOBAL:
-        _globalZone << SfzParameter(opcode, value, &_context);
+        _globalOpcodes.addParam(opcode, value, _context);
+        _masterOpcodes = _globalOpcodes;
+        break;
+    case BLOC_MASTER:
+        _masterOpcodes.addParam(opcode, value, _context);
         break;
     case BLOC_UNKNOWN:
         break;

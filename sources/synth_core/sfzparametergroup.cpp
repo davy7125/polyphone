@@ -32,11 +32,6 @@ using namespace TextConversions;
 typedef ISoundfontBuilder::Id Id;
 static const double PI = 3.14159265358979323846; // Same value as M_PI
 
-void SfzParameterGroup::moveOpcodesInGlobal(SfzParameterRegion &globalZone)
-{
-    _paramGlobaux.mergeIfNotDefined(globalZone);
-}
-
 void SfzParameterGroup::moveKeynumInSamples(SfzParameter::OpCode opCodeKeynum, SfzParameter::OpCode opCodeBase)
 {
     if (_paramGlobaux.isDefined(opCodeKeynum))
