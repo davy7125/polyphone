@@ -774,7 +774,7 @@ SynthSoundfontFile * SynthSoundfontFile::openSf2(std::unique_ptr<Sf2Reader::Sour
             position.isCompressed = sample.isCompressed;
             position.start16 = sample.start16;
             position.start24 = sample.start24;
-            position.length = sample.length;
+            position.length = sample.isRom ? 0 : sample.length; // Nothing to read for a sample in a ROM: silent
             soundfont->_samples.emplace_back(new Sample(sample, position, soundfont->_requestCount));
             soundfont->_hasCompressedSamples = soundfont->_hasCompressedSamples || sample.isCompressed;
         }

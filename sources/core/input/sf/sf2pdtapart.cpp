@@ -54,6 +54,21 @@ quint32 Sf2PdtaPart::prepareBeforeWritingData(Sf2SdtaPart* sdtaPart, bool isSf3)
     for (int i = 0; i < sdtaPart->_sounds.count(); i++)
     {
         Sound* sound = sdtaPart->_sounds[i];
+
+        // The addresses of a sample in a ROM are kept, no data being in the file. The type may have lost or kept the bit
+        // "ROM" after an edition: it depends on the data
+        if (sound->isRom())
+        {
+            quint32 romStart = sound->getRomStart();
+            _shdrs[i]._start.value = romStart;
+            _shdrs[i]._end.value = romStart + sound->getRomLength();
+            _shdrs[i]._startLoop.value = romStart + sound->getUInt32(champ_dwStartLoop);
+            _shdrs[i]._endLoop.value = romStart + sound->getUInt32(champ_dwEndLoop);
+            _shdrs[i]._sfSampleType.value |= 0x8000;
+            continue;
+        }
+        _shdrs[i]._sfSampleType.value &= 0x7FFF;
+
         char* rawData = nullptr;
         quint32 rawDataLength = 0;
         if (isSf3)

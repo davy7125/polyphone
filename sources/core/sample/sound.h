@@ -60,6 +60,12 @@ public:
     void getRawData(char *& rawData, quint32 &rawDataLength);
     void setRawData(const char *rawData, quint32 rawDataLength);
 
+    // Sample in the ROM of a sound card (sf2): no data, thus silent, until other data are set
+    void setRom(quint32 start, quint32 length);
+    bool isRom() { return _info.isRom && _data16 == nullptr && !_info.rawDataAvailable; }
+    quint32 getRomStart() { return _info.dwRomStart; }
+    quint32 getRomLength() { return _info.dwRomLength; }
+
 private:
     QString _fileName;
     QString _error;

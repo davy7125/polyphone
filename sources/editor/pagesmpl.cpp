@@ -1385,6 +1385,8 @@ void PageSmpl::onCompress(double oggQuality)
 void PageSmpl::compressElt(EltID id, double oggQuality)
 {
     Sound * sound = _sf2->getSound(id);
+    if (sound->isRom())
+        return; // No data to compress
 
     // 16-bit data
     quint32 sampleLength;

@@ -512,6 +512,13 @@ bool Sf2Reader::readSdta(Cursor &cursor)
             _sm24Offset = 0;
         }
     }
+    else if (sdtaSize < 8)
+    {
+        // Nothing in "sdta", all samples being in a ROM: the tag read is the one of the next part
+        cursor.moveBack(4);
+        _smplOffset = 0;
+        _sm24Offset = 0;
+    }
     else
     {
         // The samples are directly after "sdta"
@@ -606,6 +613,13 @@ void Sf2Reader::createSamples(const Parts &parts)
         sample.isCompressed = (isSf3 && (sampleType & 0x10));
         if (sample.isCompressed)
             sampleType &= ~0x10;
+
+        // Sample in the ROM of a sound card, its positions being addresses in this ROM (compressed data is always in the
+        // file)
+        sample.isRom = (sampleType & 0x8000) && !sample.isCompressed;
+        if (!sample.isRom)
+            sampleType &= 0x7FFF;
+        sample.romStart = sample.isRom ? header.start : 0;
         sample.sampleType = static_cast<SFSampleLink>(sampleType);
         sample.sampleLink = header.sampleLink;
         sample.originalPitch = header.originalPitch;
@@ -621,6 +635,15 @@ void Sf2Reader::createSamples(const Parts &parts)
         // Length, position of the data (in bytes from the sample data in an sf3 file, a position that would be beyond
         // 4 GB cannot be read) and loop relative to the start (already in an sf3 file)
         sample.length = header.end - header.start;
+        if (sample.isRom)
+        {
+            // Nothing to read in the file, the addresses are absolute numbers of values in all versions
+            sample.start16 = 0;
+            sample.start24 = 0;
+            sample.loopStart = header.startLoop - header.start;
+            sample.loopEnd = header.endLoop - header.start;
+            continue;
+        }
         if (isSf3 && !sample.isCompressed)
             sample.length /= 2;
         uint64_t start16 = 20 + static_cast<uint64_t>(_infoSize) + _smplOffset +

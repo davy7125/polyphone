@@ -145,6 +145,8 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
         sound->set(champ_dwStartLoop, value);
         value.dwValue = sample.loopEnd;
         sound->set(champ_dwEndLoop, value);
+        if (sample.isRom)
+            sound->setRom(sample.romStart, sample.length);
     }
 
     /// Instruments and presets

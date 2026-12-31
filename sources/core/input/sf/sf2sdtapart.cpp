@@ -52,6 +52,10 @@ quint32 Sf2SdtaPart::prepareBeforeWritingData(bool isSf3, double qualityValue)
     _sm24Size.value = 0;
     foreach (Sound * sound, _sounds)
     {
+        // Nothing to write for a sample in a ROM
+        if (sound->isRom())
+            continue;
+
         if (_isSf3 && (qualityValue > 0 || sound->isRawDataUnchanged()))
         {
             if (!sound->isRawDataUnchanged())
@@ -115,6 +119,9 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
     val.dwValue = sdta._position + 5 * 4;
     foreach (Sound * sound, sdta._sounds)
     {
+        if (sound->isRom())
+            continue;
+
         // Raw data is preferred if available (compressed sf3 data)
         char * rawData = nullptr;
         quint32 rawDataLength = 0;
@@ -162,6 +169,9 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
         val.dwValue += 2 * 4;
         foreach (Sound * sound, sdta._sounds)
         {
+            if (sound->isRom())
+                continue;
+
             sound->getData(sampleLength, data16, data24, false, false);
 
             // No extra 8 bits if the sample comes from a 16-bit soundfont: they are 0

@@ -264,6 +264,20 @@ void Sound::setData(qint16* data16, quint8* data24, quint32 length)
     _peak = -1.0f;
     _dataHash.clear();
 
+    if (_info.isRom && length == 0)
+    {
+        // No data for a sample in a ROM (tool applied on it, or data removed by an undo): the original sample is back
+        delete [] data16;
+        delete [] data24;
+        delete [] _data16;
+        _data16 = nullptr;
+        delete [] _data24;
+        _data24 = nullptr;
+        _info.rawDataAvailable = false;
+        _info.dwLength = _info.dwRomLength;
+        return;
+    }
+
     if (_data16 != nullptr && length == _info.dwLength)
     {
         if (data16 == nullptr)
@@ -450,6 +464,10 @@ void Sound::loadSample(bool forceReload)
     if ((_data16 != nullptr && !forceReload) || _reader == nullptr)
         return;
 
+    // Nothing to read in the file if the sample is in a ROM
+    if (this->isRom())
+        return;
+
     if (forceReload)
     {
         delete [] _rawData;
@@ -486,6 +504,14 @@ void Sound::loadSample(bool forceReload)
         _reader->getData(_data16, _data24, _rawData, _rawDataLength);
         _peak = -1.0f;
     }
+}
+
+void Sound::setRom(quint32 start, quint32 length)
+{
+    _info.isRom = true;
+    _info.dwRomStart = start;
+    _info.dwRomLength = length;
+    _info.dwLength = length;
 }
 
 bool Sound::isRawDataUnchanged()
@@ -544,4 +570,9 @@ void Sound::copyDataFrom(Sound * sourceSound)
     _info.dwLength = sampleLength;
     _peak = -1.0f;
     _dataHash.clear();
+
+    // No data but an address if the source is in a ROM
+    _info.isRom = false;
+    if (sourceSound->isRom())
+        this->setRom(sourceSound->getRomStart(), sourceSound->getRomLength());
 }

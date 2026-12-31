@@ -93,10 +93,12 @@ public:
         uint8_t originalPitch;
         int8_t correction;
         uint16_t sampleLink;
-        SFSampleLink sampleType; // Without the bit 0x10 of the compressed samples
+        SFSampleLink sampleType; // Without the bit 0x10 of the compressed samples, bit 0x8000 only if isRom
         bool isCompressed; // Ogg Vorbis data of an sf3 file
         uint32_t start16; // Position of the 16-bit data or of the compressed data in the file (UINT32_MAX if beyond 4 GB)
         uint32_t start24; // Position of the 8 least significant bits of 24-bit data, 0 if there are none
+        bool isRom; // Data in the ROM of a sound card, not in the file: silent, start16 and start24 are 0
+        uint32_t romStart; // Address in the ROM (number of values), 0 if not in a ROM
     };
 
     // Attributes as they are in a division of the editor, modulators numbered from 0 in each zone (for the links)

@@ -50,6 +50,9 @@ public:
         iFineTune = 0;
         pitchDefined = false;
         rawDataAvailable = false;
+        isRom = false;
+        dwRomStart = 0;
+        dwRomLength = 0;
     }
 
     quint32 dwStart;
@@ -64,6 +67,9 @@ public:
     qint16 iFineTune; // from -100 (-1 semi tone) to 100 (+1 semi tone)
     bool pitchDefined;
     bool rawDataAvailable;
+    bool isRom; // for sf2: original data in the ROM of a sound card
+    quint32 dwRomStart; // Address in the ROM (number of values)
+    quint32 dwRomLength;
 };
 
 #endif // INFOSOUND_H
