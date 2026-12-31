@@ -39,15 +39,14 @@ public:
     void initialize(const ModulatorData &modData, bool isPrst, const VoiceContext * context,
                     int channel, int initialKey, int keyForComputation, int velForComputation);
 
-    // True if the sources and the transform are the same (the amount and the destination are not compared)
-    bool hasSameSources(const ModulatorData &modData) const;
+    // True if everything is the same except the amount
+    bool isIdentical(const ModulatorData &modData) const;
 
-    // Get info about the modulator (the output modulator is null if the output is a parameter)
-    uint16_t getOuputType() const { return _data.destOper; }
+    // Modulator receiving the output, null if the output is a parameter
     const ParameterModulator * getOutputModulator() const { return _outputModulator; }
 
-    // Change the amount
-    void setAmount(int16_t amount) { _data.amount = amount; }
+    // Update the output after the modulator receiving it has been moved
+    void moveOutput(ParameterModulator * modulator) { _outputModulator = modulator; }
 
     // Set the output
     void setOutput(ModulatedParameter * parameter);

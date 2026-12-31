@@ -49,10 +49,9 @@ void ParameterModulator::initialize(const ModulatorData &modData, bool isPrst, c
     _velForComputation = velForComputation;
 }
 
-bool ParameterModulator::hasSameSources(const ModulatorData &modData) const
+bool ParameterModulator::isIdentical(const ModulatorData &modData) const
 {
-    return modData.srcOper == _data.srcOper && modData.amtSrcOper == _data.amtSrcOper &&
-            modData.transOper == _data.transOper;
+    return modData == _data;
 }
 
 void ParameterModulator::setOutput(ModulatedParameter * parameter)
