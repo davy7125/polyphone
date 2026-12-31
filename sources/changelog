@@ -16,6 +16,7 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (fix) sfz import: opcodes were lost when separated by tabs or written right after a header ("<region>sample=...")
   * (fix) sfz import: the opcodes of <master> were ignored, and those of several <global> were mixed
   * (fix) sfz import: several #define or #include on the same line were not understood, and variables were not replaced in the path of an #include
+  * (fix) sfz import: a variable was badly replaced if its name began with the name of another one ($KEY with $K)
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
 

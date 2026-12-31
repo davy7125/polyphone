@@ -79,6 +79,12 @@ private:
         BLOC_REGION
     };
 
+    // Alphabetical order, except that a name comes after those it is the beginning of: $KEY is replaced before $K
+    struct VariableOrder
+    {
+        bool operator()(const std::string &a, const std::string &b) const;
+    };
+
     bool parseFile(const std::string &filename);
     std::string applyReplacements(std::string opcodeValue);
     std::string getFilePathFromInclude(std::string str);
@@ -97,7 +103,7 @@ private:
     bool _isGroupStarted;             // False if the next <region> begins a group
     std::vector<std::string> _openFilePaths;
     std::string _rootDir;
-    std::map<std::string, std::string> _replacements;
+    std::map<std::string, std::string, VariableOrder> _replacements;
     Error _error;
     std::string _errorFile;
 };

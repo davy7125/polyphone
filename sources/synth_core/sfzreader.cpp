@@ -274,6 +274,15 @@ std::string SfzReader::getFilePathFromInclude(std::string str)
     return str;
 }
 
+bool SfzReader::VariableOrder::operator()(const std::string &a, const std::string &b) const
+{
+    if (a.size() > b.size() && a.compare(0, b.size(), b) == 0)
+        return true;
+    if (b.size() > a.size() && b.compare(0, a.size(), a) == 0)
+        return false;
+    return a < b;
+}
+
 std::string SfzReader::applyReplacements(std::string opcodeValue)
 {
     for (const auto &replacement : _replacements)
