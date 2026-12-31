@@ -28,6 +28,10 @@
 #include "voicecontext.h"
 #include "isynthsoundfont.h"
 
+// Targets of the modulators that are not linked to another modulator
+static const int TARGET_PARAMETER = -1;
+static const int TARGET_IGNORED = -2;
+
 ModulatorGroup::ModulatorGroup(ModulatedParameter *parameters, bool isPrst, const VoiceContext * context) :
     _parameters(parameters),
     _isPrst(isPrst),
@@ -75,52 +79,170 @@ void ModulatorGroup::initialize(int channel, int initialKey, int keyForComputati
     }
 }
 
-void ModulatorGroup::loadModulators(const ModulatorData * const modData, int modulatorNumber)
+void ModulatorGroup::findTargets(const ModulatorData * const modData, int modulatorNumber, int * targets)
 {
-    int existingModulatorNumber = _numberOfParameterModulators;
-
-    // Create modulators
     for (int i = 0; i < modulatorNumber; ++i)
     {
-        // Possibly overwrite an existing modulator
-        bool overwritten = false;
-        for (int j = 0; j < _numberOfParameterModulators; ++j)
+        targets[i] = TARGET_IGNORED;
+        uint16_t output = modData[i].destOper;
+        if (output < champ_endOper)
+            targets[i] = TARGET_PARAMETER;
+        else if (output >= 32768)
         {
-            if (_modulators[j].merge(modData[i]))
+            // The target is another modulator of the list
+            for (int j = 0; j < modulatorNumber; ++j)
             {
-                overwritten = true;
-                break;
-            }
-        }
-
-        // Or create another one
-        if (!overwritten && _numberOfParameterModulators < MAX_NUMBER_OF_PARAMETER_MODULATORS)
-            _modulators[_numberOfParameterModulators++].initialize(modData[i], _isPrst, _context, _channel, _initialKey, _keyForComputation, _velForComputation);
-    }
-
-    // Link the outputs of the newly created modulators
-    for (int i = existingModulatorNumber; i < _numberOfParameterModulators; ++i)
-    {
-        ParameterModulator * modulator = &_modulators[i];
-        uint16_t output = modulator->getOuputType();
-        if (output < 32768)
-        {
-            // The target is a parameter
-            modulator->setOutput(&_parameters[output]);
-        }
-        else
-        {
-            // The target is another modulator
-            int indexToFind = output - 32768;
-            for (int j = existingModulatorNumber; j < _numberOfParameterModulators; ++j)
-            {
-                ParameterModulator * otherMod = &_modulators[j];
-                if (i != j && otherMod->getIndex() == indexToFind)
+                if (i != j && modData[j].index == output - 32768)
                 {
-                    modulator->setOutput(otherMod);
+                    targets[i] = j;
                     break;
                 }
             }
+        }
+    }
+
+    // Ignore the modulators of a cycle or linked to a cycle: they never reach a parameter
+    for (int i = 0; i < modulatorNumber; ++i)
+    {
+        int current = i;
+        for (int count = 0; current >= 0 && count < modulatorNumber; ++count)
+            current = targets[current];
+        if (current >= 0)
+            targets[i] = TARGET_IGNORED;
+    }
+
+    // Ignore the modulators linked to an ignored modulator, and the links that receive nothing
+    bool changed;
+    do {
+        changed = false;
+        for (int i = 0; i < modulatorNumber; ++i)
+        {
+            if (targets[i] == TARGET_IGNORED)
+                continue;
+
+            bool ignored = (targets[i] >= 0 && targets[targets[i]] == TARGET_IGNORED);
+            if (!ignored && !modData[i].srcOper.CC && modData[i].srcOper.Index == GC_link)
+            {
+                ignored = true;
+                for (int j = 0; j < modulatorNumber && ignored; ++j)
+                    ignored = (targets[j] != i);
+            }
+            if (ignored)
+            {
+                targets[i] = TARGET_IGNORED;
+                changed = true;
+            }
+        }
+    } while (changed);
+}
+
+bool ModulatorGroup::isSameChain(const ModulatorData * const modData, int modulatorNumber, const int * targets,
+                                 int position, int existingPosition, int * matches) const
+{
+    if (!_modulators[existingPosition].hasSameSources(modData[position]))
+        return false;
+
+    // Each modulator linked to the first one must match a different modulator linked to the second one, in any order
+    int inputNumber = 0;
+    for (int i = 0; i < modulatorNumber; ++i)
+    {
+        if (targets[i] != position)
+            continue;
+        inputNumber++;
+
+        bool found = false;
+        for (int j = 0; j < _numberOfParameterModulators && !found; ++j)
+        {
+            if (_modulators[j].getOutputModulator() != &_modulators[existingPosition])
+                continue;
+
+            // Possibly already used by a previous input
+            bool used = false;
+            for (int k = 0; k < i && !used; ++k)
+                used = (targets[k] == position && matches[k] == j);
+
+            found = !used && isSameChain(modData, modulatorNumber, targets, i, j, matches);
+            if (found)
+                matches[i] = j;
+        }
+        if (!found)
+            return false;
+    }
+
+    // No other modulators linked to the second one
+    for (int j = 0; j < _numberOfParameterModulators; ++j)
+        if (_modulators[j].getOutputModulator() == &_modulators[existingPosition])
+            inputNumber--;
+    if (inputNumber != 0)
+        return false;
+
+    matches[position] = existingPosition;
+    return true;
+}
+
+void ModulatorGroup::loadModulators(const ModulatorData * const modData, int modulatorNumber)
+{
+    if (modulatorNumber > MAX_NUMBER_OF_PARAMETER_MODULATORS)
+        modulatorNumber = MAX_NUMBER_OF_PARAMETER_MODULATORS;
+
+    int targets[MAX_NUMBER_OF_PARAMETER_MODULATORS];
+    findTargets(modData, modulatorNumber, targets);
+
+    // A modulator targeting a parameter and all modulators linked to it, directly or not, are a chain: it overwrites
+    // an identical chain or is added as a whole, so that the inputs of different chains are never mixed
+    for (int i = 0; i < modulatorNumber; ++i)
+    {
+        if (targets[i] != TARGET_PARAMETER)
+            continue;
+
+        // Modulators of the chain
+        bool inChain[MAX_NUMBER_OF_PARAMETER_MODULATORS];
+        int chainSize = 0;
+        for (int j = 0; j < modulatorNumber; ++j)
+        {
+            int current = j;
+            while (current >= 0 && current != i)
+                current = targets[current];
+            inChain[j] = (current == i);
+            if (inChain[j])
+                chainSize++;
+        }
+
+        // Possibly overwrite the amounts of an existing chain
+        int positions[MAX_NUMBER_OF_PARAMETER_MODULATORS];
+        bool overwritten = false;
+        for (int j = 0; j < _numberOfParameterModulators && !overwritten; ++j)
+            overwritten = _modulators[j].getOutputModulator() == nullptr &&
+                    _modulators[j].getOuputType() == modData[i].destOper &&
+                    isSameChain(modData, modulatorNumber, targets, i, j, positions);
+        if (overwritten)
+        {
+            for (int j = 0; j < modulatorNumber; ++j)
+                if (inChain[j])
+                    _modulators[positions[j]].setAmount(modData[j].amount);
+            continue;
+        }
+
+        // Or create another one, if there is enough room for all its modulators
+        if (_numberOfParameterModulators + chainSize > MAX_NUMBER_OF_PARAMETER_MODULATORS)
+            continue;
+        for (int j = 0; j < modulatorNumber; ++j)
+        {
+            if (!inChain[j])
+                continue;
+            positions[j] = _numberOfParameterModulators++;
+            _modulators[positions[j]].initialize(modData[j], _isPrst, _context, _channel, _initialKey, _keyForComputation, _velForComputation);
+        }
+
+        // Link the outputs
+        for (int j = 0; j < modulatorNumber; ++j)
+        {
+            if (!inChain[j])
+                continue;
+            if (j == i)
+                _modulators[positions[j]].setOutput(&_parameters[modData[j].destOper]);
+            else
+                _modulators[positions[j]].setOutput(&_modulators[positions[targets[j]]]);
         }
     }
 }

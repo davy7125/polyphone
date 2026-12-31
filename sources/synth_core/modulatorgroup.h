@@ -62,6 +62,14 @@ public:
     void process();
 
 private:
+    // Find the target of each modulator of a list: position in the list, TARGET_PARAMETER or TARGET_IGNORED
+    static void findTargets(const ModulatorData * const modData, int modulatorNumber, int * targets);
+
+    // Compare a modulator of a list and all modulators linked to it with an existing modulator
+    // If they are the same, "matches" contains the position of the existing modulator for each modulator of the chain
+    bool isSameChain(const ModulatorData * const modData, int modulatorNumber, const int * targets,
+                     int position, int existingPosition, int * matches) const;
+
     ModulatedParameter * _parameters;
     bool _isPrst;
     const VoiceContext * _context;

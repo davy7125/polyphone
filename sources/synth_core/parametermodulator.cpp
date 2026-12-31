@@ -37,6 +37,8 @@ void ParameterModulator::initialize(const ModulatorData &modData, bool isPrst, c
     _data.index = modData.index;
 
     _inputNumber = 0;
+    _outputParameter = nullptr;
+    _outputModulator = nullptr;
     _isPrst = isPrst;
     _context = context;
     _channel = channel;
@@ -47,19 +49,10 @@ void ParameterModulator::initialize(const ModulatorData &modData, bool isPrst, c
     _velForComputation = velForComputation;
 }
 
-bool ParameterModulator::merge(const ModulatorData &modData)
+bool ParameterModulator::hasSameSources(const ModulatorData &modData) const
 {
-    if (modData.srcOper == _data.srcOper && modData.destOper == _data.destOper &&
-            modData.amtSrcOper == _data.amtSrcOper && modData.transOper == _data.transOper)
-    {
-        // Updade the current modulator
-        _data.index = modData.index;
-        _data.amount = modData.amount;
-        return true;
-    }
-
-    // Merge not possible
-    return false;
+    return modData.srcOper == _data.srcOper && modData.amtSrcOper == _data.amtSrcOper &&
+            modData.transOper == _data.transOper;
 }
 
 void ParameterModulator::setOutput(ModulatedParameter * parameter)
