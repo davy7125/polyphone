@@ -234,7 +234,7 @@ void ModulatorData::loadDefaultModulator(uint16_t num, int velToFilterType)
         // 6. MIDI Continuous Controller 10 to Pan Position
         this->srcOper = SFModulator(10, typeLinear, false, true);
         this->amtSrcOper = SFModulator();
-        this->amount = 1000;
+        this->amount = 500; // The 1000 of the sf2 specification is the whole width: 500 on each side of the center
         this->destOper = champ_pan;
         break;
     case 6:

@@ -979,7 +979,7 @@ bool ConversionDls::isImpliedConnection(const Dls::Connection &connection, bool 
         connection.transform == Dls::Connection::buildTransform(0, true, false, 0, false, false, 0))
         return !withDefaultValue || qAbs(value - 12800) < 0.5;
 
-    // Pan (50.8% in DLS, 100% in sf2 which is then limited to 50%)
+    // Pan (50.8% in DLS, 50% in sf2, possibly written 100% which is then limited to 50%)
     if (connection.source == Dls::SRC_CC10 && connection.control == Dls::SRC_NONE && connection.destination == Dls::DST_PAN &&
         connection.transform == Dls::Connection::buildTransform(0, true, false, 0, false, false, 0))
         return !withDefaultValue || (value >= 500 && value <= 1000);

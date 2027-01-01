@@ -1,6 +1,7 @@
 polyphone (3.0) UNRELEASED; urgency=low
 
   * (fix) initial value of the MIDI controllers: 100 for the volume (CC 7) as recommended by the MIDI standard, instead of 127 (the sound is 4 dB quieter as long as no volume is received), 64 (neutral position) for CC 71 to 78, 81 and 83, and 40 for the reverb (CC 91) as in GM2, GS and XG, instead of 0 (a light reverb is present as long as no value is received)
+  * (fix) default modulator of the pan (CC 10): amount of 500 instead of 1000, so that the pan follows the whole range of the controller instead of reaching the left and right ends at 32 and 96 (the 1000 of the sf2 specification is the whole width)
 
  -- Davy Triponney <contact@polyphone.io>  Fri, 01 Jan 2027 21:00:00 +0100
 

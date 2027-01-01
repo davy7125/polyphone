@@ -32,7 +32,9 @@ duration 7
 
 # Volume (CC 7) and pan (CC 10)
 4.2   cc 0 7 64
+4.3   cc 0 10 32
 4.4   cc 0 10 0
+4.5   cc 0 10 96
 4.6   cc 0 10 127
 4.8   cc 0 10 64
 4.8   cc 0 7 127
