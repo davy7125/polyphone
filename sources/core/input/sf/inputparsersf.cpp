@@ -63,6 +63,8 @@ void InputParserSf::processInternal(QString fileName, SoundfontManager * sm, boo
     fi.close();
     if (success)
         fillSf2(reader, sf2Index);
+    else if (reader.getError() == Sf2Reader::ERROR_SFE)
+        error = tr("SFe files require Polyphone 3.0 or later");
     else
         error = QString::fromStdString(reader.getError());
 }

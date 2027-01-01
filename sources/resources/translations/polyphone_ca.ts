@@ -3844,6 +3844,11 @@ un senyal</translation>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation>Accés denegat per llegir el fitxer &quot;%1&quot;.</translation>
     </message>
+    <message>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="67"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>Els fitxers SFe requereixen Polyphone 3.0 o posterior</translation>
+    </message>
 </context>
 <context>
     <name>InputParserSfz</name>
@@ -6836,6 +6841,11 @@ Auto troba el comportament per al qual s&apos;ha fet cada soundfont. Les altres 
         <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>no s&apos;ha trobat el fitxer</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="102"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>Els fitxers SFe requereixen Polyphone 3.0 o posterior</translation>
     </message>
 </context>
 <context>

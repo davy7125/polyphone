@@ -98,7 +98,8 @@ static const char * const ERRORS[] = {
     QT_TRANSLATE_NOOP("PluginEditor", "this is not a DLS file"),
     QT_TRANSLATE_NOOP("PluginEditor", "invalid header"),
     QT_TRANSLATE_NOOP("PluginEditor", "corrupted file (sdta)"),
-    QT_TRANSLATE_NOOP("PluginEditor", "corrupted file (pdta)")
+    QT_TRANSLATE_NOOP("PluginEditor", "corrupted file (pdta)"),
+    QT_TRANSLATE_NOOP("PluginEditor", "SFe files require Polyphone 3.0 or later")
 };
 
 // Tooltip of a slider, also given to its text box and its buttons (JUCE gives it to them only when they are created,

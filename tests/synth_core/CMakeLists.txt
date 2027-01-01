@@ -24,3 +24,6 @@ endif()
 find_package(Threads REQUIRED)
 add_executable(stress_threads stress_threads.cpp)
 target_link_libraries(stress_threads PRIVATE polyphone_synth_core Threads::Threads)
+
+add_executable(check_formats check_formats.cpp)
+target_link_libraries(check_formats PRIVATE polyphone_synth_core)

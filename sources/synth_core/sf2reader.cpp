@@ -365,6 +365,17 @@ void Sf2Reader::Zone::setGenerator(uint16_t oper, uint16_t amount)
     }
 }
 
+const char * const Sf2Reader::ERROR_SFE = "SFe files require Polyphone 3.0 or later";
+
+// SFe file: form type beginning with "SFe" whatever the case ("SFe4", "SFe ", "sfen"...) instead of "sfbk", or "RIFS"
+// instead of "RIFF" (64-bit sizes). Its structure can look like the one of an sf2 file, but the samples would be noise.
+static bool isSfe(const char riffTag[4], const char formType[4])
+{
+    auto toLower = [](char c) { return c >= 'A' && c <= 'Z' ? static_cast<char>(c - 'A' + 'a') : c; };
+    return memcmp(riffTag, "RIFS", 4) == 0 ||
+           (toLower(formType[0]) == 's' && toLower(formType[1]) == 'f' && toLower(formType[2]) == 'e');
+}
+
 bool Sf2Reader::read(Source &source)
 {
     _error.clear();
@@ -382,7 +393,8 @@ bool Sf2Reader::read(Source &source)
         Cursor cursor(source);
         if (!readInfo(cursor))
         {
-            _error = "invalid header";
+            if (_error.empty())
+                _error = "invalid header";
             return false;
         }
         if (!readSdta(cursor))
@@ -410,11 +422,17 @@ bool Sf2Reader::read(Source &source)
 
 bool Sf2Reader::readInfo(Cursor &cursor)
 {
-    // "RIFF", size, "sfbk", then "LIST", size and "INFO" (the names are not checked)
-    char tag[4];
+    // "RIFF", size, "sfbk", then "LIST", size and "INFO" (the names are not checked, except for refusing the SFe files)
+    char tag[4], formType[4];
     uint32_t size;
-    if (!cursor.readTag(tag) || !cursor.readU32(size) || !cursor.readTag(tag) ||
-        !cursor.readTag(tag) || !cursor.readU32(_infoSize) || !cursor.readTag(tag))
+    if (!cursor.readTag(tag) || !cursor.readU32(size) || !cursor.readTag(formType))
+        return false;
+    if (isSfe(tag, formType))
+    {
+        _error = ERROR_SFE;
+        return false;
+    }
+    if (!cursor.readTag(tag) || !cursor.readU32(_infoSize) || !cursor.readTag(tag))
         return false;
 
     uint64_t position = 4;

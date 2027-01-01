@@ -3844,6 +3844,11 @@ d&apos;un signal</translation>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation>Le fichier « %1 » n&apos;est pas accessible en lecture.</translation>
     </message>
+    <message>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="67"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>Les fichiers SFe nécessitent Polyphone 3.0 ou une version ultérieure</translation>
+    </message>
 </context>
 <context>
     <name>InputParserSfz</name>
@@ -6848,6 +6853,11 @@ Auto trouve le comportement pour lequel chaque banque de sons a été faite. Les
         <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>fichier introuvable</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="102"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>Les fichiers SFe nécessitent Polyphone 3.0 ou une version ultérieure</translation>
     </message>
 </context>
 <context>

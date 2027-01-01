@@ -3887,6 +3887,11 @@ på et signal</translation>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation>Kan ikke få adgang til filen &quot;%1&quot;.</translation>
     </message>
+    <message>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="67"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>SFe-filer kræver Polyphone 3.0 eller nyere</translation>
+    </message>
 </context>
 <context>
     <name>InputParserSfz</name>
@@ -6886,6 +6891,11 @@ Auto finder den opførsel, som hver soundfont er lavet til. De andre indstilling
         <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>filen blev ikke fundet</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="102"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>SFe-filer kræver Polyphone 3.0 eller nyere</translation>
     </message>
 </context>
 <context>

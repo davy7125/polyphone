@@ -39,3 +39,12 @@ printed before.
 
 ThreadSanitizer may refuse to start on recent kernels ("unexpected memory mapping"): run it with
 `setarch -R` (no address randomization).
+
+## check_formats
+
+Checks that `Sf2Reader` refuses the SFe files (form type beginning with `SFe` whatever the case, or
+`RIFS` file) with their own error, and still reads the soundfonts given as arguments.
+
+```bash
+build/synth_core_tests/check_formats [<soundfont>...]
+```

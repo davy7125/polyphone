@@ -126,6 +126,10 @@ public:
         std::vector<Zone> zones;
     };
 
+    // Error of a file in the SFe format, which extends sf2 with another way of storing the samples and is not read yet
+    // (the same text is in the errors translated by the plugin)
+    static const char * const ERROR_SFE;
+
     // Read the structure, false in case of error (see getError)
     bool read(Source &source);
     const std::string &getError() const { return _error; }

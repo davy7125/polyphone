@@ -3853,6 +3853,11 @@ een signaal</translation>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation>Toegang geweigerd voor het lezen van bestand &quot;%1&quot;.</translation>
     </message>
+    <message>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="67"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>SFe-bestanden vereisen Polyphone 3.0 of nieuwer</translation>
+    </message>
 </context>
 <context>
     <name>InputParserSfz</name>
@@ -6850,6 +6855,11 @@ Auto vindt het gedrag waarvoor elke soundfont is gemaakt. De andere opties legge
         <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>bestand niet gevonden</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="102"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>SFe-bestanden vereisen Polyphone 3.0 of nieuwer</translation>
     </message>
 </context>
 <context>

@@ -115,6 +115,11 @@ jobs:
           tests/ci/get_soundfonts.sh soundfonts
           python3 tests/render/make_test_soundfont.py soundfonts/polyphone-test.sf2
 
+      - name: Formats refused
+        run: |
+          setarch "$(uname -m)" -R build/synth_core/check_formats \
+            soundfonts/polyphone-test.sf2 soundfonts/VintageDreamsWaves-v2.sf3 soundfonts/FluidR3_GM.sf2
+
       - name: Stress test of the threads
         # Without address randomization: ThreadSanitizer does not support the mappings of recent kernels
         run: |

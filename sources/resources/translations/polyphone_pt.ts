@@ -3854,6 +3854,11 @@ um sinal</translation>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation>Acesso negado para leitura do arquivo &quot;%1&quot;.</translation>
     </message>
+    <message>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="67"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>Os arquivos SFe requerem o Polyphone 3.0 ou posterior</translation>
+    </message>
 </context>
 <context>
     <name>InputParserSfz</name>
@@ -6884,6 +6889,11 @@ Auto encontra o comportamento para o qual cada soundfont foi feita. As outras op
         <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>arquivo não encontrado</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="102"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>Os arquivos SFe requerem o Polyphone 3.0 ou posterior</translation>
     </message>
 </context>
 <context>

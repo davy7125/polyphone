@@ -3863,6 +3863,11 @@ na signál</translation>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation>Přístup ke čtení souboru &quot;%1&quot; odepřen.</translation>
     </message>
+    <message>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="67"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>Soubory SFe vyžadují Polyphone 3.0 nebo novější</translation>
+    </message>
 </context>
 <context>
     <name>InputParserSfz</name>
@@ -6884,6 +6889,11 @@ Auto najde chování, pro které byla každá zvuková banka vytvořena. Ostatn�
         <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
         <translation>soubor nebyl nalezen</translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="102"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation>Soubory SFe vyžadují Polyphone 3.0 nebo novější</translation>
     </message>
 </context>
 <context>

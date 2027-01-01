@@ -3846,6 +3846,11 @@ for a signal</source>
         <source>Access denied for reading file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../../core/input/sf/inputparsersf.cpp" line="67"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>InputParserSfz</name>
@@ -6830,6 +6835,11 @@ Auto finds the behavior each soundfont has been made for. The other options forc
     <message>
         <location filename="../../plugin/pluginprocessor.cpp" line="1065"/>
         <source>file not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../plugin/plugineditor.cpp" line="102"/>
+        <source>SFe files require Polyphone 3.0 or later</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
