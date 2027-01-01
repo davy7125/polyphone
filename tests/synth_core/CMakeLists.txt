@@ -7,8 +7,8 @@ project(polyphone_synth_core_tests LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# "thread" (ThreadSanitizer) or "address" (AddressSanitizer), for the synth core too
-set(SANITIZER "" CACHE STRING "Sanitizer: thread, address or empty")
+# "thread" (ThreadSanitizer), "address" (AddressSanitizer) or "address,undefined", for the synth core too
+set(SANITIZER "" CACHE STRING "Sanitizer: thread, address, address,undefined or empty")
 if(SANITIZER)
     if(NOT CMAKE_BUILD_TYPE)
         set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Build type" FORCE)
@@ -30,3 +30,9 @@ target_link_libraries(check_formats PRIVATE polyphone_synth_core)
 
 add_executable(check_envelope check_envelope.cpp)
 target_link_libraries(check_envelope PRIVATE polyphone_synth_core)
+
+add_executable(dump_soundfont dump_soundfont.cpp)
+target_link_libraries(dump_soundfont PRIVATE polyphone_synth_core)
+
+add_executable(fuzz_soundfonts fuzz_soundfonts.cpp)
+target_link_libraries(fuzz_soundfonts PRIVATE polyphone_synth_core)

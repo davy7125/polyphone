@@ -12,13 +12,12 @@ static void check(const std::string &riffTag, const std::string &formType, bool 
     std::string data = riffTag + std::string(4, '\0');
     if (riffTag == "RIFS")
         data += std::string(4, '\0'); // 64-bit size
-    data += formType;
+    data += formType + std::string(4, '\0');
 
     Sf2Reader::MemorySource source(data.data(), data.size());
     Sf2Reader reader;
     bool isRead = reader.read(source);
-    std::string expected = isSfe ? Sf2Reader::ERROR_SFE : "invalid header";
-    bool isOk = !isRead && reader.getError() == expected;
+    bool isOk = !isRead && !reader.getError().empty() && (reader.getFormat() == FORMAT_SFE) == isSfe;
     printf("%s '%s' '%s': %s\n", isOk ? "OK    " : "FAILED", riffTag.c_str(), formType.c_str(), reader.getError().c_str());
     if (!isOk)
         s_errorCount++;

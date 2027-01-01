@@ -42,8 +42,8 @@ ThreadSanitizer may refuse to start on recent kernels ("unexpected memory mappin
 
 ## check_formats
 
-Checks that `Sf2Reader` refuses the SFe files (form type beginning with `SFe` whatever the case, or
-`RIFS` file) with their own error, and still reads the soundfonts given as arguments.
+Checks that `Sf2Reader` recognizes the SFe files (form type beginning with `SFe` whatever the case, or `RIFS` file) and refuses
+an empty one, and still reads the soundfonts given as arguments.
 
 ```bash
 build/synth_core_tests/check_formats [<soundfont>...]
@@ -58,3 +58,28 @@ sustain with the same slope.
 ```bash
 build/synth_core_tests/check_envelope
 ```
+
+## dump_soundfont
+
+Writes in JSON what `Sf2Reader` reads in a soundfont (sf2, sf3 or SFe), and the decoded samples in another file (32-bit floats).
+It is used by `tests/sfe/run_reader_tests.py`.
+
+```bash
+build/synth_core_tests/dump_soundfont <soundfont> [<sample data file>]
+```
+
+## fuzz_soundfonts
+
+Reads and plays soundfonts that have been truncated or modified at random: it must neither crash, nor make an error of memory,
+nor compute invalid values. To be built with AddressSanitizer and UndefinedBehaviorSanitizer:
+
+```bash
+cmake -S tests/synth_core -B build/synth_core_fuzz "-DSANITIZER=address,undefined"
+cmake --build build/synth_core_fuzz
+UBSAN_OPTIONS=halt_on_error=1 ASAN_OPTIONS=allocator_may_return_null=1 \
+    build/synth_core_fuzz/fuzz_soundfonts 60 <seed> <soundfont> [<soundfont>...]
+```
+
+The first arguments are the duration in seconds and the seed: run several ones at the same time with different seeds. Small files
+give more iterations (the ones of `tests/sfe/sfe4-tests.tar.xz` for instance). The file being tested is written in
+`fuzz_<seed>.bin`, which is kept after a crash: give it with the duration 0 to reproduce the crash.

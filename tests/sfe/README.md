@@ -30,6 +30,18 @@ Results of a test:
 | 60 to 65 | Choice of the presets | 27 |
 | 70 to 99 | Reading of the files | 38 |
 
+## Reading of the files
+
+`run_reader_tests.py` checks what the compliance tests do not cover, with files written by `sfe_writer.py`: FLAC containers (bit
+for bit with the reference encoder, `flac` being needed), UTF-8 names cut between `pdta` and `xdta`, unknown generators and
+their flag "required", attenuations, lengths, `RIFS` files of more than 4 GB (sparse files), names of more than 20 characters of
+the sf2 files. `dump_soundfont` is in `tests/synth_core`:
+
+```bash
+cmake -S tests/synth_core -B build/synth_core_tests && cmake --build build/synth_core_tests
+python3 tests/sfe/run_reader_tests.py build/synth_core_tests/dump_soundfont <working directory>
+```
+
 ## Files
 
 `sfe4-tests.tar.xz` is a copy of the tests, because the files of the release `latest` of spessasynth_sfe change. Version: commit
