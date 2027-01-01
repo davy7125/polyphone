@@ -345,7 +345,7 @@ public:
         {
             if (id.type == TYPE_SF2 || id.type == TYPE_SAMPLE)
                 (*values)[champ] = value;
-            else if (champ < champ_endOper)
+            else if (champ < GENERATOR_COUNT)
             {
                 // As Division::setGen: -1 for the root key, the key and the velocity is the default value
                 if (value.shValue == -1 && (champ == champ_overridingRootKey || champ == champ_keynum || champ == champ_velocity))
@@ -695,7 +695,7 @@ void SynthSoundfontFile::build(Builder &builder)
         Sf2Reader::Zone zone;
         for (const auto &value : model.values)
         {
-            if (value.first < champ_endOper)
+            if (value.first < GENERATOR_COUNT)
             {
                 zone.attributeSet[value.first] = true;
                 zone.attributeValues[value.first] = value.second;

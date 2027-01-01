@@ -107,8 +107,8 @@ public:
         Zone();
         void setGenerator(uint16_t oper, uint16_t amount);
 
-        bool attributeSet[champ_endOper];
-        AttributeValue attributeValues[champ_endOper];
+        bool attributeSet[GENERATOR_COUNT];
+        AttributeValue attributeValues[GENERATOR_COUNT];
         std::vector<ModulatorData> modulators;
     };
 

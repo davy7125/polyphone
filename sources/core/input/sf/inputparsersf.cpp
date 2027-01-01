@@ -199,7 +199,7 @@ void InputParserSf::addElements(const std::vector<Sf2Reader::Element> &elements,
 void InputParserSf::addZone(EltID id, const Sf2Reader::Zone &zone, ElementType modulatorType)
 {
     // Attributes
-    for (int champ = 0; champ < champ_endOper; champ++)
+    for (int champ = 0; champ < GENERATOR_COUNT; champ++)
         if (zone.attributeSet[champ])
             _sm->set(id, static_cast<AttributeType>(champ), zone.attributeValues[champ]);
 

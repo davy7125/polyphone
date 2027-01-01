@@ -65,7 +65,7 @@ public:
     /// False if the zone must not be played (deleted or muted)
     virtual bool isPlayable() = 0;
 
-    /// Attributes indexed by AttributeType, until champ_endOper: whether they are set, and their values
+    /// Attributes indexed by AttributeType, until GENERATOR_COUNT: whether they are set, and their values
     virtual bool * getAttributeSet() = 0;
     virtual AttributeValue * getAttributeValues() = 0;
 

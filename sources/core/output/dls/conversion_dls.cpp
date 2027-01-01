@@ -220,8 +220,8 @@ bool ConversionDls::getRegion(EltID idPrstInst, EltID idInstSmpl, Region &region
     region.velMax = ranges[1].byHi;
 
     // Generators: instrument values (division or global division), plus the preset values
-    QVector<int> generators(champ_endOper, 0);
-    for (int i = 0; i < champ_endOper; i++)
+    QVector<int> generators(GENERATOR_COUNT, 0);
+    for (int i = 0; i < GENERATOR_COUNT; i++)
     {
         AttributeType champ = static_cast<AttributeType>(i);
         switch (champ)

@@ -124,7 +124,8 @@ private:
     int32_t _wPresetNumber;
     bool _isGlobalEnvelopeApplied; // Zone of a preset, except the drums
 
-    // All parameters
+    // All parameters: only the ones of the sf2 format, a larger array would slow down every voice (each parameter has a cache
+    // and is cleared at each modulation)
     ModulatedParameter _parameters[champ_endOper];
     std::atomic<uint32_t> _version; // Incremented after each change of the parameters
     std::atomic<int> _modulationsChanged; // Next to _version: read at each computation, with no other cache line

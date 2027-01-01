@@ -34,10 +34,10 @@ Division::Division(InstPrst * instPrst, Soundfont * soundfont, TreeItem * parent
     _soundfont(soundfont),
     _mute(false)
 {
-    _attributeValues = new AttributeValue[champ_endOper];
-    memset((void *)_attributeValues, 0, champ_endOper * sizeof(AttributeValue));
-    _attributeSet = new bool[champ_endOper];
-    memset((void *)_attributeSet, 0, champ_endOper * sizeof(bool));
+    _attributeValues = new AttributeValue[GENERATOR_COUNT];
+    memset((void *)_attributeValues, 0, GENERATOR_COUNT * sizeof(AttributeValue));
+    _attributeSet = new bool[GENERATOR_COUNT];
+    memset((void *)_attributeSet, 0, GENERATOR_COUNT * sizeof(bool));
 }
 
 Division::~Division()
@@ -55,13 +55,13 @@ Division::~Division()
 
 bool Division::isSet(AttributeType champ)
 {
-    return champ < champ_endOper && _attributeSet[champ];
+    return champ < GENERATOR_COUNT && _attributeSet[champ];
 }
 
 AttributeValue Division::getGen(AttributeType champ)
 {
     bool returnDefault = false;
-    if (champ >= champ_endOper)
+    if (champ >= GENERATOR_COUNT)
     {
         qWarning() << "Attempt to read field" << champ << "of a division";
         returnDefault = true;
@@ -81,7 +81,7 @@ AttributeValue Division::getGen(AttributeType champ)
 
 void Division::setGen(AttributeType champ, AttributeValue value)
 {
-    if (champ >= champ_endOper)
+    if (champ >= GENERATOR_COUNT)
     {
         qWarning() << "Attempt to write field" << champ << "of a division";
         return;
@@ -102,7 +102,7 @@ void Division::setGen(AttributeType champ, AttributeValue value)
 
 void Division::resetGen(AttributeType champ)
 {
-    if (champ >= champ_endOper)
+    if (champ >= GENERATOR_COUNT)
     {
         qWarning() << "Attempt to reset field" << champ << "of a division";
         return;

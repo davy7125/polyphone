@@ -431,7 +431,7 @@ bool Sf2Reader::Parts::extend(const std::vector<uint8_t> &xdta)
 
 Sf2Reader::Zone::Zone()
 {
-    for (int i = 0; i < champ_endOper; i++)
+    for (int i = 0; i < GENERATOR_COUNT; i++)
         attributeSet[i] = false;
 }
 
@@ -853,7 +853,7 @@ bool Sf2Reader::createElements(const Parts &parts, bool isPreset)
             }
 
             for (uint32_t k = genMin; k < genMax; k++)
-                if (generators[k].oper < champ_endOper)
+                if (generators[k].oper < champ_endOper) // The others are ignored in an sf2 or sf3 file
                     zone->setGenerator(generators[k].oper, generators[k].amount);
 
             for (uint32_t k = modMin; k < modMax; k++)

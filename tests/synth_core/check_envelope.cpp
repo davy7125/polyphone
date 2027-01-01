@@ -30,8 +30,8 @@ public:
     ModulatorData * getModulatorData(int) override { return nullptr; }
 
 private:
-    bool _isSet[champ_endOper];
-    AttributeValue _values[champ_endOper];
+    bool _isSet[GENERATOR_COUNT];
+    AttributeValue _values[GENERATOR_COUNT];
 };
 
 class Instrument : public ISynthInstPrst

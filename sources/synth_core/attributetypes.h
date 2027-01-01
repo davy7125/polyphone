@@ -197,6 +197,10 @@ typedef struct
     uint8_t byHi;
 } RangesType;
 
+// Size of the arrays indexed by generator: sf2 generators until champ_endOper, then the ones of SFe (61 to 91) and of its
+// proposed extensions (92 to 101)
+const int GENERATOR_COUNT = 102;
+
 union AttributeValue
 {
     // Unsigned values

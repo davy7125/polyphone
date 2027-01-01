@@ -189,7 +189,7 @@ void DirectoryFileData::scanInstPrst(QVectorIterator<InstPrst*> &i, QList<Direct
         // Global division
         Division * div = elt->getGlobalDivision();
         bool * sets = div->getAttributeSet();
-        for (int pos = 0; pos < champ_endOper; pos++)
+        for (int pos = 0; pos < GENERATOR_COUNT; pos++)
         {
             if (sets[pos])
                 data.numParameters++;
@@ -210,7 +210,7 @@ void DirectoryFileData::scanInstPrst(QVectorIterator<InstPrst*> &i, QList<Direct
             div = iteratorDiv.next();
             data.numDivisions++;
             sets = div->getAttributeSet();
-            for (int pos = 0; pos < champ_endOper; pos++)
+            for (int pos = 0; pos < GENERATOR_COUNT; pos++)
             {
                 if (sets[pos])
                     data.numParameters++;
