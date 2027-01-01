@@ -143,10 +143,7 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
         // Length, position of the data (16 and possibly 24 bits) and loop
         value.dwValue = sample.length;
         sound->set(champ_dwLength, value);
-        value.dwValue = sample.start16;
-        sound->set(champ_dwStart16, value);
-        value.dwValue = sample.start24;
-        sound->set(champ_dwStart24, value);
+        sound->setFilePosition(sample.start16, sample.start24);
         value.wValue = sample.start24 > 0 ? 24 : 16;
         sound->set(champ_bpsFile, value);
         value.dwValue = sample.loopStart;

@@ -38,8 +38,8 @@ public:
 
     void reset()
     {
-        dwStart = 0;
-        dwStart2 = 0;
+        qwStart = 0;
+        qwStart2 = 0;
         dwLength = 0;
         dwSampleRate = 0;
         wChannels = 0;
@@ -55,8 +55,8 @@ public:
         dwRomLength = 0;
     }
 
-    quint32 dwStart;
-    quint32 dwStart2; // for sf2 : 24-bit data are stored on 2 blocks
+    quint64 qwStart; // Position in the file
+    quint64 qwStart2; // for sf2 : 24-bit data are stored on 2 blocks
     quint32 dwLength;
     quint32 dwSampleRate;
     quint16 wChannels;

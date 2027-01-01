@@ -348,10 +348,7 @@ QList<int> GrandOrguePipe::getSampleIds(int sf2Id, QString relativeFilePath)
             sm->set(idElt, champ_sfSampleType, val);
         }
         sm->set(idElt, champ_filenameForData, filePath);
-        val.dwValue = sound.getUInt32(champ_dwStart16);
-        sm->set(idElt, champ_dwStart16, val);
-        val.dwValue = sound.getUInt32(champ_dwStart24);
-        sm->set(idElt, champ_dwStart24, val);
+        sm->getSound(idElt)->setFilePosition(sound.getFilePosition16(), sound.getFilePosition24());
         val.wValue = numChannel;
         sm->set(idElt, champ_wChannel, val);
         val.dwValue = sound.getUInt32(champ_dwLength);

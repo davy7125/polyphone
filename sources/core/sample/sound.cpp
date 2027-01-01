@@ -197,12 +197,6 @@ quint32 Sound::getUInt32(AttributeType champ)
     quint32 result = 0;
     switch (champ)
     {
-    case champ_dwStart16:
-        result = _info.dwStart;
-        break;
-    case champ_dwStart24:
-        result = _info.dwStart2;
-        break;
     case champ_dwLength:
         // Possibly decompress data first for knowing the final size
         if (_info.rawDataAvailable && _data16 == nullptr)
@@ -330,12 +324,12 @@ void Sound::set(AttributeType champ, AttributeValue value)
     switch (champ)
     {
     case champ_dwStart16:
-        // Sample start (16 bits)
-        _info.dwStart = value.dwValue;
+        // Sample start (16 bits), in a file whose positions have 32 bits (see setFilePosition)
+        _info.qwStart = value.dwValue;
         break;
     case champ_dwStart24:
         // Sample start (extra 8 bits)
-        _info.dwStart2 = value.dwValue;
+        _info.qwStart2 = value.dwValue;
         break;
     case champ_dwLength:
         // Sample length (complete length is sample length * bytes per sample)

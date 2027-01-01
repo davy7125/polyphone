@@ -95,8 +95,8 @@ public:
         uint32_t sampleLink;
         SFSampleLink sampleType; // Without the bit 0x10 of the compressed samples, bit 0x8000 only if isRom
         bool isCompressed; // Ogg Vorbis data of an sf3 file
-        uint32_t start16; // Position of the 16-bit data or of the compressed data in the file (UINT32_MAX if beyond 4 GB)
-        uint32_t start24; // Position of the 8 least significant bits of 24-bit data, 0 if there are none
+        uint64_t start16; // Position of the 16-bit data or of the compressed data in the file
+        uint64_t start24; // Position of the 8 least significant bits of 24-bit data, 0 if there are none
         bool isRom; // Data in the ROM of a sound card, not in the file: silent, start16 and start24 are 0
         uint32_t romStart; // Address in the ROM (number of values), 0 if not in a ROM
     };
@@ -169,11 +169,11 @@ public:
 
     // Data not compressed: 16 bits, and the 8 least significant bits of 24-bit data if start24 is not 0. Both are null if
     // they cannot be all read.
-    static void readData(Source &source, uint32_t start16, uint32_t start24, uint32_t length, int16_t * &data16,
+    static void readData(Source &source, uint64_t start16, uint64_t start24, uint32_t length, int16_t * &data16,
                          uint8_t * &data24);
 
     // Compressed data of an sf3 file, null if it cannot be read
-    static char * readCompressedData(Source &source, uint32_t start, uint32_t length);
+    static char * readCompressedData(Source &source, uint64_t start, uint32_t length);
 
     // Decompressed data (16 bits) and its length, null if the data cannot be decompressed
     static int16_t * decompress(const char * compressedData, uint32_t compressedLength, uint32_t &length);
@@ -196,15 +196,15 @@ private:
     bool createElements(const Parts &parts, bool isPreset);
 
     std::string _error;
-    uint32_t _infoSize = 0;
+    uint64_t _infoSize = 0;
     std::map<std::string, std::string> _infos;
     std::map<std::string, SfVersionTag> _versions;
     bool _hasDefaultModulators = false;
     Zone _defaultModulators; // Modulators only
     bool _hasExtendedLimits = false;
     std::vector<uint8_t> _xdta; // Chunks of the xdta list, kept until the pdta part is read
-    uint32_t _smplOffset = 0; // Position of the 16-bit data from the beginning of sdta
-    uint32_t _sm24Offset = 0; // Position of the 24-bit data from the beginning of sdta, 0 if there are none
+    uint64_t _smplOffset = 0; // Position of the 16-bit data from the beginning of sdta
+    uint64_t _sm24Offset = 0; // Position of the 24-bit data from the beginning of sdta, 0 if there are none
     std::vector<Sample> _samples;
     std::vector<Element> _instruments;
     std::vector<Element> _presets;

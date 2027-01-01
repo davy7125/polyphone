@@ -195,10 +195,7 @@ IdList SampleLoader::load(QString path, int numSf2, int *replace)
                     sm->set(id, champ_sfSampleType, val);
                 }
                 sm->set(id, champ_filenameForData, path);
-                val.dwValue = sound.getUInt32(champ_dwStart16);
-                sm->set(id, champ_dwStart16, val);
-                val.dwValue = sound.getUInt32(champ_dwStart24);
-                sm->set(id, champ_dwStart24, val);
+                sm->getSound(id)->setFilePosition(sound.getFilePosition16(), sound.getFilePosition24());
             }
 
             loadedSmpl << id;

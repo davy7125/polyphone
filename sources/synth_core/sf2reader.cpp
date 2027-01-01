@@ -521,8 +521,9 @@ bool Sf2Reader::readInfo(Cursor &cursor)
         _error = ERROR_SFE;
         return false;
     }
-    if (!cursor.readTag(tag) || !cursor.readU32(_infoSize) || !cursor.readTag(tag))
+    if (!cursor.readTag(tag) || !cursor.readU32(size) || !cursor.readTag(tag))
         return false;
+    _infoSize = size;
 
     int xdtaCount = 0;
     uint64_t position = 4;
@@ -622,7 +623,7 @@ bool Sf2Reader::readSdta(Cursor &cursor)
             uint32_t sm24Size;
             if (!cursor.readU32(sm24Size))
                 return false;
-            _sm24Offset = static_cast<uint32_t>(8 + readSize + 8);
+            _sm24Offset = 8 + readSize + 8;
             cursor.skip(sm24Size);
             readSize += 8 + static_cast<uint64_t>(sm24Size);
             skipPadByte(sm24Size, readSize);
@@ -754,8 +755,7 @@ void Sf2Reader::createSamples(const Parts &parts)
         if (sample.sampleRate == 0)
             sample.sampleRate = 44100;
 
-        // Length, position of the data (in bytes from the sample data in an sf3 file, a position that would be beyond
-        // 4 GB cannot be read) and loop relative to the start (already in an sf3 file)
+        // Length, position of the data (in bytes from the sample data in an sf3 file) and loop relative to the start (already in an sf3 file)
         sample.length = header.end - header.start;
         if (sample.isRom)
         {
@@ -768,15 +768,8 @@ void Sf2Reader::createSamples(const Parts &parts)
         }
         if (isSf3 && !sample.isCompressed)
             sample.length /= 2;
-        uint64_t start16 = 20 + static_cast<uint64_t>(_infoSize) + _smplOffset +
-                           static_cast<uint64_t>(header.start) * (isSf3 ? 1 : 2);
-        sample.start16 = static_cast<uint32_t>(std::min<uint64_t>(start16, UINT32_MAX));
-        sample.start24 = 0;
-        if (_sm24Offset > 0)
-        {
-            uint64_t start24 = 20 + static_cast<uint64_t>(_infoSize) + _sm24Offset + header.start;
-            sample.start24 = static_cast<uint32_t>(std::min<uint64_t>(start24, UINT32_MAX));
-        }
+        sample.start16 = 20 + _infoSize + _smplOffset + static_cast<uint64_t>(header.start) * (isSf3 ? 1 : 2);
+        sample.start24 = _sm24Offset > 0 ? 20 + _infoSize + _sm24Offset + header.start : 0;
         sample.loopStart = isSf3 ? header.startLoop : header.startLoop - header.start;
         sample.loopEnd = isSf3 ? header.endLoop : header.endLoop - header.start;
     }
@@ -986,7 +979,7 @@ bool Sf2Reader::isValidUtf8(const char * data, size_t length)
 
 /// Sample data
 
-void Sf2Reader::readData(Source &source, uint32_t start16, uint32_t start24, uint32_t length, int16_t * &data16,
+void Sf2Reader::readData(Source &source, uint64_t start16, uint64_t start24, uint32_t length, int16_t * &data16,
                          uint8_t * &data24)
 {
     data16 = nullptr;
@@ -1018,7 +1011,7 @@ void Sf2Reader::readData(Source &source, uint32_t start16, uint32_t start24, uin
     }
 }
 
-char * Sf2Reader::readCompressedData(Source &source, uint32_t start, uint32_t length)
+char * Sf2Reader::readCompressedData(Source &source, uint64_t start, uint32_t length)
 {
     if (length == 0 || !fits(source, start, length))
         return nullptr;

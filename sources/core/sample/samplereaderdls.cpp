@@ -60,7 +60,7 @@ SampleReader::SampleReaderResult SampleReaderDls::getData(QFile &fi, qint16* &da
     int16_t * data16Read;
     uint8_t * data24Read;
     uint32_t length;
-    DlsReader::WaveResult result = DlsReader::readWaveData(source, _info->dwStart, _info->wChannel,
+    DlsReader::WaveResult result = DlsReader::readWaveData(source, static_cast<quint32>(_info->qwStart), _info->wChannel,
                                                            data16Read, data24Read, length);
     data16 = data16Read;
     data24 = data24Read;

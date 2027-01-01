@@ -165,10 +165,6 @@ void ToolExternalCommand::import(EltID id, Sound &sound, SoundfontManager * sm, 
     sm->setData(id, sound.getDataFloat(true));
 
     AttributeValue val;
-    val.dwValue = sound.getUInt32(champ_dwStart16);
-    sm->set(id, champ_dwStart16, val);
-    val.dwValue = sound.getUInt32(champ_dwStart24);
-    sm->set(id, champ_dwStart24, val);
     val.dwValue = sound.getUInt32(champ_dwLength);
     sm->set(id, champ_dwLength, val);
     val.dwValue = sound.getUInt32(champ_dwSampleRate);

@@ -115,8 +115,7 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
     quint32 sampleLength;
     qint16 * data16;
     quint8 * data24;
-    AttributeValue val;
-    val.dwValue = sdta._position + 5 * 4;
+    quint64 position = sdta._position + 5 * 4;
     foreach (Sound * sound, sdta._sounds)
     {
         if (sound->isRom())
@@ -130,8 +129,8 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
         {
             if (out.writeRawData(rawData, rawDataLength) != (int)rawDataLength)
                 return out;
-            sound->set(champ_dwStart16, val);
-            val.dwValue += rawDataLength;
+            sound->setFilePosition(position, sound->getFilePosition24());
+            position += rawDataLength;
 
             // Possible padding
             if (rawDataLength % 4 != 0)
@@ -139,7 +138,7 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
                 int padNumber = 4 - (rawDataLength % 4);
                 for (int i = 0; i < padNumber; i++)
                     out.writeRawData("\0", 1);
-                val.dwValue += padNumber;
+                position += padNumber;
             }
         }
         else
@@ -148,13 +147,13 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
             sampleLength *= sizeof(qint16);
             if (out.writeRawData((char*)data16, sampleLength) != (int)sampleLength)
                 return out;
-            sound->set(champ_dwStart16, val);
+            sound->setFilePosition(position, sound->getFilePosition24());
 
             // Extra 46 values
             for (int i = 0; i < 46; i++)
                 out.writeRawData("\0\0", 2);
 
-            val.dwValue += sampleLength + 46 * 2;
+            position += sampleLength + 46 * 2;
         }
     }
 
@@ -166,7 +165,7 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
             return out;
         out << sdta._sm24Size;
 
-        val.dwValue += 2 * 4;
+        position += 2 * 4;
         foreach (Sound * sound, sdta._sounds)
         {
             if (sound->isRom())
@@ -181,17 +180,17 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
             const char * extraData = data24 == nullptr ? emptyData24.constData() : (char*)data24;
             if (out.writeRawData(extraData, sampleLength) != (int)sampleLength)
                 return out;
-            sound->set(champ_dwStart24, val);
+            sound->setFilePosition(sound->getFilePosition16(), position);
 
             // Extra 46 values
             for (int i = 0; i < 46; i++)
                 out.writeRawData("\0", 1);
 
-            val.dwValue += sampleLength + 46;
+            position += sampleLength + 46;
         }
 
         // Possible ending 0 (for an even number of bytes)
-        if (val.dwValue % 2)
+        if (position % 2)
             out.writeRawData("\0", 1);
     }
 

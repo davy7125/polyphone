@@ -63,6 +63,11 @@ public:
     // Sample in the ROM of a sound card (sf2): no data, thus silent, until other data are set
     void setRom(quint32 start, quint32 length);
     bool isRom() { return _info.isRom && _data16 == nullptr && !_info.rawDataAvailable; }
+
+    // Position of the data in the file: 16 bits or compressed data, and the 8 least significant bits of 24-bit data
+    quint64 getFilePosition16() { return _info.qwStart; }
+    quint64 getFilePosition24() { return _info.qwStart2; }
+    void setFilePosition(quint64 position16, quint64 position24) { _info.qwStart = position16; _info.qwStart2 = position24; }
     quint32 getRomStart() { return _info.dwRomStart; }
     quint32 getRomLength() { return _info.dwRomLength; }
 

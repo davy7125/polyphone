@@ -44,8 +44,8 @@ public:
     struct Position
     {
         bool isCompressed = false;
-        uint32_t start16 = 0;
-        uint32_t start24 = 0;
+        uint64_t start16 = 0;
+        uint64_t start24 = 0;
         uint32_t length = 0; // Number of values, or of bytes of compressed data
         uint16_t channel = 0;
         std::string fileName;
@@ -923,8 +923,8 @@ void SynthSoundfontFile::readData(Sample &sample)
         case SOURCE_DLS: {
             // Wave of the DLS file
             std::lock_guard<std::mutex> lock(_sourceMutex);
-            if (DlsReader::readWaveData(*_source, position.start16, position.channel, data16, data24, length) !=
-                DlsReader::WAVE_OK)
+            if (DlsReader::readWaveData(*_source, static_cast<uint32_t>(position.start16), position.channel, data16, data24,
+                                        length) != DlsReader::WAVE_OK)
             {
                 delete [] data16;
                 delete [] data24;

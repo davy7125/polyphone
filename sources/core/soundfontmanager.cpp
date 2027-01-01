@@ -208,10 +208,6 @@ AttributeValue SoundfontManager::get(EltID id, AttributeType champ)
         Smpl *tmp = _soundfonts->getSoundfont(id.indexSf2)->getSample(id.indexElt);
         switch (champ)
         {
-        case champ_dwStart16:
-            value.dwValue = tmp->_sound.getUInt32(champ_dwStart16); break;
-        case champ_dwStart24:
-            value.dwValue = tmp->_sound.getUInt32(champ_dwStart24); break;
         case champ_dwLength:
             value.dwValue = tmp->_sound.getUInt32(champ_dwLength); break;
         case champ_dwStartLoop:
@@ -1250,12 +1246,6 @@ int SoundfontManager::set(EltID id, AttributeType champ, AttributeValue value)
         Smpl *tmp = _soundfonts->getSoundfont(id.indexSf2)->getSample(id.indexElt);
         switch (champ)
         {
-        case champ_dwStart16:
-            oldValue.dwValue = tmp->_sound.getUInt32(champ_dwStart16);
-            tmp->_sound.set(champ_dwStart16, value); break;
-        case champ_dwStart24:
-            oldValue.dwValue = tmp->_sound.getUInt32(champ_dwStart24);
-            tmp->_sound.set(champ_dwStart24, value); break;
         case champ_dwLength:
             oldValue.dwValue = tmp->_sound.getUInt32(champ_dwLength);
             tmp->_sound.set(champ_dwLength, value); break;

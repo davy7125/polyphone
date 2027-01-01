@@ -186,10 +186,6 @@ std::vector<int> SfzParameterRegion::getSampleIndex(ISoundfontBuilder * sf2, Id 
             sf2->set(idElt, champ_sfSampleType, val);
         }
         sf2->setText(idElt, champ_filenameForData, fileName);
-        val.dwValue = 0;
-        sf2->set(idElt, champ_dwStart16, val);
-        val.dwValue = 0;
-        sf2->set(idElt, champ_dwStart24, val);
         val.wValue = static_cast<uint16_t>(numChannel);
         sf2->set(idElt, champ_wChannel, val);
         val.dwValue = info.length;

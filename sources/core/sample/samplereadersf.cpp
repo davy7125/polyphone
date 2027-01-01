@@ -57,7 +57,7 @@ SampleReader::SampleReaderResult SampleReaderSf::getRawData(QFile &fi, char* &ra
         return FILE_OK;
 
     Sf2FileSource source(fi);
-    rawData = Sf2Reader::readCompressedData(source, _info->dwStart, _info->dwLength);
+    rawData = Sf2Reader::readCompressedData(source, _info->qwStart, _info->dwLength);
     if (rawData == nullptr)
         return FILE_CORRUPT;
     length = _info->dwLength;
@@ -76,7 +76,7 @@ SampleReader::SampleReaderResult SampleReaderSf::getData(QFile &fi, qint16* &dat
     {
         // 16-bit data, and the 24-bit part of an sf2
         Sf2FileSource source(fi);
-        Sf2Reader::readData(source, _info->dwStart, _info->wBpsFile >= 24 ? _info->dwStart2 : 0, _info->dwLength,
+        Sf2Reader::readData(source, _info->qwStart, _info->wBpsFile >= 24 ? _info->qwStart2 : 0, _info->dwLength,
                             data16, data24);
         return data16 == nullptr ? FILE_CORRUPT : FILE_OK;
     }

@@ -27,7 +27,7 @@
 
 #include "samplereader.h"
 
-// Read a wave of a DLS file, the position of its "LIST wave" chunk being dwStart (with DlsReader, shared with the plugin)
+// Read a wave of a DLS file, the position of its "LIST wave" chunk being qwStart (with DlsReader, shared with the plugin)
 class SampleReaderDls: public SampleReader
 {
 public:

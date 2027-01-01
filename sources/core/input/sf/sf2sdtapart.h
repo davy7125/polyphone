@@ -45,7 +45,7 @@ public:
     // Import
 
     // Export
-    quint32 _position;
+    quint64 _position;
     QList<Sound *> _sounds;
     bool _sample24bits;
     bool _isSf3;
