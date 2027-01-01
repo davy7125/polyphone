@@ -1,3 +1,10 @@
+polyphone (3.0) UNRELEASED; urgency=low
+
+  * (fix) initial value of the MIDI controllers: 100 for the volume (CC 7) as recommended by the MIDI standard, instead of 127 (the sound is 4 dB quieter as long as no volume is received), and 64 (neutral position) for CC 71 to 78, 81 and 83
+
+ -- Davy Triponney <contact@polyphone.io>  Fri, 01 Jan 2027 21:00:00 +0100
+
+
 polyphone (2.8) UNRELEASED; urgency=low
 
   * (new) bank LSB of the presets (MIDI controller 32), shown when it is used or requested, and kept during the import and export of dls and sfz files

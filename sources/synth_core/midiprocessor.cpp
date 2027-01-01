@@ -634,15 +634,21 @@ void MidiProcessor::stopAll()
 
 int MidiProcessor::getDefaultControllerValue(int channel, int controllerNumber)
 {
-    // MIDI convention, the same for all soundfonts: 0 except the volume, the expression, the balance, the pan, and the
-    // bank of the percussions (channel 10)
+    // The same for all soundfonts: MIDI convention for the volume (100), the expression, the balance and the pan, neutral
+    // position (64) for the controllers changing a sound in both directions (resonance, release, attack, brightness,
+    // decay, vibrato rate, depth and delay, general purpose 6 and 8), bank of the percussions (channel 10), otherwise 0
+    // (including the reverb, to not add an effect that is not asked)
     switch (controllerNumber)
     {
     case 0:
         return channel == 9 ? 128 : 0;
-    case 7: case 11:
+    case 7:
+        return 100;
+    case 11:
         return 127;
     case 8: case 10:
+    case 71: case 72: case 73: case 74: case 75: case 76: case 77: case 78:
+    case 81: case 83:
         return 64;
     default:
         return 0;
