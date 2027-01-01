@@ -405,7 +405,7 @@ void EditorToolBar::onNewInstClicked(QString name, bool linkElements)
             idLink.indexElt2 = sm->add(idLink);
 
             // Association of the sample in the instrument
-            val.wValue = idSrc.indexElt;
+            val.dwValue = idSrc.indexElt;
             sm->set(idLink, champ_sampleID, val);
 
             // Pan
@@ -524,7 +524,7 @@ void EditorToolBar::onNewPrstClicked(QString name, bool linkElements)
             idLink.indexElt2 = sm->add(idLink);
 
             // Association of the instrument in the preset
-            val.wValue = idSrc.indexElt;
+            val.dwValue = idSrc.indexElt;
             sm->set(idLink, champ_instrument, val);
         }
     }

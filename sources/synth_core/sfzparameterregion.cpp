@@ -162,7 +162,7 @@ std::vector<int> SfzParameterRegion::getSampleIndex(ISoundfontBuilder * sf2, Id 
             {
                 // Left
                 sf2->setText(idElt, champ_name, nom2);
-                val.wValue = static_cast<uint16_t>(idElt.element + 1);
+                val.dwValue = static_cast<uint32_t>(idElt.element + 1);
                 sf2->set(idElt, champ_wSampleLink, val);
                 val.sfLinkValue = leftSample;
                 sf2->set(idElt, champ_sfSampleType, val);
@@ -171,7 +171,7 @@ std::vector<int> SfzParameterRegion::getSampleIndex(ISoundfontBuilder * sf2, Id 
             {
                 // Right
                 sf2->setText(idElt, champ_name, nom);
-                val.wValue = static_cast<uint16_t>(idElt.element - 1);
+                val.dwValue = static_cast<uint32_t>(idElt.element - 1);
                 sf2->set(idElt, champ_wSampleLink, val);
                 val.sfLinkValue = rightSample;
                 sf2->set(idElt, champ_sfSampleType, val);
@@ -180,7 +180,7 @@ std::vector<int> SfzParameterRegion::getSampleIndex(ISoundfontBuilder * sf2, Id 
         else
         {
             sf2->setText(idElt, champ_name, nom);
-            val.wValue = 0;
+            val.dwValue = 0;
             sf2->set(idElt, champ_wSampleLink, val);
             val.sfLinkValue = monoSample;
             sf2->set(idElt, champ_sfSampleType, val);

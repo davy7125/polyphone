@@ -153,13 +153,13 @@ QString Division::display()
     ElementType type = this->getId().typeElement;
     if (type == elementInstSmpl && isSet(champ_sampleID))
     {
-        Smpl * smpl = _soundfont->getSample(getGen(champ_sampleID).wValue);
+        Smpl * smpl = _soundfont->getSample(getGen(champ_sampleID).dwValue);
         if (smpl != nullptr)
             display = smpl->display();
     }
     else if (type == elementPrstInst && isSet(champ_instrument))
     {
-        InstPrst * inst = _soundfont->getInstrument(getGen(champ_instrument).wValue);
+        InstPrst * inst = _soundfont->getInstrument(getGen(champ_instrument).dwValue);
         if (inst != nullptr)
             display = inst->display();
     }

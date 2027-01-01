@@ -172,7 +172,7 @@ ConversionDls::Instrument ConversionDls::getInstrument(int presetIndex)
 
 void ConversionDls::addRegions(EltID idPrstInst, Instrument &instrument, quint16 layer)
 {
-    EltID idInstSmpl(elementInstSmpl, _sf2Index, _sm->get(idPrstInst, champ_instrument).wValue);
+    EltID idInstSmpl(elementInstSmpl, _sf2Index, _sm->get(idPrstInst, champ_instrument).dwValue);
     foreach (int i, _sm->getSiblings(idInstSmpl))
     {
         idInstSmpl.indexElt2 = i;
@@ -193,7 +193,7 @@ bool ConversionDls::getRegion(EltID idPrstInst, EltID idInstSmpl, Region &region
     idInst.typeElement = elementInst;
 
     // Sample
-    EltID idSmpl(elementSmpl, _sf2Index, _sm->get(idInstSmpl, champ_sampleID).wValue);
+    EltID idSmpl(elementSmpl, _sf2Index, _sm->get(idInstSmpl, champ_sampleID).dwValue);
     if (!_sm->isValid(idSmpl))
         return false;
     region.sampleId = idSmpl.indexElt;
@@ -561,7 +561,7 @@ void ConversionDls::linkStereoRegions(Instrument &instrument)
         SFSampleLink type = _sm->get(idSmpl, champ_sfSampleType).sfLinkValue;
         if (type != leftSample && type != RomLeftSample)
             continue;
-        int linkedSampleId = _sm->get(idSmpl, champ_wSampleLink).wValue;
+        int linkedSampleId = _sm->get(idSmpl, champ_wSampleLink).dwValue;
 
         for (int j = 0; j < instrument.regions.count(); j++)
         {

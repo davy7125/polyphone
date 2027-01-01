@@ -63,7 +63,7 @@ void PageOverviewSmpl::prepare(EltID id)
         foreach (int j, _sf2->getSiblings(idSubElt))
         {
             idSubElt.indexElt2 = j;
-            _usedSmpl << _sf2->get(idSubElt, champ_sampleID).wValue;
+            _usedSmpl << _sf2->get(idSubElt, champ_sampleID).dwValue;
         }
     }
 
@@ -315,7 +315,7 @@ void PageOverviewSmpl::findLinkedSample(EltID id)
     else
     {
         _linkedSampleId = id;
-        _linkedSampleId.indexElt = _sf2->get(id, champ_wSampleLink).wValue;
+        _linkedSampleId.indexElt = _sf2->get(id, champ_wSampleLink).dwValue;
         _linkedSampleStatus = _sf2->isValid(_linkedSampleId) ? 1 : 2;
     }
 }

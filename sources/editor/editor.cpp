@@ -457,7 +457,7 @@ void Editor::customizeKeyboard(PianoKeybdCustom * keyboard, IdList currentIds)
                     rootKey = sf2->get(id, champ_overridingRootKey).wValue;
                 else
                 {
-                    EltID idSmpl(elementSmpl, id.indexSf2, sf2->get(id, champ_sampleID).wValue);
+                    EltID idSmpl(elementSmpl, id.indexSf2, sf2->get(id, champ_sampleID).dwValue);
                     rootKey = sf2->get(idSmpl, champ_byOriginalPitch).bValue;
                 }
             }
@@ -476,7 +476,7 @@ void Editor::customizeKeyboard(PianoKeybdCustom * keyboard, IdList currentIds)
                 maxRange = sf2->get(id, champ_keyRange).rValue;
 
             // Instrument target by this division
-            int instId = sf2->get(id, champ_instrument).wValue;
+            int instId = sf2->get(id, champ_instrument).dwValue;
             if (!rangeByInst.contains(instId))
                 rangeByInst[instId] = getEnabledKeysForInstrument(EltID(elementInst, id.indexSf2, instId));
 

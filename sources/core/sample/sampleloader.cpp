@@ -171,7 +171,7 @@ IdList SampleLoader::load(QString path, int numSf2, int *replace)
                     {
                         // Left
                         sm->set(id, champ_name, nom.left(19).append("L"));
-                        val.wValue = static_cast<quint16>(id.indexElt) + 1;
+                        val.dwValue = static_cast<quint32>(id.indexElt) + 1;
                         sm->set(id, champ_wSampleLink, val);
                         val.sfLinkValue = leftSample;
                         sm->set(id, champ_sfSampleType, val);
@@ -180,7 +180,7 @@ IdList SampleLoader::load(QString path, int numSf2, int *replace)
                     {
                         // Right
                         sm->set(id, champ_name, nom.left(19).append("R"));
-                        val.wValue = static_cast<quint16>(id.indexElt) - 1;
+                        val.dwValue = static_cast<quint32>(id.indexElt) - 1;
                         sm->set(id, champ_wSampleLink, val);
                         val.sfLinkValue = rightSample;
                         sm->set(id, champ_sfSampleType, val);
@@ -189,7 +189,7 @@ IdList SampleLoader::load(QString path, int numSf2, int *replace)
                 else
                 {
                     sm->set(id, champ_name, QString(nom.left(20)));
-                    val.wValue = 0;
+                    val.dwValue = 0;
                     sm->set(id, champ_wSampleLink, val);
                     val.sfLinkValue = monoSample;
                     sm->set(id, champ_sfSampleType, val);

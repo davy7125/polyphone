@@ -426,7 +426,7 @@ void Player::scanPreset(EltID presetId, bool * keys)
             maxRange = sm->get(prstInstId, champ_keyRange).rValue;
 
         // Instrument target by this division
-        int instId = sm->get(prstInstId, champ_instrument).wValue;
+        int instId = sm->get(prstInstId, champ_instrument).dwValue;
         if (!_rangeByInst.contains(instId))
             _rangeByInst[instId] = getEnabledKeysForInstrument(EltID(elementInst, prstInstId.indexSf2, instId));
 

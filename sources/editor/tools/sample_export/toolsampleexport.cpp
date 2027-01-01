@@ -74,7 +74,7 @@ void ToolSampleExport::process(SoundfontManager * sm, EltID id, AbstractToolPara
     if (sm->get(id, champ_sfSampleType).sfLinkValue != monoSample &&
             sm->get(id, champ_sfSampleType).sfLinkValue != RomMonoSample)
     {
-        id2.indexElt = sm->get(id, champ_wSampleLink).wValue;
+        id2.indexElt = sm->get(id, champ_wSampleLink).dwValue;
         _exportedSamples << id2;
         isStereo = true;
     }

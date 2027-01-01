@@ -1296,7 +1296,7 @@ static void addPresetAndSoundfontTools(QList<McpFunction *> &functions)
                 QJsonArray row;
                 row.append(McpUtils::idToString(idDiv));
                 EltID idElement(isPrst ? elementInst : elementSmpl, id.indexSf2,
-                                sm->get(idDiv, isPrst ? champ_instrument : champ_sampleID).wValue);
+                                sm->get(idDiv, isPrst ? champ_instrument : champ_sampleID).dwValue);
                 row.append(McpUtils::idToString(idElement));
                 RangesType keyRange = sm->isSet(idDiv, champ_keyRange) ? sm->get(idDiv, champ_keyRange).rValue :
                                           AttributeBase::getDefaultStoredValue(champ_keyRange, false).rValue;

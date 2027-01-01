@@ -188,7 +188,7 @@ void TimbreModel::readSubset(SoundfontManager * sm)
         idDivision.indexElt2 = index;
         if (!isInSubset(sm, idDivision, _settings.velocity))
             continue;
-        EltID idSmpl(elementSmpl, idDivision.indexSf2, sm->get(idDivision, champ_sampleID).wValue);
+        EltID idSmpl(elementSmpl, idDivision.indexSf2, sm->get(idDivision, champ_sampleID).dwValue);
 
         // Root key: overriding root key of the division or of the instrument, otherwise original pitch of the sample
         int rootKey = sm->get(idSmpl, champ_byOriginalPitch).bValue;

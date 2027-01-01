@@ -127,12 +127,12 @@ void ToolLinkSample::associate(SoundfontManager * sm, EltID leftSmpl, EltID righ
     AttributeValue value;
     value.sfLinkValue = leftSample;
     sm->set(leftSmpl, champ_sfSampleType, value);
-    value.wValue = static_cast<quint16>(rightSmpl.indexElt);
+    value.dwValue = static_cast<quint32>(rightSmpl.indexElt);
     sm->set(leftSmpl, champ_wSampleLink, value);
 
     value.sfLinkValue = rightSample;
     sm->set(rightSmpl, champ_sfSampleType, value);
-    value.wValue = static_cast<quint16>(leftSmpl.indexElt);
+    value.dwValue = static_cast<quint32>(leftSmpl.indexElt);
     sm->set(rightSmpl, champ_wSampleLink, value);
 }
 
@@ -141,14 +141,14 @@ void ToolLinkSample::disconnectTarget(SoundfontManager * sm, EltID id)
     SFSampleLink type = sm->get(id, champ_sfSampleType).sfLinkValue;
     if (type != linkInvalid && type != monoSample)
     {
-        int otherSample = sm->get(id, champ_wSampleLink).wValue;
+        int otherSample = sm->get(id, champ_wSampleLink).dwValue;
         EltID otherID(elementSmpl, id.indexSf2, otherSample);
         if (sm->isValid(otherID))
         {
             AttributeValue value;
             value.sfLinkValue = monoSample;
             sm->set(otherID, champ_sfSampleType, value);
-            value.wValue = 0;
+            value.dwValue = 0;
             sm->set(otherID, champ_wSampleLink, value);
         }
     }

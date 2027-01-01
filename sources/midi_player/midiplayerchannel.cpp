@@ -492,11 +492,11 @@ void MidiPlayerChannel::loadSamples()
         foreach (int i, sm->getSiblings(idPrstInst))
         {
             idPrstInst.indexElt2 = i;
-            idInstSmpl.indexElt = sm->get(idPrstInst, champ_instrument).wValue;
+            idInstSmpl.indexElt = sm->get(idPrstInst, champ_instrument).dwValue;
             foreach (int j, sm->getSiblings(idInstSmpl))
             {
                 idInstSmpl.indexElt2 = j;
-                idSmpl.indexElt = sm->get(idInstSmpl, champ_sampleID).wValue;
+                idSmpl.indexElt = sm->get(idInstSmpl, champ_sampleID).dwValue;
                 Sound * sound = sm->getSound(idSmpl);
                 if (sound != nullptr)
                     sound->loadSample();

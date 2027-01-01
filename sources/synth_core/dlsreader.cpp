@@ -712,9 +712,9 @@ void DlsReader::createSamples()
         // Stereo wave
         if (wave.channels == 2)
         {
-            value.wValue = static_cast<uint16_t>(wave.sampleIds[1]);
+            value.dwValue = static_cast<uint32_t>(wave.sampleIds[1]);
             _sm->set(Id(ISoundfontBuilder::TYPE_SAMPLE, wave.sampleIds[0]), champ_wSampleLink, value);
-            value.wValue = static_cast<uint16_t>(wave.sampleIds[0]);
+            value.dwValue = static_cast<uint32_t>(wave.sampleIds[0]);
             _sm->set(Id(ISoundfontBuilder::TYPE_SAMPLE, wave.sampleIds[1]), champ_wSampleLink, value);
         }
     }
@@ -754,9 +754,9 @@ void DlsReader::linkStereoSamples()
                 _sm->set(idLeft, champ_sfSampleType, value);
                 value.sfLinkValue = rightSample;
                 _sm->set(idRight, champ_sfSampleType, value);
-                value.wValue = static_cast<uint16_t>(idRight.element);
+                value.dwValue = static_cast<uint32_t>(idRight.element);
                 _sm->set(idLeft, champ_wSampleLink, value);
-                value.wValue = static_cast<uint16_t>(idLeft.element);
+                value.dwValue = static_cast<uint32_t>(idLeft.element);
                 _sm->set(idRight, champ_wSampleLink, value);
                 break;
             }
@@ -983,7 +983,7 @@ void DlsReader::createInstrument(const Instrument &instrument, std::vector<Zone>
     for (const Zone &zone : zones)
     {
         idInstSmpl.zone = _sm->add(idInstSmpl);
-        value.wValue = static_cast<uint16_t>(zone.sampleId);
+        value.dwValue = static_cast<uint32_t>(zone.sampleId);
         _sm->set(idInstSmpl, champ_sampleID, value);
 
         for (const auto &generator : zone.generators)
@@ -1043,7 +1043,7 @@ void DlsReader::createInstrument(const Instrument &instrument, std::vector<Zone>
 
     Id idPrstInst(ISoundfontBuilder::TYPE_PRESET_ZONE, idPrst.element);
     idPrstInst.zone = _sm->add(idPrstInst);
-    value.wValue = static_cast<uint16_t>(idInst.element);
+    value.dwValue = static_cast<uint32_t>(idInst.element);
     _sm->set(idPrstInst, champ_instrument, value);
     if (presetAttenuation < 0)
     {

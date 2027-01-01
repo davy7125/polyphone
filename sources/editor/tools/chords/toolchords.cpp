@@ -177,9 +177,9 @@ void ToolChords::addSampleInInstrument(EltID idSmpl, quint32 key, quint32 minKey
         if (_sampleKey.contains(key))
         {
             EltID idLink = _sampleKey.take(key);
-            value.wValue = static_cast<quint16>(idLink.indexElt);
+            value.dwValue = static_cast<quint32>(idLink.indexElt);
             sm->set(idSmpl, champ_wSampleLink, value);
-            value.wValue = static_cast<quint16>(idSmpl.indexElt);
+            value.dwValue = static_cast<quint32>(idSmpl.indexElt);
             sm->set(idLink, champ_wSampleLink, value);
         }
         else
@@ -192,7 +192,7 @@ void ToolChords::addSampleInInstrument(EltID idSmpl, quint32 key, quint32 minKey
     idInstSmpl.indexElt2 = sm->add(idInstSmpl);
 
     // Configuration
-    value.wValue = static_cast<quint16>(idSmpl.indexElt);
+    value.dwValue = static_cast<quint32>(idSmpl.indexElt);
     sm->set(idInstSmpl, champ_sampleID, value);
     value.rValue.byLo = static_cast<quint8>(minKey);
     value.rValue.byHi = static_cast<quint8>(key);

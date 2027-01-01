@@ -232,7 +232,7 @@ void SfzParameterGroup::decode(ISoundfontBuilder * sf2, Id idInst, const std::st
             idInstSmpl.zone = sf2->add(idInstSmpl);
 
             // Link to the sample
-            val.wValue = static_cast<uint16_t>(listeIndexSmpl.front());
+            val.dwValue = static_cast<uint32_t>(listeIndexSmpl.front());
             sf2->set(idInstSmpl, champ_sampleID, val);
 
             // Fill the parameters of this division
@@ -292,7 +292,7 @@ void SfzParameterGroup::decode(ISoundfontBuilder * sf2, Id idInst, const std::st
                 idInstSmpl.zone = sf2->add(idInstSmpl);
 
                 // Link to the sample
-                val.wValue = static_cast<uint16_t>(listeIndexSmpl.at(j));
+                val.dwValue = static_cast<uint32_t>(listeIndexSmpl.at(j));
                 sf2->set(idInstSmpl, champ_sampleID, val);
 
                 if ((j == 0 && !reversed) || (j == 1 && reversed)) // Left, if not reversed

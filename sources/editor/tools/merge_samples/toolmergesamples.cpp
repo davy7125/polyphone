@@ -162,9 +162,9 @@ void ToolMergeSamples::addSamplesInInstrument(EltID idSmplR, EltID idSmplL, quin
     AttributeValue value;
     if (idSmplL.typeElement == elementSmpl)
     {
-        value.wValue = static_cast<quint16>(idSmplL.indexElt);
+        value.dwValue = static_cast<quint32>(idSmplL.indexElt);
         sm->set(idSmplR, champ_wSampleLink, value);
-        value.wValue = static_cast<quint16>(idSmplR.indexElt);
+        value.dwValue = static_cast<quint32>(idSmplR.indexElt);
         sm->set(idSmplL, champ_wSampleLink, value);
     }
 
@@ -173,7 +173,7 @@ void ToolMergeSamples::addSamplesInInstrument(EltID idSmplR, EltID idSmplL, quin
     idInstSmplR.indexElt2 = sm->add(idInstSmplR);
 
     // Configuration of the division
-    value.wValue = static_cast<quint16>(idSmplR.indexElt);
+    value.dwValue = static_cast<quint32>(idSmplR.indexElt);
     sm->set(idInstSmplR, champ_sampleID, value);
     value.rValue.byLo = static_cast<quint8>(minKey);
     value.rValue.byHi = static_cast<quint8>(key);
@@ -188,7 +188,7 @@ void ToolMergeSamples::addSamplesInInstrument(EltID idSmplR, EltID idSmplL, quin
         idInstSmplL.indexElt2 = sm->add(idInstSmplL);
 
         // Configuration of the division
-        value.wValue = static_cast<quint16>(idSmplL.indexElt);
+        value.dwValue = static_cast<quint32>(idSmplL.indexElt);
         sm->set(idInstSmplL, champ_sampleID, value);
         value.rValue.byLo = static_cast<quint8>(minKey);
         value.rValue.byHi = static_cast<quint8>(key);
@@ -240,7 +240,7 @@ RangesType ToolMergeSamples::getPresetRange(SoundfontManager * sm, EltID idPrst)
             prstInstMaxRange = presetDefaultRange;
 
         // Range of the instrument
-        RangesType instRange = getInstrumentRange(sm, EltID(elementInst, idPrstInst.indexSf2, sm->get(idPrstInst, champ_instrument).wValue));
+        RangesType instRange = getInstrumentRange(sm, EltID(elementInst, idPrstInst.indexSf2, sm->get(idPrstInst, champ_instrument).dwValue));
         if (instRange.byLo > instRange.byHi)
             continue; // Nothing in the instrument
 
@@ -342,7 +342,7 @@ EltID ToolMergeSamples::createInstrumentInPreset(SoundfontManager * sm, QString 
     EltID idNewPrstInst = EltID(elementPrstInst, indexSf2, idNewPrst.indexElt);
     idNewPrstInst.indexElt2 = sm->add(idNewPrstInst);
 
-    val.wValue = idNewInst.indexElt;
+    val.dwValue = idNewInst.indexElt;
     sm->set(idNewPrstInst, champ_instrument, val);
 
     // Range of the division

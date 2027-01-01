@@ -123,7 +123,7 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
 
         // Sample type + link
         Sound * sound = _sm->getSound(id);
-        value.wValue = sample.sampleLink;
+        value.dwValue = sample.sampleLink;
         _sm->set(id, champ_wSampleLink, value);
         value.cValue = sample.isCompressed ? 1 : 0;
         sound->set(champ_rawDataAvailable, value);

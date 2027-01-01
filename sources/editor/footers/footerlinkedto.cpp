@@ -115,14 +115,14 @@ void FooterLinkedTo::updateInterface()
                 if (id.typeElement == elementInstSmpl)
                 {
                     // Type of the associated sample
-                    idSmpl.indexElt = sf2->get(id, champ_sampleID).wValue;
+                    idSmpl.indexElt = sf2->get(id, champ_sampleID).dwValue;
                     SFSampleLink linkType = sf2->get(idSmpl, champ_sfSampleType).sfLinkValue;
 
                     if (linkType != linkInvalid  && linkType != monoSample && linkType != RomMonoSample)
                     {
                         // Check the linked sample
                         EltID idSmpl2 = idSmpl;
-                        idSmpl2.indexElt = sf2->get(idSmpl, champ_wSampleLink).wValue;
+                        idSmpl2.indexElt = sf2->get(idSmpl, champ_wSampleLink).dwValue;
                         if (sf2->isValid(idSmpl2))
                         {
                             withLinkedSample = true;

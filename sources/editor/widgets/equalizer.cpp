@@ -186,7 +186,7 @@ QList<EltID> Equalizer::getProcessedIds()
         if (stereoEditing && link != monoSample && link != RomMonoSample)
         {
             EltID id2 = id;
-            id2.indexElt = sm->get(id, champ_wSampleLink).wValue;
+            id2.indexElt = sm->get(id, champ_wSampleLink).dwValue;
             if (sm->isValid(id2) && !ids.contains(id2))
                 ids << id2;
         }

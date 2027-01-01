@@ -734,7 +734,7 @@ QString PageEnvelope::getName(EltID id)
         // Name of the sample
         EltID idSmpl = id;
         idSmpl.typeElement = elementSmpl;
-        idSmpl.indexElt = _sf2->get(id, champ_sampleID).wValue;
+        idSmpl.indexElt = _sf2->get(id, champ_sampleID).dwValue;
         return _sf2->getQstr(idSmpl, champ_name);
     }
     return _sf2->getQstr(id, champ_name);
@@ -745,7 +745,7 @@ void PageEnvelope::addSample(EltID idInstSmpl)
     // Index of the sample
     EltID idSmpl = idInstSmpl;
     idSmpl.typeElement = elementSmpl;
-    idSmpl.indexElt = _sf2->get(idInstSmpl, champ_sampleID).wValue;
+    idSmpl.indexElt = _sf2->get(idInstSmpl, champ_sampleID).dwValue;
 
     // Data
     QVector<float> vData = _sf2->getDataFloat(idSmpl);

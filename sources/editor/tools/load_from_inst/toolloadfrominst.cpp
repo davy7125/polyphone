@@ -71,7 +71,7 @@ void ToolLoadFromInst::process(SoundfontManager * sm, IdList ids, AbstractToolPa
             if (!scanResult._cannotBeSet && scanResult._isSet)
             {
                 // A parameter is defined at the instrument level for a sample
-                int sampleId = sm->get(idInstSmpl, champ_sampleID).wValue;
+                int sampleId = sm->get(idInstSmpl, champ_sampleID).dwValue;
                 scan[sampleId] << scanResult;
             }
         }

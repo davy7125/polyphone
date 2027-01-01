@@ -62,7 +62,7 @@ void PageOverviewInst::prepare(EltID id)
         foreach (int j, _sf2->getSiblings(idSubElt))
         {
             idSubElt.indexElt2 = j;
-            _usedInst << _sf2->get(idSubElt, champ_instrument).wValue;
+            _usedInst << _sf2->get(idSubElt, champ_instrument).dwValue;
         }
     }
 }

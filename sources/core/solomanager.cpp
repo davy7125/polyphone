@@ -91,7 +91,7 @@ void SoloManager::activateSolo(IdList ids)
             _sm->set(idPrstInst, champ_mute, val);
 
             // Targeted instrument
-            int instIndex = _sm->get(idPrstInst, champ_instrument).wValue;
+            int instIndex = _sm->get(idPrstInst, champ_instrument).dwValue;
             if (!instIndexes.contains(instIndex))
                 instIndexes << instIndex;
         }
@@ -133,7 +133,7 @@ void SoloManager::activateSolo(IdList ids)
         foreach (EltID id, ids)
         {
             EltID idInst(elementInst, id.indexSf2);
-            idInst.indexElt = _sm->get(id, champ_instrument).wValue;
+            idInst.indexElt = _sm->get(id, champ_instrument).dwValue;
             EltID idInstSmpl(elementInstSmpl, idInst.indexSf2, idInst.indexElt);
             foreach (int subIndex, _sm->getSiblings(idInstSmpl))
             {

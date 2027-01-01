@@ -84,7 +84,7 @@ void ToolExternalCommand::process(SoundfontManager * sm, EltID id, AbstractToolP
         if (type != monoSample && type != RomMonoSample)
         {
             // Find the other part of the sound
-            id2.indexElt = sm->get(id, champ_wSampleLink).wValue;
+            id2.indexElt = sm->get(id, champ_wSampleLink).dwValue;
             if (sm->isValid(id2) && !_processedIds.contains(id2))
                 _processedIds << id2;
             else

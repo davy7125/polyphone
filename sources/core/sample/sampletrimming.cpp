@@ -221,7 +221,7 @@ QMap<int, QList<EltID> > SampleTrimming::getDivisionsBySample(SoundfontManager *
         foreach (int indexDiv, sm->getSiblings(idDiv))
         {
             idDiv.indexElt2 = indexDiv;
-            divisions[sm->get(idDiv, champ_sampleID).wValue] << idDiv;
+            divisions[sm->get(idDiv, champ_sampleID).dwValue] << idDiv;
         }
     }
     return divisions;

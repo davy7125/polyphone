@@ -144,7 +144,7 @@ void ConversionSfz::exportPrst(QString dir, EltID id, bool presetPrefix)
         SfzParamList * paramPrst = new SfzParamList(_sf2, id);
 
         // ID of the linked instrument
-        EltID idInst = EltID(elementInst, id.indexSf2, _sf2->get(id, champ_instrument).wValue);
+        EltID idInst = EltID(elementInst, id.indexSf2, _sf2->get(id, champ_instrument).dwValue);
 
         // Instrument parameters
         SfzParamList * paramInst = new SfzParamList(_sf2, paramPrst, idInst);
@@ -172,7 +172,7 @@ void ConversionSfz::exportPrst(QString dir, EltID id, bool presetPrefix)
 
             // Get the sample path
             int sampleChannel, linkedSampleId;
-            QString samplePath = getSamplePath(EltID(elementSmpl, idInstSmpl.indexSf2, _sf2->get(idInstSmpl, champ_sampleID).wValue),
+            QString samplePath = getSamplePath(EltID(elementSmpl, idInstSmpl.indexSf2, _sf2->get(idInstSmpl, champ_sampleID).dwValue),
                                                sampleChannel, linkedSampleId);
 
             // Balance parameters
@@ -188,7 +188,7 @@ void ConversionSfz::exportPrst(QString dir, EltID id, bool presetPrefix)
                 int index = -1;
                 for (int k = j + 1; k < listInstSmpl.count(); k++)
                 {
-                    if (_sf2->get(listInstSmpl.at(k), champ_sampleID).wValue != linkedSampleId)
+                    if (_sf2->get(listInstSmpl.at(k), champ_sampleID).dwValue != linkedSampleId)
                         continue;
 
                     // Parameters of the other InstSmpl
@@ -632,7 +632,7 @@ QString ConversionSfz::getSamplePath(EltID idSmpl, int &sampleChannel, int &link
 int ConversionSfz::findOtherChannel(EltID idSmpl)
 {
     // Linked sample
-    EltID idSmplLinked(elementSmpl, idSmpl.indexSf2, _sf2->get(idSmpl, champ_wSampleLink).wValue);
+    EltID idSmplLinked(elementSmpl, idSmpl.indexSf2, _sf2->get(idSmpl, champ_wSampleLink).dwValue);
 
     // Check that the parameters linked to the samples are the same
     if (_sf2->get(idSmpl, champ_dwStartLoop).dwValue == _sf2->get(idSmplLinked, champ_dwStartLoop).dwValue &&

@@ -491,7 +491,7 @@ void OutputSf::fillSf2(int sf2Index, Sf2Header * header, Sf2SdtaPart * sdtaPart,
         pdtaPart->_shdrs[i]._sampleRate = _sm->get(id, champ_dwSampleRate).dwValue;
         pdtaPart->_shdrs[i]._originalPitch = _sm->get(id, champ_byOriginalPitch).bValue;
         pdtaPart->_shdrs[i]._correction = _sm->get(id, champ_chPitchCorrection).cValue;
-        pdtaPart->_shdrs[i]._wSampleLink = converterSmpl.getIndexOf(_sm->get(id, champ_wSampleLink).wValue, false);
+        pdtaPart->_shdrs[i]._wSampleLink = converterSmpl.getIndexOf(_sm->get(id, champ_wSampleLink).dwValue, false);
         pdtaPart->_shdrs[i]._sfSampleType = _sm->get(id, champ_sfSampleType).sfLinkValue;
     }
     pdtaPart->_shdrs[indexes.count()]._name = "EOS";
@@ -549,7 +549,7 @@ void OutputSf::loadGens(EltID idGen, EltID idDiv, QVector<Sf2PdtaPart_gen> &gens
         gens[index]._sfGenOper = attribute;
         gens[index]._genAmount =
             (attribute == champ_sampleID || attribute == champ_instrument) ?
-                indexConverter.getIndexOf(_sm->get(idDiv, (AttributeType)attribute).wValue, false) :
+                indexConverter.getIndexOf(_sm->get(idDiv, (AttributeType)attribute).dwValue, false) :
                 _sm->get(idDiv, (AttributeType)attribute).wValue;
         index++;
     }

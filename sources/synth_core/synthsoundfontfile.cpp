@@ -738,7 +738,7 @@ void SynthSoundfontFile::build(Builder &builder)
         properties.sampleRate = value(champ_dwSampleRate).dwValue;
         properties.originalPitch = value(champ_byOriginalPitch).bValue;
         properties.correction = value(champ_chPitchCorrection).cValue;
-        properties.sampleLink = value(champ_wSampleLink).wValue;
+        properties.sampleLink = value(champ_wSampleLink).dwValue;
         properties.sampleType = model.values.count(champ_sfSampleType) ? value(champ_sfSampleType).sfLinkValue : monoSample;
         Sample::Position position;
         position.start16 = value(champ_dwStart16).dwValue;
@@ -987,7 +987,7 @@ void SynthSoundfontFile::prioritizePreset(int presetIndex)
         ISynthZone * presetZone = preset->getZone(i);
         if (!presetZone->isPlayable() || !presetZone->getAttributeSet()[champ_instrument])
             continue;
-        ISynthInstPrst * instrument = getSynthInstrument(presetZone->getAttributeValues()[champ_instrument].wValue);
+        ISynthInstPrst * instrument = getSynthInstrument(presetZone->getAttributeValues()[champ_instrument].dwValue);
         if (instrument == nullptr)
             continue;
         RangesType presetRange = getRange(presetZone, champ_keyRange, presetDefaultRange);
@@ -997,7 +997,7 @@ void SynthSoundfontFile::prioritizePreset(int presetIndex)
             ISynthZone * zone = instrument->getZone(j);
             if (!zone->isPlayable() || !zone->getAttributeSet()[champ_sampleID])
                 continue;
-            int index = zone->getAttributeValues()[champ_sampleID].wValue;
+            int index = zone->getAttributeValues()[champ_sampleID].dwValue;
             if (index >= static_cast<int>(_samples.size()) || _samples[static_cast<size_t>(index)]->isReady())
                 continue;
             RangesType range = getRange(zone, champ_keyRange, instrumentDefaultRange);

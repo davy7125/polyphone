@@ -474,7 +474,7 @@ QList<int> TimbreActions::getSharedSamples(SoundfontManager * sm, EltID idInst, 
             idDivision.indexElt2 = divIndex;
             if (instIndex == idInst.indexElt && divisions.contains(divIndex))
                 continue;
-            int sampleIndex = sm->get(idDivision, champ_sampleID).wValue;
+            int sampleIndex = sm->get(idDivision, champ_sampleID).dwValue;
             if (samples.contains(sampleIndex) && !shared.contains(sampleIndex))
                 shared << sampleIndex;
         }
@@ -499,7 +499,7 @@ void TimbreActions::applyCorrection(SoundfontManager * sm, const TimbreCorrectio
         {
             EltID idSmpl(elementSmpl, idInst.indexSf2, sampleIndex);
             SFSampleLink type = sm->get(idSmpl, champ_sfSampleType).sfLinkValue;
-            int link = sm->get(idSmpl, champ_wSampleLink).wValue;
+            int link = sm->get(idSmpl, champ_wSampleLink).dwValue;
             if (type != monoSample && type != RomMonoSample && shared.contains(link) && plan.samples.contains(link) &&
                 !shared.contains(sampleIndex))
                 shared << sampleIndex;
@@ -523,10 +523,10 @@ void TimbreActions::applyCorrection(SoundfontManager * sm, const TimbreCorrectio
             foreach (int divIndex, plan.divisions)
             {
                 idDivision.indexElt2 = divIndex;
-                int sampleIndex = sm->get(idDivision, champ_sampleID).wValue;
+                int sampleIndex = sm->get(idDivision, champ_sampleID).dwValue;
                 if (replacements.contains(sampleIndex) && replacements[sampleIndex] != sampleIndex)
                 {
-                    value.wValue = static_cast<quint16>(replacements[sampleIndex]);
+                    value.dwValue = static_cast<quint32>(replacements[sampleIndex]);
                     sm->set(idDivision, champ_sampleID, value);
                 }
             }

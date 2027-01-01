@@ -66,7 +66,7 @@ void ToolCelesteTuning::process(SoundfontManager * sm, EltID id, AbstractToolPar
         }
 
         // Note heard at this key
-        EltID idSmpl(elementSmpl, id.indexSf2, sm->get(id, champ_sampleID).wValue);
+        EltID idSmpl(elementSmpl, id.indexSf2, sm->get(id, champ_sampleID).dwValue);
         int samplePitch = sm->get(idSmpl, champ_byOriginalPitch).bValue;
         int rootKey = effective(id, champ_overridingRootKey).shValue;
         if (rootKey < 0)

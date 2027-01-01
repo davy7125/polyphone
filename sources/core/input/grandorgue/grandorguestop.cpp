@@ -163,7 +163,7 @@ void GrandOrgueStop::process(SoundfontManager * sm, int sf2Index, QMap<int, Gran
         EltID idPrstInst(elementPrstInst, idPrst.indexSf2, idPrst.indexElt);
         idPrstInst.indexElt2 = sm->add(idPrstInst);
         AttributeValue val;
-        val.wValue = static_cast<quint16>(idInst.indexElt);
+        val.dwValue = static_cast<quint32>(idInst.indexElt);
         sm->set(idPrstInst, champ_instrument, val);
 
         // Range
@@ -192,7 +192,7 @@ void GrandOrgueStop::process(SoundfontManager * sm, int sf2Index, QMap<int, Gran
         EltID idPrstInst(elementPrstInst, idPrst.indexSf2, idPrst.indexElt);
         idPrstInst.indexElt2 = sm->add(idPrstInst);
         AttributeValue val;
-        val.wValue = static_cast<quint16>(idInst.indexElt);
+        val.dwValue = static_cast<quint32>(idInst.indexElt);
         sm->set(idPrstInst, champ_instrument, val);
 
         // Keyrange

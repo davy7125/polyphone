@@ -53,12 +53,12 @@ void DialogCreateElements::initialize(IdList ids)
     {
         if (ids[i].typeElement == elementInstSmpl)
         {
-            ids[i].indexElt = SoundfontManager::getInstance()->get(ids[i], champ_sampleID).wValue;
+            ids[i].indexElt = SoundfontManager::getInstance()->get(ids[i], champ_sampleID).dwValue;
             ids[i].typeElement = elementSmpl;
         }
         else if (ids[i].typeElement == elementPrstInst)
         {
-            ids[i].indexElt = SoundfontManager::getInstance()->get(ids[i], champ_instrument).wValue;
+            ids[i].indexElt = SoundfontManager::getInstance()->get(ids[i], champ_instrument).dwValue;
             ids[i].typeElement = elementInst;
         }
     }

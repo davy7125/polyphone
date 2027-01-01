@@ -148,7 +148,7 @@ bool MissingSampleCreator::isInSubset(SoundfontManager * sm, EltID idDivision, i
     AttributeValue value;
     if (getValue(sm, idDivision, champ_sampleModes, value) && value.wValue == 2)
         return false; // Played at the release only
-    EltID idSmpl(elementSmpl, idDivision.indexSf2, sm->get(idDivision, champ_sampleID).wValue);
+    EltID idSmpl(elementSmpl, idDivision.indexSf2, sm->get(idDivision, champ_sampleID).dwValue);
     return sm->isValid(idSmpl);
 }
 
@@ -162,7 +162,7 @@ QMap<int, MissingSamplePosition> MissingSampleCreator::getPositions(SoundfontMan
         idDivision.indexElt2 = index;
         if (velocity >= 0 && !isInSubset(sm, idDivision, velocity, includeMuted))
             continue;
-        EltID idSample(elementSmpl, idInst.indexSf2, sm->get(idDivision, champ_sampleID).wValue);
+        EltID idSample(elementSmpl, idInst.indexSf2, sm->get(idDivision, champ_sampleID).dwValue);
         if (!sm->isValid(idSample))
             continue;
 
@@ -482,7 +482,7 @@ void MissingSampleCreator::loop(MissingSampleJob &job)
         EltID idSource = job.samples[i].idSource;
         if (!isMono(sm->get(idSource, champ_sfSampleType).sfLinkValue))
         {
-            int link = sm->get(idSource, champ_wSampleLink).wValue;
+            int link = sm->get(idSource, champ_wSampleLink).dwValue;
             for (int j = i + 1; j < job.samples.count(); j++)
             {
                 if (!grouped.contains(j) && job.samples[j].idSource.indexElt == link &&
@@ -580,7 +580,7 @@ QList<EltID> MissingSampleCreator::apply(SoundfontManager * sm, const MissingSam
     foreach (MissingSampleJob::NewSample sample, job.samples)
     {
         SFSampleLink type = sm->get(sample.idSource, champ_sfSampleType).sfLinkValue;
-        int link = sm->get(sample.idSource, champ_wSampleLink).wValue;
+        int link = sm->get(sample.idSource, champ_wSampleLink).dwValue;
         if (isMono(type) || !sampleBySource.contains(link))
             continue;
         switch (type)
@@ -591,7 +591,7 @@ QList<EltID> MissingSampleCreator::apply(SoundfontManager * sm, const MissingSam
         }
         EltID idSmpl = sampleBySource[sample.idSource.indexElt];
         sm->set(idSmpl, champ_sfSampleType, value);
-        value.wValue = static_cast<quint16>(sampleBySource[link].indexElt);
+        value.dwValue = static_cast<quint32>(sampleBySource[link].indexElt);
         sm->set(idSmpl, champ_wSampleLink, value);
     }
 
@@ -607,7 +607,7 @@ QList<EltID> MissingSampleCreator::apply(SoundfontManager * sm, const MissingSam
         EltID idDivision = copyDivision(sm, source.idDivision);
 
         // Sample and root key
-        value.wValue = static_cast<quint16>(sampleBySource[source.idSample.indexElt].indexElt);
+        value.dwValue = static_cast<quint32>(sampleBySource[source.idSample.indexElt].indexElt);
         sm->set(idDivision, champ_sampleID, value);
         if (rootKeyOverridden || sm->isSet(source.idDivision, champ_overridingRootKey))
         {

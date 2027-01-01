@@ -149,7 +149,7 @@ EltID AbstractRunnableMixer::closestSample(EltID idInst, double pitch, double &e
         idInstSmplTmp.indexElt2 = i;
 
         // Hauteur du sample
-        idSmpl.indexElt = sm->get(idInstSmplTmp, champ_sampleID).wValue;
+        idSmpl.indexElt = sm->get(idInstSmplTmp, champ_sampleID).dwValue;
         double pitchSmpl = sm->get(idSmpl, champ_byOriginalPitch).bValue
                 - 0.01 * sm->get(idSmpl, champ_chPitchCorrection).cValue;
 
@@ -173,7 +173,7 @@ EltID AbstractRunnableMixer::closestSample(EltID idInst, double pitch, double &e
     if (!(type == RomMonoSample || type == monoSample ||
           ((type == RomRightSample || type == rightSample || type == RomLinkedSample || type == linkedSample) && cote == 0) ||
           ((type == RomLeftSample || type == leftSample) && cote == 1)))
-        idSmplRet.indexElt = sm->get(idSmplRet, champ_wSampleLink).wValue;
+        idSmplRet.indexElt = sm->get(idSmplRet, champ_wSampleLink).dwValue;
     double ecartMin = 1000;
     double ecartTmp;
     int rootKeySmpl = sm->get(idSmplRet, champ_byOriginalPitch).bValue;
@@ -183,7 +183,7 @@ EltID AbstractRunnableMixer::closestSample(EltID idInst, double pitch, double &e
     {
         idInstSmplTmp.indexElt2 = i;
 
-        if (sm->get(idInstSmplTmp, champ_sampleID).wValue == idSmplRet.indexElt)
+        if (sm->get(idInstSmplTmp, champ_sampleID).dwValue == idSmplRet.indexElt)
         {
             // Notes min et max pour lesquels le sample est joué
             int noteMin = sm->get(idInstSmplTmp, champ_keyRange).rValue.byLo;
@@ -218,7 +218,7 @@ EltID AbstractRunnableMixer::closestSample(EltID idInst, double pitch, double &e
         {
             idInstSmplTmp.indexElt2 = i;
 
-            if (sm->get(idInstSmplTmp, champ_sampleID).wValue == idSmplRet.indexElt)
+            if (sm->get(idInstSmplTmp, champ_sampleID).dwValue == idSmplRet.indexElt)
             {
                 // Notes min et max pour lesquels le sample est joué
                 int noteMin = sm->get(idInstSmplTmp, champ_keyRange).rValue.byLo;

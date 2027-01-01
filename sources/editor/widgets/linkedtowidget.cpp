@@ -70,7 +70,7 @@ void LinkedToWidget::initialize(EltID id)
         foreach (int j, sf2->getSiblings(id3))
         {
             id3.indexElt2 = j;
-            if (sf2->get(id3, elementToFind).wValue == id.indexElt)
+            if (sf2->get(id3, elementToFind).dwValue == id.indexElt)
             {
                 // Add a link
                 this->setLink(buttonIndex, id2, sf2->getQstr(id2, champ_name));

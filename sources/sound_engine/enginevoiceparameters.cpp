@@ -54,7 +54,7 @@ VoiceParam * EngineVoiceParameters::compute(InstPrst * prst, int prstDivIndex, I
     Division * instDiv = inst->getDivision(instDivIndex);
     if (instDiv == nullptr || !instDiv->getAttributeSet()[champ_sampleID])
         return nullptr;
-    Smpl * smpl = _soundfont->getSample(instDiv->getAttributeValues()[champ_sampleID].wValue);
+    Smpl * smpl = _soundfont->getSample(instDiv->getAttributeValues()[champ_sampleID].dwValue);
     if (smpl == nullptr)
         return nullptr;
 

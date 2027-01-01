@@ -72,7 +72,7 @@ static EltID createInstrument(int indexSf2, QString name, IdList samples)
     foreach (EltID idSrc, samples)
     {
         idLink.indexElt2 = sm->add(idLink);
-        val.wValue = static_cast<quint16>(idSrc.indexElt);
+        val.dwValue = static_cast<quint32>(idSrc.indexElt);
         sm->set(idLink, champ_sampleID, val);
 
         // Pan of the stereo samples
@@ -132,7 +132,7 @@ static IdList addDivisions(EltID idParent, IdList elements)
         if (idElement.indexSf2 != idParent.indexSf2)
             throw McpException("element " + McpUtils::idToString(idElement) + " is not in the same soundfont");
         idDiv.indexElt2 = sm->add(idDiv);
-        val.wValue = static_cast<quint16>(idElement.indexElt);
+        val.dwValue = static_cast<quint32>(idElement.indexElt);
         sm->set(idDiv, isPrst ? champ_instrument : champ_sampleID, val);
         result << idDiv;
     }
@@ -582,7 +582,7 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
                 SFSampleLink link = sm->get(id, champ_sfSampleType).sfLinkValue;
                 if (change.getBool("include_linked", true) && link != monoSample && link != RomMonoSample)
                 {
-                    EltID idLinked(elementSmpl, id.indexSf2, sm->get(id, champ_wSampleLink).wValue);
+                    EltID idLinked(elementSmpl, id.indexSf2, sm->get(id, champ_wSampleLink).dwValue);
                     if (sm->isValid(idLinked))
                         ids << idLinked;
                 }

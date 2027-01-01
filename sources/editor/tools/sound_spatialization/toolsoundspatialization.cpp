@@ -78,12 +78,12 @@ void ToolSoundSpatialization::process(SoundfontManager * sm, EltID id, AbstractT
                 {
                     // Linked samples?
                     EltID idSmpl1 = id;
-                    idSmpl1.indexElt = sm->get(id, champ_sampleID).wValue;
+                    idSmpl1.indexElt = sm->get(id, champ_sampleID).dwValue;
                     idSmpl1.typeElement = elementSmpl;
                     EltID idSmpl2 = list1.at(pos);
-                    idSmpl2.indexElt = sm->get(idSmpl2, champ_sampleID).wValue;
+                    idSmpl2.indexElt = sm->get(idSmpl2, champ_sampleID).dwValue;
                     idSmpl2.typeElement = elementSmpl;
-                    if (idSmpl1.indexElt == sm->get(idSmpl2, champ_wSampleLink).wValue)
+                    if (idSmpl1.indexElt == sm->get(idSmpl2, champ_wSampleLink).dwValue)
                     {
                         SFSampleLink type1 = sm->get(idSmpl1, champ_sfSampleType).sfLinkValue;
                         SFSampleLink type2 = sm->get(idSmpl2, champ_sfSampleType).sfLinkValue;
@@ -139,12 +139,12 @@ void ToolSoundSpatialization::process(SoundfontManager * sm, EltID id, AbstractT
             sampleG = 0;
             // Sample correspondant 1
             id2 = list1.at(i);
-            id2.indexElt = sm->get(id2, champ_sampleID).wValue;
+            id2.indexElt = sm->get(id2, champ_sampleID).dwValue;
             id2.typeElement = elementSmpl;
             SFSampleLink type1 = sm->get(id2, champ_sfSampleType).sfLinkValue;
             // Sample correspondant 2
             id3 = list2.at(i);
-            id3.indexElt = sm->get(id3, champ_sampleID).wValue;
+            id3.indexElt = sm->get(id3, champ_sampleID).dwValue;
             id3.typeElement = elementSmpl;
             SFSampleLink type2 = sm->get(id3, champ_sfSampleType).sfLinkValue;
             if ((type1 == leftSample || type1 == RomLeftSample) &&

@@ -44,7 +44,7 @@ bool ToolMonoConversion::getLinkedSample(SoundfontManager * sm, EltID idSmpl, El
         return false;
 
     idLinked = idSmpl;
-    idLinked.indexElt = sm->get(idSmpl, champ_wSampleLink).wValue;
+    idLinked.indexElt = sm->get(idSmpl, champ_wSampleLink).dwValue;
     return idLinked.indexElt != idSmpl.indexElt && sm->isValid(idLinked);
 }
 
@@ -145,7 +145,7 @@ void ToolMonoConversion::process(SoundfontManager * sm, EltID id, AbstractToolPa
     else
         value.sfLinkValue = monoSample;
     sm->set(idKept, champ_sfSampleType, value);
-    value.wValue = 0;
+    value.dwValue = 0;
     sm->set(idKept, champ_wSampleLink, value);
     if (sm->getQstr(idKept, champ_name) != name)
         sm->set(idKept, champ_name, name);
@@ -168,7 +168,7 @@ void ToolMonoConversion::updateInstruments(SoundfontManager * sm, EltID idLeft, 
         foreach (int indexDiv, sm->getSiblings(idDiv))
         {
             idDiv.indexElt2 = indexDiv;
-            int indexSmpl = sm->get(idDiv, champ_sampleID).wValue;
+            int indexSmpl = sm->get(idDiv, champ_sampleID).dwValue;
             if (indexSmpl == idLeft.indexElt)
                 leftDivisions << idDiv;
             else if (indexSmpl == idRight.indexElt)
@@ -205,9 +205,9 @@ void ToolMonoConversion::updateInstruments(SoundfontManager * sm, EltID idLeft, 
 
         // The remaining divisions use the kept sample
         AttributeValue value;
-        value.wValue = static_cast<quint16>(idKept.indexElt);
+        value.dwValue = static_cast<quint32>(idKept.indexElt);
         foreach (EltID idDivTmp, leftDivisions + rightDivisions)
-            if (sm->get(idDivTmp, champ_sampleID).wValue != value.wValue)
+            if (sm->get(idDivTmp, champ_sampleID).dwValue != value.dwValue)
                 sm->set(idDivTmp, champ_sampleID, value);
     }
 }

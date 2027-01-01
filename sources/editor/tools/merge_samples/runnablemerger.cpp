@@ -199,7 +199,7 @@ void RunnableMerger::preparePrst(QList<Voice *> &voices, Soundfont * soundfont, 
         RangesType currentKeyRange = prstDiv->isSet(champ_keyRange) ? prstDiv->getGen(champ_keyRange).rValue : defaultKeyRange;
         if (currentKeyRange.byLo <= _key && _key <= currentKeyRange.byHi)
         {
-            InstPrst * inst = soundfont->getInstrument(prstDiv->getGen(champ_instrument).wValue);
+            InstPrst * inst = soundfont->getInstrument(prstDiv->getGen(champ_instrument).dwValue);
             if (inst != nullptr)
                 prepareInst(voices, soundfont, prst, prstDiv, inst);
         }
@@ -231,7 +231,7 @@ void RunnableMerger::prepareInst(QList<Voice *> &voices, Soundfont * soundfont, 
         RangesType currentKeyRange = instDiv->isSet(champ_keyRange) ? instDiv->getGen(champ_keyRange).rValue : defaultKeyRange;
         if (currentKeyRange.byLo <= _key && _key <= currentKeyRange.byHi)
         {
-            Smpl * smpl = soundfont->getSample(instDiv->getGen(champ_sampleID).wValue);
+            Smpl * smpl = soundfont->getSample(instDiv->getGen(champ_sampleID).dwValue);
             if (smpl != nullptr)
                 prepareSmpl(voices, soundfont, prst, prstDiv, inst, instDiv, smpl);
         }

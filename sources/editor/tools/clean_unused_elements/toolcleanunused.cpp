@@ -59,7 +59,7 @@ void ToolCleanUnused::process(SoundfontManager * sm, EltID id, AbstractToolParam
             foreach (int k, sm->getSiblings(id))
             {
                 id.indexElt2 = k;
-                if (sm->get(id, champ_instrument).wValue == i)
+                if (sm->get(id, champ_instrument).dwValue == i)
                     instUsed = true;
             }
         }
@@ -87,7 +87,7 @@ void ToolCleanUnused::process(SoundfontManager * sm, EltID id, AbstractToolParam
             foreach (int k, sm->getSiblings(id))
             {
                 id.indexElt2 = k;
-                if (sm->get(id, champ_sampleID).wValue == i)
+                if (sm->get(id, champ_sampleID).dwValue == i)
                     smplUsed = true;
             }
         }

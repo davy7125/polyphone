@@ -49,7 +49,7 @@ static EltID getLinkedSample(EltID idSmpl)
     SFSampleLink link = sm->get(idSmpl, champ_sfSampleType).sfLinkValue;
     if (link == monoSample || link == RomMonoSample)
         return EltID();
-    EltID idLinked(elementSmpl, idSmpl.indexSf2, sm->get(idSmpl, champ_wSampleLink).wValue);
+    EltID idLinked(elementSmpl, idSmpl.indexSf2, sm->get(idSmpl, champ_wSampleLink).dwValue);
     return sm->isValid(idLinked) ? idLinked : EltID();
 }
 
@@ -656,7 +656,7 @@ void McpFunctions::addAnalysisFunctions(QList<McpFunction *> &functions)
                 RangesType velRange = range(idDiv, champ_velRange);
                 if (velocity > 0 && (velocity < velRange.byLo || velocity > velRange.byHi))
                     continue;
-                EltID idSmpl(elementSmpl, idInst.indexSf2, sm->get(idDiv, champ_sampleID).wValue);
+                EltID idSmpl(elementSmpl, idInst.indexSf2, sm->get(idDiv, champ_sampleID).dwValue);
                 if (!sm->isValid(idSmpl))
                     continue;
                 int sampleMode = qRound(effective(idDiv, champ_sampleModes));

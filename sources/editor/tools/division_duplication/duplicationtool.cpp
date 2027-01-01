@@ -66,7 +66,7 @@ DuplicationTool::DuplicationTool(EltID id) :
         else if (!_isInst)
         {
             // Load the full key range from the linked instrument
-            InstPrst * instElt = soundfont->getInstrument(division->getGen(champ_instrument).wValue);
+            InstPrst * instElt = soundfont->getInstrument(division->getGen(champ_instrument).dwValue);
             if (instElt != nullptr)
                 keyRange = getInstKeyRange(instElt);
         }
@@ -93,7 +93,7 @@ DuplicationTool::DuplicationTool(EltID id) :
         else if (!_isInst)
         {
             // Load the full vel range from the linked instrument
-            InstPrst * instElt = soundfont->getInstrument(division->getGen(champ_instrument).wValue);
+            InstPrst * instElt = soundfont->getInstrument(division->getGen(champ_instrument).dwValue);
             if (instElt != nullptr)
                 velRange = getInstVelRange(instElt);
         }

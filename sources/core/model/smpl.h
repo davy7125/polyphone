@@ -42,7 +42,7 @@ public:
     QString getName() { return _name; }
 
     Sound _sound;
-    quint16 _wSampleLink;
+    quint32 _dwSampleLink;
     SFSampleLink _sfSampleType;
 
     // TreeItem implementation
@@ -66,7 +66,7 @@ public:
     quint32 getRootKey() override { return _sound.getUInt32(champ_byOriginalPitch); }
     qint32 getPitchCorrection() override { return _sound.getInt32(champ_chPitchCorrection); }
     SFSampleLink getSampleType() override { return _sfSampleType; }
-    int getLinkedSampleIndex() override { return _wSampleLink; }
+    int getLinkedSampleIndex() override { return static_cast<int>(_dwSampleLink); }
 
 private:
     int _row;

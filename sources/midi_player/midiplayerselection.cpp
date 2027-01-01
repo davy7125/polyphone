@@ -213,11 +213,11 @@ void MidiPlayerSelection::startLoading(int sf2Index, QString fileName)
             foreach (int i, sm->getSiblings(idPrstInst))
             {
                 idPrstInst.indexElt2 = i;
-                idInstSmpl.indexElt = sm->get(idPrstInst, champ_instrument).wValue;
+                idInstSmpl.indexElt = sm->get(idPrstInst, champ_instrument).dwValue;
                 foreach (int j, sm->getSiblings(idInstSmpl))
                 {
                     idInstSmpl.indexElt2 = j;
-                    idSmpl.indexElt = sm->get(idInstSmpl, champ_sampleID).wValue;
+                    idSmpl.indexElt = sm->get(idInstSmpl, champ_sampleID).dwValue;
                     if (!sampleIndexes.contains(idSmpl.indexElt))
                     {
                         sampleIndexes << idSmpl.indexElt;

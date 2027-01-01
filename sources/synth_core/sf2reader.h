@@ -92,7 +92,7 @@ public:
         uint32_t sampleRate; // Never 0: replaced by the one of another sample or 44100 Hz
         uint8_t originalPitch;
         int8_t correction;
-        uint16_t sampleLink;
+        uint32_t sampleLink;
         SFSampleLink sampleType; // Without the bit 0x10 of the compressed samples, bit 0x8000 only if isRom
         bool isCompressed; // Ogg Vorbis data of an sf3 file
         uint32_t start16; // Position of the 16-bit data or of the compressed data in the file (UINT32_MAX if beyond 4 GB)

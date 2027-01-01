@@ -190,9 +190,9 @@ void ToolMixtureCreation::addSampleInInstrument(EltID idSmpl, int key, int minKe
         if (_sampleKey.contains(key))
         {
             EltID idLink = _sampleKey.take(key);
-            value.wValue = idLink.indexElt;
+            value.dwValue = idLink.indexElt;
             sm->set(idSmpl, champ_wSampleLink, value);
-            value.wValue = idSmpl.indexElt;
+            value.dwValue = idSmpl.indexElt;
             sm->set(idLink, champ_wSampleLink, value);
         }
         else
@@ -205,7 +205,7 @@ void ToolMixtureCreation::addSampleInInstrument(EltID idSmpl, int key, int minKe
     idInstSmpl.indexElt2 = sm->add(idInstSmpl);
 
     // Configuration
-    value.wValue = idSmpl.indexElt;
+    value.dwValue = idSmpl.indexElt;
     sm->set(idInstSmpl, champ_sampleID, value);
     value.rValue.byLo = minKey;
     value.rValue.byHi = key;

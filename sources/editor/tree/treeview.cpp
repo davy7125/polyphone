@@ -153,7 +153,7 @@ void TreeView::keyPressEvent(QKeyEvent * event)
                 break;
             case elementInstSmpl: {
                 // Find the corresponding sample
-                EltID id(elementSmpl, _sf2Index, SoundfontManager::getInstance()->get(currentId, champ_sampleID).wValue, -1, -1);
+                EltID id(elementSmpl, _sf2Index, SoundfontManager::getInstance()->get(currentId, champ_sampleID).dwValue, -1, -1);
                 TreeSortFilterProxy * proxy = dynamic_cast<TreeSortFilterProxy *>(this->model());
 
                 // Open the sample
@@ -162,7 +162,7 @@ void TreeView::keyPressEvent(QKeyEvent * event)
             } break;
             case elementPrstInst: {
                 // Find the corresponding instrument
-                EltID id(elementInst, _sf2Index, SoundfontManager::getInstance()->get(currentId, champ_instrument).wValue, -1, -1);
+                EltID id(elementInst, _sf2Index, SoundfontManager::getInstance()->get(currentId, champ_instrument).dwValue, -1, -1);
                 TreeSortFilterProxy * proxy = dynamic_cast<TreeSortFilterProxy *>(this->model());
                 if (!proxy->isFiltered(id))
                     this->onSelectionChanged(IdList(id));
@@ -945,7 +945,7 @@ void TreeView::onCreateElements(IdList ids, bool oneForEach)
                 SFSampleLink linkType = sm->get(id, champ_sfSampleType).sfLinkValue;
                 if (linkType != monoSample && linkType != RomMonoSample)
                 {
-                    quint16 otherSampleId = sm->get(id, champ_wSampleLink).wValue;
+                    int otherSampleId = sm->get(id, champ_wSampleLink).dwValue;
                     foreach (EltID idTmp, ids)
                     {
                         if (idTmp.indexElt == otherSampleId)

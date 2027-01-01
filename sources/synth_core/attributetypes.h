@@ -108,7 +108,7 @@ typedef enum
     champ_dwSampleRate = 136,
     champ_byOriginalPitch = 137,
     champ_chPitchCorrection = 138,
-    champ_wSampleLink = 139,
+    champ_wSampleLink = 139,            // 32 bits (dwValue), as the indexes of champ_instrument and champ_sampleID
     champ_sfSampleType = 140,
 
     champ_wPreset = 141,                // Start of preset fields

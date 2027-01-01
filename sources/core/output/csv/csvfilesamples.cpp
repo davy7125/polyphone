@@ -74,7 +74,7 @@ bool CsvFileSamples::writeSamples(SoundfontManager * sm, EltID idSf2)
             elements << QString::number(elt->_sfSampleType);
             break;
         }
-        elements << QString::number(elt->_wSampleLink);
+        elements << QString::number(elt->_dwSampleLink);
         elements << QString::number(elt->_sound.getUInt32(champ_byOriginalPitch));
         elements << QString::number(elt->_sound.getInt32(champ_chPitchCorrection));
         elements << QString::number(elt->_sound.getUInt32(champ_dwLength));

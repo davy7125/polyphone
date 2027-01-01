@@ -60,7 +60,7 @@ void ToolBalanceAdjustment::process(SoundfontManager * sm, EltID id, AbstractToo
         }
         else
         {
-            id2.indexElt = sm->get(id, champ_wSampleLink).wValue;
+            id2.indexElt = sm->get(id, champ_wSampleLink).dwValue;
             if (sm->isValid(id2))
                 _processedSamples << id2;
             else

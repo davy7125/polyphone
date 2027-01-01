@@ -364,7 +364,7 @@ void PageSf2::countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int
         foreach (int i, _sf2->getSiblings(id))
         {
             id.indexElt2 = i;
-            iTmp = _sf2->get(id, champ_instrument).wValue;
+            iTmp = _sf2->get(id, champ_instrument).dwValue;
             if (listInst.contains(iTmp))
             {
                 listInst.removeOne(iTmp);
@@ -381,7 +381,7 @@ void PageSf2::countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int
         foreach (int i, _sf2->getSiblings(id))
         {
             id.indexElt2 = i;
-            iTmp = _sf2->get(id, champ_sampleID).wValue;
+            iTmp = _sf2->get(id, champ_sampleID).dwValue;
             if (listSmpl.contains(iTmp))
             {
                 listSmpl.removeOne(iTmp);

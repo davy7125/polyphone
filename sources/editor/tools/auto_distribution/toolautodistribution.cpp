@@ -44,7 +44,7 @@ void ToolAutoDistribution::process(SoundfontManager * sm, EltID id, AbstractTool
         {
             EltID id2 = id;
             id2.typeElement = elementSmpl;
-            id2.indexElt = sm->get(id, champ_sampleID).wValue;
+            id2.indexElt = sm->get(id, champ_sampleID).dwValue;
             note = sm->get(id2, champ_byOriginalPitch).bValue;
         }
 

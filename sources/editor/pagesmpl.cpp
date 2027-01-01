@@ -275,7 +275,7 @@ void PageSmpl::updateInterface(QString editingSource)
         }
         if (sampleCount == 1)
         {
-            id2.indexElt = _sf2->get(id, champ_wSampleLink).wValue;
+            id2.indexElt = _sf2->get(id, champ_wSampleLink).dwValue;
             ui->comboLink->setCurrentIndex(ui->comboLink->findText(_sf2->getQstr(id2, champ_name)));
         }
         else
@@ -693,12 +693,12 @@ void PageSmpl::setType(int index)
     {
         // Sample lié
         EltID id2 = id;
-        id2.indexElt = _sf2->get(id, champ_wSampleLink).wValue;
+        id2.indexElt = _sf2->get(id, champ_wSampleLink).dwValue;
         switch (nouveauType)
         {
         case monoSample:
             // Suppression du lien vers le sample
-            val.wValue = 0;
+            val.dwValue = 0;
             _sf2->set(id, champ_wSampleLink, val);
 
             // Suppression du lien du sample anciennement lié
@@ -747,7 +747,7 @@ void PageSmpl::setLinkedSmpl(int index)
     EltID idLinkedOld = id;
     SFSampleLink type = _sf2->get(id, champ_sfSampleType).sfLinkValue;
     if (type != monoSample && type != RomMonoSample)
-        idLinkedOld.indexElt = _sf2->get(id, champ_wSampleLink).wValue;
+        idLinkedOld.indexElt = _sf2->get(id, champ_wSampleLink).dwValue;
     else
         idLinkedOld.indexElt = -1; // Pas de lien initialement
     EltID idLinkedNew = id;
@@ -777,7 +777,7 @@ void PageSmpl::setLinkedSmpl(int index)
     // Soundfont editing
     type = _sf2->get(id, champ_sfSampleType).sfLinkValue;
     if (type != monoSample && type != RomMonoSample)
-        idLinkedOld.indexElt = _sf2->get(id, champ_wSampleLink).wValue;
+        idLinkedOld.indexElt = _sf2->get(id, champ_wSampleLink).dwValue;
     else
         idLinkedOld.indexElt = -1; // Pas de lien initialement
     idLinkedNew = id;
@@ -806,7 +806,7 @@ void PageSmpl::setLinkedSmpl(int index)
     {
         val.sfLinkValue = monoSample;
         _sf2->set(idLinkedOld, champ_sfSampleType, val);
-        val.wValue = 0;
+        val.dwValue = 0;
         _sf2->set(idLinkedOld, champ_wSampleLink, val);
     }
     // Nouveau sample à lier ?
@@ -818,19 +818,19 @@ void PageSmpl::setLinkedSmpl(int index)
         {
             // On délie le sample lié au sample que l'on veut lier
             EltID id2 = id;
-            id2.indexElt = _sf2->get(idLinkedNew, champ_wSampleLink).wValue;
-            val.wValue = 0;
+            id2.indexElt = _sf2->get(idLinkedNew, champ_wSampleLink).dwValue;
+            val.dwValue = 0;
             _sf2->set(id2, champ_wSampleLink, val);
             val.sfLinkValue = monoSample;
             _sf2->set(id2, champ_sfSampleType, val);
         }
 
         // Lien vers le nouveau sample
-        val.wValue = idLinkedNew.indexElt;
+        val.dwValue = idLinkedNew.indexElt;
         _sf2->set(id, champ_wSampleLink, val);
 
         // Lien du nouveau sample lié
-        val.wValue = id.indexElt;
+        val.dwValue = id.indexElt;
         _sf2->set(idLinkedNew, champ_wSampleLink, val);
 
         // Restauration des types de liens
@@ -864,7 +864,7 @@ void PageSmpl::setLinkedSmpl(int index)
     else
     {
         // Plus de lien
-        val.wValue = 0;
+        val.dwValue = 0;
         _sf2->set(id, champ_wSampleLink, val);
         val.sfLinkValue = monoSample;
         _sf2->set(id, champ_sfSampleType, val);
@@ -948,7 +948,7 @@ EltID PageSmpl::getRepercussionID(EltID id)
     SFSampleLink typeLien = _sf2->get(id, champ_sfSampleType).sfLinkValue;
     if (typeLien != monoSample && typeLien != RomMonoSample &&
         ContextManager::configuration()->getValue(ConfManager::SECTION_NONE, "stereo_modification", true).toBool())
-        id2.indexElt = _sf2->get(id, champ_wSampleLink).wValue;
+        id2.indexElt = _sf2->get(id, champ_wSampleLink).dwValue;
     else
         id2.indexElt = -1;
 
@@ -1182,9 +1182,9 @@ void PageSmpl::onCutOrdered(int start, int end)
             _sf2->set(createdSmplId, champ_sfSampleType, val);
             val = _sf2->get(id2, champ_sfSampleType);
             _sf2->set(createdSmplId2, champ_sfSampleType, val);
-            val.wValue = createdSmplId2.indexElt;
+            val.dwValue = createdSmplId2.indexElt;
             _sf2->set(createdSmplId, champ_wSampleLink, val);
-            val.wValue = createdSmplId.indexElt;
+            val.dwValue = createdSmplId.indexElt;
             _sf2->set(createdSmplId2, champ_wSampleLink, val);
         }
     }

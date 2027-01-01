@@ -124,7 +124,7 @@ void GrandOrguePipe::process(EltID parent, int key)
 
         // Link to the sample
         AttributeValue val;
-        val.wValue = sampleIds[i];
+        val.dwValue = sampleIds[i];
         sm->set(idInstSmpl, champ_sampleID, val);
 
         // Pan
@@ -190,7 +190,7 @@ void GrandOrguePipe::process(EltID parent, int key)
 
             // Link to the sample
             AttributeValue val;
-            val.wValue = sampleIds[i];
+            val.dwValue = sampleIds[i];
             sm->set(idInstSmpl, champ_sampleID, val);
 
             // Pan
@@ -324,7 +324,7 @@ QList<int> GrandOrguePipe::getSampleIds(int sf2Id, QString relativeFilePath)
             {
                 // Gauche
                 sm->set(idElt, champ_name, name2);
-                val.wValue = idElt.indexElt + 1;
+                val.dwValue = idElt.indexElt + 1;
                 sm->set(idElt, champ_wSampleLink, val);
                 val.sfLinkValue = leftSample;
                 sm->set(idElt, champ_sfSampleType, val);
@@ -333,7 +333,7 @@ QList<int> GrandOrguePipe::getSampleIds(int sf2Id, QString relativeFilePath)
             {
                 // Droite
                 sm->set(idElt, champ_name, name);
-                val.wValue = idElt.indexElt - 1;
+                val.dwValue = idElt.indexElt - 1;
                 sm->set(idElt, champ_wSampleLink, val);
                 val.sfLinkValue = rightSample;
                 sm->set(idElt, champ_sfSampleType, val);
@@ -342,7 +342,7 @@ QList<int> GrandOrguePipe::getSampleIds(int sf2Id, QString relativeFilePath)
         else
         {
             sm->set(idElt, champ_name, name);
-            val.wValue = 0;
+            val.dwValue = 0;
             sm->set(idElt, champ_wSampleLink, val);
             val.sfLinkValue = monoSample;
             sm->set(idElt, champ_sfSampleType, val);

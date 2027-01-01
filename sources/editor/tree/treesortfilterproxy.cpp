@@ -256,7 +256,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         foreach (int j, _sm->getSiblings(idTmp))
         {
             idTmp.indexElt2 = j;
-            quint16 smplIndex = _sm->get(idTmp, champ_sampleID).wValue;
+            int smplIndex = _sm->get(idTmp, champ_sampleID).dwValue;
             if (_matchingSamples.contains(smplIndex))
             {
                 extraInst.insert(i);
@@ -273,7 +273,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         foreach (int j, _sm->getSiblings(idTmp))
         {
             idTmp.indexElt2 = j;
-            quint16 instIndex = _sm->get(idTmp, champ_instrument).wValue;
+            int instIndex = _sm->get(idTmp, champ_instrument).dwValue;
             if (_matchingInstruments.contains(instIndex) || extraInst.contains(instIndex))
             {
                 extraPrst.insert(i);
@@ -289,7 +289,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         foreach (int j, _sm->getSiblings(idTmp))
         {
             idTmp.indexElt2 = j;
-            _matchingInstruments.insert(_sm->get(idTmp, champ_instrument).wValue);
+            _matchingInstruments.insert(_sm->get(idTmp, champ_instrument).dwValue);
         }
     }
 
@@ -300,7 +300,7 @@ void TreeSortFilterProxy::findMatches(int idSf2, QString filter)
         foreach (int j, _sm->getSiblings(idTmp))
         {
             idTmp.indexElt2 = j;
-            _matchingSamples.insert(_sm->get(idTmp, champ_sampleID).wValue);
+            _matchingSamples.insert(_sm->get(idTmp, champ_sampleID).dwValue);
         }
     }
 

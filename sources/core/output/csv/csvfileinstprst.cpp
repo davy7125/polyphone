@@ -122,7 +122,7 @@ bool CsvFileInstPrst::write(SoundfontManager * sm, EltID idElt)
 
         QStringList elements;
         elements << QString::number(div->getId().indexElt2);
-        elements << QString::number((_isPrst ? _attributes[champ_instrument] : _attributes[champ_sampleID]).wValue);
+        elements << QString::number((_isPrst ? _attributes[champ_instrument] : _attributes[champ_sampleID]).dwValue);
 
         elements << getRValue(champ_keyRange);
         elements << getRValue(champ_velRange);

@@ -58,7 +58,7 @@ SfzParamList::SfzParamList(SoundfontManager * sf2, SfzParamList * paramPrst, Elt
         loadModulators(sf2, EltID(elementInstMod, idInst.indexSf2, idInst.indexElt));
 
         // Properties of the linked sample
-        EltID idSmpl = EltID(elementSmpl, idInst.indexSf2, sf2->get(idInst, champ_sampleID).wValue);
+        EltID idSmpl = EltID(elementSmpl, idInst.indexSf2, sf2->get(idInst, champ_sampleID).dwValue);
         if (!_attributes.contains(champ_overridingRootKey))
         {
             _attributes << champ_overridingRootKey;

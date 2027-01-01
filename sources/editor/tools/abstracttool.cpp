@@ -85,7 +85,7 @@ void AbstractTool::completeIdsToProcess()
                 if (typeLien != monoSample && typeLien != RomMonoSample)
                 {
                     idLinked = id;
-                    idLinked.indexElt = sm->get(id, champ_wSampleLink).wValue;
+                    idLinked.indexElt = sm->get(id, champ_wSampleLink).dwValue;
                     if (!_idsToProcess.contains(idLinked))
                         _idsToProcess << idLinked;
                 }

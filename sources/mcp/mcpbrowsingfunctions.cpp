@@ -59,7 +59,7 @@ static QJsonObject describeSample(EltID id, bool detailed)
     SFSampleLink link = sm->get(id, champ_sfSampleType).sfLinkValue;
     result["channel"] = McpUtils::sampleChannel(link);
     if (link != monoSample && link != RomMonoSample)
-        result["linked_sample"] = McpUtils::idToString(EltID(elementSmpl, id.indexSf2, sm->get(id, champ_wSampleLink).wValue));
+        result["linked_sample"] = McpUtils::idToString(EltID(elementSmpl, id.indexSf2, sm->get(id, champ_wSampleLink).dwValue));
 
     if (detailed)
     {
@@ -81,7 +81,7 @@ static QJsonObject describeSample(EltID id, bool detailed)
             foreach (int j, sm->getSiblings(idDiv))
             {
                 idDiv.indexElt2 = j;
-                if (sm->get(idDiv, champ_sampleID).wValue == id.indexElt)
+                if (sm->get(idDiv, champ_sampleID).dwValue == id.indexElt)
                 {
                     usedBy.append(McpUtils::brief(idInst));
                     break;
@@ -100,7 +100,7 @@ static QJsonObject describeDivision(EltID idDiv)
     result["id"] = McpUtils::idToString(idDiv);
     if (idDiv.typeElement == elementInstSmpl)
     {
-        EltID idSmpl(elementSmpl, idDiv.indexSf2, sm->get(idDiv, champ_sampleID).wValue);
+        EltID idSmpl(elementSmpl, idDiv.indexSf2, sm->get(idDiv, champ_sampleID).dwValue);
         QJsonObject sample = McpUtils::brief(idSmpl);
         int rootKey = sm->get(idSmpl, champ_byOriginalPitch).bValue;
         sample["root_key"] = rootKey;
@@ -108,7 +108,7 @@ static QJsonObject describeDivision(EltID idDiv)
         result["sample"] = sample;
     }
     else
-        result["instrument"] = McpUtils::brief(EltID(elementInst, idDiv.indexSf2, sm->get(idDiv, champ_instrument).wValue));
+        result["instrument"] = McpUtils::brief(EltID(elementInst, idDiv.indexSf2, sm->get(idDiv, champ_instrument).dwValue));
 
     RangesType keyRange = sm->isSet(idDiv, champ_keyRange) ? sm->get(idDiv, champ_keyRange).rValue :
                               AttributeBase::getDefaultStoredValue(champ_keyRange, false).rValue;
@@ -160,7 +160,7 @@ static QJsonObject describeInstPrst(EltID id, bool detailed)
                                    AttributeBase::getDefaultStoredValue(champ_keyRange, false).rValue;
             minKey = qMin(minKey, static_cast<int>(range.byLo));
             maxKey = qMax(maxKey, static_cast<int>(range.byHi));
-            int index = sm->get(idDiv, isPrst ? champ_instrument : champ_sampleID).wValue;
+            int index = sm->get(idDiv, isPrst ? champ_instrument : champ_sampleID).dwValue;
             if (isPrst && !elementIndexes.contains(index))
             {
                 elementIndexes << index;
@@ -201,7 +201,7 @@ static QJsonObject describeInstPrst(EltID id, bool detailed)
             foreach (int j, sm->getSiblings(idPrstDiv))
             {
                 idPrstDiv.indexElt2 = j;
-                if (sm->get(idPrstDiv, champ_instrument).wValue == id.indexElt)
+                if (sm->get(idPrstDiv, champ_instrument).dwValue == id.indexElt)
                 {
                     usedBy.append(McpUtils::brief(idPrst));
                     break;
@@ -279,7 +279,7 @@ static QJsonObject describeVoice(EngineVoiceParameters &engine, int indexSf2, In
     if (voiceParam == nullptr)
         return QJsonObject();
     VoiceParam &param = *voiceParam;
-    int sampleIndex = inst->getDivision(instDivIndex)->getAttributeValues()[champ_sampleID].wValue;
+    int sampleIndex = inst->getDivision(instDivIndex)->getAttributeValues()[champ_sampleID].dwValue;
 
     SoundfontManager * sm = SoundfontManager::getInstance();
     QJsonObject voice;
@@ -369,7 +369,7 @@ static QJsonObject describeKey(EltID id, int key, int velocity)
             if (division == nullptr || !division->isPlayable() || !inRanges(division, prst->getGlobalDivision(), key, velocity) ||
                 !division->getAttributeSet()[champ_instrument])
                 continue;
-            InstPrst * inst = soundfont->getInstrument(division->getAttributeValues()[champ_instrument].wValue);
+            InstPrst * inst = soundfont->getInstrument(division->getAttributeValues()[champ_instrument].dwValue);
             if (inst != nullptr)
                 addInstrumentVoices(prst, i, inst);
         }

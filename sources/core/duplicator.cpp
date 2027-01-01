@@ -190,7 +190,7 @@ EltID Duplicator::linkSmpl(EltID idSource, EltID idDest)
     idDest.typeElement = elementInstSmpl;
     idDest.indexElt2 = _sm->add(idDest);
     AttributeValue val;
-    val.wValue = idSource.indexElt;
+    val.dwValue = idSource.indexElt;
     _sm->set(idDest, champ_sampleID, val);
 
     // Balance
@@ -223,7 +223,7 @@ EltID Duplicator::linkInst(EltID idSource, EltID idDest)
     idDest.typeElement = elementPrstInst;
     idDest.indexElt2 = _sm->add(idDest);
     AttributeValue val;
-    val.wValue = idSource.indexElt;
+    val.dwValue = idSource.indexElt;
     _sm->set(idDest, champ_instrument, val);
     return idDest;
 }
@@ -333,15 +333,15 @@ EltID Duplicator::copySmpl(EltID idSource, EltID idDest)
         {
             // Possible?
             EltID idSourceLink = idSource;
-            idSourceLink.indexElt = _sm->get(idSource, champ_wSampleLink).wValue;
+            idSourceLink.indexElt = _sm->get(idSource, champ_wSampleLink).dwValue;
             AttributeValue val;
             if (_listCopy.contains(idSourceLink))
             {
                 // Association
                 EltID idDestLink = _listPaste.at(_listCopy.indexOf(idSourceLink));
-                val.wValue = idDestLink.indexElt;
+                val.dwValue = idDestLink.indexElt;
                 _sm->set(idDest, champ_wSampleLink, val);
-                val.wValue = idDest.indexElt;
+                val.dwValue = idDest.indexElt;
                 _sm->set(idDestLink, champ_wSampleLink, val);
 
                 switch (_sm->get(idSource, champ_sfSampleType).sfLinkValue)
@@ -365,7 +365,7 @@ EltID Duplicator::copySmpl(EltID idSource, EltID idDest)
                     val.sfLinkValue = RomRightSample;
                     break;
                 default:
-                    val.wValue = 0;
+                    val.dwValue = 0;
                     _sm->set(idDest, champ_wSampleLink, val);
                     _sm->set(idDestLink, champ_wSampleLink, val);
 
@@ -409,7 +409,7 @@ EltID Duplicator::copyInst(EltID idSource, EltID idDest, bool withSmpl)
         foreach (int i, _sm->getSiblings(idSource))
         {
             idSource.indexElt2 = i;
-            idSmpl.indexElt = _sm->get(idSource, champ_sampleID).wValue;
+            idSmpl.indexElt = _sm->get(idSource, champ_sampleID).dwValue;
             if (!_listCopy.contains(idSmpl)) // Ne pas copier un smpl déjà copié
                 copy(idSmpl, idDest);
 
@@ -418,7 +418,7 @@ EltID Duplicator::copyInst(EltID idSource, EltID idDest, bool withSmpl)
             if (sampleLink != RomMonoSample && sampleLink != monoSample)
             {
                 EltID idSmplLink = idSmpl;
-                idSmplLink.indexElt = _sm->get(idSmpl, champ_wSampleLink).wValue;
+                idSmplLink.indexElt = _sm->get(idSmpl, champ_wSampleLink).dwValue;
                 if (!_listCopy.contains(idSmplLink))
                     copy(idSmplLink, idDest);
             }
@@ -517,7 +517,7 @@ EltID Duplicator::copyPrst(EltID idSource, EltID idDest, bool withInst)
         foreach (int i,_sm->getSiblings(idSource))
         {
             idSource.indexElt2 = i;
-            idInst.indexElt = _sm->get(idSource, champ_instrument).wValue;
+            idInst.indexElt = _sm->get(idSource, champ_instrument).dwValue;
             if (!_listCopy.contains(idInst)) // Ne pas copier un inst déjà copié
                 copy(idInst, idDest);
         }
@@ -671,11 +671,11 @@ void Duplicator::copyGen(EltID idSource, EltID idDest)
                 idLinkSource.typeElement = elementSmpl;
             else
                 idLinkSource.typeElement = elementInst;
-            idLinkSource.indexElt = _sm->get(idSource, (AttributeType)i).wValue;
+            idLinkSource.indexElt = _sm->get(idSource, (AttributeType)i).dwValue;
             if (_listCopy.contains(idLinkSource))
-                val.wValue = _listPaste.at(_listCopy.indexOf(idLinkSource)).indexElt;
+                val.dwValue = _listPaste.at(_listCopy.indexOf(idLinkSource)).indexElt;
             else
-                val.wValue = idLinkSource.indexElt;
+                val.dwValue = idLinkSource.indexElt;
         }
         else
             val = _sm->get(idSource, (AttributeType)i);

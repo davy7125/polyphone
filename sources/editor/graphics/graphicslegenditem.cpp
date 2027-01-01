@@ -88,12 +88,12 @@ void GraphicsLegendItem::setIds(QList<EltID> ids, QList<int> highlightedIds, int
             if (id.typeElement == elementInstSmpl)
             {
                 idLink.typeElement = elementSmpl;
-                idLink.indexElt = sm->get(id, champ_sampleID).wValue;
+                idLink.indexElt = sm->get(id, champ_sampleID).dwValue;
             }
             else
             {
                 idLink.typeElement = elementInst;
-                idLink.indexElt = sm->get(id, champ_instrument).wValue;
+                idLink.indexElt = sm->get(id, champ_instrument).dwValue;
             }
             _textTop << sm->getQstr(idLink, champ_name);
         }

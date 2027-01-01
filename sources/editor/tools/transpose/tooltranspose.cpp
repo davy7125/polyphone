@@ -99,7 +99,7 @@ void ToolTranspose::process(SoundfontManager * sm, EltID id, AbstractToolParamet
             // Note de base
             EltID idSmpl = divId;
             idSmpl.typeElement = elementSmpl;
-            idSmpl.indexElt = sm->get(divId, champ_sampleID).wValue;
+            idSmpl.indexElt = sm->get(divId, champ_sampleID).dwValue;
             int rootKey = sm->get(idSmpl, champ_byOriginalPitch).bValue;
             if (sm->isSet(id, champ_overridingRootKey))
                 rootKey = sm->get(id, champ_overridingRootKey).wValue;

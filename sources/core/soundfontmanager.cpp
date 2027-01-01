@@ -231,7 +231,7 @@ AttributeValue SoundfontManager::get(EltID id, AttributeType champ)
         case champ_chPitchCorrection:
             value.cValue = tmp->_sound.getInt32(champ_chPitchCorrection); break;
         case champ_wSampleLink:
-            value.wValue = tmp->_wSampleLink; break;
+            value.dwValue = tmp->_dwSampleLink; break;
         case champ_sfSampleType:
             value.sfLinkValue = tmp->_sfSampleType; break;
         default:
@@ -947,7 +947,7 @@ int SoundfontManager::remove(EltID id, bool permanently, bool storeAction, int *
                 foreach (Division *bagTmp, instTmp->getDivisions().values())
                 {
                     if (!bagTmp->isHidden() && bagTmp->isSet(champ_sampleID) &&
-                            bagTmp->getGen(champ_sampleID).wValue == id.indexElt)
+                            bagTmp->getGen(champ_sampleID).dwValue == id.indexElt)
                     {
                         if (message != nullptr && (*message) % 2 != 0)
                             *message *= 2;
@@ -962,10 +962,10 @@ int SoundfontManager::remove(EltID id, bool permanently, bool storeAction, int *
         AttributeValue value;
         foreach (Smpl * smplTmp, _soundfonts->getSoundfont(id.indexSf2)->getSamples().values())
         {
-            if (!smplTmp->isHidden() && smplTmp->_wSampleLink == id.indexElt)
+            if (!smplTmp->isHidden() && smplTmp->_dwSampleLink == id.indexElt)
             {
                 id2 = smplTmp->getId();
-                value.wValue = 0;
+                value.dwValue = 0;
                 this->set(id2, champ_wSampleLink, value);
                 value.sfLinkValue = monoSample;
                 this->set(id2, champ_sfSampleType, value);
@@ -988,7 +988,7 @@ int SoundfontManager::remove(EltID id, bool permanently, bool storeAction, int *
                 foreach (Division *bagTmp, prstTmp->getDivisions().values())
                 {
                     if (!bagTmp->isHidden() && bagTmp->isSet(champ_instrument) &&
-                            bagTmp->getGen(champ_instrument).wValue == id.indexElt)
+                            bagTmp->getGen(champ_instrument).dwValue == id.indexElt)
                     {
                         if (message != nullptr && (*message) % 3 != 0)
                             *message *= 3;
@@ -1277,8 +1277,8 @@ int SoundfontManager::set(EltID id, AttributeType champ, AttributeValue value)
             oldValue.cValue = tmp->_sound.getInt32(champ_chPitchCorrection);
             tmp->_sound.set(champ_chPitchCorrection, value); break;
         case champ_wSampleLink:
-            oldValue.wValue = tmp->_wSampleLink;
-            tmp->_wSampleLink = value.wValue; break;
+            oldValue.dwValue = tmp->_dwSampleLink;
+            tmp->_dwSampleLink = value.dwValue; break;
         case champ_sfSampleType:
             oldValue.sfLinkValue = tmp->_sfSampleType;
             tmp->_sfSampleType = value.sfLinkValue; break;
@@ -2108,8 +2108,8 @@ int SoundfontManager::compareName(EltID idDiv1, EltID idDiv2)
 {
     AttributeType champId = (idDiv1.typeElement == elementInstSmpl ? champ_sampleID : champ_instrument);
     ElementType divisionType = (idDiv1.typeElement == elementInstSmpl ? elementSmpl : elementInst);
-    QString name1 = this->getQstr(EltID(divisionType, idDiv1.indexSf2, this->get(idDiv1, champId).wValue), champ_nameSort);
-    QString name2 = this->getQstr(EltID(divisionType, idDiv2.indexSf2, this->get(idDiv2, champId).wValue), champ_nameSort);
+    QString name1 = this->getQstr(EltID(divisionType, idDiv1.indexSf2, this->get(idDiv1, champId).dwValue), champ_nameSort);
+    QString name2 = this->getQstr(EltID(divisionType, idDiv2.indexSf2, this->get(idDiv2, champId).dwValue), champ_nameSort);
     if (name1 != name2)
         return Utils::naturalOrder(name1, name2);
     return 0;
@@ -2545,9 +2545,9 @@ QMap<int, int> SoundfontManager::getDuplicateSamples(int sf2Index)
         int linkedIndex = -1;
         if (smpl->_sfSampleType != monoSample)
         {
-            linkedIndex = smpl->_wSampleLink;
+            linkedIndex = smpl->_dwSampleLink;
             if (linkedIndex == i || !isComparable(linkedIndex) || samples.atIndex(linkedIndex)->_sfSampleType == monoSample ||
-                samples.atIndex(linkedIndex)->_wSampleLink != i)
+                samples.atIndex(linkedIndex)->_dwSampleLink != i)
                 continue;
             configuration += "|" + getConfiguration(samples.atIndex(linkedIndex));
         }

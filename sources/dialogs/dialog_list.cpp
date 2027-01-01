@@ -74,7 +74,7 @@ void DialogList::showDialog(EltID idSrc, bool isAssociation)
     int selectedId = -1;
     SoundfontManager * sm = SoundfontManager::getInstance();
     if (!isAssociation)
-        selectedId = sm->get(idSrc, idSrc.typeElement == elementInstSmpl ? champ_sampleID : champ_instrument).wValue;
+        selectedId = sm->get(idSrc, idSrc.typeElement == elementInstSmpl ? champ_sampleID : champ_instrument).dwValue;
 
     // Bank LSB of the presets as a superscript
     QAbstractItemDelegate * previousDelegate = ui->listWidget->itemDelegate();

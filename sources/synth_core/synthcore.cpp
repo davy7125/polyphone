@@ -315,7 +315,7 @@ void SynthCore::playPrst(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPrst 
         currentVelRange = getRange(prstZone, champ_velRange, defaultVelRange);
         if (currentKeyRange.byLo <= key && key <= currentKeyRange.byHi && currentVelRange.byLo <= velocity && velocity <= currentVelRange.byHi)
         {
-            ISynthInstPrst * inst = soundfont->getSynthInstrument(getAttribute(prstZone, champ_instrument).wValue);
+            ISynthInstPrst * inst = soundfont->getSynthInstrument(getAttribute(prstZone, champ_instrument).dwValue);
             if (inst != nullptr)
                 this->playInst(sf2Id, soundfont, inst, channel, key, velocity, prst, prstZone);
         }
@@ -346,7 +346,7 @@ void SynthCore::playInst(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPrst 
         currentVelRange = getRange(instZone, champ_velRange, defaultVelRange);
         if (currentKeyRange.byLo <= key && key <= currentKeyRange.byHi && currentVelRange.byLo <= velocity && velocity <= currentVelRange.byHi)
         {
-            ISynthSample * smpl = soundfont->getSynthSample(getAttribute(instZone, champ_sampleID).wValue);
+            ISynthSample * smpl = soundfont->getSynthSample(getAttribute(instZone, champ_sampleID).dwValue);
             if (smpl != nullptr)
                 this->playSmpl(sf2Id, smpl, channel, key, velocity, false,
                                inst, instZone, prst, prstZone, soundfont);

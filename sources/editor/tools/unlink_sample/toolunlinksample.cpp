@@ -31,7 +31,7 @@ void ToolUnlinkSample::process(SoundfontManager * sm, EltID id, AbstractToolPara
 
     // Link sample
     EltID otherId = id;
-    otherId.indexElt = sm->get(id, champ_wSampleLink).wValue;
+    otherId.indexElt = sm->get(id, champ_wSampleLink).dwValue;
 
     // Unlink both sample
     unlink(sm, id);
@@ -56,9 +56,9 @@ void ToolUnlinkSample::unlink(SoundfontManager * sm, EltID idSample)
     }
 
     // Linked sample id
-    if (sm->get(idSample, champ_wSampleLink).wValue != 0)
+    if (sm->get(idSample, champ_wSampleLink).dwValue != 0)
     {
-        value.wValue = 0;
+        value.dwValue = 0;
         sm->set(idSample, champ_wSampleLink, value);
     }
 }

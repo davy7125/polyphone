@@ -836,12 +836,12 @@ void GraphicsViewRange::mouseDoubleClickEvent(QMouseEvent * event)
             if (divId.typeElement == elementInstSmpl)
             {
                 childId.typeElement = elementSmpl;
-                childId.indexElt = _sf2->get(divId, champ_sampleID).wValue;
+                childId.indexElt = _sf2->get(divId, champ_sampleID).dwValue;
             }
             else if (divId.typeElement == elementPrstInst)
             {
                 childId.typeElement = elementInst;
-                childId.indexElt = _sf2->get(divId, champ_instrument).wValue;
+                childId.indexElt = _sf2->get(divId, champ_instrument).dwValue;
             }
             else
                 continue;
@@ -1141,7 +1141,7 @@ EltID GraphicsViewRange::findBrother(EltID id)
         SoundfontManager * sm = SoundfontManager::getInstance();
         EltID idSmpl = id;
         idSmpl.typeElement = elementSmpl;
-        idSmpl.indexElt = sm->get(id, champ_sampleID).wValue;
+        idSmpl.indexElt = sm->get(id, champ_sampleID).dwValue;
 
         // Sample linked to another one?
         SFSampleLink typeLink = sm->get(idSmpl, champ_sfSampleType).sfLinkValue;
@@ -1149,7 +1149,7 @@ EltID GraphicsViewRange::findBrother(EltID id)
                 typeLink == RomRightSample || typeLink == RomLeftSample || typeLink == RomLinkedSample)
         {
             // Characteristics to find in the other divisions
-            int numSmpl2 = sm->get(idSmpl, champ_wSampleLink).wValue;
+            int numSmpl2 = sm->get(idSmpl, champ_wSampleLink).dwValue;
             RangesType keyRange = sm->get(id, champ_keyRange).rValue;
             RangesType velRange = sm->get(id, champ_velRange).rValue;
 
@@ -1167,7 +1167,7 @@ EltID GraphicsViewRange::findBrother(EltID id)
                     if (keyRange2.byLo == keyRange.byLo && keyRange2.byHi == keyRange.byHi &&
                             velRange2.byLo == velRange.byLo && velRange2.byHi == velRange.byHi)
                     {
-                        int iTmp = sm->get(id2, champ_sampleID).wValue;
+                        int iTmp = sm->get(id2, champ_sampleID).dwValue;
                         if (iTmp == idSmpl.indexElt)
                             numBrothers = 2; // ambiguity, another sample is like id
                         else if (iTmp == numSmpl2)

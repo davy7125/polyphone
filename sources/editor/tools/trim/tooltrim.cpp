@@ -83,7 +83,7 @@ void ToolTrim::process(SoundfontManager * sm, EltID id, AbstractToolParameters *
         SFSampleLink typeLien = sm->get(id, champ_sfSampleType).sfLinkValue;
         if (typeLien != monoSample && typeLien != RomMonoSample)
         {
-            id2.indexElt = sm->get(id, champ_wSampleLink).wValue;
+            id2.indexElt = sm->get(id, champ_wSampleLink).dwValue;
             if (this->isProcessed(id2))
             {
                 withLink = true;

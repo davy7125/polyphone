@@ -169,7 +169,7 @@ void TreeModel::elementUpdated(EltID id)
             {
                 QModelIndex indexDiv = this->index(j, 0, indexElt);
                 Division * item = static_cast<Division*>(indexDiv.internalPointer());
-                if (item->getGen(champ_sampleID).wValue == id.indexElt)
+                if (item->getGen(champ_sampleID).dwValue == id.indexElt)
                     emit dataChanged(indexDiv, indexDiv);
             }
         }
@@ -185,7 +185,7 @@ void TreeModel::elementUpdated(EltID id)
             {
                 QModelIndex indexDiv = this->index(j, 0, indexElt);
                 Division * item = static_cast<Division*>(indexDiv.internalPointer());
-                if (item->getGen(champ_instrument).wValue == id.indexElt)
+                if (item->getGen(champ_instrument).dwValue == id.indexElt)
                     emit dataChanged(indexDiv, indexDiv);
             }
         }

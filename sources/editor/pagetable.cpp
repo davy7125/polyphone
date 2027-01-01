@@ -120,7 +120,7 @@ void PageTable::afficheTable(bool justSelection, bool sameElement)
                 {
                     EltID idLinked = id;
                     idLinked.typeElement = this->contenu;
-                    idLinked.indexElt = _sf2->get(id, this->contenant == elementInst ? champ_sampleID : champ_instrument).wValue;
+                    idLinked.indexElt = _sf2->get(id, this->contenant == elementInst ? champ_sampleID : champ_instrument).dwValue;
                     titles << _sf2->getQstr(idLinked, champ_name);
                 }
             }
@@ -280,7 +280,7 @@ void PageTable::fillColumn(int numCol, EltID id)
         // Data about linked samples
         EltID idSmpl = id;
         idSmpl.typeElement = elementSmpl;
-        idSmpl.indexElt = _sf2->get(id, champ_sampleID).wValue;
+        idSmpl.indexElt = _sf2->get(id, champ_sampleID).dwValue;
 
         row = _table->getRow(champ_byOriginalPitch);
         if (row > -1)
@@ -432,12 +432,12 @@ void PageTable::set(int ligne, int colonne, bool allowPropagation)
         // Répercussion des modifications sur le sample stéréo s'il est présent
         EltID idSmpl = id;
         idSmpl.typeElement = elementSmpl;
-        idSmpl.indexElt = _sf2->get(id, champ_sampleID).wValue;
+        idSmpl.indexElt = _sf2->get(id, champ_sampleID).dwValue;
         SFSampleLink typeLink = _sf2->get(idSmpl, champ_sfSampleType).sfLinkValue;
         if (typeLink == rightSample || typeLink == leftSample || typeLink == linkedSample ||
             typeLink == RomRightSample || typeLink == RomLeftSample || typeLink == RomLinkedSample)
         {
-            int numSmpl2 = _sf2->get(idSmpl, champ_wSampleLink).wValue;
+            int numSmpl2 = _sf2->get(idSmpl, champ_wSampleLink).dwValue;
             RangesType keyRange = _sf2->get(id, champ_keyRange).rValue;
             RangesType velRange = _sf2->get(id, champ_velRange).rValue;
 
@@ -455,7 +455,7 @@ void PageTable::set(int ligne, int colonne, bool allowPropagation)
                     if (keyRange2.byLo == keyRange.byLo && keyRange2.byHi == keyRange.byHi &&
                         velRange2.byLo == velRange.byLo && velRange2.byHi == velRange.byHi)
                     {
-                        int iTmp = _sf2->get(idTmp, champ_sampleID).wValue;
+                        int iTmp = _sf2->get(idTmp, champ_sampleID).dwValue;
                         if (iTmp == idSmpl.indexElt)
                             ok = false; // ambiguité
                         else if (iTmp == numSmpl2)
@@ -671,7 +671,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
         if (id.typeElement == elementInstSmpl)
         {
             id2.typeElement = elementSmpl;
-            id2.indexElt = _sf2->get(id, champ_sampleID).wValue;
+            id2.indexElt = _sf2->get(id, champ_sampleID).dwValue;
             limSup = _sf2->get(id2, champ_dwLength).dwValue;
         }
         else
@@ -681,7 +681,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
             foreach (int i, _sf2->getSiblings(id3))
             {
                 id3.indexElt2 = i;
-                id2.indexElt = _sf2->get(id3, champ_sampleID).wValue;
+                id2.indexElt = _sf2->get(id3, champ_sampleID).dwValue;
                 if (i == 0 || _sf2->get(id2, champ_dwLength).dwValue < (unsigned)limSup)
                     limSup = _sf2->get(id2, champ_dwLength).dwValue;
             }
@@ -695,7 +695,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
         if (id.typeElement == elementInstSmpl)
         {
             id2.typeElement = elementSmpl;
-            id2.indexElt = _sf2->get(id, champ_sampleID).wValue;
+            id2.indexElt = _sf2->get(id, champ_sampleID).dwValue;
             limInf = - (int)_sf2->get(id2, champ_dwLength).dwValue;
         }
         else
@@ -705,7 +705,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
             foreach (int i, _sf2->getSiblings(id3))
             {
                 id3.indexElt2 = i;
-                id2.indexElt = _sf2->get(id3, champ_sampleID).wValue;
+                id2.indexElt = _sf2->get(id3, champ_sampleID).dwValue;
                 if (i == 0 || -(signed)_sf2->get(id2, champ_dwLength).dwValue > limInf)
                     limInf = - (int)_sf2->get(id2, champ_dwLength).dwValue;
             }
@@ -723,7 +723,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
         if (id.typeElement == elementInstSmpl)
         {
             id2.typeElement = elementSmpl;
-            id2.indexElt = _sf2->get(id, champ_sampleID).wValue;
+            id2.indexElt = _sf2->get(id, champ_sampleID).dwValue;
             limInf = - (int)_sf2->get(id2, champ_dwStartLoop).dwValue;
         }
         else
@@ -733,7 +733,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
             foreach (int i, _sf2->getSiblings(id3))
             {
                 id3.indexElt2 = i;
-                id2.indexElt = _sf2->get(id3, champ_sampleID).wValue;
+                id2.indexElt = _sf2->get(id3, champ_sampleID).dwValue;
                 if (i == 0 || -(signed)_sf2->get(id2, champ_dwStartLoop).dwValue > limInf)
                     limInf = - (int)_sf2->get(id2, champ_dwStartLoop).dwValue;
             }
@@ -745,7 +745,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
         if (id.typeElement == elementInstSmpl)
         {
             id2.typeElement = elementSmpl;
-            id2.indexElt = _sf2->get(id, champ_sampleID).wValue;
+            id2.indexElt = _sf2->get(id, champ_sampleID).dwValue;
             limSup = _sf2->get(id2, champ_dwLength).dwValue - _sf2->get(id2, champ_dwStartLoop).dwValue;
         }
         else
@@ -755,7 +755,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
             foreach (int i, _sf2->getSiblings(id3))
             {
                 id3.indexElt2 = i;
-                id2.indexElt = _sf2->get(id3, champ_sampleID).wValue;
+                id2.indexElt = _sf2->get(id3, champ_sampleID).dwValue;
                 if (i == 0 || \
                                       _sf2->get(id2, champ_dwLength).dwValue -
                                       _sf2->get(id2, champ_dwStartLoop).dwValue < (unsigned)limSup)
@@ -771,7 +771,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
         if (id.typeElement == elementInstSmpl)
         {
             id2.typeElement = elementSmpl;
-            id2.indexElt = _sf2->get(id, champ_sampleID).wValue;
+            id2.indexElt = _sf2->get(id, champ_sampleID).dwValue;
             limInf = - (int)_sf2->get(id2, champ_dwEndLoop).dwValue;
         }
         else
@@ -781,7 +781,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
             foreach (int i, _sf2->getSiblings(id3))
             {
                 id3.indexElt2 = i;
-                id2.indexElt = _sf2->get(id3, champ_sampleID).wValue;
+                id2.indexElt = _sf2->get(id3, champ_sampleID).dwValue;
                 if (i == 0 || -(signed)_sf2->get(id2, champ_dwEndLoop).dwValue > limInf)
                     limInf = - (int)_sf2->get(id2, champ_dwEndLoop).dwValue;
             }
@@ -794,7 +794,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
         if (id.typeElement == elementInstSmpl)
         {
             id2.typeElement = elementSmpl;
-            id2.indexElt = _sf2->get(id, champ_sampleID).wValue;
+            id2.indexElt = _sf2->get(id, champ_sampleID).dwValue;
             limSup = _sf2->get(id2, champ_dwLength).dwValue - _sf2->get(id2, champ_dwEndLoop).dwValue;
         }
         else
@@ -804,7 +804,7 @@ int PageTable::limit(int iVal, AttributeType champ, EltID id)
             foreach (int i, _sf2->getSiblings(id3))
             {
                 id3.indexElt2 = i;
-                id2.indexElt = _sf2->get(id3, champ_sampleID).wValue;
+                id2.indexElt = _sf2->get(id3, champ_sampleID).dwValue;
                 if (i == 0 ||
                     _sf2->get(id2, champ_dwLength).dwValue -
                             _sf2->get(id2, champ_dwEndLoop).dwValue < (unsigned)limSup)
@@ -873,7 +873,7 @@ void PageTable::keyPlayedInternal(int key, int velocity)
                     {
                         // A division is played: possibly check the instrument at the preset level
                         enlighted = !_isPrst ||
-                                    isPlayingInInst(it.key(), it.value(), EltID(elementInst, id.indexSf2, _sf2->get(id, champ_instrument).wValue));
+                                    isPlayingInInst(it.key(), it.value(), EltID(elementInst, id.indexSf2, _sf2->get(id, champ_instrument).dwValue));
                         if (enlighted)
                             break;
                     }
@@ -930,12 +930,12 @@ void PageTable::onOpenElement(EltID id)
     // Find the element represented by the division
     if (id.typeElement == elementInstSmpl)
     {
-        id.indexElt = _sf2->get(id, champ_sampleID).wValue;
+        id.indexElt = _sf2->get(id, champ_sampleID).dwValue;
         id.typeElement = elementSmpl;
     }
     else if (id.typeElement == elementPrstInst)
     {
-        id.indexElt =_sf2->get(id, champ_instrument).wValue;
+        id.indexElt =_sf2->get(id, champ_instrument).dwValue;
         id.typeElement = elementInst;
     }
 

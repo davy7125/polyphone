@@ -361,7 +361,7 @@ void TreeViewMenu::replace(EltID idSrc, EltID idDest)
 
     // Replace the link of a division
     AttributeValue val;
-    val.wValue = idSrc.indexElt;
+    val.dwValue = idSrc.indexElt;
     SoundfontManager::getInstance()->set(idDest, champ, val);
     SoundfontManager::getInstance()->endEditing("command:replace");
 }
@@ -418,14 +418,14 @@ void TreeViewMenu::rename()
         else if (type == elementInstSmpl)
         {
             EltID idSmpl = _currentIds[0];
-            idSmpl.indexElt = SoundfontManager::getInstance()->get(idSmpl, champ_sampleID).wValue;
+            idSmpl.indexElt = SoundfontManager::getInstance()->get(idSmpl, champ_sampleID).dwValue;
             idSmpl.typeElement = elementSmpl;
             defaultName = SoundfontManager::getInstance()->getQstr(idSmpl, champ_name);
         }
         else if (type == elementPrstInst)
         {
             EltID idInst = _currentIds[0];
-            idInst.indexElt = SoundfontManager::getInstance()->get(idInst, champ_instrument).wValue;
+            idInst.indexElt = SoundfontManager::getInstance()->get(idInst, champ_instrument).dwValue;
             idInst.typeElement = elementInst;
             defaultName = SoundfontManager::getInstance()->getQstr(idInst, champ_name);
         }
@@ -448,12 +448,12 @@ void TreeViewMenu::onRename(QString txt)
     EltID id = _currentIds[0];
     if (id.typeElement == elementInstSmpl)
     {
-        id.indexElt = sm->get(id, champ_sampleID).wValue;
+        id.indexElt = sm->get(id, champ_sampleID).dwValue;
         id.typeElement = elementSmpl;
     }
     else if (id.typeElement == elementPrstInst)
     {
-        id.indexElt = sm->get(id, champ_instrument).wValue;
+        id.indexElt = sm->get(id, champ_instrument).dwValue;
         id.typeElement = elementInst;
     }
 
@@ -481,13 +481,13 @@ void TreeViewMenu::bulkRename(int renameType, QString text1, QString text2, int 
                 velocity = 0;
 
             // The element to rename is a sample
-            id.indexElt = sm->get(id, champ_sampleID).wValue;
+            id.indexElt = sm->get(id, champ_sampleID).dwValue;
             id.typeElement = elementSmpl;
         }
         else if (id.typeElement == elementPrstInst)
         {
             // The element to rename is an instrument
-            id.indexElt = sm->get(id, champ_instrument).wValue;
+            id.indexElt = sm->get(id, champ_instrument).dwValue;
             id.typeElement = elementInst;
         }
 

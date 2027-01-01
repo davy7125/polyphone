@@ -56,11 +56,11 @@ void ToolCleanDuplicates::process(SoundfontManager * sm, EltID id, AbstractToolP
         foreach (int j, sm->getSiblings(id))
         {
             id.indexElt2 = j;
-            int smplIndex = sm->get(id, champ_sampleID).wValue;
+            int smplIndex = sm->get(id, champ_sampleID).dwValue;
             if (replacements.contains(smplIndex))
             {
                 AttributeValue value;
-                value.wValue = static_cast<quint16>(replacements[smplIndex]);
+                value.dwValue = static_cast<quint32>(replacements[smplIndex]);
                 sm->set(id, champ_sampleID, value);
             }
         }
