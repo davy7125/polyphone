@@ -1,0 +1,13 @@
+# soundfont: polyphone-test.sfe
+# SFe soundfont of the rendering tests: first preset (band-pass filter moved by the vibrato LFO), default modulators with a curve
+samplerate 48000
+blocks 700
+0 load polyphone-test.sfe
+20 on 57 100
+60 on 69 50
+100 on 45 127
+300 off 57
+350 off 69
+400 alloff
+450 on 64 20
+600 off 64

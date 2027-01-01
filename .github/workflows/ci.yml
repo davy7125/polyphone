@@ -336,7 +336,8 @@ jobs:
         run: |
           chmod +x build/editor/bin/polyphone
           tests/ci/get_soundfonts.sh soundfonts
-          tests/render/render.sh build/previous/bin/polyphone soundfonts renders/previous
+          # The previous version may not read the soundfont of a new case, which has no reference then
+          tests/render/render.sh build/previous/bin/polyphone soundfonts renders/previous || echo "Cases without a reference"
           tests/render/render.sh build/editor/bin/polyphone soundfonts renders/current
           python3 tests/render/compare.py renders/previous renders/current
 

@@ -137,9 +137,10 @@ function verify(file: string, group: Group) {
                 );
             }
 
-        // A test still heard at the end of its slot would be heard in the next one
+        // A test still heard at the end of its slot would be heard in the next one. The last 10 ms are not measured: a renderer
+        // can play the events of the next test at the beginning of their audio block.
         const from = Math.round((slot.end - 0.3) * SAMPLE_RATE);
-        const to = Math.round(slot.end * SAMPLE_RATE);
+        const to = Math.round((slot.end - 0.01) * SAMPLE_RATE);
         const tail = Math.max(
             levelDb(left.subarray(from, to)),
             levelDb(right.subarray(from, to))

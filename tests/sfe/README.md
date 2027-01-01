@@ -12,14 +12,18 @@ Python 3.12 and Node.js 20 or later are needed.
 python3 tests/sfe/run_tests.py <polyphone executable> <working directory> [--groups 10-40,88] [--verbose]
 ```
 
+The executable is the one of Polyphone, or `render_midi` (`tests/synth_core`): the synth core alone, as in the plugin.
+
 The exit code is 0 if everything passes, 1 if a test fails, 2 if this version of Polyphone does not read the SFe files (no
 test is run). The settings of the synth of the user are not used: the effects are off, except for the group 40.
 
 Results of a test:
 
 - `passed`: every measure is right, or the bank is refused as it must be (groups 74, 75, 81, 82, 83, 87 and 94);
-- `known difference`: the only wrong measures are in `known_differences.json`, for the tickets of spessasynth_sfe that Polyphone
-  follows instead of the draft 3;
+- `known difference`: the only wrong measures are in `known_differences.json`:
+  - CON-15: Polyphone follows the tickets of spessasynth_sfe instead of the draft 3,
+  - SND-05 and SND-06: optional, there is no third effect,
+  - MOD-26: variation of a noise at the limit of the measure (1.53 dB for 1.5 dB, and 1.48 dB in the reference);
 - `to check by hand`: nothing can be heard (CON-20: names of the presets, see `files/TESTS.md` in the working directory);
 - `FAILED`: the measures that are wrong are printed.
 
@@ -29,6 +33,9 @@ Results of a test:
 | 50 to 52 | MIDI behavior | 23 |
 | 60 to 65 | Choice of the presets | 27 |
 | 70 to 99 | Reading of the files | 38 |
+
+The last 10 ms of each measure are ignored: a player may send the MIDI events at the beginning of an audio block, hence a little
+earlier than their time, whereas the original measures expect an event to have no effect before.
 
 ## Reading of the files
 

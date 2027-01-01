@@ -13,7 +13,8 @@ import tarfile
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 
 # Settings of the synth, whatever the ones of the user: effects off except for the groups testing them
-SETTINGS = "[synth]\ngain=0\ncho_on={0}\ncho_level=50\nrev_on={0}\nrev_level=50\n"
+# (the settings of a version before 2.0 are cleared)
+SETTINGS = "[General]\nlast_version_installed=2.8.0\n\n[synth]\ngain=0\ncho_on={0}\ncho_level=50\nrev_on={0}\nrev_level=50\n"
 
 # Messages of Polyphone in English: file that cannot be read, and errors of the versions that do not read the SFe files (the
 # extension is refused, or the content)
@@ -36,9 +37,12 @@ def render(polyphone, files, group, output):
     wav = os.path.join(output, name + ".wav")
     if os.path.exists(wav):
         os.remove(wav)
-    result = subprocess.run([polyphone, "--render", os.path.join(files, name + ".mid"), os.path.join(files, name + ".sf4"),
-                             "-d", output, "-o", name + ".wav"], env=environment, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, timeout=600)
+    midi, bank = os.path.join(files, name + ".mid"), os.path.join(files, name + ".sf4")
+    if os.path.basename(polyphone).startswith("render_midi"):
+        command = [polyphone, midi, bank, wav] + (["effects"] if group["effects"] else [])
+    else:
+        command = [polyphone, "--render", midi, bank, "-d", output, "-o", name + ".wav"]
+    result = subprocess.run(command, env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
     return result.returncode, result.stdout.decode("utf-8", "replace")
 
 
@@ -85,7 +89,7 @@ def run_group(arguments, files, group, differences):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("polyphone", nargs="?", help="Polyphone executable")
+    parser.add_argument("polyphone", nargs="?", help="Polyphone executable, or render_midi of tests/synth_core (synth core alone)")
     parser.add_argument("output", help="working directory")
     parser.add_argument("--groups", help="numbers of the groups, such as 10,20 or 10-40 (all by default)")
     parser.add_argument("--references", help="directory of the reference renderings (.flac), measured instead of Polyphone")
@@ -100,11 +104,10 @@ def main():
     with tarfile.open(os.path.join(DIRECTORY, "sfe4-tests.tar.xz")) as archive:
         archive.extractall(files, filter="data")
     for name, state in (("effects", "true"), ("dry", "false")):
-        for organization in ("polyphone", "Polyphone"):
-            directory = os.path.join(arguments.output, "config_" + name, organization)
-            os.makedirs(directory, exist_ok=True)
-            with open(os.path.join(directory, "polyphone.conf"), "w") as file:
-                file.write(SETTINGS.format(state))
+        directory = os.path.join(arguments.output, "config_" + name, "polyphone")
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, "Polyphone.conf"), "w") as file:
+            file.write(SETTINGS.format(state))
 
     groups = measure(files, "list")
     if arguments.groups:

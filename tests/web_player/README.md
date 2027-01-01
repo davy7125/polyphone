@@ -23,7 +23,7 @@ tests/web_player/run.sh build/web_player build/web_player_tests/web_player_nativ
 ```
 
 The soundfont directory is the one of the rendering tests (`tests/render/README.md`): `FluidR3_GM.sf2`, `TimGM6mb.sf2`,
-`polyphone-test.sf2` and `polyphone-test-dmod.sf2` (written by `run.sh` if they are missing), plus `TimGM6mb.sf3`, written
+`polyphone-test.sf2`, `polyphone-test-dmod.sf2` and `polyphone-test.sfe` (written by `run.sh` if they are missing), plus `TimGM6mb.sf3`, written
 by Polyphone:
 
 ```bash
@@ -43,6 +43,7 @@ default), then events `<block> <command> <arguments>`, sent before the block: `l
 | `polyphone_test_dmod` | default modulators of the soundfont (DMOD), at 44100 Hz |
 | `fluidr3_sf2` | a large file (148 MB, about 500 MB of memory) |
 | `timgm6mb_sf3` | samples compressed with Ogg Vorbis, notes played while the file is loading |
+| `sfe` | an SFe soundfont |
 | `replace` | a soundfont replaced while notes are held, the gain changed |
 
 ## Results and thresholds

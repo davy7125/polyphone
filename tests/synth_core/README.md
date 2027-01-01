@@ -68,6 +68,15 @@ It is used by `tests/sfe/run_reader_tests.py`.
 build/synth_core_tests/dump_soundfont <soundfont> [<sample data file>]
 ```
 
+## render_midi
+
+Plays a MIDI file (two ports of 16 channels at most) with a soundfont, without the editor, and writes a stereo 32-bit float wav file
+at 48 kHz. It can replace the executable of Polyphone in `tests/sfe/run_tests.py`.
+
+```bash
+build/synth_core_tests/render_midi <MIDI file> <soundfont> <wav file> [effects]
+```
+
 ## fuzz_soundfonts
 
 Reads and plays soundfonts that have been truncated or modified at random: it must neither crash, nor make an error of memory,

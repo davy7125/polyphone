@@ -143,6 +143,7 @@ int main(int argc, char ** argv)
         fprintf(stderr, "Usage: %s <seconds> <seed> <soundfont> [<soundfont>...]\n", argv[0]);
         return 2;
     }
+    SynthCore::prepareTables();
     const int duration = atoi(argv[1]);
     std::mt19937 random(static_cast<uint32_t>(atoi(argv[2])));
     std::vector<std::vector<char>> files;

@@ -50,6 +50,7 @@ They are not in the repository. Put them (or links to them) in `tests/render/dat
 | `VintageDreamsWaves-v2.sf2` and `.sf3` | freeware, see its COPYRIGHT.txt | `sf2/` of the FluidSynth sources |
 | `polyphone-test.sf2` | none (computed) | written by `render.sh` with `make_test_soundfont.py` if it is missing |
 | `polyphone-test-dmod.sf2` | none (computed) | same, with the argument `dmod` |
+| `polyphone-test.sfe` | none (computed) | written by `render.sh` with `tests/sfe/make_render_soundfont.py` if it is missing |
 
 `polyphone-test.sf2` covers what the others do not: 24-bit samples (one of them almost only in the
 8 least significant bits, played with a gain of 40 dB), a linked stereo pair, the 3 loop modes, an
@@ -59,6 +60,11 @@ level. Its samples are computed, so the file is the same on every machine.
 `polyphone-test-dmod.sf2` is the same soundfont with its own default modulators (DMOD chunk), which
 replace the ones of the sf2 format: the velocity lowers the attenuation the wrong way round and CC 1
 raises the pitch. The volume, the expression, the pan and the pitch wheel have no effect anymore.
+
+`polyphone-test.sfe` covers what the SFe format adds: types of filter, shapes, phases and fades of the LFOs, second modulation
+envelope, second decay, alternating loop, delayed voice, sample starting on the release, custom curves, linked modulators, drum
+flag, samples in WAV files of 16, 24 and 32 bits (floats). Whether these sounds are right is checked by `tests/sfe`: here, all the
+modes, the plugin and the web player must give the same rendering. The versions before 3.0 do not read it.
 
 ## The command
 

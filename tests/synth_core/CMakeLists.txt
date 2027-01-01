@@ -36,3 +36,6 @@ target_link_libraries(dump_soundfont PRIVATE polyphone_synth_core)
 
 add_executable(fuzz_soundfonts fuzz_soundfonts.cpp)
 target_link_libraries(fuzz_soundfonts PRIVATE polyphone_synth_core)
+
+add_executable(render_midi render_midi.cpp)
+target_link_libraries(render_midi PRIVATE polyphone_synth_core)

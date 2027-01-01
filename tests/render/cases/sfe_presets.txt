@@ -1,0 +1,52 @@
+# soundfont: polyphone-test.sfe
+# What the SFe format adds: filters, LFOs, second envelope, second decay, alternating loop, delayed voice, sample starting on
+# the release, custom curves, linked modulators, drums
+block 64
+duration 9
+polyphony 256
+
+0 program 0 0 0
+0 program 1 0 1
+0 program 2 0 2
+0 program 3 0 3
+0 program 4 0 4
+0 program 5 0 5
+0 program 6 0 6
+0 program 7 0 7
+0 program 9 128 0
+0.1 on 0 57 100
+0.1 on 0 69 80
+1.0 off 0 57
+1.0 off 0 69
+1.0 on 1 60 110
+1.5 on 1 72 70
+2.0 off 1 60
+2.0 off 1 72
+2.0 on 2 57 100
+2.5 cc 2 1 100
+3.5 off 2 57
+3.0 on 3 50 127
+3.1 on 3 64 90
+5.0 off 3 50
+5.2 off 3 64
+4.0 on 4 45 100
+4.5 cc 4 1 50
+4.8 cc 4 1 127
+5.0 bend 4 0.5
+5.5 off 4 45
+5.0 on 5 69 120
+5.1 off 5 69
+5.5 on 6 57 100
+6.0 off 6 57
+6.0 on 7 57 100
+6.3 cc 7 1 64
+6.6 cc 7 1 127
+7.0 off 7 57
+7.0 on 9 40 100
+7.0 on 9 62 100
+7.5 off 9 40
+7.5 off 9 62
+7.6 cc 0 7 60
+7.6 cc 0 10 20
+7.6 on 0 45 127
+8.2 off 0 45

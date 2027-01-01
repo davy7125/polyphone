@@ -24,6 +24,10 @@ for name in polyphone-test polyphone-test-dmod; do
     fi
 done
 
+if [ ! -f "$soundfontDir/polyphone-test.sfe" ]; then
+    python3 "$testsDir/../sfe/make_render_soundfont.py" "$soundfontDir/polyphone-test.sfe" || exit 1
+fi
+
 # The native driver reads the files as the worklet does: same data per block
 bytes=$(sed -n 's/^const LOAD_BYTES_PER_BLOCK = \([0-9]*\);/\1/p' "$worklet")
 compressedBytes=$(sed -n 's/^const LOAD_COMPRESSED_BYTES_PER_BLOCK = \([0-9]*\);/\1/p' "$worklet")
