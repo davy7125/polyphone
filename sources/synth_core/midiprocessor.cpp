@@ -636,8 +636,8 @@ int MidiProcessor::getDefaultControllerValue(int channel, int controllerNumber)
 {
     // The same for all soundfonts: MIDI convention for the volume (100), the expression, the balance and the pan, neutral
     // position (64) for the controllers changing a sound in both directions (resonance, release, attack, brightness,
-    // decay, vibrato rate, depth and delay, general purpose 6 and 8), bank of the percussions (channel 10), otherwise 0
-    // (including the reverb, to not add an effect that is not asked)
+    // decay, vibrato rate, depth and delay, general purpose 6 and 8), reverb send of GM2, GS and XG (40), bank of the
+    // percussions (channel 10), otherwise 0
     switch (controllerNumber)
     {
     case 0:
@@ -650,6 +650,8 @@ int MidiProcessor::getDefaultControllerValue(int channel, int controllerNumber)
     case 71: case 72: case 73: case 74: case 75: case 76: case 77: case 78:
     case 81: case 83:
         return 64;
+    case 91:
+        return 40;
     default:
         return 0;
     }
