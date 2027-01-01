@@ -32,7 +32,8 @@ enum ModType: unsigned char
     typeLinear = 0,
     typeConcave = 1,
     typeConvex = 2,
-    typeSwitch = 3
+    typeSwitch = 3,
+    typeCustom = 4 // Custom curve (SFe)
 };
 
 enum GeneralController: unsigned char
@@ -44,6 +45,7 @@ enum GeneralController: unsigned char
     GC_channelPressure = 13,
     GC_pitchWheel = 14,
     GC_pitchWheelSensitivity = 16,
+    GC_modulationDepthRange = 17, // SFe
     GC_link = 127
 };
 
@@ -95,7 +97,7 @@ private:
     static double s_convexTable[128];
 };
 
-typedef enum
+typedef enum: uint32_t // A file can contain any value
 {
     linear = 0,
     absolute_value = 2
@@ -116,9 +118,22 @@ class ModulatorData
 public:
     ModulatorData() :
         destOper(0),
+        transOper(linear),
         amount(0),
         index(0)
     {}
+
+    // Additional data of a modulator of an SFe soundfont, written in a separate record if the flag "extended" of the modulator
+    // is set. The modulators having a custom curve need it.
+    struct Extension
+    {
+        static const uint32_t NO_CURVE = UINT32_MAX; // The record is missing: the modulator is ignored
+
+        bool isSet = false;
+        uint32_t srcCurve = 0; // Index of the curve of srcOper, if its type is typeCustom
+        uint32_t amtSrcCurve = 0; // Same for amtSrcOper
+        uint32_t reserved[2] = { 0, 0 }; // Kept as they are, the modulator being ignored if they are not 0
+    };
 
     // Default modulators of the sf2 format with a type of velocity to filter cutoff (VelToFilterType), the one of the
     // version 2.04 being used if the type does not depend on a soundfont (VEL_TO_FILTER_AUTO)
@@ -130,6 +145,7 @@ public:
     SFTransform transOper;
     int16_t amount;
     uint16_t index; // Global index of the modulator that may be referenced by others
+    Extension extension;
 
     // Get the range of the output values, allowing a normalization
     void getRange(int &min, int &max);
@@ -140,7 +156,9 @@ public:
         return srcOper.toWord() == other.srcOper.toWord() &&
                 amtSrcOper.toWord() == other.amtSrcOper.toWord() &&
                 transOper == other.transOper &&
-                destOper == other.destOper;
+                destOper == other.destOper &&
+                (srcOper.Type != typeCustom || extension.srcCurve == other.extension.srcCurve) &&
+                (amtSrcOper.Type != typeCustom || extension.amtSrcCurve == other.extension.amtSrcCurve);
     }
 
 private:

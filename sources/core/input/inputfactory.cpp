@@ -36,6 +36,7 @@
 #include "empty/inputparserempty.h"
 
 InputFactory * InputFactory::s_instance = nullptr;
+bool InputFactory::s_isSfeEnabled = false;
 
 InputFactory::InputFactory()
 {
@@ -93,6 +94,15 @@ AbstractInputParser * InputFactory::getInput(QString fileName)
     input->initialize(fileName, SoundfontManager::getInstance());
 
     return input;
+}
+
+void InputFactory::enableSfe()
+{
+    s_isSfeEnabled = true;
+    if (s_instance == nullptr)
+        s_instance = new InputFactory();
+    foreach (QString suffix, QStringList() << "sfe" << "sf4") // "sf4" for the files of the drafts
+        s_instance->_mapToInput[suffix] = s_instance->_mapToInput["sf2"];
 }
 
 bool InputFactory::isSuffixSupported(QString suffix)

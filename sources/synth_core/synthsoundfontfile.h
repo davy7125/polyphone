@@ -84,7 +84,7 @@ public:
     // Any thread: data read in bytes (compressed, or 2 per value), for a reading by parts
     uint64_t getReadSize() const { return _readSize.load(std::memory_order_relaxed); }
 
-    // True if the data of the samples is compressed (sf3): its decompression can be shared by several threads
+    // True if the data of the samples is compressed (sf3, SFe): its decompression can be shared by several threads
     bool hasCompressedSamples() const { return _hasCompressedSamples; }
 
     // True if the memory was missing for the data of a sample (silent)
@@ -115,6 +115,7 @@ public:
     ISynthInstPrst * getPresetAt(int position) override;
     ISynthZone * getDefaultModulators() override;
     int getVelToFilterType() override { return _velToFilterType; }
+    const std::vector<SfeCurve> &getCurves() override { return _curves; }
 
 private:
     class Sample;
@@ -150,6 +151,7 @@ private:
     std::vector<std::unique_ptr<Element>> _presets;
     std::unique_ptr<Zone> _defaultModulators; // Null without DMOD chunk
     SoundfontFormat _format;
+    std::vector<SfeCurve> _curves;
     int _velToFilterType;
 
     // Reading of the sample data: the source is read by one thread at a time, and released once everything is read

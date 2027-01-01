@@ -341,6 +341,16 @@ AttributeValue SoundfontManager::get(EltID id, AttributeType champ)
             value.sfTransValue = tmp->_data.transOper; break;
         case champ_indexMod:
             value.wValue = tmp->_data.index; break;
+        case champ_modExtended:
+            value.dwValue = tmp->_data.extension.isSet ? 1 : 0; break;
+        case champ_modSrcCurve:
+            value.dwValue = tmp->_data.extension.srcCurve; break;
+        case champ_modAmtSrcCurve:
+            value.dwValue = tmp->_data.extension.amtSrcCurve; break;
+        case champ_modReserved1:
+            value.dwValue = tmp->_data.extension.reserved[0]; break;
+        case champ_modReserved2:
+            value.dwValue = tmp->_data.extension.reserved[1]; break;
         default:
             break;
         }
@@ -426,6 +436,8 @@ QString SoundfontManager::getQstr(EltID id, AttributeType champ)
             ret = tmp->_fileNameInitial; break;
         case champ_filenameForData:
             ret = tmp->_fileNameForData; break;
+        case champ_curves:
+            ret = Soundfont::curvesToString(tmp->_curves); break;
         default:
             break;
         }
@@ -475,7 +487,35 @@ QString SoundfontManager::getQstr(EltID id, AttributeType champ)
         break;
     }
 
+    if (champ == champ_unusedGenerators)
+    {
+        Division * division = getDivision(id);
+        if (division != nullptr)
+            ret = division->getUnusedGenerators();
+    }
+
     return ret;
+}
+
+Division * SoundfontManager::getDivision(EltID id)
+{
+    Soundfont * soundfont = _soundfonts->getSoundfont(id.indexSf2);
+    if (soundfont == nullptr)
+        return nullptr;
+    const bool isInst = (id.typeElement == elementInst || id.typeElement == elementInstSmpl);
+    if (!isInst && id.typeElement != elementPrst && id.typeElement != elementPrstInst)
+        return nullptr;
+    InstPrst * instPrst = isInst ? soundfont->getInstrument(id.indexElt) : soundfont->getPreset(id.indexElt);
+    if (instPrst == nullptr)
+        return nullptr;
+    return (id.typeElement == elementInst || id.typeElement == elementPrst) ? instPrst->getGlobalDivision() :
+                                                                              instPrst->getDivision(id.indexElt2);
+}
+
+// Attributes of the actions having a text
+static bool isText(AttributeType champ)
+{
+    return (champ >= champ_filenameInitial && champ <= champ_nameSort) || champ == champ_unusedGenerators || champ == champ_curves;
 }
 
 QVector<float> SoundfontManager::getDataFloat(EltID idSmpl)
@@ -699,7 +739,7 @@ QList<int> SoundfontManager::undo(QList<Action *> actions)
         case Action::TypeUpdate:
         case Action::TypeChangeToDefault:
             // Back to the old value
-            if (action->champ >= champ_filenameInitial && action->champ <= champ_nameSort)
+            if (isText(action->champ))
                 this->set(action->id, action->champ, action->qOldValue); // QString
             else if (action->champ == champ_sampleData)
             {
@@ -754,7 +794,7 @@ void SoundfontManager::redo(int indexSf2)
         case Action::TypeUpdate:
         case Action::TypeChangeFromDefault:
             // Apply again the new value
-            if (action->champ >= champ_filenameInitial && action->champ <= champ_nameSort)
+            if (isText(action->champ))
                 this->set(action->id, action->champ, action->qNewValue); // QString
             else if (action->champ == champ_sampleData)
             {
@@ -1425,6 +1465,26 @@ int SoundfontManager::set(EltID id, AttributeType champ, AttributeValue value)
             oldValue.wValue = tmp->_data.index;
             tmp->_data.index = value.wValue;
             break;
+        case champ_modExtended:
+            oldValue.dwValue = tmp->_data.extension.isSet ? 1 : 0;
+            tmp->_data.extension.isSet = (value.dwValue != 0);
+            break;
+        case champ_modSrcCurve:
+            oldValue.dwValue = tmp->_data.extension.srcCurve;
+            tmp->_data.extension.srcCurve = value.dwValue;
+            break;
+        case champ_modAmtSrcCurve:
+            oldValue.dwValue = tmp->_data.extension.amtSrcCurve;
+            tmp->_data.extension.amtSrcCurve = value.dwValue;
+            break;
+        case champ_modReserved1:
+            oldValue.dwValue = tmp->_data.extension.reserved[0];
+            tmp->_data.extension.reserved[0] = value.dwValue;
+            break;
+        case champ_modReserved2:
+            oldValue.dwValue = tmp->_data.extension.reserved[1];
+            tmp->_data.extension.reserved[1] = value.dwValue;
+            break;
         default:
             break;
         }
@@ -1465,44 +1525,48 @@ int SoundfontManager::set(EltID id, AttributeType champ, QString qStr)
     case elementSf2:{
         // Editing of a sf2
         Soundfont *tmp = _soundfonts->getSoundfont(id.indexSf2);
+        const int maxLength = tmp->_format == FORMAT_SFE ? -1 : 255; // No limit in an SFe file
         switch (champ)
         {
         case champ_name:
             qOldStr = tmp->_INAM;
-            qStr = qStr.left(256);
+            qStr = qStr.left(maxLength < 0 ? -1 : 256);
             tmp->_INAM = qStr;
             tmp->_nameSort = Utils::removeAccents(tmp->_INAM).toLower();
             break;
         case champ_ISNG:
             qOldStr = tmp->_ISNG;
-            tmp->_ISNG = qStr.left(255); break;
+            tmp->_ISNG = qStr.left(maxLength); break;
         case champ_IROM:
             qOldStr = tmp->_IROM;
             tmp->_IROM = qStr.left(255); break;
         case champ_ICRD:
             qOldStr = tmp->_ICRD;
-            tmp->_ICRD = qStr.left(255); break;
+            tmp->_ICRD = qStr.left(maxLength); break;
         case champ_IENG:
             qOldStr = tmp->_IENG;
-            tmp->_IENG = qStr.left(255); break;
+            tmp->_IENG = qStr.left(maxLength); break;
         case champ_IPRD:
             qOldStr = tmp->_IPRD;
-            tmp->_IPRD = qStr.left(255); break;
+            tmp->_IPRD = qStr.left(maxLength); break;
         case champ_ICOP:
             qOldStr = tmp->_ICOP;
-            tmp->_ICOP = qStr.left(255); break;
+            tmp->_ICOP = qStr.left(maxLength); break;
         case champ_ICMT:
             qOldStr = tmp->_ICMT;
-            tmp->_ICMT = qStr.left(65535); break;
+            tmp->_ICMT = qStr.left(maxLength < 0 ? -1 : 65535); break;
         case champ_ISFT:
             qOldStr = tmp->_ISFT;
-            tmp->_ISFT = qStr.left(255); break;
+            tmp->_ISFT = qStr.left(maxLength); break;
         case champ_filenameInitial:
             qOldStr = tmp->_fileNameInitial;
             tmp->_fileNameInitial = qStr; break;
         case champ_filenameForData:
             qOldStr = tmp->_fileNameForData;
             tmp->_fileNameForData = qStr; break;
+        case champ_curves:
+            qOldStr = Soundfont::curvesToString(tmp->_curves);
+            tmp->setCurves(qStr); break;
         default:
             break;
         }
@@ -1515,7 +1579,7 @@ int SoundfontManager::set(EltID id, AttributeType champ, QString qStr)
         {
         case champ_name:
             qOldStr = tmp->getName();
-            qStr = qStr.left(20);
+            qStr = _soundfonts->getSoundfont(id.indexSf2)->limitName(qStr);
             tmp->setName(qStr);
             break;
         case champ_filenameForData:
@@ -1537,7 +1601,7 @@ int SoundfontManager::set(EltID id, AttributeType champ, QString qStr)
         case champ_name:
             // Modification du nom d'un instrument
             qOldStr = tmp->getName();
-            qStr = qStr.left(20);
+            qStr = _soundfonts->getSoundfont(id.indexSf2)->limitName(qStr);
             tmp->setName(qStr);
             break;
         default:
@@ -1553,7 +1617,7 @@ int SoundfontManager::set(EltID id, AttributeType champ, QString qStr)
         case champ_name:
             // Modification du nom d'un preset
             qOldStr = tmp->getName();
-            qStr = qStr.left(20);
+            qStr = _soundfonts->getSoundfont(id.indexSf2)->limitName(qStr);
             tmp->setName(qStr);
             break;
         default:
@@ -1562,6 +1626,16 @@ int SoundfontManager::set(EltID id, AttributeType champ, QString qStr)
     }break;
     default:
         break;
+    }
+
+    // Generators kept but not used (SFe), of a division or of a global division
+    if (champ == champ_unusedGenerators)
+    {
+        Division * division = getDivision(id);
+        if (division == nullptr)
+            return 1;
+        qOldStr = division->getUnusedGenerators();
+        division->setUnusedGenerators(qStr);
     }
 
     // Create and store the action
@@ -2432,7 +2506,31 @@ ModulatorData SoundfontManager::getModulator(EltID idMod)
     modulator.transOper = this->get(idMod, champ_sfModTransOper).sfTransValue;
     modulator.amount = this->get(idMod, champ_modAmount).shValue;
     modulator.index = static_cast<quint16>(idMod.indexMod);
+    modulator.extension.isSet = this->get(idMod, champ_modExtended).dwValue != 0;
+    modulator.extension.srcCurve = this->get(idMod, champ_modSrcCurve).dwValue;
+    modulator.extension.amtSrcCurve = this->get(idMod, champ_modAmtSrcCurve).dwValue;
+    modulator.extension.reserved[0] = this->get(idMod, champ_modReserved1).dwValue;
+    modulator.extension.reserved[1] = this->get(idMod, champ_modReserved2).dwValue;
     return modulator;
+}
+
+void SoundfontManager::setModulatorExtension(EltID idMod, const ModulatorData::Extension &extension)
+{
+    // Nothing for most of the modulators: only what changes is stored
+    QMutexLocker locker(&_mutex);
+    const QPair<AttributeType, quint32> values[] = {
+        { champ_modExtended, extension.isSet ? 1 : 0 }, { champ_modSrcCurve, extension.srcCurve },
+        { champ_modAmtSrcCurve, extension.amtSrcCurve }, { champ_modReserved1, extension.reserved[0] },
+        { champ_modReserved2, extension.reserved[1] }
+    };
+    for (const QPair<AttributeType, quint32> &pair : values)
+    {
+        if (this->get(idMod, pair.first).dwValue == pair.second)
+            continue;
+        AttributeValue value;
+        value.dwValue = pair.second;
+        this->set(idMod, pair.first, value);
+    }
 }
 
 int SoundfontManager::addModulator(EltID idMod, const ModulatorData &modulator)
@@ -2452,6 +2550,7 @@ int SoundfontManager::addModulator(EltID idMod, const ModulatorData &modulator)
     this->set(idMod, champ_sfModTransOper, value);
     value.shValue = modulator.amount;
     this->set(idMod, champ_modAmount, value);
+    this->setModulatorExtension(idMod, modulator.extension);
     return idMod.indexMod;
 }
 

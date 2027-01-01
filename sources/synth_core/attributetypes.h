@@ -96,6 +96,38 @@ typedef enum
     champ_unused5 = 59,
     champ_endOper = 60,
 
+    champ_filterType = 61,              // Start of SFe generators
+    champ_maxFilterFc = 62,
+    champ_filterQOffset = 63,
+    champ_vibLfoToFilterFc = 64,
+    champ_vibLfoToVolume = 65,
+    champ_modLfoToAmplitude = 66,
+    champ_vibLfoToAmplitude = 67,
+    champ_fadeModLFO = 68,
+    champ_fadeVibLFO = 69,
+    champ_modLfoWaveform = 70,
+    champ_vibLfoWaveform = 71,
+    champ_modLfoStartPhase = 72,
+    champ_vibLfoStartPhase = 73,
+    champ_modEnv2ToPitch = 74,
+    champ_modEnv2ToFilterFc = 75,
+    champ_delayModEnv2 = 76,
+    champ_attackModEnv2 = 77,
+    champ_holdModEnv2 = 78,
+    champ_decayModEnv2 = 79,
+    champ_sustainModEnv2 = 80,
+    champ_releaseModEnv2 = 81,
+    champ_keynumToModEnv2Hold = 82,
+    champ_keynumToModEnv2Decay = 83,
+    champ_decay2VolEnv = 84,
+    champ_sustain2VolEnv = 85,
+    champ_gain = 86,
+    champ_delayVoice = 87,
+    champ_ignoreNoteOff = 88,
+    champ_variationEffectsSend = 89,
+    champ_instrumentMSB = 90,           // Only in the files: the indexes have 32 bits in champ_instrument and champ_sampleID
+    champ_sampleIDMSB = 91,
+
     champ_IFIL = 128,                   // Start of SF2 fields
     champ_IVER = 129,
 
@@ -122,6 +154,11 @@ typedef enum
     champ_modAmount = 148,
     champ_sfModAmtSrcOper = 149,
     champ_sfModTransOper = 150,
+    champ_modExtended = 400,            // ModulatorData::Extension (SFe): isSet, then the other values (dwValue)
+    champ_modSrcCurve = 401,
+    champ_modAmtSrcCurve = 402,
+    champ_modReserved1 = 403,
+    champ_modReserved2 = 404,
 
     champ_indexMod = 152,               // Misc
     champ_son = 156,
@@ -153,10 +190,13 @@ typedef enum
     champ_pitchDefined = 300, // if pitch defined in a sample (wav)
     champ_mute = 301, // Divisions can be muted for testing purposes
     champ_alwaysPlayed = 302, // Instruments and presets can be played along for testing purposes
+    champ_unusedGenerators = 304, // QString (divisions): generators of an SFe file that are kept but not used
+    champ_curves = 305, // QString (sf2): custom curves of an SFe soundfont
+    champ_sampleScale = 306, // Scale of the data of a sample (float in dwValue)
     champ_rawDataAvailable = 303 // Raw data (for example compressed data) is written in the source file
 } AttributeType;
 
-typedef enum
+typedef enum: uint32_t // A file can contain any value
 {
     linkInvalid = 0,
     monoSample = 1,

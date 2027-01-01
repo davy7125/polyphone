@@ -32,8 +32,9 @@
 #include <string>
 #include <vector>
 #include "attributetypes.h"
+#include "sfecurve.h"
 
-// Reading of the sf2 and sf3 files without Qt, shared by the editor (InputParserSf and SampleReaderSf, building its model)
+// Reading of the sf2, sf3 and SFe files without Qt, shared by the editor (InputParserSf and SampleReaderSf, building its model)
 // and by the synth of a plugin (SynthSoundfontFile), so that a soundfont is read the same everywhere. The structure is
 // read at once, the sample data afterwards (on demand in the editor).
 // The reading is lenient: a file is refused only if its structure cannot be read, a sample whose data cannot be read is
@@ -83,13 +84,36 @@ public:
 
     /// Content
 
+    // Way a sample is stored in an SFe file (see SampleContainer)
+    enum ContainerType: uint8_t
+    {
+        CONTAINER_NONE = 0, // Not in an SFe file
+        CONTAINER_WAV,
+        CONTAINER_VORBIS,
+        CONTAINER_FLAC,
+        CONTAINER_UNKNOWN
+    };
+
+    struct ContainerInfo
+    {
+        ContainerType type = CONTAINER_NONE;
+        bool isDecodable = false;
+        bool isFloat = false;
+        uint16_t channels = 0;
+        uint16_t bits = 0; // 0 for Ogg Vorbis
+        uint32_t sampleRate = 0; // Not used for playing the sample
+
+        // The sample is silent otherwise
+        bool isPlayable() const { return isDecodable && channels == 1; }
+    };
+
     struct Sample
     {
         std::string name; // UTF-8
-        uint32_t length; // Number of values, or of bytes of compressed data
+        uint32_t length; // Number of values, or of bytes of compressed data (sf3)
         uint32_t loopStart; // From the start of the sample
         uint32_t loopEnd;
-        uint32_t sampleRate; // Never 0: replaced by the one of another sample or 44100 Hz
+        uint32_t sampleRate; // Never 0: replaced by the one of another sample or 44100 Hz (see isRateMissing for SFe)
         uint8_t originalPitch;
         int8_t correction;
         uint32_t sampleLink;
@@ -99,6 +123,11 @@ public:
         uint64_t start24; // Position of the 8 least significant bits of 24-bit data, 0 if there are none
         bool isRom; // Data in the ROM of a sound card, not in the file: silent, start16 and start24 are 0
         uint32_t romStart; // Address in the ROM (number of values), 0 if not in a ROM
+
+        // SFe files
+        ContainerInfo container; // At the position start16
+        uint32_t containerSize = 0; // In bytes, 0 if the container is not in the file
+        bool isRateMissing = false; // Sample rate of 0 in the file: the sample is silent
     };
 
     // Attributes as they are in a division of the editor, modulators numbered from 0 in each zone (for the links)
@@ -106,6 +135,17 @@ public:
     {
         Zone();
         void setGenerator(uint16_t oper, uint16_t amount);
+
+        // Generators of an SFe file that are not used, in their order: unknown, or not allowed at this level
+        struct Generator
+        {
+            uint16_t oper; // With the flag "required" (bit 15)
+            uint16_t amount;
+        };
+        std::vector<Generator> unusedGenerators;
+
+        // True if the zone must not be played: it has an unknown generator that is required (SFe)
+        bool isIgnored = false;
 
         bool attributeSet[GENERATOR_COUNT];
         AttributeValue attributeValues[GENERATOR_COUNT];
@@ -126,8 +166,8 @@ public:
         std::vector<Zone> zones;
     };
 
-    // Error of a file in the SFe format, which extends sf2 with another way of storing the samples and is not read yet
-    // (the same text is in the errors translated by the plugin)
+    // Error of a file in the SFe format where it cannot be opened yet: the windows of the editor and the plugin (the same
+    // text is in the errors translated by the plugin)
     static const char * const ERROR_SFE;
 
     // Read the structure, false in case of error (see getError)
@@ -139,10 +179,23 @@ public:
     const std::map<std::string, std::string> &getInfos() const { return _infos; }
 
     // Format of the file, from its form type and its version
-    SoundfontFormat getFormat() const;
+    SoundfontFormat getFormat() const { return _format; }
 
     // Version "ifil" or "iver", 0.0 if missing
     SfVersionTag getVersion(const std::string &key) const;
+
+    // Custom curves of the modulators (SFe), some of them being possibly not valid
+    const std::vector<SfeCurve> &getCurves() const { return _curves; }
+
+    // What a file contains and that is not read, or not played (SFe)
+    struct Warnings
+    {
+        int ignoredZones = 0; // Zones kept but not played, because of an unknown generator
+        int removedZones = 0; // Zones without valid instrument or sample
+        int silentSamples = 0; // Samples that cannot be decoded, or having no sample rate
+        std::vector<std::string> unknownChunks; // Names of the chunks of the INFO list
+    };
+    const Warnings &getWarnings() const { return _warnings; }
 
     // Default modulators of the soundfont (DMOD chunk of the INFO list), replacing the ones of the sf2 format
     // Without the chunk the soundfont has none of its own. A chunk with no modulator means no default modulators.
@@ -150,7 +203,7 @@ public:
     const Zone &getDefaultModulators() const { return _defaultModulators; }
 
     // True if the file has a valid xdta list (in the INFO list), giving the upper 16 bits of the indexes of the divisions,
-    // parameters and modulators: there can be more than 65535 of each. The longer names it can contain are not read.
+    // parameters and modulators: there can be more than 65535 of each. The names can have 40 characters.
     bool hasExtendedLimits() const { return _hasExtendedLimits; }
 
     // Type of the default modulator "velocity to filter cutoff" the soundfont has been made with (VelToFilterType, never
@@ -158,8 +211,8 @@ public:
     // synthesizer. The zones replacing this modulator (mostly for disabling it) tell which one they expect.
     int getVelToFilterType() const;
 
-    // True if the samples have 24 bits (sm24 chunk)
-    bool has24BitSamples() const { return _sm24Offset > 0; }
+    // True if the samples have 24 bits (sm24 chunk, or at least one container of an SFe file)
+    bool has24BitSamples() const { return _sm24Offset > 0 || _has24BitContainers; }
 
     const std::vector<Sample> &getSamples() const { return _samples; }
     const std::vector<Element> &getInstruments() const { return _instruments; }
@@ -185,7 +238,12 @@ public:
     // texts of the other formats, through Utils::isValidUtf8)
     static bool isValidUtf8(const char * data, size_t length);
 
+    // Text in UTF-8 whose invalid bytes are replaced by the character U+FFFD
+    static std::string toValidUtf8(const std::string &text);
+
 private:
+    friend class SfeReader;
+
     class Cursor;
     struct Parts;
 
@@ -199,10 +257,14 @@ private:
     uint64_t _infoSize = 0;
     std::map<std::string, std::string> _infos;
     std::map<std::string, SfVersionTag> _versions;
+    SoundfontFormat _format = FORMAT_SF2;
     bool _hasDefaultModulators = false;
     Zone _defaultModulators; // Modulators only
     bool _hasExtendedLimits = false;
     std::vector<uint8_t> _xdta; // Chunks of the xdta list, kept until the pdta part is read
+    bool _has24BitContainers = false;
+    std::vector<SfeCurve> _curves;
+    Warnings _warnings;
     uint64_t _smplOffset = 0; // Position of the 16-bit data from the beginning of sdta
     uint64_t _sm24Offset = 0; // Position of the 24-bit data from the beginning of sdta, 0 if there are none
     std::vector<Sample> _samples;

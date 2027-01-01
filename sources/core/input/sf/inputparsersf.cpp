@@ -27,7 +27,9 @@
 #include "soundfontmanager.h"
 #include "soundfonts.h"
 #include "soundfont.h"
+#include "division.h"
 #include "sf2filesource.h"
+#include "inputfactory.h"
 #include <QFile>
 
 InputParserSf::InputParserSf() : AbstractInputParser() {}
@@ -61,10 +63,13 @@ void InputParserSf::processInternal(QString fileName, SoundfontManager * sm, boo
     Sf2Reader reader;
     success = reader.read(source);
     fi.close();
-    if (success)
-        fillSf2(reader, sf2Index);
-    else if (reader.getError() == Sf2Reader::ERROR_SFE)
+    if (reader.getFormat() == FORMAT_SFE && !InputFactory::isSfeEnabled())
+    {
+        success = false;
         error = tr("SFe files require Polyphone 3.0 or later");
+    }
+    else if (success)
+        fillSf2(reader, sf2Index);
     else
         error = QString::fromStdString(reader.getError());
 }
@@ -74,6 +79,14 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
     // Create a new soundfont
     sf2Index = _sm->add(EltID(elementSf2));
     EltID id(elementSf2, sf2Index);
+
+    /// Format, first because it gives the maximum length of the texts
+
+    AttributeValue value;
+    value.wValue = static_cast<quint16>(reader.getFormat());
+    _sm->set(id, champ_format, value);
+    value.wValue = reader.hasExtendedLimits() ? 1 : 0;
+    _sm->set(id, champ_extendedLimits, value);
 
     /// General data
 
@@ -86,9 +99,6 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
     _sm->set(id, champ_ICOP, QString::fromStdString(reader.getInfo("ICOP")));
     _sm->set(id, champ_ICMT, QString::fromStdString(reader.getInfo("ICMT")));
     _sm->set(id, champ_ISFT, QString::fromStdString(reader.getInfo("ISFT")));
-    AttributeValue value;
-    value.wValue = static_cast<quint16>(reader.getFormat());
-    _sm->set(id, champ_format, value);
     value.sfVerValue = reader.getVersion("ifil");
     _sm->set(id, champ_IFIL, value);
     value.sfVerValue = reader.getVersion("iver");
@@ -99,11 +109,9 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
     _sm->set(id, champ_wBpsInit, value);
     _sm->set(id, champ_wBpsSave, value);
 
-    // Extended limits
-    value.wValue = reader.hasExtendedLimits() ? 1 : 0;
-    _sm->set(id, champ_extendedLimits, value);
-
-    // Default modulators of the soundfont
+    // Custom curves, then default modulators of the soundfont
+    if (!reader.getCurves().empty())
+        _sm->set(id, champ_curves, Soundfont::curvesToString(reader.getCurves()));
     _sm->getSoundfonts()->getSoundfont(sf2Index)->setVelToFilterType(reader.getVelToFilterType());
     if (reader.hasDefaultModulators())
     {
@@ -152,6 +160,8 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
         sound->set(champ_dwEndLoop, value);
         if (sample.isRom)
             sound->setRom(sample.romStart, sample.length);
+        else if (reader.getFormat() == FORMAT_SFE)
+            sound->setContainer(sample.container, sample.containerSize, sample.isRateMissing);
     }
 
     /// Instruments and presets
@@ -199,6 +209,8 @@ void InputParserSf::addZone(EltID id, const Sf2Reader::Zone &zone, ElementType m
     for (int champ = 0; champ < GENERATOR_COUNT; champ++)
         if (zone.attributeSet[champ])
             _sm->set(id, static_cast<AttributeType>(champ), zone.attributeValues[champ]);
+    if (!zone.unusedGenerators.empty())
+        _sm->set(id, champ_unusedGenerators, Division::generatorsToString(zone.unusedGenerators));
 
     // Modulators
     id.typeElement = modulatorType;
@@ -218,5 +230,6 @@ void InputParserSf::addZone(EltID id, const Sf2Reader::Zone &zone, ElementType m
         _sm->set(id, champ_sfModTransOper, value);
         value.wValue = modulator.index;
         _sm->set(id, champ_indexMod, value);
+        _sm->setModulatorExtension(id, modulator.extension);
     }
 }

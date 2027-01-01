@@ -37,7 +37,7 @@ SampleReader * SampleReaderFactory::getSampleReader(QString filename)
         return nullptr;
 
     // Soundfont?
-    if (ext.compare("sf2") == 0 || ext.compare("sf3") == 0)
+    if (ext == "sf2" || ext == "sf3" || ext == "sfe" || ext == "sf4")
         return new SampleReaderSf(filename);
 
     // DLS file?

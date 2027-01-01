@@ -26,6 +26,7 @@
 #define INFOSOUND_H
 
 #include <QtGlobal>
+#include "sf2reader.h"
 
 class InfoSound
 {
@@ -53,6 +54,10 @@ public:
         isRom = false;
         dwRomStart = 0;
         dwRomLength = 0;
+        container = Sf2Reader::ContainerInfo();
+        dwContainerSize = 0;
+        dwContainerLength = 0;
+        isRateMissing = false;
     }
 
     quint64 qwStart; // Position in the file
@@ -70,6 +75,12 @@ public:
     bool isRom; // for sf2: original data in the ROM of a sound card
     quint32 dwRomStart; // Address in the ROM (number of values)
     quint32 dwRomLength;
+
+    // For SFe: original data in a container, which is the raw data
+    Sf2Reader::ContainerInfo container; // CONTAINER_NONE otherwise
+    quint32 dwContainerSize; // In bytes
+    quint32 dwContainerLength; // Number of values of the sample written in the file
+    bool isRateMissing; // No sample rate in the file, the sample is silent until a sample rate is set
 };
 
 #endif // INFOSOUND_H

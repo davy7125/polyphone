@@ -86,8 +86,17 @@ public:
     ISynthInstPrst * getPresetAt(int position) override;
     ISynthZone * getDefaultModulators() override;
     int getVelToFilterType() override { return _velToFilterType; }
+    const std::vector<SfeCurve> &getCurves() override { return _curves; }
+
+    // Custom curves of the modulators (SFe), as a text for the undo
+    void setCurves(QString text);
+    static QString curvesToString(const std::vector<SfeCurve> &curves);
+
+    // Name of a preset, an instrument or a sample, cut if it is too long for the format
+    QString limitName(QString name) const;
 
     SoundfontFormat _format;
+    std::vector<SfeCurve> _curves;
 
     // Doc: "max 255 characters except for "comments", ended by 1 or 2 \0 for an even number of bits"
     SfVersionTag _IFIL; // version of the Sound Font RIFF file     e.g. 2.01                                MANDATORY

@@ -525,14 +525,7 @@ QList<ModulatorData> ModulatorEditor::getModList(EltID id)
         foreach (int i, sm->getSiblings(id))
         {
             id.indexMod = i;
-            ModulatorData modTmp;
-            modTmp.srcOper = sm->get(id, champ_sfModSrcOper).sfModValue;
-            modTmp.destOper = sm->get(id, champ_sfModDestOper).wValue;
-            modTmp.amount = sm->get(id, champ_modAmount).shValue;
-            modTmp.amtSrcOper = sm->get(id, champ_sfModAmtSrcOper).sfModValue;
-            modTmp.transOper = sm->get(id, champ_sfModTransOper).sfTransValue;
-            modTmp.index = static_cast<quint16>(id.indexMod);
-            listRet << modTmp;
+            listRet << sm->getModulator(id);
         }
     }
     else
@@ -540,14 +533,7 @@ QList<ModulatorData> ModulatorEditor::getModList(EltID id)
         // Only selected mods are copied
         foreach (EltID id, listSelectedMods)
         {
-            ModulatorData modTmp;
-            modTmp.srcOper = sm->get(id, champ_sfModSrcOper).sfModValue;
-            modTmp.destOper = sm->get(id, champ_sfModDestOper).wValue;
-            modTmp.amount = sm->get(id, champ_modAmount).shValue;
-            modTmp.amtSrcOper = sm->get(id, champ_sfModAmtSrcOper).sfModValue;
-            modTmp.transOper = sm->get(id, champ_sfModTransOper).sfTransValue;
-            modTmp.index = static_cast<quint16>(id.indexMod);
-            listRet << modTmp;
+            listRet << sm->getModulator(id);
         }
     }
 
@@ -702,5 +688,6 @@ void ModulatorEditor::pasteMod(EltID id, QList<ModulatorData> modulators)
         sm->set(id, champ_sfModAmtSrcOper, valTmp);
         valTmp.sfTransValue = modTmp.transOper;
         sm->set(id, champ_sfModTransOper, valTmp);
+        sm->setModulatorExtension(id, modTmp.extension);
     }
 }

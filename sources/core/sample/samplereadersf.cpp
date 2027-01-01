@@ -25,6 +25,7 @@
 
 #include "samplereadersf.h"
 #include "sf2filesource.h"
+#include "samplecontainer.h"
 
 SampleReaderSf::SampleReaderSf(QString filename) :
     SampleReader(filename),
@@ -50,27 +51,38 @@ SampleReader::SampleReaderResult SampleReaderSf::getInfo(QFile &fi, InfoSound* i
 
 SampleReader::SampleReaderResult SampleReaderSf::getRawData(QFile &fi, char* &rawData, quint32 &length)
 {
-    // Read a compressed sample in a sf3 soundfont
+    // Read a compressed sample in a sf3 soundfont, or the container of a sample in an SFe soundfont
     rawData = nullptr;
     length = 0;
-    if (_info->dwLength == 0)
+    const quint32 size = _info->container.type == Sf2Reader::CONTAINER_NONE ? _info->dwLength : _info->dwContainerSize;
+    if (size == 0)
         return FILE_OK;
 
     Sf2FileSource source(fi);
-    rawData = Sf2Reader::readCompressedData(source, _info->qwStart, _info->dwLength);
+    rawData = Sf2Reader::readCompressedData(source, _info->qwStart, size);
     if (rawData == nullptr)
         return FILE_CORRUPT;
-    length = _info->dwLength;
+    length = size;
 
     return FILE_OK;
 }
 
-SampleReader::SampleReaderResult SampleReaderSf::getData(QFile &fi, qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength)
+SampleReader::SampleReaderResult SampleReaderSf::getData(QFile &fi, qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength,
+                                                         float &scale)
 {
     data16 = nullptr;
     data24 = nullptr;
     if (_info->dwLength == 0)
         return FILE_OK;
+
+    if (_info->container.type != Sf2Reader::CONTAINER_NONE)
+    {
+        // Sample of an SFe file: silent if the container cannot be decoded (this is not an error, it is kept)
+        quint32 length = _info->dwContainerLength;
+        if (_info->container.isPlayable() && SampleContainer::decode(rawData, rawDataLength, length, data16, data24, scale))
+            _info->dwLength = length;
+        return FILE_OK;
+    }
 
     if (rawData == nullptr)
     {

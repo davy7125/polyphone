@@ -23,6 +23,9 @@
 ***************************************************************************/
 
 #include "soundfont.h"
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include "smpl.h"
 #include "instprst.h"
 #include "division.h"
@@ -308,6 +311,44 @@ void Soundfont::bankLsbChanged(bool isAdded)
     // The text of all presets depends on it
     if (isBankLsbUsed() != wasUsed)
         static_cast<TreeModel *>(_model)->presetsUpdated();
+}
+
+QString Soundfont::curvesToString(const std::vector<SfeCurve> &curves)
+{
+    QJsonArray array;
+    for (const SfeCurve &curve : curves)
+    {
+        QJsonArray points;
+        for (const SfeCurve::Point &point : curve.points)
+            points << point.x << point.y;
+        array << QJsonObject{ { "name", QString::fromStdString(curve.name) }, { "points", points } };
+    }
+    return curves.empty() ? "" : QString::fromUtf8(QJsonDocument(array).toJson(QJsonDocument::Compact));
+}
+
+void Soundfont::setCurves(QString text)
+{
+    _curves.clear();
+    foreach (QJsonValue value, QJsonDocument::fromJson(text.toUtf8()).array())
+    {
+        SfeCurve curve;
+        curve.name = value.toObject()["name"].toString().toStdString();
+        const QJsonArray points = value.toObject()["points"].toArray();
+        for (int i = 0; i + 1 < points.count(); i += 2)
+            curve.points.push_back({ static_cast<quint16>(points[i].toInt()), static_cast<quint16>(points[i + 1].toInt()) });
+        _curves.push_back(curve);
+    }
+}
+
+QString Soundfont::limitName(QString name) const
+{
+    if (_format != FORMAT_SFE)
+        return name.left(_extendedLimits ? 40 : 20); // The xdta list has 20 more characters
+
+    // 40 bytes in UTF-8, without cutting a character
+    while (name.toUtf8().size() > 40)
+        name.chop(name.size() > 1 && name.at(name.size() - 1).isLowSurrogate() ? 2 : 1);
+    return name;
 }
 
 ISynthZone * Soundfont::getDefaultModulators()

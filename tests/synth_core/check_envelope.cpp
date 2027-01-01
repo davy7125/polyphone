@@ -56,6 +56,7 @@ class Sample : public ISynthSample
 public:
     bool loadData() override { return true; }
     void getData(uint32_t &length, int16_t * &data16, uint8_t * &data24, bool) override { length = 0; data16 = nullptr; data24 = nullptr; }
+    float getScale() override { return 1.0f; }
     float getPeak() override { return 1.0f; }
     uint32_t getSampleRate() override { return 48000; }
     uint32_t getLength() override { return 0; }

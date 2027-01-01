@@ -39,6 +39,10 @@ public:
     /// Return true if the suffix (extension) is supported
     static bool isSuffixSupported(QString suffix);
 
+    /// Open the SFe files: only from the command line for now, the interface being not ready
+    static void enableSfe();
+    static bool isSfeEnabled() { return s_isSfeEnabled; }
+
     /// Return a file filter for the open file names dialog
     static QString getFileFilter();
 
@@ -50,6 +54,7 @@ private:
     ~InputFactory();
 
     static InputFactory * s_instance;
+    static bool s_isSfeEnabled;
 
     // All inputs sorted by extension, with no uppercase
     QMap<QString, AbstractInput *> _mapToInput;

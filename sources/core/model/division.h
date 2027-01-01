@@ -29,6 +29,7 @@
 #include "treeitem.h"
 #include "indexedelementlist.h"
 #include "isynthsoundfont.h"
+#include "sf2reader.h"
 class Modulator;
 class InstPrst;
 class Soundfont;
@@ -47,6 +48,15 @@ public:
     bool * getAttributeSet() override { return _attributeSet; }
     AttributeValue * getAttributeValues() override { return _attributeValues; }
 
+    // Generators of an SFe file that are kept but not used
+    QString getUnusedGenerators() const { return generatorsToString(_unusedGenerators); }
+    void setUnusedGenerators(QString text);
+    const std::vector<Sf2Reader::Zone::Generator> &getUnusedGeneratorList() const { return _unusedGenerators; }
+    static QString generatorsToString(const std::vector<Sf2Reader::Zone::Generator> &generators);
+
+    // True if the division is not played because of an unknown generator that is required, in it or in the global division
+    bool isIgnored();
+
     void setMute(bool mute);
     bool isMute() override { return _mute; }
 
@@ -64,7 +74,7 @@ public:
     int indexOfId(int id) override;
 
     // ISynthZone implementation (and the attributes above)
-    bool isPlayable() override { return !isHidden() && !isMute(); }
+    bool isPlayable() override { return !isHidden() && !isMute() && !isIgnored(); }
     int getModulatorCount() override { return _modulators.positionCount(); }
     ModulatorData * getModulatorData(int position) override;
 
@@ -76,6 +86,8 @@ private:
     AttributeValue * _attributeValues;
     bool * _attributeSet;
 
+    std::vector<Sf2Reader::Zone::Generator> _unusedGenerators;
+    bool _hasRequiredGenerator; // Unknown and required
     bool _mute;
 };
 

@@ -56,8 +56,16 @@ public:
     // ISynthSample implementation
     bool loadData() override { _sound.loadSample(); return true; }
     void getData(quint32 &length, qint16 * &data16, quint8 * &data24, bool getCopy) override {
-        _sound.getData(length, data16, data24, false, getCopy);
+        if (_sound.isSilent())
+        {
+            length = 0;
+            data16 = nullptr;
+            data24 = nullptr;
+        }
+        else
+            _sound.getData(length, data16, data24, false, getCopy);
     }
+    float getScale() override { return _sound.getScale(); }
     float getPeak() override { return _sound.getPeak(); }
     quint32 getSampleRate() override { return _sound.getUInt32(champ_dwSampleRate); }
     quint32 getLength() override { return _sound.getUInt32(champ_dwLength); }

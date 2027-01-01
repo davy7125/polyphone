@@ -36,6 +36,7 @@ Sound::Sound() :
     _rawData(nullptr),
     _rawDataLength(0),
     _reader(nullptr),
+    _scale(1.0f),
     _peak(-1.0f)
 {}
 
@@ -137,9 +138,15 @@ float Sound::getPeak()
                     max = value;
             }
         }
-        _peak = static_cast<float>(max) / 8388608.0f;
+        _peak = static_cast<float>(max) / 8388608.0f * _scale;
     }
     return _peak;
+}
+
+float Sound::getScale()
+{
+    loadSample();
+    return _scale;
 }
 
 QByteArray Sound::getDataHash()
@@ -189,7 +196,11 @@ QVector<float> Sound::getDataFloat(bool forceReload)
     qint16* data16;
     quint8* data24;
     this->getData(sampleLength, data16, data24, forceReload, false);
-    return SampleUtils::int24ToFloat(data16, data24, sampleLength);
+    QVector<float> data = SampleUtils::int24ToFloat(data16, data24, sampleLength);
+    if (_scale != 1.0f)
+        for (float &value : data)
+            value *= _scale;
+    return data;
 }
 
 quint32 Sound::getUInt32(AttributeType champ)
@@ -198,8 +209,8 @@ quint32 Sound::getUInt32(AttributeType champ)
     switch (champ)
     {
     case champ_dwLength:
-        // Possibly decompress data first for knowing the final size
-        if (_info.rawDataAvailable && _data16 == nullptr)
+        // Possibly decompress data first for knowing the final size (already known for a container)
+        if (_info.rawDataAvailable && _data16 == nullptr && _info.container.type == Sf2Reader::CONTAINER_NONE)
             loadSample();
         result = _info.dwLength;
         break;
@@ -255,6 +266,7 @@ void Sound::setData(qint16* data16, quint8* data24, quint32 length)
     // Delete possible existing raw data since there are now obsolete
     delete [] _rawData;
     _rawData = nullptr;
+    _scale = 1.0f;
     _peak = -1.0f;
     _dataHash.clear();
 
@@ -352,6 +364,7 @@ void Sound::set(AttributeType champ, AttributeValue value)
     case champ_dwSampleRate:
         // Sample rate
         _info.dwSampleRate = value.dwValue;
+        _info.isRateMissing = false;
         break;
     case champ_wChannel:
         // Channel used (left / right)
@@ -485,17 +498,19 @@ void Sound::loadSample(bool forceReload)
         // Write over the current data or replace the pointer
         qint16* newData16;
         quint8* newData24;
-        _reader->getData(newData16, newData24, _rawData, _rawDataLength);
+        float scale = 1.0f;
+        _reader->getData(newData16, newData24, _rawData, _rawDataLength, scale);
 
         quint32 newLength = _info.dwLength;
         _info.dwLength = oldLength;
         this->setData(newData16, newData24, newLength);
+        _scale = scale;
     }
     else if (_data16 == nullptr)
     {
         if (_info.rawDataAvailable && _rawData == nullptr)
             _reader->getRawData(_rawData, _rawDataLength);
-        _reader->getData(_data16, _data24, _rawData, _rawDataLength);
+        _reader->getData(_data16, _data24, _rawData, _rawDataLength, _scale);
         _peak = -1.0f;
     }
 }
@@ -506,6 +521,15 @@ void Sound::setRom(quint32 start, quint32 length)
     _info.dwRomStart = start;
     _info.dwRomLength = length;
     _info.dwLength = length;
+}
+
+void Sound::setContainer(const Sf2Reader::ContainerInfo &container, quint32 size, bool isRateMissing)
+{
+    _info.container = container;
+    _info.dwContainerSize = size;
+    _info.dwContainerLength = _info.dwLength;
+    _info.isRateMissing = isRateMissing;
+    _info.rawDataAvailable = (size > 0);
 }
 
 bool Sound::isRawDataUnchanged()
@@ -534,14 +558,21 @@ void Sound::setRawData(const char * rawData, quint32 rawDataLength)
     memcpy(_rawData, rawData, rawDataLength);
     _rawDataLength = rawDataLength;
     _info.rawDataAvailable = true;
+    _scale = 1.0f;
     _peak = -1.0f;
     _dataHash.clear();
+
+    // Back to the original container (undo)
+    if (_info.container.type != Sf2Reader::CONTAINER_NONE)
+        _info.dwLength = _info.dwContainerLength;
 }
 
 void Sound::copyDataFrom(Sound * sourceSound)
 {
     // Copying raw data if possible
     _info.rawDataAvailable = false;
+    _info.container = Sf2Reader::ContainerInfo();
+    _info.isRateMissing = sourceSound->_info.isRateMissing;
     if (sourceSound->isRawDataUnchanged())
     {
         // Raw data from source
@@ -556,6 +587,9 @@ void Sound::copyDataFrom(Sound * sourceSound)
             memcpy(this->_rawData, rawData, rawDataLength);
             _rawDataLength = rawDataLength;
             _info.rawDataAvailable = true;
+            _info.container = sourceSound->_info.container;
+            _info.dwContainerSize = sourceSound->_info.dwContainerSize;
+            _info.dwContainerLength = sourceSound->_info.dwContainerLength;
         }
     }
 
@@ -563,6 +597,9 @@ void Sound::copyDataFrom(Sound * sourceSound)
     quint32 sampleLength;
     sourceSound->getData(sampleLength, _data16, _data24, false, true);
     _info.dwLength = sampleLength;
+    if (_info.container.type != Sf2Reader::CONTAINER_NONE)
+        _info.dwLength = _info.dwContainerLength; // Also if it cannot be decoded
+    _scale = sourceSound->_scale;
     _peak = -1.0f;
     _dataHash.clear();
 

@@ -1,7 +1,7 @@
 # Synth core of Polyphone: plays soundfonts without Qt, for a plugin or a web player.
 # Also built by the editor (sources/CMakeLists.txt). Alone:
 #   cmake -S sources/synth_core -B build/synth_core && cmake --build build/synth_core
-# With -DSYNTH_CORE_SF2_ONLY=ON, the sf2 and sf3 files only (web player, sources/web_player).
+# With -DSYNTH_CORE_SF2_ONLY=ON, the sf2, sf3 and SFe files only (web player, sources/web_player).
 # (with a multi-configuration generator such as Visual Studio or Xcode: cmake --build ... --config Release)
 
 cmake_minimum_required(VERSION 3.16)
@@ -22,18 +22,21 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 # Without the sfz and dls files (web player): neither their readers nor libsndfile, SynthSoundfontFile refusing them
-option(SYNTH_CORE_SF2_ONLY "Synth core reading the sf2 and sf3 files only, without libsndfile" OFF)
+option(SYNTH_CORE_SF2_ONLY "Synth core reading the sf2, sf3 and SFe files only, without libsndfile" OFF)
 
 set(SYNTH_CORE_SOURCES
     attributebase.cpp
     enveloppevol.cpp
     fastmaths.cpp
+    flacdecoder.cpp
     modulatedparameter.cpp
     modulatordata.cpp
     modulatorgroup.cpp
     osctriangle.cpp
     parametermodulator.cpp
+    samplecontainer.cpp
     sf2reader.cpp
+    sfereader.cpp
     soundfontbuilder.cpp
     synthbuses.cpp
     synthcore.cpp

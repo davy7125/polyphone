@@ -53,8 +53,9 @@ SampleReader::SampleReaderResult SampleReaderFile::getRawData(QFile &fi, char* &
     return FILE_OK;
 }
 
-SampleReader::SampleReaderResult SampleReaderFile::getData(QFile &fi, qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength)
+SampleReader::SampleReaderResult SampleReaderFile::getData(QFile &fi, qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength, float &scale)
 {
+    Q_UNUSED(scale)
     Q_UNUSED(rawData)
     Q_UNUSED(rawDataLength)
 

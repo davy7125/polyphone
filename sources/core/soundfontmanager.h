@@ -32,6 +32,7 @@
 class Action;
 class ActionManager;
 class Soundfonts;
+class Division;
 class QAbstractItemModel;
 class SoloManager;
 
@@ -157,6 +158,7 @@ public:
     // elementPrstInstMod or elementSf2Mod), returning the index of the new modulator
     ModulatorData getModulator(EltID idMod);
     int addModulator(EltID idMod, const ModulatorData &modulator);
+    void setModulatorExtension(EltID idMod, const ModulatorData::Extension &extension); // Curves (SFe)
 
     // Copy all modulators of an element after the ones of another element (same types as above), the links being adapted
     // to the new indexes. A modulator linked to a missing modulator has no effect in the copy (see disconnectModulator).
@@ -194,6 +196,7 @@ private slots:
     void onDropId(EltID id);
 
 private:
+    Division * getDivision(EltID id); // Division or global division, null if it does not exist
     SoundfontManager();
 
     /// Display the element ID

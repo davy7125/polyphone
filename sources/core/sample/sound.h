@@ -43,7 +43,8 @@ public:
     QString getFileName() { return _fileName; }
     void getData(quint32 &sampleLength, qint16* &data16, quint8* &data24, bool forceReload, bool getCopy);
     QVector<float> getDataFloat(bool forceReload);
-    float getPeak(); // Largest absolute value of the data, 1 being the full scale
+    float getPeak(); // Largest absolute value of the data once multiplied by the scale, 1 being the full scale
+    float getScale(); // Factor of the data, more than 1 if the original data of an SFe file goes beyond the full scale
     QByteArray getDataHash(); // Hash of the raw data if unchanged (no decompression), otherwise of the data (empty if no data)
     quint32 getUInt32(AttributeType champ); // For everything but the pitch correction
     qint32 getInt32(AttributeType champ); // For the pitch correction
@@ -64,6 +65,12 @@ public:
     void setRom(quint32 start, quint32 length);
     bool isRom() { return _info.isRom && _data16 == nullptr && !_info.rawDataAvailable; }
 
+    // Sample of an SFe file: its original data is a container, kept as raw data until other data are set
+    void setContainer(const Sf2Reader::ContainerInfo &container, quint32 size, bool isRateMissing);
+    const Sf2Reader::ContainerInfo &getContainer() { return _info.container; }
+    bool isInContainer() { return _info.container.type != Sf2Reader::CONTAINER_NONE && isRawDataUnchanged(); }
+    bool isSilent() { return _info.isRateMissing || (isInContainer() && !_info.container.isPlayable()); }
+
     // Position of the data in the file: 16 bits or compressed data, and the 8 least significant bits of 24-bit data
     quint64 getFilePosition16() { return _info.qwStart; }
     quint64 getFilePosition24() { return _info.qwStart2; }
@@ -80,6 +87,7 @@ private:
     char* _rawData;
     quint32 _rawDataLength;
     SampleReader* _reader;
+    float _scale;
     float _peak; // Negative if not computed for the current data
     QByteArray _dataHash; // Empty if not computed for the current data
 

@@ -26,6 +26,7 @@
 #define ISYNTHSOUNDFONT_H
 
 #include "attributetypes.h"
+#include "sfecurve.h"
 
 // What the synth reads in the soundfonts. These interfaces are implemented by the model of the editor
 // (Soundfonts, Soundfont, InstPrst, Division, Smpl), so that the synth does not depend on it.
@@ -43,7 +44,10 @@ public:
     /// If getCopy is true, the arrays are copies that the caller deletes
     virtual void getData(uint32_t &length, int16_t * &data16, uint8_t * &data24, bool getCopy) = 0;
 
-    /// Largest absolute value of the sample data, 1 being the full scale (for stopping the voices that cannot be
+    /// Factor of the sample data, more than 1 if the values of an SFe file go beyond the full scale
+    virtual float getScale() = 0;
+
+    /// Largest absolute value of the sample data once multiplied by the scale, 1 being the full scale (for stopping the voices that cannot be
     /// heard anymore): to compute once, and again only when the data changes
     virtual float getPeak() = 0;
 
@@ -62,7 +66,7 @@ class ISynthZone
 public:
     virtual ~ISynthZone() {}
 
-    /// False if the zone must not be played (deleted or muted)
+    /// False if the zone must not be played (deleted, muted, or ignored because of an unknown generator in an SFe file)
     virtual bool isPlayable() = 0;
 
     /// Attributes indexed by AttributeType, until GENERATOR_COUNT: whether they are set, and their values
@@ -126,6 +130,9 @@ public:
     /// Default modulator of the velocity to the filter cutoff that suits the soundfont, among the default modulators of
     /// the sf2 format (VelToFilterType, never VEL_TO_FILTER_AUTO): used if nothing else is chosen by the user
     virtual int getVelToFilterType() = 0;
+
+    /// Custom curves of the modulators (SFe)
+    virtual const std::vector<SfeCurve> &getCurves() = 0;
 };
 
 class ISynthSoundfonts

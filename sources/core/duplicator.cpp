@@ -681,6 +681,14 @@ void Duplicator::copyGen(EltID idSource, EltID idDest)
             val = _sm->get(idSource, (AttributeType)i);
         _sm->set(idDest, (AttributeType)i, val);
     }
+
+    // Generators of an SFe file that are kept but not used
+    if (_sm->getFormat(idSource.indexSf2) == FORMAT_SFE && _sm->getFormat(idDest.indexSf2) == FORMAT_SFE)
+    {
+        QString generators = _sm->getQstr(idSource, champ_unusedGenerators);
+        if (!generators.isEmpty())
+            _sm->set(idDest, champ_unusedGenerators, generators);
+    }
 }
 
 // Copie de tous les mod d'un élément dans un autre

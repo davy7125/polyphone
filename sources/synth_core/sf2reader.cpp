@@ -23,6 +23,7 @@
 ***************************************************************************/
 
 #include "sf2reader.h"
+#include "sfereader.h"
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -59,10 +60,13 @@ static std::string latin1ToUtf8(const std::string &text)
     return result;
 }
 
-// Name of 20 characters in Latin-1, until the first '\0' and without the spaces around (as QString::trimmed)
-static std::string readName(const uint8_t * data)
+// Name of 20 characters in Latin-1, until the first '\0' and without the spaces around (as QString::trimmed). If it has no
+// '\0', it continues with 20 more characters if there is an xdta list.
+static std::string readName(const uint8_t * data, const uint8_t * extendedData = nullptr)
 {
     std::string name(data, std::find(data, data + 20, 0));
+    if (name.size() == 20 && extendedData != nullptr)
+        name.append(extendedData, std::find(extendedData, extendedData + 20, 0));
     auto isSpace = [](char c) {
         unsigned char u = static_cast<unsigned char>(c);
         return (u >= 0x09 && u <= 0x0D) || u == 0x20 || u == 0x85 || u == 0xA0;
@@ -222,6 +226,7 @@ struct Sf2Reader::Parts
     struct ElementHeader // Instrument or preset
     {
         std::string name;
+        const uint8_t * nameData; // In the chunk kept until the end of the reading
         uint16_t preset;
         uint16_t bank;
         uint32_t bagIndex; // 16 bits in pdta, the upper 16 bits possibly in xdta (as the indexes of the bags)
@@ -254,6 +259,7 @@ struct Sf2Reader::Parts
     struct SampleHeader
     {
         std::string name;
+        const uint8_t * nameData;
         uint32_t start;
         uint32_t end;
         uint32_t startLoop;
@@ -270,6 +276,7 @@ struct Sf2Reader::Parts
     std::vector<Modulator> presetModulators, instrumentModulators;
     std::vector<Generator> presetGenerators, instrumentGenerators;
     std::vector<SampleHeader> sampleHeaders;
+    std::vector<uint8_t> presetData, instrumentData, sampleData; // Chunks having the names
 
     static bool readChunk(Cursor &cursor, uint32_t recordSize, std::vector<uint8_t> &data, bool isLast = false);
     static void readBags(const std::vector<uint8_t> &data, std::vector<Bag> &bags);
@@ -422,6 +429,15 @@ bool Sf2Reader::Parts::extend(const std::vector<uint8_t> &xdta)
     if (!areIndexesValid(headers[0], bags[0], presetGenerators.size(), presetModulators.size()) ||
         !areIndexesValid(headers[1], bags[1], instrumentGenerators.size(), instrumentModulators.size()))
         return false;
+
+    // Names of more than 20 characters
+    for (size_t i = 0; i < headers[0].size(); i++)
+        headers[0][i].name = readName(headers[0][i].nameData, chunks[0] + 38 * i);
+    for (size_t i = 0; i < headers[1].size(); i++)
+        headers[1][i].name = readName(headers[1][i].nameData, chunks[4] + 22 * i);
+    for (size_t i = 0; i < sampleHeaders.size(); i++)
+        sampleHeaders[i].name = readName(sampleHeaders[i].nameData, chunks[8] + 46 * i);
+
     presetHeaders.swap(headers[0]);
     instrumentHeaders.swap(headers[1]);
     presetBags.swap(bags[0]);
@@ -452,7 +468,7 @@ void Sf2Reader::Zone::setGenerator(uint16_t oper, uint16_t amount)
 const char * const Sf2Reader::ERROR_SFE = "SFe files require Polyphone 3.0 or later";
 
 // SFe file: form type beginning with "SFe" whatever the case ("SFe4", "SFe ", "sfen"...) instead of "sfbk", or "RIFS"
-// instead of "RIFF" (64-bit sizes). Its structure can look like the one of an sf2 file, but the samples would be noise.
+// instead of "RIFF" (64-bit sizes). Only "SFe4" can be read: the samples of the others, which are drafts, would be noise.
 static bool isSfe(const char riffTag[4], const char formType[4])
 {
     auto toLower = [](char c) { return c >= 'A' && c <= 'Z' ? static_cast<char>(c - 'A' + 'a') : c; };
@@ -469,13 +485,25 @@ bool Sf2Reader::read(Source &source)
     _instruments.clear();
     _presets.clear();
     _infoSize = _smplOffset = _sm24Offset = 0;
+    _format = FORMAT_SF2;
     _hasDefaultModulators = false;
     _defaultModulators.modulators.clear();
     _hasExtendedLimits = false;
     _xdta.clear();
+    _has24BitContainers = false;
+    _curves.clear();
+    _warnings = Warnings();
 
     try
     {
+        // Form of the file
+        char header[16];
+        if (source.readAt(0, header, 16) && isSfe(header, memcmp(header, "RIFS", 4) == 0 ? header + 12 : header + 8))
+        {
+            _format = FORMAT_SFE;
+            return SfeReader(source, *this).read();
+        }
+
         Cursor cursor(source);
         if (!readInfo(cursor))
         {
@@ -511,16 +539,11 @@ bool Sf2Reader::read(Source &source)
 
 bool Sf2Reader::readInfo(Cursor &cursor)
 {
-    // "RIFF", size, "sfbk", then "LIST", size and "INFO" (the names are not checked, except for refusing the SFe files)
-    char tag[4], formType[4];
+    // "RIFF", size, "sfbk", then "LIST", size and "INFO" (the names are not checked)
+    char tag[4];
     uint32_t size;
-    if (!cursor.readTag(tag) || !cursor.readU32(size) || !cursor.readTag(formType))
+    if (!cursor.readTag(tag) || !cursor.readU32(size) || !cursor.readTag(tag))
         return false;
-    if (isSfe(tag, formType))
-    {
-        _error = ERROR_SFE;
-        return false;
-    }
     if (!cursor.readTag(tag) || !cursor.readU32(size) || !cursor.readTag(tag))
         return false;
     _infoSize = size;
@@ -587,6 +610,8 @@ bool Sf2Reader::readInfo(Cursor &cursor)
         position += 8 + static_cast<uint64_t>(blockSize);
     }
 
+    if (getVersion("ifil").wMajor >= 3)
+        _format = FORMAT_SF3;
     return true;
 }
 
@@ -661,11 +686,11 @@ bool Sf2Reader::readPdta(Cursor &cursor, Parts &parts)
     if (!cursor.readTag(tag) || !cursor.readU32(size) || !cursor.readTag(tag))
         return false;
 
-    std::vector<uint8_t> data;
-    if (!Parts::readChunk(cursor, 38, data))
+    if (!Parts::readChunk(cursor, 38, parts.presetData))
         return false;
+    std::vector<uint8_t> data = parts.presetData;
     for (size_t i = 0; i < data.size(); i += 38)
-        parts.presetHeaders.push_back({ readName(&data[i]), getU16(&data[i + 20]), getU16(&data[i + 22]),
+        parts.presetHeaders.push_back({ readName(&data[i]), &parts.presetData[i], getU16(&data[i + 20]), getU16(&data[i + 22]),
                                         getU16(&data[i + 24]), getU32(&data[i + 26]), getU32(&data[i + 30]),
                                         getU32(&data[i + 34]) });
 
@@ -681,10 +706,11 @@ bool Sf2Reader::readPdta(Cursor &cursor, Parts &parts)
         return false;
     Parts::readGenerators(data, parts.presetGenerators);
 
-    if (!Parts::readChunk(cursor, 22, data))
+    if (!Parts::readChunk(cursor, 22, parts.instrumentData))
         return false;
+    data = parts.instrumentData;
     for (size_t i = 0; i < data.size(); i += 22)
-        parts.instrumentHeaders.push_back({ readName(&data[i]), 0, 0, getU16(&data[i + 20]), 0, 0, 0 });
+        parts.instrumentHeaders.push_back({ readName(&data[i]), &parts.instrumentData[i], 0, 0, getU16(&data[i + 20]), 0, 0, 0 });
 
     if (!Parts::readChunk(cursor, 4, data))
         return false;
@@ -698,12 +724,14 @@ bool Sf2Reader::readPdta(Cursor &cursor, Parts &parts)
         return false;
     Parts::readGenerators(data, parts.instrumentGenerators);
 
-    if (!Parts::readChunk(cursor, 46, data, true))
+    if (!Parts::readChunk(cursor, 46, parts.sampleData, true))
         return false;
+    data = parts.sampleData;
     for (size_t i = 0; i < data.size(); i += 46)
     {
         Parts::SampleHeader header;
         header.name = readName(&data[i]);
+        header.nameData = &parts.sampleData[i];
         header.start = getU32(&data[i + 20]);
         header.end = getU32(&data[i + 24]);
         header.startLoop = getU32(&data[i + 28]);
@@ -872,12 +900,6 @@ std::string Sf2Reader::getInfo(const std::string &key) const
     return it == _infos.end() ? "" : it->second;
 }
 
-SoundfontFormat Sf2Reader::getFormat() const
-{
-    // The SFe files are refused when the header is read (see isSfe)
-    return getVersion("ifil").wMajor >= 3 ? FORMAT_SF3 : FORMAT_SF2;
-}
-
 SfVersionTag Sf2Reader::getVersion(const std::string &key) const
 {
     auto it = _versions.find(key);
@@ -975,6 +997,29 @@ bool Sf2Reader::isValidUtf8(const char * data, size_t length)
         i += count + 1;
     }
     return true;
+}
+
+std::string Sf2Reader::toValidUtf8(const std::string &text)
+{
+    if (isValidUtf8(text.data(), text.size()))
+        return text;
+    std::string result;
+    for (size_t i = 0; i < text.size();)
+    {
+        // Longest valid character, otherwise one byte is replaced
+        size_t length = std::min<size_t>(4, text.size() - i);
+        while (length > 0 && !(isValidUtf8(text.data() + i, length) && (length == 1 || (text[i] & 0x80) != 0)))
+            length--;
+        if (length == 0)
+        {
+            result += "\xEF\xBF\xBD";
+            i++;
+            continue;
+        }
+        result.append(text, i, length);
+        i += length;
+    }
+    return result;
 }
 
 /// Sample data

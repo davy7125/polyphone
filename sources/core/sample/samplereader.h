@@ -96,10 +96,12 @@ public:
         return _result;
     }
 
-    SampleReaderResult getData(qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength)
+    // The data must be multiplied by the scale, which is 1 except for some samples of the SFe files
+    SampleReaderResult getData(qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength, float &scale)
     {
         data16 = nullptr;
         data24 = nullptr;
+        scale = 1.0f;
 
         if (_result == FILE_OK)
         {
@@ -108,7 +110,7 @@ public:
             {
                 if (fi.open(QFile::ReadOnly | QFile::Unbuffered))
                 {
-                    _result = getData(fi, data16, data24, rawData, rawDataLength);
+                    _result = getData(fi, data16, data24, rawData, rawDataLength, scale);
                     fi.close();
                 }
                 else
@@ -124,7 +126,8 @@ public:
 protected:
     virtual SampleReaderResult getInfo(QFile &fi, InfoSound *info) = 0;
     virtual SampleReaderResult getRawData(QFile &fi, char* &rawData, quint32 &length) = 0;
-    virtual SampleReaderResult getData(QFile &fi, qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength) = 0;
+    virtual SampleReaderResult getData(QFile &fi, qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength,
+                                       float &scale) = 0;
 
 private:
     QString _filename;

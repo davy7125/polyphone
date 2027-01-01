@@ -471,6 +471,12 @@ void PluginProcessor::loadSoundfont(const juce::File &file)
         // Possibly already played by another instance
         std::string error;
         std::shared_ptr<PluginSoundfont> soundfont = PluginSoundfont::load(toPath(file), error);
+        if (soundfont != nullptr && soundfont->getSynthSoundfont()->getFormat() == FORMAT_SFE)
+        {
+            // Not opened from the interface yet
+            soundfont.reset();
+            error = Sf2Reader::ERROR_SFE;
+        }
         if (loading != _loadingCount.load())
             return; // Another soundfont has been asked since
         setSoundfont(soundfont, file, soundfont == nullptr ? juce::String(error) : juce::String());

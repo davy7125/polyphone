@@ -39,7 +39,7 @@ public:
 
     // Get sample data
     SampleReaderResult getRawData(QFile &fi, char* &rawData, quint32 &length) override;
-    SampleReaderResult getData(QFile &fi, qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength) override;
+    SampleReaderResult getData(QFile &fi, qint16* &data16, quint8* &data24, const char* rawData, quint32 rawDataLength, float &scale) override;
 
 private:
     InfoSound* _info;

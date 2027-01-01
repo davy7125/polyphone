@@ -306,6 +306,7 @@ bool Options::checkOptions(QCommandLineParser &parser)
     if (_mode != MODE_GUI && _mode != MODE_SYNTHESIZER && !error())
     {
         // The files that cannot be opened are reported by the editor
+        InputFactory::enableSfe();
         foreach (QString inputFile, _inputFiles)
         {
             if (!InputFactory::isSuffixSupported(QFileInfo(inputFile).suffix()))

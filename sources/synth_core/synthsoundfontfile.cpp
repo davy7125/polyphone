@@ -27,6 +27,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <new>
+#include "samplecontainer.h"
 #include "soundfontbuilder.h"
 #ifndef SYNTH_CORE_SF2_ONLY
 #include "sfzreader.h"
@@ -39,11 +40,12 @@
 class SynthSoundfontFile::Sample: public ISynthSample
 {
 public:
-    // Where the data is: in the file read (positions of the data of an sf2 or sf3 file, or of the wave of a dls file with
-    // its channel), or in another file (sfz) with its channel
+    // Where the data is: in the file read (positions of the data of an sf2 or sf3 file, of the container of an SFe file, or of
+    // the wave of a dls file with its channel), or in another file (sfz) with its channel
     struct Position
     {
         bool isCompressed = false;
+        uint32_t containerSize = 0; // In bytes, if the data is in a container
         uint64_t start16 = 0;
         uint64_t start24 = 0;
         uint32_t length = 0; // Number of values, or of bytes of compressed data
@@ -66,6 +68,7 @@ public:
         _requestCount(requestCount),
         _linkedSample(nullptr),
         _dataLength(0),
+        _scale(1.0f),
         _peak(0)
     {}
 
@@ -74,7 +77,8 @@ public:
     // Size of the data to read, for the progression (at least 1)
     uint64_t getReadSize() const
     {
-        uint64_t size = _position.isCompressed ? _position.length : 2 * static_cast<uint64_t>(_position.length);
+        uint64_t size = _position.containerSize > 0 ? _position.containerSize :
+                        (_position.isCompressed ? _position.length : 2 * static_cast<uint64_t>(_position.length));
         return size > 0 ? size : 1;
     }
 
@@ -96,11 +100,12 @@ public:
     void setRead() { _state.store(STATE_READ, std::memory_order_release); }
 
     // Data (owned from now on) of the length given, which is also the length of the sample if there is data
-    void setData(int16_t * data16, uint8_t * data24, uint32_t length)
+    void setData(int16_t * data16, uint8_t * data24, uint32_t length, float scale)
     {
         _data16.reset(data16);
         _data24.reset(data24);
         _dataLength = (data16 == nullptr) ? 0 : length;
+        _scale = scale;
         if (data16 != nullptr)
             _length = length;
 
@@ -114,7 +119,7 @@ public:
             if (value > max)
                 max = value;
         }
-        _peak = static_cast<float>(max) / 8388608.0f;
+        _peak = static_cast<float>(max) / 8388608.0f * scale;
     }
 
     // ISynthSample implementation
@@ -151,6 +156,7 @@ public:
             data24 = _data24.get();
         }
     }
+    float getScale() override { return _scale; }
     float getPeak() override { return _peak; }
     uint32_t getSampleRate() override { return _sampleRate; }
     uint32_t getLength() override { return _length; }
@@ -189,6 +195,7 @@ private:
     std::unique_ptr<int16_t[]> _data16;
     std::unique_ptr<uint8_t[]> _data24;
     uint32_t _dataLength;
+    float _scale;
     float _peak;
 };
 
@@ -199,7 +206,7 @@ public:
     void setMuted(bool isMuted) { _isMuted = isMuted; }
 
     // ISynthZone implementation
-    bool isPlayable() override { return !_isMuted; }
+    bool isPlayable() override { return !_isMuted && !_zone.isIgnored; }
     bool * getAttributeSet() override { return _zone.attributeSet; }
     AttributeValue * getAttributeValues() override { return _zone.attributeValues; }
     int getModulatorCount() override { return static_cast<int>(_zone.modulators.size()); }
@@ -550,7 +557,7 @@ bool SynthSoundfontFile::isSupported(const std::filesystem::path &filePath)
 {
     std::string extension = getExtension(filePath);
 #ifdef SYNTH_CORE_SF2_ONLY
-    return extension == ".sf2" || extension == ".sf3";
+    return extension == ".sf2" || extension == ".sf3" || extension == ".sfe" || extension == ".sf4";
 #else
     return extension == ".sf2" || extension == ".sf3" || extension == ".sfz" || extension == ".dls";
 #endif
@@ -765,6 +772,7 @@ SynthSoundfontFile * SynthSoundfontFile::openSf2(std::unique_ptr<Sf2Reader::Sour
         soundfont->_infos = reader.getInfos();
         if (reader.hasDefaultModulators())
             soundfont->_defaultModulators.reset(new Zone(reader.getDefaultModulators()));
+        soundfont->_curves = reader.getCurves();
         soundfont->_velToFilterType = reader.getVelToFilterType();
         soundfont->addElements(reader.getInstruments(), false);
         soundfont->addElements(reader.getPresets(), true);
@@ -777,6 +785,14 @@ SynthSoundfontFile * SynthSoundfontFile::openSf2(std::unique_ptr<Sf2Reader::Sour
             position.start16 = sample.start16;
             position.start24 = sample.start24;
             position.length = sample.isRom ? 0 : sample.length; // Nothing to read for a sample in a ROM: silent
+            if (reader.getFormat() == FORMAT_SFE)
+            {
+                position.containerSize = sample.container.isPlayable() && !sample.isRateMissing ? sample.containerSize : 0;
+                if (position.containerSize == 0)
+                    position.length = 0; // Silent
+                if (sample.container.type == Sf2Reader::CONTAINER_VORBIS || sample.container.type == Sf2Reader::CONTAINER_FLAC)
+                    soundfont->_hasCompressedSamples = true;
+            }
             soundfont->_samples.emplace_back(new Sample(sample, position, soundfont->_requestCount));
             soundfont->_hasCompressedSamples = soundfont->_hasCompressedSamples || sample.isCompressed;
         }
@@ -889,17 +905,28 @@ int SynthSoundfontFile::takeNextSamples(Sample * samples[2])
 void SynthSoundfontFile::readData(Sample &sample)
 {
     // Data read as the editor does when it needs it: nothing (silence) if it cannot be read. The source is read by one
-    // thread at a time, the data of the sf3 files being decompressed outside (by several threads at the same time).
+    // thread at a time, the data of the sf3 and SFe files being decompressed outside (by several threads at the same time).
     const Sample::Position &position = sample.getPosition();
     int16_t * data16 = nullptr;
     uint8_t * data24 = nullptr;
     uint32_t length = 0;
+    float scale = 1.0f;
     try
     {
         switch (_sourceType)
         {
         case SOURCE_SF2:
-            if (position.isCompressed)
+            if (position.containerSize > 0)
+            {
+                std::unique_ptr<char[]> container;
+                {
+                    std::lock_guard<std::mutex> lock(_sourceMutex);
+                    container.reset(Sf2Reader::readCompressedData(*_source, position.start16, position.containerSize));
+                }
+                length = position.length;
+                SampleContainer::decode(container.get(), position.containerSize, length, data16, data24, scale);
+            }
+            else if (position.isCompressed)
             {
                 std::unique_ptr<char[]> compressedData;
                 {
@@ -958,7 +985,7 @@ void SynthSoundfontFile::readData(Sample &sample)
         data24 = nullptr;
         _hasMemoryError = true;
     }
-    sample.setData(data16, data24, length);
+    sample.setData(data16, data24, length, scale);
 }
 
 void SynthSoundfontFile::loadAllSamples()

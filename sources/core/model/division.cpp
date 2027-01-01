@@ -27,11 +27,13 @@
 #include "instprst.h"
 #include "soundfont.h"
 #include "smpl.h"
+#include "sferules.h"
 #include <QDebug>
 
 Division::Division(InstPrst * instPrst, Soundfont * soundfont, TreeItem * parent, EltID id) : TreeItem(id, parent),
     _instPrst(instPrst),
     _soundfont(soundfont),
+    _hasRequiredGenerator(false),
     _mute(false)
 {
     _attributeValues = new AttributeValue[GENERATOR_COUNT];
@@ -111,6 +113,39 @@ void Division::resetGen(AttributeType champ)
     _attributeSet[champ] = false;
     if (champ == champ_keyRange)
         notifyUpdate();
+}
+
+QString Division::generatorsToString(const std::vector<Sf2Reader::Zone::Generator> &generators)
+{
+    // "number:value" separated by spaces
+    QStringList list;
+    for (const Sf2Reader::Zone::Generator &generator : generators)
+        list << QString("%1:%2").arg(generator.oper).arg(generator.amount);
+    return list.join(" ");
+}
+
+void Division::setUnusedGenerators(QString text)
+{
+    _unusedGenerators.clear();
+    _hasRequiredGenerator = false;
+    foreach (QString element, text.split(" "))
+    {
+        const QStringList values = element.split(":");
+        if (values.count() != 2)
+            continue;
+        const quint16 oper = values[0].toUShort();
+        _unusedGenerators.push_back({ oper, values[1].toUShort() });
+        if ((oper & SfeRules::FLAG_REQUIRED) && !SfeRules::isGenerator(oper & 0x7FFF))
+            _hasRequiredGenerator = true;
+    }
+}
+
+bool Division::isIgnored()
+{
+    if (_hasRequiredGenerator)
+        return true;
+    Division * globalDivision = _instPrst == nullptr ? nullptr : _instPrst->getGlobalDivision();
+    return globalDivision != nullptr && globalDivision->_hasRequiredGenerator;
 }
 
 int Division::addMod()
