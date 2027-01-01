@@ -131,6 +131,8 @@ typedef enum
     champ_wChannels = 160,  // nb canaux total
     champ_customDefaultMods = 161, // 1 if the soundfont has its own default modulators (sf2)
 
+    champ_extendedLimits = 162, // 1 if the file of the soundfont uses the xdta list (sf2)
+
     champ_filenameInitial = 163,   // QString (sf2)
     champ_filenameForData = 164,
     champ_ISNG = 165,

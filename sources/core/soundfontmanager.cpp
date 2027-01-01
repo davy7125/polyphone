@@ -193,6 +193,9 @@ AttributeValue SoundfontManager::get(EltID id, AttributeType champ)
         case champ_customDefaultMods:
             value.wValue = tmp->hasCustomDefaultModulators() ? 1 : 0;
             break;
+        case champ_extendedLimits:
+            value.wValue = tmp->_extendedLimits ? 1 : 0;
+            break;
         default:
             break;
         }
@@ -1229,6 +1232,9 @@ int SoundfontManager::set(EltID id, AttributeType champ, AttributeValue value)
         case champ_customDefaultMods:
             oldValue.wValue = tmp->hasCustomDefaultModulators() ? 1 : 0;
             tmp->setCustomDefaultModulators(value.wValue != 0); break;
+        case champ_extendedLimits:
+            oldValue.wValue = tmp->_extendedLimits ? 1 : 0;
+            tmp->_extendedLimits = (value.wValue != 0); break;
         default:
             break;
         }

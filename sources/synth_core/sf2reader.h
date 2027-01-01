@@ -146,6 +146,10 @@ public:
     bool hasDefaultModulators() const { return _hasDefaultModulators; }
     const Zone &getDefaultModulators() const { return _defaultModulators; }
 
+    // True if the file has a valid xdta list (in the INFO list), giving the upper 16 bits of the indexes of the divisions,
+    // parameters and modulators: there can be more than 65535 of each. The longer names it can contain are not read.
+    bool hasExtendedLimits() const { return _hasExtendedLimits; }
+
     // Type of the default modulator "velocity to filter cutoff" the soundfont has been made with (VelToFilterType, never
     // VEL_TO_FILTER_AUTO). The version of the file is not enough: almost all files are in version 2.01, whatever the
     // synthesizer. The zones replacing this modulator (mostly for disabling it) tell which one they expect.
@@ -194,6 +198,8 @@ private:
     std::map<std::string, SfVersionTag> _versions;
     bool _hasDefaultModulators = false;
     Zone _defaultModulators; // Modulators only
+    bool _hasExtendedLimits = false;
+    std::vector<uint8_t> _xdta; // Chunks of the xdta list, kept until the pdta part is read
     uint32_t _smplOffset = 0; // Position of the 16-bit data from the beginning of sdta
     uint32_t _sm24Offset = 0; // Position of the 24-bit data from the beginning of sdta, 0 if there are none
     std::vector<Sample> _samples;

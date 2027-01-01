@@ -49,6 +49,7 @@ public:
     QMap<QString, SfVersionTag> _versions;
     bool _hasDefaultModulators; // DMOD chunk written
     QByteArray _defaultModulators; // Records of the DMOD chunk, terminal one included
+    QByteArray _xdta; // Content of the xdta list ("xdta" included), not written if empty
 };
 
 // Extension methods for QDataStream to serialize

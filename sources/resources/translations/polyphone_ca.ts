@@ -4818,6 +4818,21 @@ modulador per defecte</translation>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>el soundfont supera els límits del format sf2: %1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>%1 instruments (màxim: %2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>El soundfont supera els límits del format sf2: %1.</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>Es desa amb l&apos;extensió xdta: el programari que no l&apos;admeti llegirà el fitxer incorrectament.</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5479,6 +5494,11 @@ per visualitzar els rangs de divisió</translation>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>General</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>L&apos;excedent es desa amb l&apos;extensió xdta, que pot no ser compatible amb tots els programes.</translation>
     </message>
 </context>
 <context>
@@ -8303,6 +8323,11 @@ Ambdues divisions han de compartir la mateixa nota i rang de velocitat.</transla
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>Fitxers dls</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>&amp;Desa igualment</translation>
     </message>
 </context>
 <context>

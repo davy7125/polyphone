@@ -59,12 +59,18 @@ public:
     /// Return a reason when the process couldn't be done (isSuccess being false)
     QString getError() { return _error; }
 
+    /// Return something the user must know although the process is successful, empty if there is nothing
+    QString getWarning() { return _warning; }
+
 signals:
     /// Signal emitted when the file is processed
     void finished();
 
 protected slots:
     virtual void processInternal(QString fileName, SoundfontManager * sm, bool &success, QString &error, int sf2Index, QMap<QString, QVariant> & options) = 0;
+
+protected:
+    void setWarning(QString warning) { _warning = warning; }
 
 private:
     void processAsync();
@@ -74,6 +80,7 @@ private:
     QString _fileName;
     bool _isSuccess;
     QString _error;
+    QString _warning;
     int _sf2Index;
     QMap<QString, QVariant> _options;
 };

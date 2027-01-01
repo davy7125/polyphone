@@ -50,7 +50,8 @@ QDataStream & operator << (QDataStream &out, Sf2PdtaPart_phdr &phdr)
     out << phdr._preset << phdr._bank;
 
     // Min index for pBag
-    out << phdr._pBagIndex;
+    quint16Reversed bagIndex(phdr._pBagIndex & 0xFFFF);
+    out << bagIndex;
 
     // Characteristics
     out << phdr._library << phdr._genre << phdr._morphology;

@@ -4832,6 +4832,21 @@ mod. predefinito</translation>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>il soundfont supera i limiti del formato sf2: %1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>%1 strumenti (massimo: %2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>Il soundfont supera i limiti del formato sf2: %1.</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>Viene salvato con l&apos;estensione xdta: i software che non la supportano leggeranno il file in modo errato.</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5524,6 +5539,11 @@ per visualizzare gli intervalli delle sue divisioni</translation>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>Generale</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>L&apos;eccedenza viene salvata con l&apos;estensione xdta, che potrebbe non essere supportata da tutti i software.</translation>
     </message>
 </context>
 <context>
@@ -8352,6 +8372,11 @@ Entrambe le divisioni devono condividere gli stessi intervalli di note e di velo
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>File .dls</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>&amp;Salva comunque</translation>
     </message>
 </context>
 <context>

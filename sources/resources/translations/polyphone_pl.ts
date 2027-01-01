@@ -4828,6 +4828,21 @@ domyślnego mod.</translation>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>SoundFont przekracza limity formatu sf2: %1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>%1 instrumentów (maksimum: %2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>Soundfont przekracza ograniczenia formatu sf2: %1.</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>Jest zapisywany z rozszerzeniem xdta: oprogramowanie, które go nie obsługuje, błędnie odczyta plik.</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5492,6 +5507,11 @@ aby wyświetlić zakresy jego przedziałów</translation>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>Ogólne</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>Nadmiar jest zapisywany z rozszerzeniem xdta, które może nie być obsługiwane przez każde oprogramowanie.</translation>
     </message>
 </context>
 <context>
@@ -8321,6 +8341,11 @@ Obydwa przedziały muszą mieć takie same zakresy klawiszy i sił klawiszy.</tr
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>Pliki DLS</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>&amp;Zapisz mimo to</translation>
     </message>
 </context>
 <context>

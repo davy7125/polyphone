@@ -224,7 +224,7 @@ struct Sf2Reader::Parts
         std::string name;
         uint16_t preset;
         uint16_t bank;
-        uint16_t bagIndex;
+        uint32_t bagIndex; // 16 bits in pdta, the upper 16 bits possibly in xdta (as the indexes of the bags)
         uint32_t library;
         uint32_t genre;
         uint32_t morphology;
@@ -232,8 +232,8 @@ struct Sf2Reader::Parts
 
     struct Bag
     {
-        uint16_t genIndex;
-        uint16_t modIndex;
+        uint32_t genIndex;
+        uint32_t modIndex;
     };
 
     struct Generator
@@ -276,6 +276,12 @@ struct Sf2Reader::Parts
     static void readModulators(const std::vector<uint8_t> &data, std::vector<Modulator> &modulators);
     static ModulatorData toModulatorData(const Modulator &modulator, uint16_t index);
     static void readGenerators(const std::vector<uint8_t> &data, std::vector<Generator> &generators);
+
+    // Complete the names and the indexes with the content of the xdta list, false (and nothing changed) if it does not
+    // match the pdta part
+    bool extend(const std::vector<uint8_t> &xdta);
+    static bool areIndexesValid(const std::vector<ElementHeader> &headers, const std::vector<Bag> &bags, size_t genCount,
+                                size_t modCount);
 };
 
 bool Sf2Reader::Parts::readChunk(Cursor &cursor, uint32_t recordSize, std::vector<uint8_t> &data, bool isLast)
@@ -345,6 +351,84 @@ void Sf2Reader::Parts::readGenerators(const std::vector<uint8_t> &data, std::vec
 
 /// Structure
 
+// True if the indexes never decrease and stay in the chunks
+bool Sf2Reader::Parts::areIndexesValid(const std::vector<ElementHeader> &headers, const std::vector<Bag> &bags,
+                                       size_t genCount, size_t modCount)
+{
+    for (size_t i = 0; i < headers.size(); i++)
+        if (headers[i].bagIndex >= bags.size() || (i > 0 && headers[i].bagIndex < headers[i - 1].bagIndex))
+            return false;
+    for (size_t i = 0; i < bags.size(); i++)
+        if (bags[i].genIndex > genCount || bags[i].modIndex > modCount ||
+            (i > 0 && (bags[i].genIndex < bags[i - 1].genIndex || bags[i].modIndex < bags[i - 1].modIndex)))
+            return false;
+    return true;
+}
+
+bool Sf2Reader::Parts::extend(const std::vector<uint8_t> &xdta)
+{
+    // Same chunks as in pdta, in the same order: records as many as in pdta for the headers and the bags, only a terminal
+    // record for the others
+    static const char * const NAMES[9] = { "phdr", "pbag", "pmod", "pgen", "inst", "ibag", "imod", "igen", "shdr" };
+    const size_t sizes[9] = { 38 * presetHeaders.size(), 4 * presetBags.size(), 0, 0, 22 * instrumentHeaders.size(),
+                              4 * instrumentBags.size(), 0, 0, 46 * sampleHeaders.size() };
+    const uint8_t * chunks[9];
+    size_t position = 0;
+    for (int i = 0; i < 9; i++)
+    {
+        if (xdta.size() - position < 8 || memcmp(&xdta[position], NAMES[i], 4) != 0)
+            return false;
+        size_t size = getU32(&xdta[position + 4]);
+        position += 8;
+        if (size > xdta.size() - position || (sizes[i] > 0 && size != sizes[i]))
+            return false;
+        chunks[i] = xdta.data() + position;
+        position = std::min(position + size + size % 2, xdta.size());
+    }
+
+    auto fixTerminalIndex = [](uint32_t &index, size_t count) {
+        if (index >= count && count > 0)
+            index = static_cast<uint32_t>(count - 1);
+    };
+
+    // Indexes: upper 16 bits
+    std::vector<ElementHeader> headers[2] = { presetHeaders, instrumentHeaders };
+    std::vector<Bag> bags[2] = { presetBags, instrumentBags };
+    for (int i = 0; i < 2; i++)
+    {
+        const uint8_t * headerData = chunks[i == 0 ? 0 : 4];
+        const size_t headerSize = (i == 0 ? 38 : 22), indexOffset = (i == 0 ? 24 : 20);
+        for (size_t j = 0; j < headers[i].size(); j++)
+            headers[i][j].bagIndex |= static_cast<uint32_t>(getU16(headerData + j * headerSize + indexOffset)) << 16;
+        const uint8_t * bagData = chunks[i == 0 ? 1 : 5];
+        for (size_t j = 0; j < bags[i].size(); j++)
+        {
+            bags[i][j].genIndex |= static_cast<uint32_t>(getU16(bagData + 4 * j)) << 16;
+            bags[i][j].modIndex |= static_cast<uint32_t>(getU16(bagData + 4 * j + 2)) << 16;
+        }
+
+        // Some files have a copy of the lower bits as upper bits in the terminal records, whose indexes are known: the
+        // ones of the terminal records of the other chunks
+        const size_t genCount = (i == 0 ? presetGenerators : instrumentGenerators).size();
+        const size_t modCount = (i == 0 ? presetModulators : instrumentModulators).size();
+        if (!headers[i].empty())
+            fixTerminalIndex(headers[i].back().bagIndex, bags[i].size());
+        if (!bags[i].empty())
+        {
+            fixTerminalIndex(bags[i].back().genIndex, genCount);
+            fixTerminalIndex(bags[i].back().modIndex, modCount);
+        }
+    }
+    if (!areIndexesValid(headers[0], bags[0], presetGenerators.size(), presetModulators.size()) ||
+        !areIndexesValid(headers[1], bags[1], instrumentGenerators.size(), instrumentModulators.size()))
+        return false;
+    presetHeaders.swap(headers[0]);
+    instrumentHeaders.swap(headers[1]);
+    presetBags.swap(bags[0]);
+    instrumentBags.swap(bags[1]);
+    return true;
+}
+
 Sf2Reader::Zone::Zone()
 {
     for (int i = 0; i < champ_endOper; i++)
@@ -387,6 +471,8 @@ bool Sf2Reader::read(Source &source)
     _infoSize = _smplOffset = _sm24Offset = 0;
     _hasDefaultModulators = false;
     _defaultModulators.modulators.clear();
+    _hasExtendedLimits = false;
+    _xdta.clear();
 
     try
     {
@@ -408,6 +494,9 @@ bool Sf2Reader::read(Source &source)
             _error = "corrupted file (pdta)";
             return false;
         }
+        if (_xdta.size() > 0)
+            _hasExtendedLimits = parts.extend(_xdta);
+        _xdta = std::vector<uint8_t>();
         createSamples(parts);
         if (!createElements(parts, false) || !createElements(parts, true))
             return false;
@@ -435,6 +524,7 @@ bool Sf2Reader::readInfo(Cursor &cursor)
     if (!cursor.readTag(tag) || !cursor.readU32(_infoSize) || !cursor.readTag(tag))
         return false;
 
+    int xdtaCount = 0;
     uint64_t position = 4;
     while (position < _infoSize)
     {
@@ -468,6 +558,20 @@ bool Sf2Reader::readInfo(Cursor &cursor)
             _defaultModulators.modulators.clear();
             for (size_t i = 0; i < modulators.size(); i++)
                 _defaultModulators.modulators.push_back(Parts::toModulatorData(modulators[i], static_cast<uint16_t>(i)));
+        }
+        else if (key == "LIST")
+        {
+            // Extended limits (list "xdta"), used after having read the pdta part. Several ones are all ignored.
+            std::vector<uint8_t> buffer;
+            if (blockSize > INT32_MAX || !cursor.read(buffer, blockSize))
+                return false;
+            if (buffer.size() > 4 && memcmp(buffer.data(), "xdta", 4) == 0)
+            {
+                xdtaCount++;
+                _xdta.clear();
+                if (xdtaCount == 1)
+                    _xdta.assign(buffer.begin() + 4, buffer.end());
+            }
         }
         else
         {
@@ -704,35 +808,35 @@ bool Sf2Reader::createElements(const Parts &parts, bool isPreset)
             element.morphology = headers[i].morphology;
         }
 
-        uint16_t bagMin = headers[i].bagIndex;
-        uint16_t bagMax = headers[i + 1].bagIndex;
-        for (int j = bagMin; j < bagMax; j++)
+        uint32_t bagMin = headers[i].bagIndex;
+        uint32_t bagMax = headers[i + 1].bagIndex;
+        for (uint32_t j = bagMin; j < bagMax; j++)
         {
-            if (j >= static_cast<int>(bags.size()))
+            if (j >= bags.size())
             {
                 _error = std::string("invalid ") + prefix + "bag index";
                 return false;
             }
 
             // Generators and modulators of the zone, until the ones of the next zone
-            uint16_t modMin = bags[j].modIndex;
-            uint16_t genMin = bags[j].genIndex;
-            uint16_t modMax, genMax;
-            if (j < static_cast<int>(bags.size()) - 1)
+            uint32_t modMin = bags[j].modIndex;
+            uint32_t genMin = bags[j].genIndex;
+            uint32_t modMax, genMax;
+            if (j + 1 < bags.size())
             {
                 modMax = bags[j + 1].modIndex;
                 genMax = bags[j + 1].genIndex;
             }
             else
             {
-                modMax = static_cast<uint16_t>(modulators.size());
-                genMax = static_cast<uint16_t>(generators.size());
+                modMax = static_cast<uint32_t>(modulators.size());
+                genMax = static_cast<uint32_t>(generators.size());
             }
 
             bool isGlobal = true;
-            for (int k = genMin; k < genMax; k++)
+            for (uint32_t k = genMin; k < genMax; k++)
             {
-                if (k >= static_cast<int>(generators.size()))
+                if (k >= generators.size())
                 {
                     _error = std::string("invalid ") + prefix + "gen index";
                     return false;
@@ -748,13 +852,13 @@ bool Sf2Reader::createElements(const Parts &parts, bool isPreset)
                 zone = &element.zones.back();
             }
 
-            for (int k = genMin; k < genMax; k++)
+            for (uint32_t k = genMin; k < genMax; k++)
                 if (generators[k].oper < champ_endOper)
                     zone->setGenerator(generators[k].oper, generators[k].amount);
 
-            for (int k = modMin; k < modMax; k++)
+            for (uint32_t k = modMin; k < modMax; k++)
             {
-                if (k >= static_cast<int>(modulators.size()))
+                if (k >= modulators.size())
                 {
                     _error = std::string("invalid ") + prefix + "mod index";
                     return false;

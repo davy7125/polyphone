@@ -4829,6 +4829,21 @@ overschrijven</translation>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>de soundfont overschrijdt de limieten van het sf2-formaat: %1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>%1 instrumenten (maximum: %2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>Het soundfont overschrijdt de limieten van het sf2-formaat: %1.</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>Het wordt opgeslagen met de xdta-uitbreiding: software die deze niet ondersteunt, leest het bestand verkeerd.</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5490,6 +5505,11 @@ om de divisiebereiken weer te geven</translation>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>Algemeen</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>Het overschot wordt opgeslagen met de xdta-uitbreiding, die mogelijk niet door alle software wordt ondersteund.</translation>
     </message>
 </context>
 <context>
@@ -8319,6 +8339,11 @@ Beide divisies moeten hetzelfde toonhoogte- en snelheidsbereik delen.</translati
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>Dls-bestanden</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>&amp;Toch opslaan</translation>
     </message>
 </context>
 <context>

@@ -125,6 +125,8 @@ void ToolSoundfontExport::process(SoundfontManager * sm, QString name, QMap<int,
     // Export
     output->process(idExport.indexSf2, false);
     _error = output->getError();
+    if (_error.isEmpty())
+        _error = output->getWarning(); // The file is written but the user must know it
     delete output;
 
     // Close the temporary soundfont and discard possible changes

@@ -59,7 +59,8 @@ public:
         GREEN,
         RED,
         YELLOW,
-        BLUE
+        BLUE,
+        ORANGE
     };
 
     enum ColorContext

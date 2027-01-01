@@ -102,8 +102,7 @@ private:
     Ui::PageSf2 *ui;
 
     void countElements();
-    void countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int &usedInst, int &usedPrst,
-                       int &instGen, int &prstGen, int &instMod, int &prstMod);
+    void countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int &usedInst, int &usedPrst);
     void updateInfo();
     void updateSampleFormat();
 };

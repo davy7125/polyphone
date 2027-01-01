@@ -35,7 +35,8 @@ Sf2PdtaPart_bag::Sf2PdtaPart_bag() :
 
 QDataStream & operator << (QDataStream &out, Sf2PdtaPart_bag &bag)
 {
-    out << bag._genIndex << bag._modIndex;
+    quint16Reversed genIndex(bag._genIndex & 0xFFFF), modIndex(bag._modIndex & 0xFFFF);
+    out << genIndex << modIndex;
 
     bag._isValid = true;
     return out;

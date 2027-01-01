@@ -243,6 +243,9 @@ jobs:
       - name: DLS import and export
         run: tests/dls/run_tests.sh build/editor/bin/polyphone renders/dls
 
+      - name: Extended limits of the sf2 format (xdta)
+        run: python3 tests/xdta/run_tests.py build/editor/bin/polyphone renders/xdta
+
       - name: Formats of the plugin
         # Same renderings as the editor, bit for bit (both are built by the same compiler)
         run: |

@@ -26,11 +26,13 @@
 #include <QFileInfo>
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QPushButton>
 #include <QApplication>
 #include "soundfontmanager.h"
 #include "contextmanager.h"
 #include "outputfactory.h"
 #include "abstractoutput.h"
+#include "sf/sfsize.h"
 
 bool SoundfontSaver::save(int indexSf2, bool saveAs)
 {
@@ -46,6 +48,23 @@ bool SoundfontSaver::save(int indexSf2, bool saveAs)
 
     // Sf3?
     bool isSf3 = sm->get(id, champ_IFIL).sfVerValue.wMajor == 3;
+
+    // Confirmation if the file becomes unreadable by some software because of its size (not asked again once it is saved)
+    SfSize size(sm, id.indexSf2);
+    if (size.getError().isEmpty() && size.isExtended() && sm->get(id, champ_extendedLimits).wValue == 0)
+    {
+        QMessageBox msgBox(QApplication::activeWindow());
+        msgBox.setIcon(QMessageBox::Warning);
+        msgBox.setWindowTitle(QObject::tr("Warning"));
+        msgBox.setText(size.getWarning());
+        QPushButton * saveButton = msgBox.addButton(QObject::tr("&Save anyway"), QMessageBox::AcceptRole);
+        QPushButton * cancelButton = msgBox.addButton(QCoreApplication::translate("DialogQuestion", "&Cancel"), QMessageBox::RejectRole);
+        msgBox.setDefaultButton(cancelButton);
+        msgBox.setEscapeButton(cancelButton);
+        msgBox.exec();
+        if (msgBox.clickedButton() != saveButton)
+            return false;
+    }
 
     // Path of the file for saving the soundfont
     QString savePath;

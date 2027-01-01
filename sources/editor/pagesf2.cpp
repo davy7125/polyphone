@@ -25,6 +25,7 @@
 #include "pagesf2.h"
 #include "ui_pagesf2.h"
 #include "contextmanager.h"
+#include "sf/sfsize.h"
 #include "infobutton.h"
 #include <QDateTime>
 #include "latinvalidator.h"
@@ -122,6 +123,18 @@ PageSf2::PageSf2(QWidget * parent) :
     ui->labelSample->setPixmap(ContextManager::theme()->getColoredSvg(":/icons/sample.svg", QSize(16, 16), ThemeManager::HIGHLIGHTED_TEXT));
     ui->labelInstrument->setPixmap(ContextManager::theme()->getColoredSvg(":/icons/instrument.svg", QSize(16, 16), ThemeManager::HIGHLIGHTED_TEXT));
     ui->labelPreset->setPixmap(ContextManager::theme()->getColoredSvg(":/icons/preset.svg", QSize(16, 16), ThemeManager::HIGHLIGHTED_TEXT));
+
+    // Warnings next to the numbers of parameters and modulators that exceed the limit of the sf2 format
+    QMap<QString, QString> orange;
+    orange["currentColor"] = ContextManager::theme()->getFixedColor(ThemeManager::ORANGE, ThemeManager::WINDOW_BACKGROUND).name();
+    for (InfoButton * button : { ui->warningInstGen, ui->warningInstMod, ui->warningPrstGen, ui->warningPrstMod })
+    {
+        button->setIconSize(QSize(14, 14));
+        button->setFixedSize(18, 18); // Not higher than the text
+        button->setIcon(ContextManager::theme()->getColoredSvg(":/icons/warning.svg", QSize(14, 14), orange));
+        button->setToolTip(tr("The surplus is saved with the xdta extension, which may not be supported by all software."));
+        button->hide();
+    }
 
     // Formats, with what they allow
     ui->comboFormat->blockSignals(true);
@@ -266,8 +279,8 @@ void PageSf2::setCommentaire()
 void PageSf2::countElements()
 {
     // Count des samples, instruments and presets that are used and unused
-    int unusedSmpl, unusedInst, usedSmpl, usedInst, usedPrst, instGen, prstGen, instMod, prstMod;
-    this->countElements(unusedSmpl, unusedInst, usedSmpl, usedInst, usedPrst, instGen, prstGen, instMod, prstMod);
+    int unusedSmpl, unusedInst, usedSmpl, usedInst, usedPrst;
+    this->countElements(unusedSmpl, unusedInst, usedSmpl, usedInst, usedPrst);
     int duplicateSmpl = _sf2->getDuplicateSamples(_currentID.indexSf2).count();
 
     // Colors
@@ -304,33 +317,26 @@ void PageSf2::countElements()
     }
     ui->label_nbPrst->setText(QString::number(usedPrst));
 
-    if (instGen <= 65536)
+    // Parameters and modulators, compared with the limit of the sf2 format
+    SfSize size(_sf2, _currentID.indexSf2);
+    QString orangeStr = "QLabel { color : " + ContextManager::theme()->getFixedColor(ThemeManager::ORANGE, ThemeManager::WINDOW_BACKGROUND).name() +
+                        "; font-weight: bold; }";
+    struct Count { QLabel * label; InfoButton * warning; int value; };
+    const Count counts[] = {
+        { ui->label_nbInstGen, ui->warningInstGen, size.instGens }, { ui->label_nbInstMod, ui->warningInstMod, size.instMods },
+        { ui->label_nbPrstGen, ui->warningPrstGen, size.prstGens }, { ui->label_nbPrstMod, ui->warningPrstMod, size.prstMods }
+    };
+    for (const Count &count : counts)
     {
-        ui->label_nbInstGen->setStyleSheet(greenStr);
-        ui->label_nbInstGen->setText(QString::number(instGen) + QString::fromUtf8(" (≤ 65536)"));
+        bool isExtended = count.value > SfSize::MAX_INDEX;
+        count.label->setStyleSheet(isExtended ? orangeStr : greenStr);
+        count.label->setText(QString::number(count.value) +
+                             QString::fromUtf8(isExtended ? " (> %1)" : " (≤ %1)").arg(int(SfSize::MAX_INDEX)));
+        count.warning->setVisible(isExtended);
     }
-    else
-    {
-        ui->label_nbInstGen->setStyleSheet(redStr);
-        ui->label_nbInstGen->setText(QString::number(instGen) + " (> 65536)");
-    }
-    if (prstGen <= 65536)
-    {
-        ui->label_nbPrstGen->setStyleSheet(greenStr);
-        ui->label_nbPrstGen->setText(QString::number(prstGen) + QString::fromUtf8(" (≤ 65536)"));
-    }
-    else
-    {
-        ui->label_nbPrstGen->setStyleSheet(redStr);
-        ui->label_nbPrstGen->setText(QString::number(prstGen) + " (> 65536)");
-    }
-
-    ui->label_nbInstMod->setText(QString::number(instMod));
-    ui->label_nbPrstMod->setText(QString::number(prstMod));
 }
 
-void PageSf2::countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int &usedInst, int &usedPrst,
-                            int &instGen, int &prstGen, int &instMod, int &prstMod)
+void PageSf2::countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int &usedInst, int &usedPrst)
 {
     // Etablissement de la liste des samples, instruments et presets
     // Préparation de la liste des samples et instruments utilisés
@@ -349,29 +355,15 @@ void PageSf2::countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int
     // Nombre de presets
     usedPrst = listPrst.size();
 
-    // Nombre de gen et mod dans les preset
-    // En passant on met de côté les instruments utilisés
-    prstGen = 0;
-    prstMod = 0;
+    // Instruments utilisés dans les presets
     int iTmp;
+    id.typeElement = elementPrstInst;
     foreach (int elementId, listPrst)
     {
         id.indexElt = elementId;
-        id.typeElement = elementPrstGen;
-        prstGen += _sf2->getSiblings(id).count();
-        id.typeElement = elementPrstMod;
-        prstMod += _sf2->getSiblings(id).count();
-
-        id.typeElement = elementPrstInst;
         foreach (int i, _sf2->getSiblings(id))
         {
             id.indexElt2 = i;
-            id.typeElement = elementPrstInstGen;
-            prstGen += _sf2->getSiblings(id).count();
-            id.typeElement = elementPrstInstMod;
-            prstMod += _sf2->getSiblings(id).count();
-
-            id.typeElement = elementPrstInst;
             iTmp = _sf2->get(id, champ_instrument).wValue;
             if (listInst.contains(iTmp))
             {
@@ -381,51 +373,20 @@ void PageSf2::countElements(int &unusedSmpl, int &unusedInst, int &usedSmpl, int
         }
     }
 
-    // Nombre de gen et mod dans les instruments utilisés
-    // En passant on met de côté les samples utilisés
-    instGen = 0;
-    instMod = 0;
+    // Samples utilisés dans les instruments utilisés
+    id.typeElement = elementInstSmpl;
     foreach (int elementId, listUsedInst)
     {
         id.indexElt = elementId;
-        id.typeElement = elementInstGen;
-        instGen += _sf2->getSiblings(id).count();
-        id.typeElement = elementInstMod;
-        instMod += _sf2->getSiblings(id).count();
-
-        id.typeElement = elementInstSmpl;
         foreach (int i, _sf2->getSiblings(id))
         {
             id.indexElt2 = i;
-            id.typeElement = elementInstSmplGen;
-            instGen += _sf2->getSiblings(id).count();
-            id.typeElement = elementInstSmplMod;
-            instMod += _sf2->getSiblings(id).count();
-
-            id.typeElement = elementInstSmpl;
             iTmp = _sf2->get(id, champ_sampleID).wValue;
             if (listSmpl.contains(iTmp))
             {
                 listSmpl.removeOne(iTmp);
                 listUsedSmpl << iTmp;
             }
-        }
-    }
-
-    // Nombre de Gen dans les instruments non utilisés
-    foreach (int elementId, listInst)
-    {
-        id.indexElt = elementId;
-        id.typeElement = elementInstGen;
-        instGen += _sf2->getSiblings(id).count();
-
-        id.typeElement = elementInstSmpl;
-        foreach (int i, _sf2->getSiblings(id))
-        {
-            id.indexElt2 = i;
-            id.typeElement = elementInstSmplGen;
-            instGen += _sf2->getSiblings(id).count();
-            id.typeElement = elementInstSmpl;
         }
     }
 

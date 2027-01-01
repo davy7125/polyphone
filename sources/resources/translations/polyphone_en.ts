@@ -4823,6 +4823,21 @@ default mod.</source>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5476,6 +5491,11 @@ to display its division ranges</source>
     <message>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8297,6 +8317,11 @@ Both divisions must share the same note and velocity ranges.</source>
     <message>
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

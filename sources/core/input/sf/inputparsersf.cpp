@@ -97,6 +97,10 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
     _sm->set(id, champ_wBpsInit, value);
     _sm->set(id, champ_wBpsSave, value);
 
+    // Extended limits
+    value.wValue = reader.hasExtendedLimits() ? 1 : 0;
+    _sm->set(id, champ_extendedLimits, value);
+
     // Default modulators of the soundfont
     _sm->getSoundfonts()->getSoundfont(sf2Index)->setVelToFilterType(reader.getVelToFilterType());
     if (reader.hasDefaultModulators())

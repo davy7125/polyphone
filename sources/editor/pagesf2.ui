@@ -608,11 +608,38 @@
           </widget>
          </item>
          <item row="2" column="1">
-          <widget class="QLabel" name="label_nbInstMod">
-           <property name="text">
-            <string notr="true">TextLabel</string>
+          <layout class="QHBoxLayout" name="layout_nbInstMod" stretch="0,0,1">
+           <property name="spacing">
+            <number>2</number>
            </property>
-          </widget>
+           <item>
+            <widget class="QLabel" name="label_nbInstMod">
+             <property name="text">
+              <string notr="true">TextLabel</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="InfoButton" name="warningInstMod">
+             <property name="text">
+              <string notr="true"/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer_nbInstMod">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>0</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
          </item>
          <item row="1" column="0">
           <widget class="QLabel" name="label_12">
@@ -622,11 +649,38 @@
           </widget>
          </item>
          <item row="1" column="1">
-          <widget class="QLabel" name="label_nbInstGen">
-           <property name="text">
-            <string notr="true">TextLabel</string>
+          <layout class="QHBoxLayout" name="layout_nbInstGen" stretch="0,0,1">
+           <property name="spacing">
+            <number>2</number>
            </property>
-          </widget>
+           <item>
+            <widget class="QLabel" name="label_nbInstGen">
+             <property name="text">
+              <string notr="true">TextLabel</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="InfoButton" name="warningInstGen">
+             <property name="text">
+              <string notr="true"/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer_nbInstGen">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>0</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
          </item>
         </layout>
        </widget>
@@ -664,18 +718,72 @@
           </widget>
          </item>
          <item row="2" column="1">
-          <widget class="QLabel" name="label_nbPrstMod">
-           <property name="text">
-            <string notr="true">TextLabel</string>
+          <layout class="QHBoxLayout" name="layout_nbPrstMod" stretch="0,0,1">
+           <property name="spacing">
+            <number>2</number>
            </property>
-          </widget>
+           <item>
+            <widget class="QLabel" name="label_nbPrstMod">
+             <property name="text">
+              <string notr="true">TextLabel</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="InfoButton" name="warningPrstMod">
+             <property name="text">
+              <string notr="true"/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer_nbPrstMod">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>0</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
          </item>
          <item row="1" column="1">
-          <widget class="QLabel" name="label_nbPrstGen">
-           <property name="text">
-            <string notr="true">TextLabel</string>
+          <layout class="QHBoxLayout" name="layout_nbPrstGen" stretch="0,0,1">
+           <property name="spacing">
+            <number>2</number>
            </property>
-          </widget>
+           <item>
+            <widget class="QLabel" name="label_nbPrstGen">
+             <property name="text">
+              <string notr="true">TextLabel</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="InfoButton" name="warningPrstGen">
+             <property name="text">
+              <string notr="true"/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacer_nbPrstGen">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>0</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
          </item>
          <item row="0" column="1">
           <widget class="QLabel" name="label_nbPrst">

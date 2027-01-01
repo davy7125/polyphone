@@ -6,6 +6,8 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (improvement) the page of the envelopes becomes "Envelopes, LFOs, filter": the LFOs are drawn on the time axis of the envelopes and the response of the filter shows the range swept by the modulation envelope and LFO
   * (improvement) the delay and the frequency of the LFOs, the cutoff and the resonance of the filter can be changed by moving points in the graphs
   * (improvement) a clear message is displayed when opening a file in the SFe format, which is not supported yet
+  * (new) soundfonts with more than 65535 divisions, parameters or modulators can be opened and saved (xdta extension of the sf2 format, written only if necessary with a warning)
+  * (fix) parameters were silently lost when opening a soundfont using the xdta extension
   * (fix) a full disk could leave a truncated soundfont without any error message
   * (fix) samples with the same name could be lost during a wav export
   * (fix) samples stored in the ROM of a sound card were played with unrelated data and their address was lost when saving: they are now silent and kept unchanged

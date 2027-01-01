@@ -34,8 +34,8 @@ public:
 
     bool _isValid;
 
-    quint16Reversed _genIndex;
-    quint16Reversed _modIndex;
+    quint32 _genIndex; // Only the lower 16 bits are in pdta, the upper ones being in xdta
+    quint32 _modIndex;
 };
 
 // Extension methods for QDataStream to serialize

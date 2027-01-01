@@ -117,6 +117,58 @@ quint32 Sf2PdtaPart::prepareBeforeWritingData(Sf2SdtaPart* sdtaPart, bool isSf3)
     return 8 + _pdtaSize.value;
 }
 
+QByteArray Sf2PdtaPart::getXdta() const
+{
+    QByteArray xdta("xdta");
+    auto addUInt16 = [&xdta](quint32 value) {
+        xdta.append(static_cast<char>(value & 0xFF));
+        xdta.append(static_cast<char>((value >> 8) & 0xFF));
+    };
+    auto addHeader = [&xdta, &addUInt16](const char * name, int size) {
+        xdta.append(name, 4);
+        addUInt16(static_cast<quint32>(size) & 0xFFFF);
+        addUInt16(static_cast<quint32>(size) >> 16);
+    };
+    auto addZeros = [&xdta](int size) { xdta.append(QByteArray(size, '\0')); };
+    auto addBags = [&](const char * name, const QVector<Sf2PdtaPart_bag> &bags) {
+        addHeader(name, 4 * bags.count());
+        for (const Sf2PdtaPart_bag &bag : bags)
+        {
+            addUInt16(bag._genIndex >> 16);
+            addUInt16(bag._modIndex >> 16);
+        }
+    };
+
+    addHeader("phdr", 38 * _phdrs.count());
+    for (const Sf2PdtaPart_phdr &phdr : _phdrs)
+    {
+        addZeros(24); // End of the name (never longer than 20 characters), preset and bank
+        addUInt16(phdr._pBagIndex >> 16);
+        addZeros(12);
+    }
+    addBags("pbag", _pbags);
+    addHeader("pmod", 10); // Terminal records only
+    addZeros(10);
+    addHeader("pgen", 4);
+    addZeros(4);
+
+    addHeader("inst", 22 * _insts.count());
+    for (const Sf2PdtaPart_inst &inst : _insts)
+    {
+        addZeros(20);
+        addUInt16(inst._iBagIndex >> 16);
+    }
+    addBags("ibag", _ibags);
+    addHeader("imod", 10);
+    addZeros(10);
+    addHeader("igen", 4);
+    addZeros(4);
+
+    addHeader("shdr", 46 * _shdrs.count()); // The index of the linked sample always has 16 bits
+    addZeros(46 * _shdrs.count());
+    return xdta;
+}
+
 QDataStream & operator << (QDataStream &out, Sf2PdtaPart &pdta)
 {
     // "LIST"

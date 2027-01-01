@@ -38,7 +38,7 @@ public:
     QString _name;
     quint16Reversed _preset;
     quint16Reversed _bank;
-    quint16Reversed _pBagIndex;
+    quint32 _pBagIndex; // Only the lower 16 bits are in pdta, the upper ones being in xdta
     quint32Reversed _library;
     quint32Reversed _genre;
     quint32Reversed _morphology;

@@ -42,7 +42,8 @@ QDataStream & operator << (QDataStream &out, Sf2PdtaPart_inst &inst)
         out.writeRawData("\0", 1);
 
     // Min index for pBag
-    out << inst._iBagIndex;
+    quint16Reversed bagIndex(inst._iBagIndex & 0xFFFF);
+    out << bagIndex;
 
     inst._isValid = true;
     return out;

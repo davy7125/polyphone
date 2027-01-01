@@ -36,7 +36,7 @@ public:
     bool _isValid;
 
     QString _name;
-    quint16Reversed _iBagIndex;
+    quint32 _iBagIndex; // Only the lower 16 bits are in pdta, the upper ones being in xdta
 };
 
 // Extension methods for QDataStream to serialize

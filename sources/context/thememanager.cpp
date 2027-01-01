@@ -205,6 +205,9 @@ QColor ThemeManager::getFixedColor(FixedColorType type, bool darkBackground)
     case FixedColorType::BLUE:
         color = darkBackground ? QColor(50, 150, 255) : QColor(50, 100, 180);
         break;
+    case FixedColorType::ORANGE:
+        color = darkBackground ? QColor(255, 165, 60) : QColor(200, 100, 0);
+        break;
     }
 
     return color;

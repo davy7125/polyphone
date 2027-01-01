@@ -55,6 +55,8 @@ void Sf2Header::prepareBeforeWritingData(Sf2SdtaPart * sdtaPart, Sf2PdtaPart * p
     _infoSize.value += 12 * _versions.count();
     if (_hasDefaultModulators)
         _infoSize.value += 8 + _defaultModulators.size();
+    if (!_xdta.isEmpty())
+        _infoSize.value += 8 + _xdta.size(); // Always even
 
     _size = 12 + _infoSize.value +
             sdtaPart->prepareBeforeWritingData(isSf3, qualityValue) +
@@ -128,6 +130,16 @@ QDataStream & operator << (QDataStream &out, Sf2Header &header)
         val32Tmp.value = header._defaultModulators.size();
         out << val32Tmp;
         if (out.writeRawData(header._defaultModulators.constData(), header._defaultModulators.size()) != header._defaultModulators.size())
+            return out;
+    }
+
+    // Extended limits
+    if (!header._xdta.isEmpty())
+    {
+        out.writeRawData("LIST", 4);
+        val32Tmp.value = header._xdta.size();
+        out << val32Tmp;
+        if (out.writeRawData(header._xdta.constData(), header._xdta.size()) != header._xdta.size())
             return out;
     }
 

@@ -126,6 +126,8 @@ set(POLYPHONE_CORE_FILES
     core/output/sf/outputsf.h
     core/output/sf/sfindexconverter.cpp
     core/output/sf/sfindexconverter.h
+    core/output/sf/sfsize.cpp
+    core/output/sf/sfsize.h
     core/output/sfz/balanceparameters.cpp
     core/output/sfz/balanceparameters.h
     core/output/sfz/conversion_sfz.cpp

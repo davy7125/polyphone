@@ -227,9 +227,9 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
             sm->setSoundfontVersion(idSf2.indexSf2, suffix == "sf3");
 
             bool success;
-            QString error;
+            QString error, warning;
             {
-                // Possible error in English
+                // Possible error or warning in English
                 TranslationManager::SourceLanguage sourceLanguage;
                 AbstractOutput * output = OutputFactory::getOutput(file);
                 QString quality = args.getString("sf3_quality", "medium");
@@ -237,6 +237,7 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
                 output->process(idSf2.indexSf2, false);
                 success = output->isSuccess();
                 error = output->getError();
+                warning = output->getWarning();
                 delete output;
             }
             if (!success)
@@ -247,6 +248,8 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
             result["file"] = file;
             result["format"] = suffix;
             result["size_bytes"] = static_cast<double>(QFileInfo(file).size());
+            if (!warning.isEmpty())
+                result["warning"] = warning;
             return result;
         });
 

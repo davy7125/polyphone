@@ -4796,6 +4796,21 @@ default mod.</source>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>音色库超出了 sf2 格式的限制：%1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>%1 个乐器(最大:%2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>音色库超出了 sf2 格式的限制:%1。</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>将使用 xdta 扩展保存:不支持该扩展的软件将无法正确读取文件。</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5447,6 +5462,11 @@ to display its division ranges</source>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>通用</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>超出部分将使用 xdta 扩展保存,并非所有软件都支持该扩展。</translation>
     </message>
 </context>
 <context>
@@ -8267,6 +8287,11 @@ Both divisions must share the same note and velocity ranges.</source>
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>DLS 文件</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>仍然保存(&amp;S)</translation>
     </message>
 </context>
 <context>

@@ -4821,6 +4821,21 @@ default mod.</source>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>SoundFont が sf2 形式の上限を超えています：%1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>インストゥルメント %1 個 (最大: %2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>サウンドフォントが sf2 形式の制限を超えています: %1。</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>xdta 拡張を使用して保存されます。対応していないソフトウェアはファイルを正しく読み込めません。</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5480,6 +5495,11 @@ to display its division ranges</source>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>一般</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>超過分は xdta 拡張を使用して保存されますが、すべてのソフトウェアが対応しているとは限りません。</translation>
     </message>
 </context>
 <context>
@@ -8305,6 +8325,11 @@ Both divisions must share the same note and velocity ranges.</source>
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>Dlsファイル</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>保存する(&amp;S)</translation>
     </message>
 </context>
 <context>

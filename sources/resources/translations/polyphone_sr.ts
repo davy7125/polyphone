@@ -4823,6 +4823,21 @@ default mod.</source>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>звукотека премашује ограничења формата sf2: %1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>%1 инструмената (максимум: %2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>Саундфонт прелази ограничења sf2 формата: %1.</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>Чува се са xdta проширењем: софтвер који га не подржава погрешно ће прочитати датотеку.</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5497,6 +5512,11 @@ to display its division ranges</source>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>Опште</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>Вишак се чува са xdta проширењем, које можда не подржава сваки софтвер.</translation>
     </message>
 </context>
 <context>
@@ -8325,6 +8345,11 @@ Both divisions must share the same note and velocity ranges.</source>
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>Dls датотеке</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>&amp;Ипак сачувај</translation>
     </message>
 </context>
 <context>

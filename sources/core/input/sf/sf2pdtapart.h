@@ -42,6 +42,9 @@ public:
 
     quint32 prepareBeforeWritingData(Sf2SdtaPart* sdtaPart, bool isSf3);
 
+    // Content of the xdta list: same chunks as pdta with the upper 16 bits of the indexes, everything else being 0
+    QByteArray getXdta() const;
+
     bool _isValid;
 
     char _LIST[4]; // Should be "LIST"

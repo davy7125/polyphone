@@ -71,6 +71,7 @@ Soundfont::Soundfont(EltID id) :
     _fileNameInitial = "";
     _numEdition = 0;
     _nameSort = "";
+    _extendedLimits = false;
     _isTemporary = false;
 }
 

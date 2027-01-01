@@ -4820,6 +4820,21 @@ default mod.</source>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>사운드폰트가 sf2 형식의 한도를 초과합니다: %1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>악기 %1개 (최대: %2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>사운드폰트가 sf2 형식의 제한을 초과합니다: %1.</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>xdta 확장으로 저장됩니다. 이를 지원하지 않는 소프트웨어는 파일을 올바르게 읽지 못합니다.</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5479,6 +5494,11 @@ to display its division ranges</source>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>일반</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>초과분은 xdta 확장으로 저장되며, 일부 소프트웨어에서는 지원되지 않을 수 있습니다.</translation>
     </message>
 </context>
 <context>
@@ -8304,6 +8324,11 @@ Both divisions must share the same note and velocity ranges.</source>
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>Dls 파일</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>그래도 저장(&amp;S)</translation>
     </message>
 </context>
 <context>

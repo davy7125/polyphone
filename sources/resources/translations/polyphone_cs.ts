@@ -4842,6 +4842,21 @@ výchozího mod.</translation>
         <source>the soundfont exceeds the limits of the sf2 format: %1</source>
         <translation>zvuková banka překračuje limity formátu sf2: %1</translation>
     </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="94"/>
+        <source>%1 instruments (maximum: %2)</source>
+        <translation>%1 nástrojů (maximum: %2)</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="105"/>
+        <source>The soundfont exceeds the limits of the sf2 format: %1.</source>
+        <translation>Soundfont překračuje limity formátu sf2: %1.</translation>
+    </message>
+    <message>
+        <location filename="../../core/output/sf/sfsize.cpp" line="106"/>
+        <source>It is saved with the xdta extension: software that does not support it will read the file incorrectly.</source>
+        <translation>Ukládá se s rozšířením xdta: software, který ho nepodporuje, přečte soubor nesprávně.</translation>
+    </message>
 </context>
 <context>
     <name>PageDefaultMod</name>
@@ -5520,6 +5535,11 @@ pro zobrazení rozsahů jeho divizí</translation>
         <location filename="../../editor/pagesf2.h" line="80"/>
         <source>General</source>
         <translation>Obecné</translation>
+    </message>
+    <message>
+        <location filename="../../editor/pagesf2.cpp" line="135"/>
+        <source>The surplus is saved with the xdta extension, which may not be supported by all software.</source>
+        <translation>Přebytek se ukládá s rozšířením xdta, které nemusí být podporováno veškerým softwarem.</translation>
     </message>
 </context>
 <context>
@@ -8353,6 +8373,11 @@ Obě divize musí sdílet stejné rozsahy not a dynamiky.</translation>
         <location filename="../../core/input/dls/inputdls.h" line="35"/>
         <source>Dls files</source>
         <translation>Soubory .dls</translation>
+    </message>
+    <message>
+        <location filename="../../mainwindow/soundfontsaver.cpp" line="60"/>
+        <source>&amp;Save anyway</source>
+        <translation>&amp;Přesto uložit</translation>
     </message>
 </context>
 <context>

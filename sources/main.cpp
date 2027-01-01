@@ -218,6 +218,7 @@ int convertFile(Options &options, QString inputPath)
     output->process(sf2Index, false);
     bool success = output->isSuccess();
     QString error = output->getError();
+    QString warning = output->getWarning();
     delete output;
 
     // Close the soundfont, which releases the input file
@@ -246,6 +247,8 @@ int convertFile(Options &options, QString inputPath)
         writeError(QObject::tr("An error occurred: %1.").arg(error));
         return EXIT_CODE_WRITE;
     }
+    if (!warning.isEmpty())
+        writeError(QObject::tr("Warning") + ": " + warning);
     writeLine(QObject::tr("File successfully converted!"));
     return EXIT_CODE_SUCCESS;
 }
