@@ -134,6 +134,7 @@ void Voice::initialize(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPrst * 
 
     _smplRate = smpl->getSampleRate();
     _smplPeak = smpl->getPeak();
+    _smplScale = smpl->getScale();
     _sampleRootKey = smpl->getRootKey();
     _audioSmplRate = audioSmplRate;
     _audioSmplRateInv = 1.0f / _audioSmplRate;
@@ -182,12 +183,18 @@ void Voice::initialize(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPrst * 
     memset(_srcData24, 0, sizeof(_srcData24));
     _lastDistanceFraction = 0;
     _moreAvailable = -1;
+
+    if (_voiceParam->isSfe())
+        initializeSfe();
 }
 
 bool Voice::generateData(float * data, uint32_t len)
 {
     // Modulations changed by MIDI events
     _voiceParam->updateModulations();
+
+    if (_voiceParam->isSfe())
+        return generateSfeData(data, len);
 
     // Values read only once
     if (_currentSmplPos == 0xFFFFFFFF)
@@ -348,36 +355,11 @@ bool Voice::generateData(float * data, uint32_t len)
             // * the volume envelope
             // * the volume modulation with values from the mod LFO converted to dB
             // The conversion from int16 to float is included here
-            float targetCoeff = s_floatConversionCoef24 *
+            float targetCoeff = s_floatConversionCoef24 * _smplScale *
                                 _dataVolArray[chunk] *
                                 FastMaths::fastPow10(0.05f * v_modLfoToVolume * _modLfoArray[chunk]);
 
-            // Possibly a crossfade with another note (legato), equal power: a voice fading out is finished after its
-            // last chunk
-            if (_crossfadeLength > 0)
-            {
-                if (_crossfadePosition < _crossfadeLength)
-                    _crossfadePosition++;
-                float progress = 0.5f * static_cast<float>(_crossfadePosition) / static_cast<float>(_crossfadeLength);
-                targetCoeff *= _isCrossfadeIn ? FastMaths::fastSin(progress) : FastMaths::fastCos(progress);
-                if (_crossfadePosition >= _crossfadeLength)
-                {
-                    if (_isCrossfadeIn)
-                        _crossfadeLength = 0;
-                    else
-                        _isFinished = true;
-                }
-            }
-
-            // Possibly a linear fade until 0, the voice being finished after the last chunk of the fade
-            if (_fadeOutLength > 0)
-            {
-                if (_fadeOutPosition < _fadeOutLength)
-                    _fadeOutPosition++;
-                targetCoeff *= static_cast<float>(_fadeOutLength - _fadeOutPosition) / static_cast<float>(_fadeOutLength);
-                if (_fadeOutPosition >= _fadeOutLength)
-                    _isFinished = true;
-            }
+            applyFades(targetCoeff);
             float deltaCoeff = (targetCoeff - _volumeCoeff) * COMPUTATION_CHUNK_INVERT;
 
             // Silent chunk if the volume stays at 0 (delay of the envelope, end of the release)
@@ -458,6 +440,35 @@ bool Voice::generateData(float * data, uint32_t len)
     return isAudible;
 }
 
+void Voice::applyFades(float &coefficient)
+{
+    // Possibly a crossfade with another note (legato), equal power: a voice fading out is finished after its last chunk
+    if (_crossfadeLength > 0)
+    {
+        if (_crossfadePosition < _crossfadeLength)
+            _crossfadePosition++;
+        float progress = 0.5f * static_cast<float>(_crossfadePosition) / static_cast<float>(_crossfadeLength);
+        coefficient *= _isCrossfadeIn ? FastMaths::fastSin(progress) : FastMaths::fastCos(progress);
+        if (_crossfadePosition >= _crossfadeLength)
+        {
+            if (_isCrossfadeIn)
+                _crossfadeLength = 0;
+            else
+                _isFinished = true;
+        }
+    }
+
+    // Possibly a linear fade until 0, the voice being finished after the last chunk of the fade
+    if (_fadeOutLength > 0)
+    {
+        if (_fadeOutPosition < _fadeOutLength)
+            _fadeOutPosition++;
+        coefficient *= static_cast<float>(_fadeOutLength - _fadeOutPosition) / static_cast<float>(_fadeOutLength);
+        if (_fadeOutPosition >= _fadeOutLength)
+            _isFinished = true;
+    }
+}
+
 template<bool IS_24_BITS>
 void Voice::resample(float * pData, float * pDataEnd, uint64_t fixedGap, uint32_t loopStart, uint32_t loopEnd,
                      float (*sincWindow)[RESAMPLING_ORDER])
@@ -465,7 +476,9 @@ void Voice::resample(float * pData, float * pDataEnd, uint64_t fixedGap, uint32_
     int16_t * srcData16 = &_dataSmpl16[_currentSmplPos];
     uint8_t * srcData24 = IS_24_BITS ? &_dataSmpl24[_currentSmplPos] : nullptr;
     uint32_t nextPosition = 0;
-    void(Voice::*slowExtractFunction)(uint32_t,uint32_t,uint32_t,int16_t*&,uint8_t*&) = (_loopMode == 1 || (_loopMode == 3 && !_release)) ? &Voice::getDataWithLoop : &Voice::getData;
+    void(Voice::*slowExtractFunction)(uint32_t,uint32_t,uint32_t,int16_t*&,uint8_t*&) = 
+        _voiceParam->isSfe() ? &Voice::getSfeData :
+        ((_loopMode == 1 || (_loopMode == 3 && !_release)) ? &Voice::getDataWithLoop : &Voice::getData);
 
 resample_fast:
     // Fast extraction, if possible
@@ -518,6 +531,10 @@ resample_slow:
             goto resample_fast;
     }
 }
+
+// Used by voicesfe.cpp
+template void Voice::resample<false>(float *, float *, uint64_t, uint32_t, uint32_t, float (*)[RESAMPLING_ORDER]);
+template void Voice::resample<true>(float *, float *, uint64_t, uint32_t, uint32_t, float (*)[RESAMPLING_ORDER]);
 
 void Voice::getData(uint32_t goOn, uint32_t loopStart, uint32_t loopEnd, int16_t * &srcData16, uint8_t * &srcData24)
 {
@@ -656,8 +673,26 @@ void Voice::release(bool quick)
     else
     {
         int expected = 0;
-        _releaseRequest.compare_exchange_strong(expected, 1, std::memory_order_release, std::memory_order_relaxed);
+        if (!_releaseRequest.compare_exchange_strong(expected, 1, std::memory_order_release, std::memory_order_relaxed) && expected >= 3)
+            _releaseRequest.compare_exchange_strong(expected, 1, std::memory_order_release, std::memory_order_relaxed);
     }
+}
+
+void Voice::noteOff()
+{
+    // Released in any case by both requests
+    int expected = 0;
+    if (!_releaseRequest.compare_exchange_strong(expected, _voiceParam->isSfe() ? 3 : 1, std::memory_order_release, std::memory_order_relaxed) &&
+        expected == 4)
+        _releaseRequest.compare_exchange_strong(expected, 1, std::memory_order_release, std::memory_order_relaxed);
+}
+
+void Voice::allNotesOff()
+{
+    int expected = 0;
+    if (!_releaseRequest.compare_exchange_strong(expected, _voiceParam->isSfe() ? 4 : 1, std::memory_order_release, std::memory_order_relaxed) &&
+        expected == 3)
+        _releaseRequest.compare_exchange_strong(expected, 1, std::memory_order_release, std::memory_order_relaxed);
 }
 
 void Voice::applyRelease(bool quick)
@@ -729,6 +764,8 @@ void Voice::startLegato(float heardKey, float volumeLevel, float modLevel, uint3
     // No attack: envelopes from the levels of the note continued, fade-in from the beginning of the loop
     _volEnvelope.startFrom(volumeLevel);
     _modEnvelope.startFrom(modLevel);
+    _sfe.volumeEnvelope.startFrom(volumeLevel);
+    _sfe.modEnvelope.startFrom(modLevel);
     _crossfadeLength = fadeChunks > 0 ? fadeChunks : 1;
     _crossfadePosition = 0;
     _isCrossfadeIn = true;

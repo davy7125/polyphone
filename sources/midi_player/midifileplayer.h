@@ -78,12 +78,15 @@ public:
     quint32 getNoteCount(int channel);
 
     // Programs used by the notes of a channel in a file, for loading the samples beforehand
-    static QList<int> getUsedPrograms(const MidiFile * file, int channel);
+    // isSfe: with the rules of the SFe soundfonts for the banks
+    static QList<int> getUsedPrograms(const MidiFile * file, int channel, bool isSfe = false);
 
     // States of the channels: values of the controllers read by the synth for the channels of the player and displayed
     MidiProcessor * getChannelStates() { return &_processor; }
 
     // IMidiListener implementation (thread of the player): events processed by MidiProcessor
+    bool usesSfeRules(int channel) override;
+    bool isDrumChannel(int channel) override;
     bool processKey(int channel, int key, int vel) override;
     bool processPolyPressureChanged(int channel, int key, int pressure) override;
     bool processMonoPressureChanged(int channel, int value) override;
@@ -96,7 +99,7 @@ public:
     static int getDefaultProgram(int channel) { return channel == 9 ? 128 * 128 : 0; }
 
     // Event of a file given to a processor, as the player does (also used by MidiFileRenderer)
-    static void dispatch(MidiProcessor &processor, const MidiFile::Event &event);
+    static void dispatch(MidiProcessor &processor, const MidiFile * file, const MidiFile::Event &event);
 
 private:
     typedef std::chrono::steady_clock Clock;

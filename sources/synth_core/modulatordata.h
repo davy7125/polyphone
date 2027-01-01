@@ -113,15 +113,43 @@ enum VelToFilterType: int
     VEL_TO_FILTER_AUTO = 3 // Choice of the user: the type found in each soundfont (ISynthSoundfont::getVelToFilterType)
 };
 
-class ModulatorData
+// Modulator without what is specific to the SFe files
+class ModulatorBase
 {
 public:
-    ModulatorData() :
+    ModulatorBase() :
         destOper(0),
         transOper(linear),
         amount(0),
         index(0)
     {}
+
+    SFModulator srcOper;
+    uint16_t destOper; // One of the AttributeType if < 32768, otherwise the index of another modulator
+    SFModulator amtSrcOper;
+    SFTransform transOper;
+    int16_t amount;
+    uint16_t index; // Global index of the modulator that may be referenced by others
+
+    // Get the range of the output values, allowing a normalization
+    void getRange(int &min, int &max);
+
+    bool operator== (const ModulatorBase &other) const
+    {
+        // Everything equal except "amount" and "index"
+        return srcOper.toWord() == other.srcOper.toWord() &&
+                amtSrcOper.toWord() == other.amtSrcOper.toWord() &&
+                transOper == other.transOper &&
+                destOper == other.destOper;
+    }
+};
+
+class ModulatorData: public ModulatorBase
+{
+public:
+    // Default modulators of the sf2 format with a type of velocity to filter cutoff (VelToFilterType), the one of the
+    // version 2.04 being used if the type does not depend on a soundfont (VEL_TO_FILTER_AUTO)
+    static const ModulatorData * getDefaultModulators(int velToFilterType, int &number);
 
     // Additional data of a modulator of an SFe soundfont, written in a separate record if the flag "extended" of the modulator
     // is set. The modulators having a custom curve need it.
@@ -134,29 +162,11 @@ public:
         uint32_t amtSrcCurve = 0; // Same for amtSrcOper
         uint32_t reserved[2] = { 0, 0 }; // Kept as they are, the modulator being ignored if they are not 0
     };
-
-    // Default modulators of the sf2 format with a type of velocity to filter cutoff (VelToFilterType), the one of the
-    // version 2.04 being used if the type does not depend on a soundfont (VEL_TO_FILTER_AUTO)
-    static const ModulatorData * getDefaultModulators(int velToFilterType, int &number);
-
-    SFModulator srcOper;
-    uint16_t destOper; // One of the AttributeType if < 32768, otherwise the index of another modulator
-    SFModulator amtSrcOper;
-    SFTransform transOper;
-    int16_t amount;
-    uint16_t index; // Global index of the modulator that may be referenced by others
     Extension extension;
-
-    // Get the range of the output values, allowing a normalization
-    void getRange(int &min, int &max);
 
     bool operator== (const ModulatorData &other) const
     {
-        // Everything equal except "amount" and "index"
-        return srcOper.toWord() == other.srcOper.toWord() &&
-                amtSrcOper.toWord() == other.amtSrcOper.toWord() &&
-                transOper == other.transOper &&
-                destOper == other.destOper &&
+        return ModulatorBase::operator==(other) &&
                 (srcOper.Type != typeCustom || extension.srcCurve == other.extension.srcCurve) &&
                 (amtSrcOper.Type != typeCustom || extension.amtSrcCurve == other.extension.amtSrcCurve);
     }

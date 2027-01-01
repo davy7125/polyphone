@@ -32,6 +32,7 @@
 #include <algorithm>
 
 static const qint64 MAX_FILE_SIZE = 64 * 1024 * 1024;
+static const int MAX_SYSTEM_EXCLUSIVE_LENGTH = 64; // The messages having an effect are shorter
 
 static quint32 readBigEndian32(const uchar * data)
 {
@@ -124,6 +125,7 @@ bool MidiFile::read(const QByteArray &data)
 {
     _error.clear();
     _events.clear();
+    _systemExclusives.clear();
     _rawEvents.clear();
     _tempos.clear();
     _duration = 0;
@@ -254,6 +256,7 @@ int MidiFile::readTrack(const QByteArray &data, int start, int end, quint64 firs
     quint64 tick = firstTick;
     lastTick = firstTick;
     quint8 runningStatus = 0;
+    quint8 port = 0;
     quint16 channels = 0; // Channels having notes in this track
     QString trackName, instrumentName;
     int position = start;
@@ -307,6 +310,8 @@ int MidiFile::readTrack(const QByteArray &data, int start, int end, quint64 firs
                 if (tempo.microsecondsPerQuarter > 0)
                     _tempos << tempo;
             }
+            else if (type == 0x21 && dataLength == 1)
+                port = metaData[0];
             else if (type == 0x03 && trackName.isEmpty())
                 trackName = readText(metaData, dataLength);
             else if (type == 0x04 && instrumentName.isEmpty())
@@ -314,16 +319,32 @@ int MidiFile::readTrack(const QByteArray &data, int start, int end, quint64 firs
         }
         else if (status == 0xF0 || status == 0xF7)
         {
-            // System exclusive event (ignored), until the end of the message if the length is not valid
+            // System exclusive event, until the end of the message if the length is not valid. The messages split in several
+            // events are ignored, they are too long for being used.
             quint32 length;
             if (!readVariableLength(bytes, position, end, length))
                 break;
+            const int messageStart = position;
             if (position + static_cast<qint64>(length) <= end)
                 position += static_cast<int>(length);
             else
             {
                 int endOfExclusive = static_cast<int>(data.indexOf('\xF7', position));
                 position = (endOfExclusive < 0 || endOfExclusive >= end) ? end : endOfExclusive + 1;
+            }
+            const int messageLength = position - messageStart;
+            if (status == 0xF0 && messageLength >= 4 && messageLength <= MAX_SYSTEM_EXCLUSIVE_LENGTH &&
+                bytes[position - 1] == 0xF7 && _systemExclusives.size() < 65536)
+            {
+                RawEvent event;
+                event.tick = tick;
+                event.isAfterNoteOns = false;
+                event.status = SYSTEM_EXCLUSIVE;
+                event.data1 = static_cast<quint8>(_systemExclusives.size() & 0xFF);
+                event.data2 = static_cast<quint8>(_systemExclusives.size() >> 8);
+                event.port = port;
+                _rawEvents << event;
+                _systemExclusives << QByteArray(1, '\xF0') + data.mid(messageStart, messageLength);
             }
         }
         else if (status > 0xF0)
@@ -345,6 +366,7 @@ int MidiFile::readTrack(const QByteArray &data, int start, int end, quint64 firs
             event.status = status;
             event.data1 = qMin(bytes[position], static_cast<uchar>(127));
             event.data2 = dataCount == 2 ? qMin(bytes[position + 1], static_cast<uchar>(127)) : 0;
+            event.port = port;
             position += dataCount;
 
             if ((status & 0xF0) == 0x90)
@@ -499,6 +521,7 @@ void MidiFile::computeTimes()
         event.status = rawEvent.status;
         event.data1 = rawEvent.data1;
         event.data2 = rawEvent.data2;
+        event.port = rawEvent.port;
 
         // Tempo of the first note, possibly changed by the next tempo events
         if (isFirstNote && (event.status & 0xF0) == 0x90 && !_isSmpte)

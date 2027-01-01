@@ -138,6 +138,8 @@ private:
         int getControllerValue(int channel, int controllerNumber) override;
         float getBendValue(int channel) override;
         float getBendSensitivityValue(int channel) override;
+        int getModulationDepthRange(int channel) override;
+        MidiMode getMidiMode() override;
         int getMonoPressure(int channel) override;
         int getPolyPressure(int channel, int key) override;
         int getNoteOffVelocity(int channel, int key) override;

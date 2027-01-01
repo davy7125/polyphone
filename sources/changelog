@@ -1,3 +1,10 @@
+polyphone (3.0) UNRELEASED; urgency=low
+
+  * (new) SFe 4.0 soundfonts read and played with the rules of this format (sound and MIDI behavior), with the command line only for the moment
+
+ -- Davy Triponney <contact@polyphone.io>  Fri, 01 Jan 2027 21:00:00 +0100
+
+
 polyphone (2.8) UNRELEASED; urgency=low
 
   * (new) bank LSB of the presets (MIDI controller 32), shown when it is used or requested, and kept during the import and export of dls and sfz files

@@ -38,7 +38,8 @@ class ISynthSoundfonts;
 class SynthChannels: public IMidiListener
 {
 public:
-    SynthChannels(SynthCore * core, ISynthSoundfonts * soundfonts);
+    // channelOffset is added to the channels for the synth: several groups of 16 channels can be played
+    SynthChannels(SynthCore * core, ISynthSoundfonts * soundfonts, int channelOffset = 0);
 
     // Soundfont played by a channel (-1 for none, the default) and forced program ("bank * 128 + preset", -1 for the
     // program chosen by the program changes)
@@ -79,6 +80,8 @@ public:
     int getProgram(int channel) const;
 
     // IMidiListener implementation
+    bool usesSfeRules(int channel) override;
+    bool isDrumChannel(int channel) override;
     bool processKey(int channel, int key, int vel) override;
     bool processKeyRestarted(int channel, int key, int vel) override;
     void beginKeyBatch(int channel) override;
@@ -101,6 +104,7 @@ private:
 
     SynthCore * _core;
     ISynthSoundfonts * _soundfonts;
+    int _channelOffset;
     int _sf2Indexes[16];
     int _forcedPrograms[16];
     int _programs[16]; // Chosen by the program changes

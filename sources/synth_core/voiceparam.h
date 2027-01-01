@@ -28,6 +28,7 @@
 #include <atomic>
 #include "modulatorgroup.h"
 #include "modulatedparameter.h"
+#include "sfeparameters.h"
 #include "isynthsoundfont.h"
 class VoiceContext;
 
@@ -55,6 +56,8 @@ public:
     // parameters (initialization, setters, MIDI events)
     float getFloat(AttributeType type)
     {
+        if (_isSfe)
+            return _sfeParameters.getRealValue(type);
         return _parameters[type].getRealValue(_version.load(std::memory_order_acquire));
     }
     int32_t getInteger(AttributeType type)
@@ -64,10 +67,18 @@ public:
         // * if wPreset is required, it will be stored in a special variable
         if (type == champ_wPreset)
             return _wPresetNumber;
+        if (_isSfe)
+            return getSfeInteger(type);
         return (type == champ_fineTune ? _sampleFineTune : 0) +
                _parameters[type].getIntValue(_version.load(std::memory_order_acquire));
     }
     uint32_t getPosition(AttributeType type);
+
+    // Parameters with the SFe rules, if the voice plays an SFe soundfont (not a sample alone): then only the key and the
+    // velocity are in the other parameters
+    bool isSfe() const { return _isSfe; }
+    const SfeParameters &getSfeParameters() const { return _sfeParameters; }
+    int32_t getSampleFineTune() const { return _sampleFineTune; }
 
     // Same values always computed, by another thread
     float getCurrentFloat(AttributeType type);
@@ -97,6 +108,7 @@ public:
     void processControllerChanged(int num, int value);
     void processBendChanged(float value);
     void processBendSensitivityChanged(float semitones);
+    void processModulationDepthRangeChanged(int value);
 
     // The settings of the context changing the parameters (global envelope) changed: the modulations are computed again
     // by the thread computing the voice
@@ -123,6 +135,12 @@ private:
     int _presetId;
     int32_t _wPresetNumber;
     bool _isGlobalEnvelopeApplied; // Zone of a preset, except the drums
+
+    // SFe rules
+    bool _isSfe;
+    SfeParameters _sfeParameters;
+    int32_t getSfeInteger(AttributeType type);
+    uint32_t getSfePosition(AttributeType type);
 
     // All parameters: only the ones of the sf2 format, a larger array would slow down every voice (each parameter has a cache
     // and is cleared at each modulation)

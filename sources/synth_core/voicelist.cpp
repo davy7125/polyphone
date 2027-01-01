@@ -285,21 +285,25 @@ void VoiceList::prepareComputation()
             continue;
 
         exclusiveClass = voiceParam->getCurrentInteger(champ_exclusiveClass); // Not the thread computing the voice
+        const int newExclusiveClass = exclusiveClass;
         if (exclusiveClass != 0)
         {
             for (int i = 0; i < _closeCommandNumber; i++)
             {
                 if (_closeCommands[i].channel == voiceParam->getChannel() &&
                     _closeCommands[i].sf2Id == voiceParam->getSf2Id() &&
-                    _closeCommands[i].numPreset == voiceParam->getPresetId() &&
-                    _closeCommands[i].key != voiceParam->getKey() && // The key must be different for the new voices
-                    _closeCommands[i].exclusiveClass == exclusiveClass)
+                    (voiceParam->isSfe() ? // For the whole channel in an SFe soundfont, whatever the preset and the key
+                         _closeCommands[i].noteId != voice->getNoteId() :
+                         _closeCommands[i].numPreset == voiceParam->getPresetId() &&
+                         _closeCommands[i].key != voiceParam->getKey()) && // The key must be different for the new voices
+                    _closeCommands[i].exclusiveClass == newExclusiveClass)
                 {
                     _closeCommands[i].voice->finish();
                     _closeCommands[i].noteId = voice->getNoteId();
                     _closeCommands[i].voice = voice;
                     exclusiveClass = 0; // Cancel the following lines
-                    break;
+                    if (!voiceParam->isSfe()) // All the voices of the previous note end
+                        break;
                 }
             }
 
@@ -336,7 +340,7 @@ void VoiceList::prepareComputation()
         {
             if (_closeCommands[i].channel == voiceParam->getChannel() &&
                 _closeCommands[i].sf2Id == voiceParam->getSf2Id() &&
-                _closeCommands[i].numPreset == voiceParam->getPresetId() &&
+                (voiceParam->isSfe() || _closeCommands[i].numPreset == voiceParam->getPresetId()) &&
                 _closeCommands[i].exclusiveClass == voiceParam->getCurrentInteger(champ_exclusiveClass) &&
                 _closeCommands[i].noteId != voice->getNoteId())
             {

@@ -64,6 +64,16 @@ public:
     // and no pedal held
     void resetChannels();
 
+    // True if a channel plays an SFe soundfont (IMidiListener): its events are processed with the rules of the specification of
+    // SFe 4.0 section 11 (banks, RPN and NRPN, controllers 120 to 127, system exclusive messages)
+    bool usesSfeRules(int channel) const;
+
+    // Group of 16 channels of this processor, for the system exclusive messages having a channel from 0 to 31 (or 63)
+    void setChannelGroup(int group) { _channelGroup = group; }
+
+    // System exclusive message, from 0xF0 to 0xF7: only for the channels playing an SFe soundfont
+    void processSystemExclusive(const unsigned char * message, size_t length);
+
     // Value of a controller as long as it has not been received
     static int getDefaultControllerValue(int channel, int controllerNumber);
 
@@ -84,6 +94,8 @@ public:
     int getControllerValue(int channel, int controllerNumber) override;
     float getBendValue(int channel) override;
     float getBendSensitivityValue(int channel) override;
+    int getModulationDepthRange(int channel) override;
+    MidiMode getMidiMode() override { return _midiMode; }
     int getMonoPressure(int channel) override;
     int getPolyPressure(int channel, int key) override;
     int getNoteOffVelocity(int channel, int key) override;
@@ -118,6 +130,7 @@ private:
         volatile uint8_t _controllerValueIsRelativeCounter[128];
         volatile float _bendValue;
         volatile float _bendSensitivityValue;
+        volatile int _modulationDepthRange; // RPN 5
         volatile int _monoPressureValue;
         volatile int _polyPressureValues[128];
         volatile int _noteOffVelocities[128];
@@ -138,6 +151,29 @@ private:
         bool _isSustainOn;
         bool _isSostenutoOn;
     };
+
+    // Channels playing an SFe soundfont (midiprocessorsfe.cpp)
+    struct SfeState
+    {
+        uint8_t bankMsb, bankLsb, program;
+        bool isDrum;       // Flag of the drums
+        uint8_t partMode;  // 0 for a melodic channel
+        uint8_t parameterMsb, parameterLsb; // RPN or NRPN selected
+        bool isRegistered;
+        uint8_t dataMsb, dataLsb;
+    };
+    void resetSfeState(int channel);
+    void resetSfeChannels(MidiMode mode);
+    bool processSfeController(int channel, int num, int value); // False if the controller is only a source of the modulators
+    void processSfeData(int channel);
+    void setBendSensitivity(int channel, int semitones, int cents);
+    void setModulationDepthRange(int channel, int value);
+    void setPartMode(int channel, int value);
+    void selectSfePreset(int channel);
+    void processPartParameter(int channel, int controller, int value);
+    SfeState _sfeStates[16];
+    MidiMode _midiMode;
+    int _channelGroup;
 
     IMidiListener * _listener;
 

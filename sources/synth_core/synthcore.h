@@ -76,7 +76,11 @@ public:
     // presetId: -1 (no filter) or specific preset id
     // channel: -2 (all channels), -1 (GUI channel) or [0 - 15] (MIDI channel)
     // key: -2 (all keys), -1 (all keys < 0) or a specific key
-    void releaseVoices(int sf2Id, int presetId, int channel, int key, bool fast);
+    void releaseVoices(int sf2Id, int presetId, int channel, int key, bool fast, bool isNoteOff = false,
+                       bool isAllNotesOff = false);
+
+    // Mode of the MIDI values (setMidiValues)
+    MidiMode getMidiMode() const;
     void stop(bool allChannels, bool fast);
 
     // True if voices of a soundfont are running or about to start (they may read its sample data)

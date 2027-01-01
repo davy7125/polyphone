@@ -41,8 +41,7 @@
 // * note off written after the note on of the next note of the same key at the same time,
 // * program or controller written after the notes it is for at the same time, possibly in another track,
 // * notes doubled (same channel, key and time), the shortest one stopping the longest one.
-// A track stops at data bytes without status. The system exclusive events are ignored, as well as the MIDI ports (all
-// tracks play the same 16 channels).
+// A track stops at data bytes without status.
 class MidiFile
 {
     Q_DECLARE_TR_FUNCTIONS(MidiFile)
@@ -51,10 +50,14 @@ public:
     struct Event
     {
         qint64 time; // Microseconds
-        quint8 status; // Type of the channel message (note off, note on, ..., pitch bend) and channel
+        quint8 status; // Type of the channel message (note off, note on, ..., pitch bend) and channel, or SYSTEM_EXCLUSIVE
         quint8 data1;
         quint8 data2;
+        quint8 port; // Group of 16 channels of the track (only for the SFe soundfonts, the others playing 16 channels)
     };
+
+    // Event being a system exclusive message (getSystemExclusive)
+    static const quint8 SYSTEM_EXCLUSIVE = 0xF0;
 
     MidiFile();
 
@@ -68,6 +71,9 @@ public:
 
     // Channel events sorted by time, a note on with a velocity of 0 being a note off (status 0x80)
     const QVector<Event> &getEvents() const { return _events; }
+
+    // Message of an event SYSTEM_EXCLUSIVE, from 0xF0 to 0xF7
+    QByteArray getSystemExclusive(const Event &event) const { return _systemExclusives.value(event.data1 | (event.data2 << 8)); }
 
     // Duration (microseconds): last event or end of a track having notes
     qint64 getDuration() const { return _duration; }
@@ -88,6 +94,7 @@ private:
         quint8 status;
         quint8 data1;
         quint8 data2;
+        quint8 port;
     };
 
     struct Tempo
@@ -104,6 +111,7 @@ private:
 
     QString _error;
     QVector<Event> _events;
+    QVector<QByteArray> _systemExclusives;
     qint64 _duration;
     double _tempo;
     bool _isTempoVariable;

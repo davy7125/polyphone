@@ -34,6 +34,20 @@ class IMidiListener
 public:
     virtual ~IMidiListener() {}
 
+    // True if a channel plays an SFe soundfont: its MIDI events are then processed with the rules of this format
+    virtual bool usesSfeRules(int channel)
+    {
+        (void)channel;
+        return false;
+    }
+
+    // True if the preset chosen by a channel (SFe) is for the drums
+    virtual bool isDrumChannel(int channel)
+    {
+        (void)channel;
+        return false;
+    }
+
     virtual bool processKey(int channel, int key, int vel)
     {
         (void)channel;

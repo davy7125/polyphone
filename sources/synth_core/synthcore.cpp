@@ -457,7 +457,7 @@ void SynthCore::configureVoices()
     }
 }
 
-void SynthCore::releaseVoices(int sf2Id, int presetId, int channel, int key, bool fast)
+void SynthCore::releaseVoices(int sf2Id, int presetId, int channel, int key, bool fast, bool isNoteOff, bool isAllNotesOff)
 {
     std::lock_guard<std::recursive_mutex> lock(_voicesMutex);
     Voice ** voices1, ** voices2;
@@ -487,7 +487,12 @@ void SynthCore::releaseVoices(int sf2Id, int presetId, int channel, int key, boo
         if (key != -2 && (key != -1 || voiceParam->getKey() >= 0) && voiceParam->getKey() != key)
             continue;
 
-        voice->release(fast);
+        if (isNoteOff)
+            voice->noteOff();
+        else if (isAllNotesOff)
+            voice->allNotesOff();
+        else
+            voice->release(fast);
     }
 }
 
@@ -818,7 +823,7 @@ void SynthCore::processControllerChanged(int channel, int num, int value)
     if (num == 120)
         releaseVoices(-1, -1, channel, -2, true);
     else if (num == 123)
-        releaseVoices(-1, -1, channel, -2, false);
+        releaseVoices(-1, -1, channel, -2, false, false, true);
 }
 
 void SynthCore::processBendChanged(int channel, float value)
@@ -857,6 +862,24 @@ void SynthCore::processRPNChanged(int channel, int parameter, int value, bool is
                 voiceParam->processBendSensitivityChanged(semitones);
         }
     }
+    else if (isRegistered && parameter == 5 && trigger == 4)
+    {
+        // Modulation depth range changed, for the SFe soundfonts
+        Voice ** voices1, ** voices2;
+        int count1, count2;
+        _voices.getVoices(voices1, count1, voices2, count2);
+        for (int i = 0; i < count1 + count2; ++i)
+        {
+            VoiceParam * voiceParam = i < count1 ? voices1[i]->getParam() : voices2[i - count1]->getParam();
+            if (voiceParam->getChannel() == channel)
+                voiceParam->processModulationDepthRangeChanged(value);
+        }
+    }
+}
+
+MidiMode SynthCore::getMidiMode() const
+{
+    return _context.getMidiValues()->getMidiMode();
 }
 
 void SynthCore::render(float * dataL, float * dataR, uint32_t len)

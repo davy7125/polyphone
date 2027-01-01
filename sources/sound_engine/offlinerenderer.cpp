@@ -530,7 +530,7 @@ static void playElement(Synth * synth, ElementType type, int sf2Index, int index
 static void playElement(SynthCore * core, ElementType type, int sf2Index, int index, int key, int velocity)
 {
     if (velocity == 0)
-        core->releaseVoices(sf2Index, index, -1, key, false);
+        core->releaseVoices(sf2Index, index, -1, key, false, true);
     else if (type == elementInst)
         core->playInstrument(sf2Index, index, -1, key, velocity);
     else

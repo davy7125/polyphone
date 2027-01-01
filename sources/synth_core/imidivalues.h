@@ -27,6 +27,15 @@
 
 class IMidiListener;
 
+// Mode of a MIDI synthesizer, set by system exclusive messages: for the choice of the presets of the SFe soundfonts
+enum MidiMode
+{
+    MIDI_MODE_GM,
+    MIDI_MODE_GS, // Default
+    MIDI_MODE_GM2,
+    MIDI_MODE_XG
+};
+
 class IMidiValues
 {
 public:
@@ -34,6 +43,8 @@ public:
     virtual int getControllerValue(int channel, int controllerNumber) = 0;
     virtual float getBendValue(int channel) = 0;
     virtual float getBendSensitivityValue(int channel) = 0;
+    virtual int getModulationDepthRange(int channel) = 0; // RPN 5 (SFe): semitones * 128, 64 by default (50 cents)
+    virtual MidiMode getMidiMode() = 0;
     virtual int getMonoPressure(int channel) = 0;
     virtual int getPolyPressure(int channel, int key) = 0;
 
@@ -48,6 +59,8 @@ public:
     int getControllerValue(int, int) override { return 0; }
     float getBendValue(int) override { return 0.f; }
     float getBendSensitivityValue(int) override { return 0.f; }
+    int getModulationDepthRange(int) override { return 64; }
+    MidiMode getMidiMode() override { return MIDI_MODE_GS; }
     int getMonoPressure(int) override { return 0; }
     int getPolyPressure(int, int) override { return 0; }
     int getNoteOffVelocity(int, int) override { return -1; }

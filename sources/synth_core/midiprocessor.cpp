@@ -30,6 +30,8 @@ static const int MPE_MASTER_RANGE = 200;
 static const int MPE_MEMBER_RANGE = 4800;
 
 MidiProcessor::MidiProcessor() :
+    _midiMode(MIDI_MODE_GS),
+    _channelGroup(0),
     _listener(nullptr),
     _isMpeEnabled(false)
 {
@@ -58,6 +60,7 @@ void MidiProcessor::resetChannels()
         }
         midiState->_bendValue = 0.0f;
         midiState->_bendSensitivityValue = 2.0f;
+        midiState->_modulationDepthRange = 64;
         midiState->_monoPressureValue = 0;
         midiState->_rpnMSBparameter = 0;
         midiState->_rpnLSBparameter = 0;
@@ -65,6 +68,10 @@ void MidiProcessor::resetChannels()
         midiState->_rpnLSBvalue = 0;
         midiState->_rpnIsRegistered = false;
     }
+
+    _midiMode = MIDI_MODE_GS;
+    for (int channel = 0; channel < 16; channel++)
+        resetSfeState(channel);
 
     // Initial ranges of the pitch bend in the MPE zones
     for (float &bend : _mpeBends)
@@ -189,6 +196,12 @@ void MidiProcessor::processMidiMessage(const unsigned char * message, size_t len
     if (length < 2)
         return;
 
+    if (message[0] == 0xF0)
+    {
+        processSystemExclusive(message, length);
+        return;
+    }
+
     int channel = message[0] & 0x0F;
     switch (message[0] & 0xF0)
     {
@@ -239,7 +252,8 @@ void MidiProcessor::processControllerChanged(bool external, int channel, int num
     MIDI_State * midiState = &_midiStates[channel + 1];
     Sustain_State * sustainState = &_sustainStates[channel + 1];
 
-    if (numController == 0 && channel == 9)
+    const bool isSfe = usesSfeRules(channel);
+    if (numController == 0 && channel == 9 && !isSfe)
         return; // Ignored: keep bank 128 on channel 10 (percussions)
 
     if (external)
@@ -285,6 +299,9 @@ void MidiProcessor::processControllerChanged(bool external, int channel, int num
         value = 0;
     if (value > 127)
         value = 127;
+
+    if (isSfe && processSfeController(channel, numController, value))
+        return;
 
     // Update the current channel
     midiState->_controllerValues[numController] = value;
@@ -452,7 +469,8 @@ void MidiProcessor::processKeyOn(int channel, int key, int vel)
     Sustain_State * sustainState = &_sustainStates[channel + 1];
 
     // Initialize the poly pressure value, no note-off yet
-    _midiStates[channel + 1]._polyPressureValues[key] = vel;
+    if (!usesSfeRules(channel))
+        _midiStates[channel + 1]._polyPressureValues[key] = vel;
     _midiStates[channel + 1]._noteOffVelocities[key] = -1;
 
     // Possibly stop the sound if the key is already on: still pressed (as FluidSynth, otherwise the notes would pile
@@ -613,6 +631,13 @@ void MidiProcessor::processRPNChanged(int channel, int parameter, int value, boo
 
 void MidiProcessor::processProgramChanged(int channel, uint8_t preset)
 {
+    if (usesSfeRules(channel))
+    {
+        _sfeStates[channel].program = preset;
+        selectSfePreset(channel);
+        return;
+    }
+
     // Compute the corresponding bank for the current channel
     uint16_t bankNumber = 256 * _midiStates[channel + 1]._controllerValues[32] +
                           _midiStates[channel + 1]._controllerValues[0];
@@ -675,6 +700,11 @@ float MidiProcessor::getBendValue(int channel)
 float MidiProcessor::getBendSensitivityValue(int channel)
 {
     return _midiStates[channel + 1]._bendSensitivityValue;
+}
+
+int MidiProcessor::getModulationDepthRange(int channel)
+{
+    return _midiStates[channel + 1]._modulationDepthRange;
 }
 
 int MidiProcessor::getMonoPressure(int channel)

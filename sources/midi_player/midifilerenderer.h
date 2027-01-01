@@ -79,6 +79,14 @@ private:
     SynthCore * _core;
     SynthChannels * _channels; // Receiving the events processed by _processor
     MidiProcessor _processor; // Values of the controllers read by the synth
+
+    // Second group of 16 channels, for the files using several MIDI ports: only for the channels playing an SFe soundfont (the
+    // tracks of all ports play the same 16 channels otherwise)
+    class MidiValues;
+    MidiValues * _midiValues;
+    SynthChannels * _secondChannels;
+    MidiProcessor _secondProcessor;
+    void dispatch(const MidiFile * file, int eventIndex);
     quint32 _sampleRate;
     double _speed;
 

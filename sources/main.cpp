@@ -301,7 +301,7 @@ int renderMidiFile(Options &options, QFileInfo inputFile, QString outputFile)
     ISynthSoundfont * soundfont = SoundfontManager::getInstance()->getSoundfonts()->getSynthSoundfont(sf2Index);
     for (int channel = 0; channel < 16; channel++)
     {
-        foreach (int program, MidiFilePlayer::getUsedPrograms(&midiFile, channel))
+        foreach (int program, MidiFilePlayer::getUsedPrograms(&midiFile, channel, soundfont->getFormat() == FORMAT_SFE))
         {
             if (SynthMidi::findPreset(soundfont, program / 128, program % 128) == -1)
                 writeError(QObject::tr("Channel %1: no preset %2 in the soundfont, its notes are not played.").arg(channel + 1)

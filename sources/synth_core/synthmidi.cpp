@@ -24,6 +24,7 @@
 
 #include "synthmidi.h"
 #include "synthcore.h"
+#include "sfepresets.h"
 
 SynthMidi::SynthMidi(SynthCore * core, ISynthSoundfonts * soundfonts, int sf2Id) :
     _core(core),
@@ -34,13 +35,22 @@ SynthMidi::SynthMidi(SynthCore * core, ISynthSoundfonts * soundfonts, int sf2Id)
         _presetIndexes[i] = -2;
 }
 
-bool SynthMidi::isDrumProgram(int program, ISynthSoundfont * soundfont)
+bool SynthMidi::isDrumProgram(int program, ISynthSoundfont * soundfont, MidiMode mode, int channel)
 {
-    return isDrumBank((program / 128) & 0xFF, soundfont == nullptr ? FORMAT_SF2 : soundfont->getFormat());
+    if (soundfont != nullptr && soundfont->getFormat() == FORMAT_SFE)
+    {
+        // Depends on the preset that is played
+        const int index = program < 0 ? -1 : SfePresets::find(soundfont, program / 128, program % 128, mode, channel);
+        return index >= 0 && SfePresets::isDrum(soundfont, soundfont->getSynthPreset(index));
+    }
+    return isDrumBank((program / 128) & 0xFF, FORMAT_SF2);
 }
 
-int SynthMidi::findPreset(ISynthSoundfont * soundfont, int bank, int preset)
+int SynthMidi::findPreset(ISynthSoundfont * soundfont, int bank, int preset, MidiMode mode, int channel)
 {
+    if (soundfont->getFormat() == FORMAT_SFE)
+        return SfePresets::find(soundfont, bank, preset, mode, channel);
+
     for (int i = 0; i < soundfont->getPresetCount(); i++)
     {
         // A deleted preset (kept hidden by the editor for undoing) may have the same numbers as a new one
@@ -56,7 +66,22 @@ int SynthMidi::findPreset(ISynthSoundfont * soundfont, int bank, int preset)
 int SynthMidi::findPreset(int bank, int preset)
 {
     ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(_sf2Id);
-    return soundfont == nullptr ? -1 : findPreset(soundfont, bank, preset);
+    return soundfont == nullptr ? -1 : findPreset(soundfont, bank, preset, _core->getMidiMode());
+}
+
+bool SynthMidi::usesSfeRules(int channel)
+{
+    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(_sf2Id);
+    return channel >= 0 && channel <= 15 && soundfont != nullptr && soundfont->getFormat() == FORMAT_SFE;
+}
+
+bool SynthMidi::isDrumChannel(int channel)
+{
+    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(_sf2Id);
+    if (channel < 0 || channel > 15 || soundfont == nullptr)
+        return false;
+    const int index = _presetIndexes[channel] == -2 ? findPreset(channel == 9 ? 128 : 0, 0) : _presetIndexes[channel];
+    return index >= 0 && SfePresets::isDrum(soundfont, soundfont->getSynthPreset(index));
 }
 
 bool SynthMidi::processKey(int channel, int key, int vel)
@@ -67,7 +92,7 @@ bool SynthMidi::processKey(int channel, int key, int vel)
     if (vel == 0)
     {
         // The key is released whatever the preset
-        _core->releaseVoices(_sf2Id, -1, channel, key, false);
+        _core->releaseVoices(_sf2Id, -1, channel, key, false, true);
         return true;
     }
 
@@ -107,7 +132,8 @@ bool SynthMidi::processProgramChanged(int channel, uint16_t bank, uint8_t preset
 {
     if (channel < 0 || channel > 15)
         return false;
-    _presetIndexes[channel] = findPreset(bank, preset);
+    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(_sf2Id);
+    _presetIndexes[channel] = soundfont == nullptr ? -1 : findPreset(soundfont, bank, preset, _core->getMidiMode(), channel);
     return true;
 }
 

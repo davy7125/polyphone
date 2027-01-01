@@ -128,7 +128,7 @@ int Synth::play(EltID id, int channel, int key, int velocity)
         {
             if (key == -2)
                 forgetHeldNotes(id.indexSf2, id.indexElt, channel);
-            _core.releaseVoices(id.indexSf2, id.indexElt, channel, key, false);
+            _core.releaseVoices(id.indexSf2, id.indexElt, channel, key, false, key >= 0);
         }
         return -1;
     }
@@ -192,7 +192,7 @@ int Synth::holdNote(EltID id, int channel, int key)
         {
             // Element played again by the same key: its previous note is first stopped if the key played changed
             if (notes[i].playedKey != playedKey)
-                _core.releaseVoices(id.indexSf2, id.indexElt, channel, notes[i].playedKey, false);
+                _core.releaseVoices(id.indexSf2, id.indexElt, channel, notes[i].playedKey, false, true);
             notes.erase(notes.begin() + static_cast<std::ptrdiff_t>(i));
             break;
         }
@@ -217,7 +217,7 @@ void Synth::releaseHeldNotes(EltID id, int channel, int key)
     {
         if (isHeldNoteMatching(notes[i].sf2Index, notes[i].eltIndex, id.indexSf2, id.indexElt))
         {
-            _core.releaseVoices(id.indexSf2, id.indexElt, channel, notes[i].playedKey, false);
+            _core.releaseVoices(id.indexSf2, id.indexElt, channel, notes[i].playedKey, false, true);
             notes.erase(notes.begin() + static_cast<std::ptrdiff_t>(i));
         }
         else
@@ -319,6 +319,17 @@ float Synth::MidiValues::getBendValue(int channel)
 float Synth::MidiValues::getBendSensitivityValue(int channel)
 {
     return getValues(channel)->getBendSensitivityValue(channel);
+}
+
+int Synth::MidiValues::getModulationDepthRange(int channel)
+{
+    return getValues(channel)->getModulationDepthRange(channel);
+}
+
+MidiMode Synth::MidiValues::getMidiMode()
+{
+    // Only used with the instruments of the editor: the MIDI file player chooses its presets
+    return _inputValues.load(std::memory_order_relaxed)->getMidiMode();
 }
 
 int Synth::MidiValues::getMonoPressure(int channel)

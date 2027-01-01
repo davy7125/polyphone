@@ -28,6 +28,7 @@
 #include "basetypes.h"
 #include <QList>
 #include <QMap>
+#include <memory>
 #include "indexedelementlist.h"
 #include "isynthsoundfont.h"
 class Smpl;
@@ -86,7 +87,7 @@ public:
     ISynthInstPrst * getPresetAt(int position) override;
     ISynthZone * getDefaultModulators() override;
     int getVelToFilterType() override { return _velToFilterType; }
-    const std::vector<SfeCurve> &getCurves() override { return _curves; }
+    const std::vector<SfeCurve> &getCurves() override { return *_curveLists.back(); }
 
     // Custom curves of the modulators (SFe), as a text for the undo
     void setCurves(QString text);
@@ -96,7 +97,6 @@ public:
     QString limitName(QString name) const;
 
     SoundfontFormat _format;
-    std::vector<SfeCurve> _curves;
 
     // Doc: "max 255 characters except for "comments", ended by 1 or 2 \0 for an even number of bits"
     SfVersionTag _IFIL; // version of the Sound Font RIFF file     e.g. 2.01                                MANDATORY
@@ -129,6 +129,7 @@ private:
     IndexedElementList<InstPrst *> _prst;
     Division * _defaultModulators; // Not in the tree, only its modulators are used
     bool _customDefaultModulators;
+    std::vector<std::unique_ptr<std::vector<SfeCurve>>> _curveLists; // The last one is used, the previous ones can still be played
     int _velToFilterType; // Found when the file is opened, not changed afterwards: the sound does not depend on the editing
 
     int _bankLsbCount; // Number of visible presets having a bank LSB

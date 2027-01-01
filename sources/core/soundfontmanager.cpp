@@ -437,7 +437,7 @@ QString SoundfontManager::getQstr(EltID id, AttributeType champ)
         case champ_filenameForData:
             ret = tmp->_fileNameForData; break;
         case champ_curves:
-            ret = Soundfont::curvesToString(tmp->_curves); break;
+            ret = Soundfont::curvesToString(tmp->getCurves()); break;
         default:
             break;
         }
@@ -1565,7 +1565,7 @@ int SoundfontManager::set(EltID id, AttributeType champ, QString qStr)
             qOldStr = tmp->_fileNameForData;
             tmp->_fileNameForData = qStr; break;
         case champ_curves:
-            qOldStr = Soundfont::curvesToString(tmp->_curves);
+            qOldStr = Soundfont::curvesToString(tmp->getCurves());
             tmp->setCurves(qStr); break;
         default:
             break;

@@ -25,16 +25,17 @@
 #include "parametermodulator.h"
 #include "modulatedparameter.h"
 #include "voicecontext.h"
+#include "sfeparameters.h"
+#include "sferules.h"
 
 void ParameterModulator::initialize(const ModulatorData &modData, bool isPrst, const VoiceContext * context,
-                                    int channel, int initialKey, int keyForComputation, int velForComputation)
+                                    int channel, int initialKey, int keyForComputation, int velForComputation,
+                                    const std::vector<SfeCurve> * curves)
 {
-    _data.srcOper = modData.srcOper;
-    _data.destOper = modData.destOper;
-    _data.amtSrcOper = modData.amtSrcOper;
-    _data.transOper = modData.transOper;
-    _data.amount = modData.amount;
-    _data.index = modData.index;
+    _data = modData;
+    _isSfe = (curves != nullptr);
+    _curves[0] = modData.extension.srcCurve;
+    _curves[1] = modData.extension.amtSrcCurve;
 
     _inputNumber = 0;
     _outputParameter = nullptr;
@@ -49,9 +50,12 @@ void ParameterModulator::initialize(const ModulatorData &modData, bool isPrst, c
     _velForComputation = velForComputation;
 }
 
-bool ParameterModulator::isIdentical(const ModulatorData &modData) const
+bool ParameterModulator::isIdentical(const ModulatorData &modData, const std::vector<SfeCurve> * curves) const
 {
-    return modData == _data;
+    if (curves == nullptr)
+        return _data == modData;
+    const uint32_t otherCurves[2] = { modData.extension.srcCurve, modData.extension.amtSrcCurve };
+    return SfeRules::areModulatorsIdentical(_data, _curves, modData, otherCurves, *curves);
 }
 
 void ParameterModulator::setOutput(ModulatedParameter * parameter)
@@ -67,6 +71,22 @@ void ParameterModulator::setOutput(ParameterModulator * modulator)
     _outputModulator->waitForAnInput();
 }
 
+double ParameterModulator::fromValue(int value) const
+{
+    return _isSfe ? SfeRules::fromMidi7(value) : value;
+}
+
+double ParameterModulator::fromBend(float value) const
+{
+    return _isSfe ? SfeRules::fromMidi14(static_cast<int>(std::lround(8192.0 * (static_cast<double>(value) + 1.0)))) :
+                    64.0 * (static_cast<double>(value) + 1.0);
+}
+
+double ParameterModulator::fromSensitivity(float semitones) const
+{
+    return _isSfe ? SfeRules::fromMidi14(static_cast<int>(static_cast<double>(semitones) * 128.0 + 0.01)) : static_cast<double>(semitones);
+}
+
 void ParameterModulator::initializeInputs()
 {
     if (_inputNumber == 0)
@@ -79,12 +99,12 @@ bool ParameterModulator::processPolyPressureChanged(int pressure)
     bool change = false;
     if (!_data.srcOper.CC && _data.srcOper.Index == GC_polypressure)
     {
-        _input1 = pressure;
+        _input1 = fromValue(pressure);
         change = true;
     }
     if (!_data.amtSrcOper.CC && _data.amtSrcOper.Index == GC_polypressure)
     {
-        _input2 = pressure;
+        _input2 = fromValue(pressure);
         change = true;
     }
     return change;
@@ -95,12 +115,12 @@ bool ParameterModulator::processMonoPressureChanged(int value)
     bool change = false;
     if (!_data.srcOper.CC && _data.srcOper.Index == GC_channelPressure)
     {
-        _input1 = value;
+        _input1 = fromValue(value);
         change = true;
     }
     if (!_data.amtSrcOper.CC && _data.amtSrcOper.Index == GC_channelPressure)
     {
-        _input2 = value;
+        _input2 = fromValue(value);
         change = true;
     }
     return change;
@@ -111,12 +131,12 @@ bool ParameterModulator::processControllerChanged(int num, int value)
     bool change = false;
     if (_data.srcOper.CC && _data.srcOper.Index == num)
     {
-        _input1 = value;
+        _input1 = fromValue(value);
         change = true;
     }
     if (_data.amtSrcOper.CC && _data.amtSrcOper.Index == num)
     {
-        _input2 = value;
+        _input2 = fromValue(value);
         change = true;
     }
     return change;
@@ -138,17 +158,35 @@ bool ParameterModulator::processBendChanged(float value)
     return change;
 }
 
+bool ParameterModulator::processModulationDepthRangeChanged(int value)
+{
+    if (!_isSfe)
+        return false;
+    bool change = false;
+    if (!_data.srcOper.CC && _data.srcOper.Index == GC_modulationDepthRange)
+    {
+        _input1 = SfeRules::fromMidi14(8 * value);
+        change = true;
+    }
+    if (!_data.amtSrcOper.CC && _data.amtSrcOper.Index == GC_modulationDepthRange)
+    {
+        _input2 = SfeRules::fromMidi14(8 * value);
+        change = true;
+    }
+    return change;
+}
+
 bool ParameterModulator::processBendSensitivityChanged(float semitones)
 {
     bool change = false;
     if (!_data.srcOper.CC && _data.srcOper.Index == GC_pitchWheelSensitivity)
     {
-        _input1 = semitones;
+        _input1 = fromSensitivity(semitones);
         change = true;
     }
     if (!_data.amtSrcOper.CC && _data.amtSrcOper.Index == GC_pitchWheelSensitivity)
     {
-        _input2 = semitones;
+        _input2 = fromSensitivity(semitones);
         change = true;
     }
     return change;
@@ -164,7 +202,7 @@ void ParameterModulator::initializeComputation()
     _computed = false;
 }
 
-bool ParameterModulator::computeOutput()
+bool ParameterModulator::computeOutput(SfeParameters * sfeParameters, const std::vector<SfeCurve> * curves)
 {
     if (_inputCount < _inputNumber)
         return false; // At least one input is not known yet, we need to wait
@@ -181,14 +219,27 @@ bool ParameterModulator::computeOutput()
         // shapes (0 to 128, the end that the shapes turn into 1): the source then gives a value from 0 to 1 or from -1
         // to 1 according to its polarity. No modulation if the range is empty (amounts of 0).
         noRange = (_maxSum <= _minSum);
-        input1 = noRange ? 0 : 128.0 * (_input1 - _minSum) / (_maxSum - _minSum);
+        input1 = noRange ? 0 : (_isSfe ? 16384.0 : 128.0) * (_input1 - _minSum) / (_maxSum - _minSum);
     }
     else
         input1 = _input1;
 
     // Apply shapes
-    input1 = input1 < 0 ? 0 : _data.srcOper.applyShape(input1);
-    double input2 = _input2 < 0 ? 0 : _data.amtSrcOper.applyShape(_input2);
+    double input2;
+    if (_isSfe)
+    {
+        // The modulators having a curve that is not valid have been ignored
+        auto getCurve = [curves](const SFModulator &source, uint32_t index) {
+            return source.Type == typeCustom && curves != nullptr && index < curves->size() ? &(*curves)[index] : nullptr;
+        };
+        input1 = SfeRules::getSourceOutput(_data.srcOper, input1, getCurve(_data.srcOper, _curves[0]));
+        input2 = SfeRules::getSourceOutput(_data.amtSrcOper, _input2, getCurve(_data.amtSrcOper, _curves[1]));
+    }
+    else
+    {
+        input1 = input1 < 0 ? 0 : _data.srcOper.applyShape(input1);
+        input2 = _input2 < 0 ? 0 : _data.amtSrcOper.applyShape(_input2);
+    }
 
     // Compute data
     double result = noRange ? 0 : input1 * input2 * _data.amount;
@@ -206,6 +257,8 @@ bool ParameterModulator::computeOutput()
         // Send the value to another modulator
         _outputModulator->setInput(result, min, max);
     }
+    else if (sfeParameters != nullptr)
+        sfeParameters->addModulation(_data.destOper, static_cast<float>(result));
     else if (_outputParameter != nullptr)
     {
         // Send the value to a parameter
@@ -237,7 +290,7 @@ double ParameterModulator::getValue(SFModulator sfMod)
     if (sfMod.CC)
     {
         // Midi controllers
-        value = midiValues->getControllerValue(_channel, sfMod.Index);
+        value = fromValue(midiValues->getControllerValue(_channel, sfMod.Index));
     }
     else
     {
@@ -247,27 +300,31 @@ double ParameterModulator::getValue(SFModulator sfMod)
         case GC_noController:
             // Treated as "1" (SF2 specifications): the end of the range, which the shapes turn into 1 (127 would give
             // 127 / 128 with a linear shape)
-            value = 128;
+            value = _isSfe ? 16384 : 128;
             break;
         case GC_noteOnVelocity:
-            value = _velForComputation;
+            value = fromValue(_velForComputation);
             break;
         case GC_noteOnKeyNumber:
-            value = _keyForComputation;
+            value = fromValue(_keyForComputation);
             break;
         case GC_polypressure:
             // After touch by key
-            value = (_initialKey >= 0 ? midiValues->getPolyPressure(_channel, _initialKey) : 0);
+            value = fromValue(_initialKey >= 0 ? midiValues->getPolyPressure(_channel, _initialKey) : 0);
             break;
         case GC_channelPressure:
             // After touch for the whole keyboard
-            value = midiValues->getMonoPressure(_channel);
+            value = fromValue(midiValues->getMonoPressure(_channel));
             break;
         case GC_pitchWheel:
-            value = 64.0 * (static_cast<double>(midiValues->getBendValue(_channel)) + 1.0);
+            value = fromBend(midiValues->getBendValue(_channel));
             break;
         case GC_pitchWheelSensitivity:
-            value = static_cast<double>(midiValues->getBendSensitivityValue(_channel));
+            value = fromSensitivity(midiValues->getBendSensitivityValue(_channel));
+            break;
+        case GC_modulationDepthRange:
+            if (_isSfe)
+                value = SfeRules::fromMidi14(8 * midiValues->getModulationDepthRange(_channel));
             break;
         case GC_link: default:
             // Link (the value will come later)

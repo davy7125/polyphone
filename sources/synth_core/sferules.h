@@ -27,7 +27,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <vector>
 #include "attributetypes.h"
+#include "sfecurve.h"
 
 // Rules of the SFe format about the generators, for reading and writing the files
 class SfeRules
@@ -65,6 +67,22 @@ public:
             return false;
         }
     }
+
+    // True if a modulator must be ignored, at the instrument (or default modulators) or preset level: unknown or reserved
+    // values, missing or invalid curve. The modulators linked to another one are allowed, as in the sf2 files.
+    static bool isModulatorIgnored(const ModulatorData &modulator, bool isPreset, const std::vector<SfeCurve> &curves);
+
+    // True if two modulators are identical (everything but the amount), with the curves of their sources: two curves are the same
+    // if they have the same points
+    static bool areModulatorsIdentical(const ModulatorBase &modulator1, const uint32_t curves1[2], const ModulatorBase &modulator2,
+                                       const uint32_t curves2[2], const std::vector<SfeCurve> &curves);
+
+    // Output of a source (from 0 or -1 to 1) for a value from 0 to 16384, the curve being used if its type is custom
+    static double getSourceOutput(const SFModulator &source, double value, const SfeCurve * curve);
+
+    // Value of a source from 0 to 16384, for a 7-bit and a 14-bit MIDI value: the center and the maximum are exact
+    static double fromMidi7(int value);
+    static double fromMidi14(int value);
 
     // Initial attenuation: true centibels in an SFe file, multiplied by 0.4 by the synthesizers in an sf2 file. The soundfonts
     // are always in the unit of sf2 once read: a value written again is the one of the file.

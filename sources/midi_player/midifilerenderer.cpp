@@ -46,6 +46,36 @@ static const quint32 MAX_TAIL_DURATION = 60;
 // Frames of a wav file whose size does not exceed 4 GB (the length is stored on 32 bits)
 static const quint64 MAX_FRAME_COUNT = (0xFFFFFFFFULL - 50) / 8;
 
+static const int CHANNEL_COUNT = 16; // In a group
+
+// Values of both groups of channels, read by the synth
+class MidiFileRenderer::MidiValues: public IMidiValues
+{
+public:
+    MidiValues(MidiProcessor * first, MidiProcessor * second) : _processors{ first, second } {}
+
+    int getControllerValue(int channel, int controllerNumber) override { return get(channel)->getControllerValue(channel, controllerNumber); }
+    float getBendValue(int channel) override { return get(channel)->getBendValue(channel); }
+    float getBendSensitivityValue(int channel) override { return get(channel)->getBendSensitivityValue(channel); }
+    int getModulationDepthRange(int channel) override { return get(channel)->getModulationDepthRange(channel); }
+    MidiMode getMidiMode() override { return _processors[0]->getMidiMode(); }
+    int getMonoPressure(int channel) override { return get(channel)->getMonoPressure(channel); }
+    int getPolyPressure(int channel, int key) override { return get(channel)->getPolyPressure(channel, key); }
+    int getNoteOffVelocity(int channel, int key) override { return get(channel)->getNoteOffVelocity(channel, key); }
+
+private:
+    // Processor of a channel, which becomes its channel in the group
+    MidiProcessor * get(int &channel)
+    {
+        if (channel < CHANNEL_COUNT)
+            return _processors[0];
+        channel -= CHANNEL_COUNT;
+        return _processors[1];
+    }
+
+    MidiProcessor * _processors[2];
+};
+
 MidiFileRenderer::MidiFileRenderer() :
     _sampleRate(44100),
     _speed(1.0),
@@ -58,18 +88,25 @@ MidiFileRenderer::MidiFileRenderer() :
 
     // The sample rate is given by configure: it is shared by the effects of all synths
     _core = new SynthCore(_soundfonts);
-    _core->setMidiValues(&_processor);
+    _midiValues = new MidiValues(&_processor, &_secondProcessor);
+    _core->setMidiValues(_midiValues);
     _core->setMaxBlockSize(BLOCK_SIZE);
     _core->setRealTime(false);
     _channels = new SynthChannels(_core, _soundfonts);
     _processor.setListener(_channels);
+    _secondChannels = new SynthChannels(_core, _soundfonts, CHANNEL_COUNT);
+    _secondProcessor.setListener(_secondChannels);
+    _secondProcessor.setChannelGroup(1);
 }
 
 MidiFileRenderer::~MidiFileRenderer()
 {
     _processor.setListener(nullptr);
+    _secondProcessor.setListener(nullptr);
     delete _channels;
+    delete _secondChannels;
     delete _core;
+    delete _midiValues;
 }
 
 void MidiFileRenderer::configure(const SynthCoreConfig &configuration, int polyphony, quint32 sampleRate)
@@ -87,11 +124,29 @@ void MidiFileRenderer::setChannel(int channel, int sf2Index, int forcedProgram, 
         return;
     _channels->setChannel(channel, sf2Index, forcedProgram);
     _core->setChannelGain(channel, gain);
+    _secondChannels->setChannel(channel, sf2Index, forcedProgram);
+    _core->setChannelGain(CHANNEL_COUNT + channel, gain);
 }
 
 void MidiFileRenderer::setTransposition(int semitones)
 {
     _channels->setTransposition(semitones);
+    _secondChannels->setTransposition(semitones);
+}
+
+void MidiFileRenderer::dispatch(const MidiFile * file, int eventIndex)
+{
+    const MidiFile::Event &event = file->getEvents()[eventIndex];
+    if (event.status == MidiFile::SYSTEM_EXCLUSIVE)
+    {
+        // For both groups, which can be changed by the address of the message
+        MidiFilePlayer::dispatch(_processor, file, event);
+        MidiFilePlayer::dispatch(_secondProcessor, file, event);
+    }
+    else if (event.port % 2 == 1 && _secondProcessor.usesSfeRules(event.status & 0x0F))
+        MidiFilePlayer::dispatch(_secondProcessor, file, event);
+    else
+        MidiFilePlayer::dispatch(_processor, file, event);
 }
 
 bool MidiFileRenderer::render(const MidiFile * file, QString outputFilePath)
@@ -141,7 +196,7 @@ bool MidiFileRenderer::render(const MidiFile * file, QString outputFilePath)
             {
                 if (static_cast<quint64>(qRound64(static_cast<double>(events[eventIndex].time) * framesPerMicrosecond)) >= blockEnd)
                     break;
-                MidiFilePlayer::dispatch(_processor, events[eventIndex]);
+                dispatch(file, eventIndex);
             }
         }
         if (!isReleased && endFrame < blockEnd)

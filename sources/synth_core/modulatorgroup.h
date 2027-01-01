@@ -31,6 +31,8 @@
 class ISynthSoundfont;
 class ModulatedParameter;
 class VoiceContext;
+class SfeParameters;
+struct SfeCurve;
 
 class ModulatorGroup
 {
@@ -43,7 +45,9 @@ public:
 
     // Initialize with keys and vel
     // The default modulators are the ones of the soundfont, or the ones of the context if null
-    void initialize(int channel, int initialKey, int keyForComputation, int velForComputation, ISynthSoundfont * soundfont);
+    // With the SFe rules, the modulations are applied on sfeParameters (null otherwise) instead of the parameters
+    void initialize(int channel, int initialKey, int keyForComputation, int velForComputation, ISynthSoundfont * soundfont,
+                    SfeParameters * sfeParameters);
 
     // Load modulators from the instrument or preset level
     void loadModulators(const ModulatorData * const modData, int modulatorNumber);
@@ -57,13 +61,16 @@ public:
     bool processControllerChanged(int num, int value);
     bool processBendChanged(float value);
     bool processBendSensitivityChanged(float semitones);
+    bool processModulationDepthRangeChanged(int value);
 
     // Compute the modulations and apply them on the parameters
     void process();
 
 private:
     // Find the target of each modulator of a list: position in the list, TARGET_PARAMETER or TARGET_IGNORED
-    static void findTargets(const ModulatorData * const modData, int modulatorNumber, int * targets);
+    void findTargets(const ModulatorData * const modData, int modulatorNumber, int * targets) const;
+
+    bool areIdentical(const ModulatorData &modulator1, const ModulatorData &modulator2) const;
 
     // Ignore the modulators linked to an ignored modulator, and the links that receive nothing
     static void ignoreUnusedModulators(const ModulatorData * const modData, int modulatorNumber, int * targets);
@@ -72,6 +79,8 @@ private:
     int removeInputs(int position);
 
     ModulatedParameter * _parameters;
+    SfeParameters * _sfeParameters;
+    const std::vector<SfeCurve> * _curves; // SFe rules, null otherwise
     bool _isPrst;
     const VoiceContext * _context;
     int _channel, _initialKey, _keyForComputation, _velForComputation;

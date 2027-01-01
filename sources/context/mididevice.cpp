@@ -299,6 +299,16 @@ float MidiDevice::getBendSensitivityValue(int channel)
     return _processor.getBendSensitivityValue(channel);
 }
 
+int MidiDevice::getModulationDepthRange(int channel)
+{
+    return _processor.getModulationDepthRange(channel);
+}
+
+MidiMode MidiDevice::getMidiMode()
+{
+    return _processor.getMidiMode();
+}
+
 int MidiDevice::getMonoPressure(int channel)
 {
     return _processor.getMonoPressure(channel);

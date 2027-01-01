@@ -37,12 +37,17 @@ set(SYNTH_CORE_SOURCES
     samplecontainer.cpp
     sf2reader.cpp
     sfereader.cpp
+    sfeparameters.cpp
+    sfepresets.cpp
+    sferules.cpp
+    sfesynthesis.cpp
     soundfontbuilder.cpp
     synthbuses.cpp
     synthcore.cpp
     syntheffects.cpp
     synthmath.cpp
     midiprocessor.cpp
+    midiprocessorsfe.cpp
     synthchannels.cpp
     synthmidi.cpp
     synthsoundfontfile.cpp
@@ -50,6 +55,7 @@ set(SYNTH_CORE_SOURCES
     temperaments.cpp
     textconversions.cpp
     voice.cpp
+    voicesfe.cpp
     voicecontext.cpp
     voicelist.cpp
     voiceparam.cpp

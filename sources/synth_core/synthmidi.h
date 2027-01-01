@@ -26,6 +26,7 @@
 #define SYNTHMIDI_H
 
 #include "imidilistener.h"
+#include "imidivalues.h"
 #include "isynthsoundfont.h"
 class SynthCore;
 
@@ -39,12 +40,16 @@ public:
 
     // Index of the preset having this bank and this number, or the same bank without its LSB (bits 8 to 14) if there is
     // none, -1 otherwise
-    static int findPreset(ISynthSoundfont * soundfont, int bank, int preset);
+    // With an SFe soundfont, another preset is chosen if this one is missing (SfePresets), depending on the MIDI mode and on the
+    // channel
+    static int findPreset(ISynthSoundfont * soundfont, int bank, int preset, MidiMode mode = MIDI_MODE_GS, int channel = 0);
 
     // True if a program ("bank * 128 + preset") is a drum preset of a soundfont (sf2 if null), whatever the bank LSB
-    static bool isDrumProgram(int program, ISynthSoundfont * soundfont);
+    static bool isDrumProgram(int program, ISynthSoundfont * soundfont, MidiMode mode = MIDI_MODE_GS, int channel = 0);
 
     // IMidiListener implementation
+    bool usesSfeRules(int channel) override;
+    bool isDrumChannel(int channel) override;
     bool processKey(int channel, int key, int vel) override;
     bool processPolyPressureChanged(int channel, int key, int pressure) override;
     bool processMonoPressureChanged(int channel, int value) override;

@@ -30,6 +30,7 @@
 #include "voiceparam.h"
 #include "enveloppevol.h"
 #include "osctriangle.h"
+#include "sfesynthesis.h"
 #include "isynthlistener.h"
 class VoiceContext;
 
@@ -74,8 +75,8 @@ public:
     void startLegato(float heardKey, float volumeLevel, float modLevel, uint32_t glideChunks, uint32_t fadeChunks);
     void crossfadeOut(int8_t key, uint32_t glideChunks, uint32_t fadeChunks);
     float getHeardKey() { return static_cast<float>(_voiceParam->getKey()) + _glideOffset; }
-    float getVolumeLevel() { return _volEnvelope.getLevel(); }
-    float getModLevel() { return _modEnvelope.getLevel(); }
+    float getVolumeLevel() { return _voiceParam->isSfe() ? _sfe.volumeEnvelope.getLevel() : _volEnvelope.getLevel(); }
+    float getModLevel() { return _voiceParam->isSfe() ? _sfe.modEnvelope.getLevel() : _modEnvelope.getLevel(); }
 
     // Sample read, and the length of its data when the voice started
     ISynthSample * getSample() { return _smpl; }
@@ -92,6 +93,13 @@ public:
     // Release (quick for an exclusive class), asked by any thread and applied by the thread computing the voice, the
     // only one modifying the envelopes
     void release(bool quick = false);
+
+    // Release asked by a note-off: a zone of an SFe soundfont can ignore it (ignoreNoteOff)
+    void noteOff();
+
+    // Controller 123: the keys being also released one by one, only for the zones of an SFe soundfont ignoring the note-offs (with
+    // the other soundfonts, all voices are released)
+    void allNotesOff();
     void finish();
     bool isInRelease()
     {
@@ -147,6 +155,7 @@ private:
     uint32_t _dataSmplLength;
     uint32_t _smplRate, _audioSmplRate;
     float _smplPeak;
+    float _smplScale; // Factor of the sample data
     float _audioSmplRateInv;
     float _gain;
     VoiceParam * _voiceParam;
@@ -167,7 +176,7 @@ private:
 
     // Sample playback
     bool _release;
-    std::atomic<int> _releaseRequest; // 0: none, 1: release, 2: quick release
+    std::atomic<int> _releaseRequest; // 0: none, 1: release, 2: quick release, 3: note-off (SFe), 4: all notes off (SFe)
     bool _isFinished;
     uint32_t _computedChunks, _youngChunkCount;
     uint32_t _fadeOutLength, _fadeOutPosition, _fadeOutChunkCount; // Chunks
@@ -213,8 +222,17 @@ private:
     alignas(32) static float s_sinc_tables[8][RESAMPLING_SUBDIVISION][RESAMPLING_ORDER]; // Aligned for multiply8
     static float s_floatConversionCoef24;
 
+    // Voice of an SFe soundfont (voicesfe.cpp)
+    SfeVoiceState _sfe;
+    void initializeSfe();
+    void updateSfeParameters();
+    void applySfeRelease(bool quick);
+    bool generateSfeData(float * data, uint32_t len);
+    void getSfeData(uint32_t goOn, uint32_t loopStart, uint32_t loopEnd, int16_t * &srcData16, uint8_t * &srcData24);
+
     void deleteArrays();
     void applyRelease(bool quick);
+    void applyFades(float &coefficient); // Crossfade and fade-out, for the next chunk
     template<bool IS_24_BITS>
     void resample(float * pData, float * pDataEnd, uint64_t fixedGap, uint32_t loopStart, uint32_t loopEnd,
                   float (*sincWindow)[RESAMPLING_ORDER]); // One chunk

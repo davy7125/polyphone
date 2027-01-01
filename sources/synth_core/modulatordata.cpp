@@ -271,7 +271,7 @@ void ModulatorData::loadDefaultModulator(uint16_t num, int velToFilterType)
     }
 }
 
-void ModulatorData::getRange(int &min, int &max)
+void ModulatorBase::getRange(int &min, int &max)
 {
     if (this->transOper == absolute_value)
     {

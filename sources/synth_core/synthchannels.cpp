@@ -26,9 +26,10 @@
 #include "synthcore.h"
 #include "synthmidi.h"
 
-SynthChannels::SynthChannels(SynthCore * core, ISynthSoundfonts * soundfonts) :
+SynthChannels::SynthChannels(SynthCore * core, ISynthSoundfonts * soundfonts, int channelOffset) :
     _core(core),
     _soundfonts(soundfonts),
+    _channelOffset(channelOffset),
     _transposition(0),
     _playMode(PLAY_MODE_POLY),
     _notePriority(PRIORITY_LATEST),
@@ -106,13 +107,28 @@ bool SynthChannels::getPreset(int channel, int key, int &sf2Index, int &presetIn
 
     // Transposition, except for the percussions
     playedKey = key;
-    if (!SynthMidi::isDrumProgram(program, soundfont))
+    if (!SynthMidi::isDrumProgram(program, soundfont, _core->getMidiMode(), channel))
         playedKey += _transposition;
     if (playedKey < 0 || playedKey > 127)
         return false;
 
-    presetIndex = SynthMidi::findPreset(soundfont, program / 128, program % 128);
+    presetIndex = SynthMidi::findPreset(soundfont, program / 128, program % 128, _core->getMidiMode(), channel);
     return presetIndex >= 0;
+}
+
+bool SynthChannels::usesSfeRules(int channel)
+{
+    if (channel < 0 || channel >= 16 || _sf2Indexes[channel] < 0)
+        return false;
+    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(_sf2Indexes[channel]);
+    return soundfont != nullptr && soundfont->getFormat() == FORMAT_SFE;
+}
+
+bool SynthChannels::isDrumChannel(int channel)
+{
+    if (channel < 0 || channel >= 16 || _sf2Indexes[channel] < 0)
+        return false;
+    return SynthMidi::isDrumProgram(getProgram(channel), _soundfonts->getSynthSoundfont(_sf2Indexes[channel]), _core->getMidiMode(), channel);
 }
 
 bool SynthChannels::isMonophonic(int channel) const
@@ -120,7 +136,7 @@ bool SynthChannels::isMonophonic(int channel) const
     if (_playMode == PLAY_MODE_POLY)
         return false;
     ISynthSoundfont * soundfont = _sf2Indexes[channel] < 0 ? nullptr : _soundfonts->getSynthSoundfont(_sf2Indexes[channel]);
-    return !SynthMidi::isDrumProgram(getProgram(channel), soundfont);
+    return !SynthMidi::isDrumProgram(getProgram(channel), soundfont, _core->getMidiMode(), channel);
 }
 
 bool SynthChannels::processKey(int channel, int key, int vel)
@@ -145,7 +161,7 @@ bool SynthChannels::processKey(int channel, int key, int vel)
         if (playedKey >= 0)
         {
             _playedKeys[channel][key] = -1;
-            _core->releaseVoices(-1, -1, channel, playedKey, false);
+            _core->releaseVoices(-1, -1, channel + _channelOffset, playedKey, false, true);
         }
         return true;
     }
@@ -168,9 +184,9 @@ bool SynthChannels::processKey(int channel, int key, int vel)
     // A key played again with another transposition first stops its previous note
     int previousKey = _playedKeys[channel][key];
     if (previousKey >= 0 && previousKey != playedKey)
-        _core->releaseVoices(-1, -1, channel, previousKey, false);
+        _core->releaseVoices(-1, -1, channel + _channelOffset, previousKey, false, true);
     _playedKeys[channel][key] = playedKey;
-    _core->playPreset(sf2Index, presetIndex, channel, playedKey, vel);
+    _core->playPreset(sf2Index, presetIndex, channel + _channelOffset, playedKey, vel);
     return true;
 }
 
@@ -221,7 +237,7 @@ void SynthChannels::updateMonoNote(int channel, int pressedKey)
     if (key < 0)
     {
         if (previousPlayedKey >= 0)
-            _core->releaseVoices(-1, -1, channel, previousPlayedKey, false);
+            _core->releaseVoices(-1, -1, channel + _channelOffset, previousPlayedKey, false, true);
         return;
     }
 
@@ -231,15 +247,15 @@ void SynthChannels::updateMonoNote(int channel, int pressedKey)
         sf2Index == mono.heardSf2Index && presetIndex == mono.heardPresetIndex)
     {
         // The note continues with the new key
-        _core->playPresetLegato(sf2Index, presetIndex, channel, previousPlayedKey, playedKey, mono.velocities[key],
+        _core->playPresetLegato(sf2Index, presetIndex, channel + _channelOffset, previousPlayedKey, playedKey, mono.velocities[key],
                                 _glideSeconds);
     }
     else
     {
         // The notes of the channel (including the ones in their release) stop quickly, the new one starts with its attack
-        _core->releaseVoices(-1, -1, channel, -2, true);
+        _core->releaseVoices(-1, -1, channel + _channelOffset, -2, true);
         if (canPlay)
-            _core->playPreset(sf2Index, presetIndex, channel, playedKey, mono.velocities[key]);
+            _core->playPreset(sf2Index, presetIndex, channel + _channelOffset, playedKey, mono.velocities[key]);
     }
 
     if (canPlay)
@@ -254,28 +270,28 @@ void SynthChannels::updateMonoNote(int channel, int pressedKey)
 bool SynthChannels::processPolyPressureChanged(int channel, int key, int pressure)
 {
     if (channel >= 0 && channel < 16 && _playedKeys[channel][key] >= 0)
-        _core->processPolyPressureChanged(channel, _playedKeys[channel][key], pressure);
+        _core->processPolyPressureChanged(channel + _channelOffset, _playedKeys[channel][key], pressure);
     return true;
 }
 
 bool SynthChannels::processMonoPressureChanged(int channel, int value)
 {
     if (channel >= 0 && channel < 16)
-        _core->processMonoPressureChanged(channel, value);
+        _core->processMonoPressureChanged(channel + _channelOffset, value);
     return true;
 }
 
 bool SynthChannels::processControllerChanged(int channel, int num, int value)
 {
     if (channel >= 0 && channel < 16)
-        _core->processControllerChanged(channel, num, value);
+        _core->processControllerChanged(channel + _channelOffset, num, value);
     return true;
 }
 
 bool SynthChannels::processBendChanged(int channel, float value)
 {
     if (channel >= 0 && channel < 16)
-        _core->processBendChanged(channel, value);
+        _core->processBendChanged(channel + _channelOffset, value);
     return true;
 }
 
@@ -289,6 +305,6 @@ bool SynthChannels::processProgramChanged(int channel, uint16_t bank, uint8_t pr
 bool SynthChannels::processRPNChanged(int channel, int parameter, int value, bool isRegistered, int trigger)
 {
     if (channel >= 0 && channel < 16)
-        _core->processRPNChanged(channel, parameter, value, isRegistered, trigger);
+        _core->processRPNChanged(channel + _channelOffset, parameter, value, isRegistered, trigger);
     return true;
 }

@@ -24,6 +24,7 @@
 
 #include "voiceparam.h"
 #include <cmath>
+#include <algorithm>
 #include <initializer_list>
 #include <cstdio>
 #include "synthmath.h"
@@ -32,6 +33,7 @@
 VoiceParam::VoiceParam(const VoiceContext * context) :
     _context(context),
     _isGlobalEnvelopeApplied(false),
+    _isSfe(false),
     _version(1), // The parameters have no value in cache (version 0)
     _modulationsChanged(0),
     _modulatorGroupInst(_parameters, false, context),
@@ -57,6 +59,8 @@ void VoiceParam::initialize(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPr
     _wPresetNumber = (prst != nullptr ? prst->getPresetNumber() : -1);
     _isGlobalEnvelopeApplied = (type == 0 && prst != nullptr &&
                                 !isDrumBank(prst->getBankNumber(), soundfont == nullptr ? FORMAT_SF2 : soundfont->getFormat()));
+
+    _isSfe = (type == 0 && soundfont != nullptr && soundfont->getFormat() == FORMAT_SFE);
 
     // Reset the parameters
     for (int i = 0; i < champ_endOper; i++)
@@ -93,12 +97,18 @@ void VoiceParam::initialize(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPr
             _isKeyForced = true;
 
     // Initialize the modulator groups
+    SfeParameters * sfeParameters = nullptr;
+    if (_isSfe)
+    {
+        _sfeParameters.initialize(instGlobalZone, instZone, prstGlobalZone, prstZone);
+        sfeParameters = &_sfeParameters;
+    }
     if (instZone)
     {
         int keyForComputation = _parameters[champ_keynum].getIntValue();
         int velForComputation = _parameters[champ_velocity].getIntValue();
-        _modulatorGroupInst.initialize(_channel, _key, keyForComputation, velForComputation, soundfont);
-        _modulatorGroupPrst.initialize(_channel, _key, keyForComputation, velForComputation, soundfont);
+        _modulatorGroupInst.initialize(_channel, _key, keyForComputation, velForComputation, soundfont, sfeParameters);
+        _modulatorGroupPrst.initialize(_channel, _key, keyForComputation, velForComputation, soundfont, sfeParameters);
     }
     else
     {
@@ -329,6 +339,8 @@ void VoiceParam::setFineTune(int16_t val)
 
 float VoiceParam::getCurrentFloat(AttributeType type)
 {
+    if (_isSfe)
+        return _sfeParameters.getRealValue(type);
     return _parameters[type].getRealValue();
 }
 
@@ -337,11 +349,16 @@ int32_t VoiceParam::getCurrentInteger(AttributeType type)
     // Same notes as getInteger
     if (type == champ_wPreset)
         return _wPresetNumber;
+    if (_isSfe)
+        return getSfeInteger(type);
     return (type == champ_fineTune ? _sampleFineTune : 0) + _parameters[type].getIntValue();
 }
 
 uint32_t VoiceParam::getPosition(AttributeType type)
 {
+    if (_isSfe)
+        return getSfePosition(type);
+
     uint32_t result = 0;
     uint32_t version = _version.load(std::memory_order_acquire);
 
@@ -403,8 +420,69 @@ uint32_t VoiceParam::getPosition(AttributeType type)
     return result;
 }
 
+int32_t VoiceParam::getSfeInteger(AttributeType type)
+{
+    switch (type)
+    {
+    case champ_overridingRootKey: case champ_keynum: case champ_velocity:
+        return _parameters[type].getIntValue(); // Never modulated
+    case champ_fineTune:
+        return _sampleFineTune + SynthMath::round32(_sfeParameters.get(type));
+    case champ_scaleTuning: case champ_coarseTune:
+        return SynthMath::round32(_sfeParameters.get(type));
+    default:
+        return _sfeParameters.getInteger(type);
+    }
+}
+
+uint32_t VoiceParam::getSfePosition(AttributeType type)
+{
+    // Each point is limited to the data of the sample
+    AttributeType offset, coarseOffset;
+    int64_t position = 0;
+    switch (type)
+    {
+    case champ_dwStart16:
+        offset = champ_startAddrsOffset;
+        coarseOffset = champ_startAddrsCoarseOffset;
+        break;
+    case champ_dwLength:
+        offset = champ_endAddrsOffset;
+        coarseOffset = champ_endAddrsCoarseOffset;
+        position = static_cast<uint32_t>(_sampleLength);
+        break;
+    case champ_dwStartLoop:
+        offset = champ_startloopAddrsOffset;
+        coarseOffset = champ_startloopAddrsCoarseOffset;
+        position = static_cast<uint32_t>(_sampleLoopStart);
+        break;
+    case champ_dwEndLoop:
+        offset = champ_endloopAddrsOffset;
+        coarseOffset = champ_endloopAddrsCoarseOffset;
+        position = static_cast<uint32_t>(_sampleLoopEnd);
+        break;
+    default:
+        return 0;
+    }
+    position += _sfeParameters.getInteger(offset) + 32768LL * _sfeParameters.getInteger(coarseOffset);
+    const int64_t length = static_cast<uint32_t>(_sampleLength);
+    return static_cast<uint32_t>(std::max<int64_t>(0, std::min(position, length)));
+}
+
 void VoiceParam::computeModulations()
 {
+    if (_isSfe)
+    {
+        _sfeParameters.clearModulations();
+        _modulatorGroupInst.process();
+        _modulatorGroupPrst.process();
+        if (_isGlobalEnvelopeApplied)
+            applyGlobalEnvelope();
+        _sfeParameters.update();
+        _version.fetch_add(1, std::memory_order_release);
+        return;
+    }
+
     // First clear all modulations
     for (int i = 0; i < champ_endOper; i++)
         _parameters[i].clearModulations();
@@ -434,6 +512,14 @@ void VoiceParam::applyGlobalEnvelope()
         int change = _context->getEnvelopeChange(stage, value);
         if (change == ENVELOPE_UNCHANGED)
             continue;
+        if (_isSfe)
+        {
+            const int sfeOffset = (change == ENVELOPE_FIXED) ? value - _sfeParameters.getBaseValue(volumeTypes[stage]) : value;
+            _sfeParameters.addModulation(volumeTypes[stage], static_cast<float>(sfeOffset));
+            if (change == ENVELOPE_RELATIVE && modulationTypes[stage] != champ_unknown)
+                _sfeParameters.addModulation(modulationTypes[stage], static_cast<float>(sfeOffset));
+            continue;
+        }
         ModulatedParameter &volumeParameter = _parameters[volumeTypes[stage]];
         int32_t offset = (change == ENVELOPE_FIXED) ? value - volumeParameter.getBaseValue() : value;
         volumeParameter.addPrstModulation(static_cast<float>(offset));
@@ -480,6 +566,14 @@ void VoiceParam::processBendSensitivityChanged(float semitones)
 {
     bool instChanged = _modulatorGroupInst.processBendSensitivityChanged(semitones);
     bool prstChanged = _modulatorGroupPrst.processBendSensitivityChanged(semitones);
+    if (instChanged || prstChanged)
+        _modulationsChanged.store(1, std::memory_order_release);
+}
+
+void VoiceParam::processModulationDepthRangeChanged(int value)
+{
+    bool instChanged = _modulatorGroupInst.processModulationDepthRangeChanged(value);
+    bool prstChanged = _modulatorGroupPrst.processModulationDepthRangeChanged(value);
     if (instChanged || prstChanged)
         _modulationsChanged.store(1, std::memory_order_release);
 }

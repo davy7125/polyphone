@@ -31,10 +31,13 @@
 class MidiFileProgramCollector: public IMidiListener
 {
 public:
-    MidiFileProgramCollector(int channel) :
+    MidiFileProgramCollector(int channel, bool isSfe) :
         _channel(channel),
+        _isSfe(isSfe),
         _program(MidiFilePlayer::getDefaultProgram(channel))
     {}
+
+    bool usesSfeRules(int channel) override { return _isSfe && channel == _channel; }
 
     bool processKey(int channel, int key, int vel) override
     {
@@ -55,6 +58,7 @@ public:
 
 private:
     int _channel;
+    bool _isSfe;
     int _program;
     QList<int> _programs;
 };
@@ -238,13 +242,18 @@ quint32 MidiFilePlayer::getNoteCount(int channel)
     return (channel >= 0 && channel < 16) ? _noteCounts[channel].load() : 0;
 }
 
-QList<int> MidiFilePlayer::getUsedPrograms(const MidiFile * file, int channel)
+QList<int> MidiFilePlayer::getUsedPrograms(const MidiFile * file, int channel, bool isSfe)
 {
-    MidiFileProgramCollector collector(channel);
+    MidiFileProgramCollector collector(channel, isSfe);
     std::unique_ptr<MidiProcessor> processor(new MidiProcessor());
     processor->setListener(&collector);
     foreach (const MidiFile::Event &event, file->getEvents())
     {
+        if (event.status == MidiFile::SYSTEM_EXCLUSIVE)
+        {
+            dispatch(*processor, file, event);
+            continue;
+        }
         if ((event.status & 0x0F) != channel)
             continue;
         switch (event.status & 0xF0)
@@ -316,7 +325,7 @@ void MidiFilePlayer::run()
             lock.unlock();
             for (int i = firstEventIndex; i < lastEventIndex; i++)
                 if (!_isEventPrepared[i])
-                    dispatch(_processor, events[i]);
+                    dispatch(_processor, _currentFile.get(), events[i]);
             lock.lock();
             continue;
         }
@@ -372,16 +381,25 @@ void MidiFilePlayer::prepare(const MidiFile * file, qint64 position, bool fastRe
         const MidiFile::Event &event = events[i];
         if ((event.status & 0xF0) == 0x80 || (event.status & 0xF0) == 0x90)
             continue;
-        if (i < _nextEventIndex || i < nextNoteIndexes[event.status & 0x0F])
+        // (a system exclusive message can change all channels: it is not played in advance)
+        if (i < _nextEventIndex || (event.status != MidiFile::SYSTEM_EXCLUSIVE && i < nextNoteIndexes[event.status & 0x0F]))
         {
-            dispatch(_processor, event);
+            dispatch(_processor, file, event);
             _isEventPrepared[i] = true;
         }
     }
 }
 
-void MidiFilePlayer::dispatch(MidiProcessor &processor, const MidiFile::Event &event)
+void MidiFilePlayer::dispatch(MidiProcessor &processor, const MidiFile * file, const MidiFile::Event &event)
 {
+    if (event.status == MidiFile::SYSTEM_EXCLUSIVE)
+    {
+        // Only for the channels playing an SFe soundfont
+        const QByteArray message = file->getSystemExclusive(event);
+        processor.processSystemExclusive(reinterpret_cast<const unsigned char *>(message.constData()), static_cast<size_t>(message.size()));
+        return;
+    }
+
     // Values from the file, never relative
     int channel = event.status & 0x0F;
     switch (event.status & 0xF0)
@@ -396,9 +414,9 @@ void MidiFilePlayer::dispatch(MidiProcessor &processor, const MidiFile::Event &e
         processor.processPolyPressureChanged(channel, event.data1, event.data2);
         break;
     case 0xB0:
-        if (event.data1 == 121)
+        if (event.data1 == 121 && !processor.usesSfeRules(channel))
         {
-            // Reset all controllers, not done by MidiProcessor: pitch bend, pressure, modulation, expression, pedals and
+            // Reset all controllers, not done by MidiProcessor except for an SFe soundfont: pitch bend, pressure, modulation, expression, pedals and
             // (N)RPN
             processor.processBendChanged(channel, 0.0f);
             processor.processMonoPressureChanged(channel, 0);
@@ -436,6 +454,26 @@ void MidiFilePlayer::releaseAll(bool fastRelease)
     }
 }
 
+bool MidiFilePlayer::usesSfeRules(int channel)
+{
+    const int sf2Index = (channel >= 0 && channel < 16) ? _sf2Indexes[channel].load() : -1;
+    if (sf2Index < 0)
+        return false;
+    QMutexLocker locker(_mutexSoundfonts);
+    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(sf2Index);
+    return soundfont != nullptr && soundfont->getFormat() == FORMAT_SFE;
+}
+
+bool MidiFilePlayer::isDrumChannel(int channel)
+{
+    const int sf2Index = (channel >= 0 && channel < 16) ? _sf2Indexes[channel].load() : -1;
+    if (sf2Index < 0)
+        return false;
+    QMutexLocker locker(_mutexSoundfonts);
+    const int program = _isForced[channel] ? _forcedPrograms[channel].load() : _filePrograms[channel].load();
+    return SynthMidi::isDrumProgram(program, _soundfonts->getSynthSoundfont(sf2Index), _processor.getMidiMode(), channel);
+}
+
 bool MidiFilePlayer::processKey(int channel, int key, int vel)
 {
     // The events repeated on the channel -1 by MidiProcessor are ignored
@@ -465,12 +503,13 @@ bool MidiFilePlayer::processKey(int channel, int key, int vel)
 
     // Transposition, except for the percussions
     int playedKey = key;
-    if (!SynthMidi::isDrumProgram(program, soundfont))
+    if (!SynthMidi::isDrumProgram(program, soundfont, _processor.getMidiMode(), channel))
         playedKey += _transposition;
     if (playedKey < 0 || playedKey > 127)
         return true;
 
-    int presetIndex = soundfont == nullptr ? -1 : SynthMidi::findPreset(soundfont, program / 128, program % 128);
+    int presetIndex = soundfont == nullptr ? -1 : SynthMidi::findPreset(soundfont, program / 128, program % 128,
+                                                                                     _processor.getMidiMode(), channel);
     if (presetIndex >= 0)
     {
         // A key played again with another transposition first stops its previous note

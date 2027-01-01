@@ -54,6 +54,8 @@ Soundfont::Soundfont(EltID id) :
     _instrumentTreeItem = new TreeItemFirstLevel(QObject::tr("Instruments"), (IndexedElementList<TreeItem *> *)&_inst, _rootItem, EltID(elementRootInst, _id.indexSf2, -1, -1, -1));
     _presetTreeItem = new TreeItemFirstLevel(QObject::tr("Presets"), (IndexedElementList<TreeItem *> *)&_prst, _rootItem, EltID(elementRootPrst, _id.indexSf2, -1, -1, -1));
 
+    _curveLists.push_back(std::unique_ptr<std::vector<SfeCurve>>(new std::vector<SfeCurve>()));
+
     // Default attributes for a soundfont
     _format = FORMAT_SF2;
     SfVersionTag sfVersionTmp;
@@ -328,7 +330,7 @@ QString Soundfont::curvesToString(const std::vector<SfeCurve> &curves)
 
 void Soundfont::setCurves(QString text)
 {
-    _curves.clear();
+    std::unique_ptr<std::vector<SfeCurve>> curves(new std::vector<SfeCurve>());
     foreach (QJsonValue value, QJsonDocument::fromJson(text.toUtf8()).array())
     {
         SfeCurve curve;
@@ -336,8 +338,9 @@ void Soundfont::setCurves(QString text)
         const QJsonArray points = value.toObject()["points"].toArray();
         for (int i = 0; i + 1 < points.count(); i += 2)
             curve.points.push_back({ static_cast<quint16>(points[i].toInt()), static_cast<quint16>(points[i + 1].toInt()) });
-        _curves.push_back(curve);
+        curves->push_back(curve);
     }
+    _curveLists.push_back(std::move(curves));
 }
 
 QString Soundfont::limitName(QString name) const

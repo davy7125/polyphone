@@ -27,6 +27,7 @@
 #include "parametermodulator.h"
 #include "voicecontext.h"
 #include "isynthsoundfont.h"
+#include "sferules.h"
 
 // Targets of the modulators that are not linked to another modulator
 static const int TARGET_PARAMETER = -1;
@@ -34,6 +35,8 @@ static const int TARGET_IGNORED = -2;
 
 ModulatorGroup::ModulatorGroup(ModulatedParameter *parameters, bool isPrst, const VoiceContext * context) :
     _parameters(parameters),
+    _sfeParameters(nullptr),
+    _curves(nullptr),
     _isPrst(isPrst),
     _context(context)
 {
@@ -44,12 +47,15 @@ void ModulatorGroup::clear()
     _numberOfParameterModulators = 0;
 }
 
-void ModulatorGroup::initialize(int channel, int initialKey, int keyForComputation, int velForComputation, ISynthSoundfont * soundfont)
+void ModulatorGroup::initialize(int channel, int initialKey, int keyForComputation, int velForComputation, ISynthSoundfont * soundfont,
+                                SfeParameters * sfeParameters)
 {
     _channel = channel;
     _initialKey = initialKey;
     _keyForComputation = keyForComputation;
     _velForComputation = velForComputation;
+    _sfeParameters = sfeParameters;
+    _curves = (sfeParameters == nullptr || soundfont == nullptr) ? nullptr : &soundfont->getCurves();
 
     // Load default modulators at the instrument level
     _numberOfParameterModulators = 0;
@@ -79,13 +85,24 @@ void ModulatorGroup::initialize(int channel, int initialKey, int keyForComputati
     }
 }
 
-void ModulatorGroup::findTargets(const ModulatorData * const modData, int modulatorNumber, int * targets)
+bool ModulatorGroup::areIdentical(const ModulatorData &modulator1, const ModulatorData &modulator2) const
+{
+    if (_curves == nullptr)
+        return modulator1 == modulator2;
+    const uint32_t curves1[2] = { modulator1.extension.srcCurve, modulator1.extension.amtSrcCurve };
+    const uint32_t curves2[2] = { modulator2.extension.srcCurve, modulator2.extension.amtSrcCurve };
+    return SfeRules::areModulatorsIdentical(modulator1, curves1, modulator2, curves2, *_curves);
+}
+
+void ModulatorGroup::findTargets(const ModulatorData * const modData, int modulatorNumber, int * targets) const
 {
     for (int i = 0; i < modulatorNumber; ++i)
     {
         targets[i] = TARGET_IGNORED;
+        if (_curves != nullptr && SfeRules::isModulatorIgnored(modData[i], _isPrst, *_curves))
+            continue;
         uint16_t output = modData[i].destOper;
-        if (output < champ_endOper)
+        if (output < (_curves == nullptr ? static_cast<int>(champ_endOper) : GENERATOR_COUNT))
             targets[i] = TARGET_PARAMETER;
         else if (output >= 32768)
         {
@@ -118,7 +135,8 @@ void ModulatorGroup::findTargets(const ModulatorData * const modData, int modula
     // Among identical modulators, only the last one is kept, whatever is linked to them
     for (int i = 0; i < modulatorNumber; ++i)
         for (int j = i + 1; j < modulatorNumber && targets[i] != TARGET_IGNORED; ++j)
-            if (targets[j] == targets[i] && modData[j].destOper == modData[i].destOper && modData[j] == modData[i])
+            if (targets[j] == targets[i] && modData[j].destOper == modData[i].destOper &&
+                areIdentical(modData[j], modData[i]))
                 targets[i] = TARGET_IGNORED;
 
     // The modulators linked to the ones that have just been ignored are not used anymore
@@ -217,7 +235,7 @@ void ModulatorGroup::loadModulators(const ModulatorData * const modData, int mod
         // specifications): the modulators linked to the previous one are then ignored
         int existingPosition = -1;
         for (int j = 0; j < _numberOfParameterModulators && existingPosition < 0; ++j)
-            if (_modulators[j].getOutputModulator() == nullptr && _modulators[j].isIdentical(modData[i]))
+            if (_modulators[j].getOutputModulator() == nullptr && _modulators[j].isIdentical(modData[i], _curves))
                 existingPosition = j;
         if (existingPosition >= 0)
             existingPosition = removeInputs(existingPosition);
@@ -232,7 +250,8 @@ void ModulatorGroup::loadModulators(const ModulatorData * const modData, int mod
             if (!inChain[j])
                 continue;
             positions[j] = (j == i && existingPosition >= 0) ? existingPosition : _numberOfParameterModulators++;
-            _modulators[positions[j]].initialize(modData[j], _isPrst, _context, _channel, _initialKey, _keyForComputation, _velForComputation);
+            _modulators[positions[j]].initialize(modData[j], _isPrst, _context, _channel, _initialKey, _keyForComputation, _velForComputation,
+                                                 _curves);
         }
 
         // Link the outputs
@@ -241,7 +260,11 @@ void ModulatorGroup::loadModulators(const ModulatorData * const modData, int mod
             if (!inChain[j])
                 continue;
             if (j == i)
-                _modulators[positions[j]].setOutput(&_parameters[modData[j].destOper]);
+            {
+                // With the SFe rules, the modulations go to other parameters (process)
+                if (_sfeParameters == nullptr)
+                    _modulators[positions[j]].setOutput(&_parameters[modData[j].destOper]);
+            }
             else
                 _modulators[positions[j]].setOutput(&_modulators[positions[targets[j]]]);
         }
@@ -267,7 +290,7 @@ void ModulatorGroup::process()
     do {
         ok = true;
         for (int i = 0; i < _numberOfParameterModulators; ++i)
-            ok &= _modulators[i].computeOutput();
+            ok &= _modulators[i].computeOutput(_sfeParameters, _curves);
     } while (!ok && count++ < _numberOfParameterModulators);
 }
 
@@ -308,5 +331,13 @@ bool ModulatorGroup::processBendSensitivityChanged(float semitones)
     bool change = false;
     for (int i = 0; i < _numberOfParameterModulators; i++)
         change |= _modulators[i].processBendSensitivityChanged(semitones);
+    return change;
+}
+
+bool ModulatorGroup::processModulationDepthRangeChanged(int value)
+{
+    bool change = false;
+    for (int i = 0; i < _numberOfParameterModulators; i++)
+        change |= _modulators[i].processModulationDepthRangeChanged(value);
     return change;
 }

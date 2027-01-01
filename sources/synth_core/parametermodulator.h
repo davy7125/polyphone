@@ -27,8 +27,11 @@
 
 #include "attributetypes.h"
 #include "synthconstants.h"
+#include <vector>
 class ModulatedParameter;
 class VoiceContext;
+class SfeParameters;
+struct SfeCurve;
 
 class ParameterModulator
 {
@@ -36,11 +39,13 @@ public:
     ParameterModulator() {}
 
     // Initialize a modulator, the context giving the values of the MIDI controllers
+    // The curves are null for the sf2 rules. With the SFe rules, a source has a value from 0 to 16384 (SfeRules).
     void initialize(const ModulatorData &modData, bool isPrst, const VoiceContext * context,
-                    int channel, int initialKey, int keyForComputation, int velForComputation);
+                    int channel, int initialKey, int keyForComputation, int velForComputation,
+                    const std::vector<SfeCurve> * curves);
 
     // True if everything is the same except the amount
-    bool isIdentical(const ModulatorData &modData) const;
+    bool isIdentical(const ModulatorData &modData, const std::vector<SfeCurve> * curves) const;
 
     // Modulator receiving the output, null if the output is a parameter
     const ParameterModulator * getOutputModulator() const { return _outputModulator; }
@@ -61,6 +66,7 @@ public:
     bool processControllerChanged(int num, int value);
     bool processBendChanged(float value);
     bool processBendSensitivityChanged(float semitones);
+    bool processModulationDepthRangeChanged(int value);
 
     // Initialize a computation
     void initializeComputation();
@@ -68,7 +74,8 @@ public:
     // Compute the output
     // Return true if OK
     // Return false if at least one input is not known yet (linked modulators)
-    bool computeOutput();
+    // With the SFe rules: parameters receiving the modulations and curves (null otherwise)
+    bool computeOutput(SfeParameters * sfeParameters, const std::vector<SfeCurve> * curves);
 
 private:
     // Input coming from another modulator
@@ -80,7 +87,13 @@ private:
     // Get a current input value
     double getValue(SFModulator sfMod);
 
-    ModulatorData _data;
+    // Input of a source for a 7-bit value, and for the pitch wheel (-1 to 1) and its sensitivity (semitones)
+    double fromValue(int value) const;
+    double fromBend(float value) const;
+    double fromSensitivity(float semitones) const;
+
+    ModulatorBase _data;
+    uint32_t _curves[2]; // Indexes of the curves of both sources (SFe)
 
     int _inputNumber, _inputCount, _minSum, _maxSum;
     bool _computed;
@@ -88,6 +101,7 @@ private:
     ModulatedParameter * _outputParameter;
     ParameterModulator * _outputModulator;
     bool _isPrst;
+    bool _isSfe;
     const VoiceContext * _context;
 
     // Distinction between the initial key that triggered the sound (still useful for the aftertouch)
