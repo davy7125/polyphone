@@ -35,7 +35,8 @@ const char * McpModulators::FORMAT =
     "\"pitch_wheel_sensitivity\", \"link\" (output of another modulator) or \"ccN\" (MIDI controller N, for instance "
     "\"cc1\" for the modulation wheel), either as a string or as an object {\"controller\", \"shape\" (linear, concave, "
     "convex, switch), \"polarity\" (unipolar, bipolar), \"direction\" (increasing, decreasing)}. The destination is a "
-    "parameter name (see list_parameters) or \"modN\" to feed the modulator N of the same element. The amount is an "
+    "parameter name (see list_parameters) or \"modN\" to feed the modulator N of the same element, whose source then "
+    "becomes \"link\". The amount is an "
     "integer in the native soundfont unit of the destination (cents for pitch and filter cutoff, centibels for "
     "attenuation, timecents for durations, 0.1% for pan, sends and sustain levels). The transform is \"linear\" or "
     "\"absolute\".";
@@ -294,6 +295,51 @@ EltID McpModulators::add(EltID idParent, QJsonObject description)
     return idMod;
 }
 
+bool McpModulators::isLink(SFModulator source)
+{
+    return !source.CC && source.Index == GC_link;
+}
+
+QList<EltID> McpModulators::getInputs(EltID idMod)
+{
+    SoundfontManager * sm = SoundfontManager::getInstance();
+    QList<EltID> result;
+    EltID idOther = idMod;
+    foreach (int i, sm->getSiblings(idMod))
+    {
+        idOther.indexMod = i;
+        if (i != idMod.indexMod && sm->get(idOther, champ_sfModDestOper).wValue == 32768 + idMod.indexMod)
+            result << idOther;
+    }
+    return result;
+}
+
+void McpModulators::removeInputs(EltID idMod)
+{
+    foreach (EltID idInput, getInputs(idMod))
+        SoundfontManager::getInstance()->disconnectModulator(idInput);
+}
+
+void McpModulators::updateLinkSource(EltID idMod, quint16 destination)
+{
+    if (destination < 32768)
+        return;
+    SoundfontManager * sm = SoundfontManager::getInstance();
+    EltID idTarget = idMod;
+    idTarget.indexMod = destination - 32768;
+    if (!sm->getSiblings(idMod).contains(idTarget.indexMod))
+        return;
+
+    // The shape, polarity and direction are kept
+    AttributeValue value = sm->get(idTarget, champ_sfModSrcOper);
+    bool linked = !getInputs(idTarget).isEmpty();
+    if (linked == isLink(value.sfModValue))
+        return;
+    value.sfModValue.CC = false;
+    value.sfModValue.Index = linked ? GC_link : GC_noController;
+    sm->set(idTarget, champ_sfModSrcOper, value);
+}
+
 void McpModulators::update(EltID idMod, QJsonObject description)
 {
     SoundfontManager * sm = SoundfontManager::getInstance();
@@ -305,6 +351,8 @@ void McpModulators::update(EltID idMod, QJsonObject description)
         if (key == "source" || key == "amount_source")
         {
             value.sfModValue = readSource(it.value(), key);
+            if (key == "source" && !isLink(value.sfModValue) && isLink(sm->get(idMod, champ_sfModSrcOper).sfModValue))
+                removeInputs(idMod);
             sm->set(idMod, key == "source" ? champ_sfModSrcOper : champ_sfModAmtSrcOper, value);
         }
         else if (key == "destination")
@@ -332,8 +380,12 @@ void McpModulators::update(EltID idMod, QJsonObject description)
                 destination = static_cast<quint16>(it.value().toInt());
             else
                 throw McpException("\"destination\" must be a parameter name or \"modN\"");
+            quint16 oldDestination = sm->get(idMod, champ_sfModDestOper).wValue;
             value.wValue = destination;
             sm->set(idMod, champ_sfModDestOper, value);
+            if (destination != oldDestination)
+                updateLinkSource(idMod, oldDestination);
+            updateLinkSource(idMod, destination);
         }
         else if (key == "amount")
         {

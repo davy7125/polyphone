@@ -727,34 +727,7 @@ void Duplicator::copyMod(EltID idSource, EltID idDest)
         return;
     }
 
-    // Correspondance des index
-    QMap<int, int> indMod;
-
-    foreach (int i, _sm->getSiblings(idSource))
-    {
-        idSource.indexMod = i;
-        idDest.indexMod = _sm->add(idDest);
-        indMod[i] = idDest.indexMod;
-        _sm->set(idDest, champ_modAmount,       _sm->get(idSource, champ_modAmount));
-        _sm->set(idDest, champ_sfModSrcOper,    _sm->get(idSource, champ_sfModSrcOper));
-        _sm->set(idDest, champ_sfModAmtSrcOper, _sm->get(idSource, champ_sfModAmtSrcOper));
-        _sm->set(idDest, champ_sfModDestOper,   _sm->get(idSource, champ_sfModDestOper));
-        if (_sm->get(idSource, champ_sfModDestOper).wValue < 32768) // pas de lien
-            _sm->set(idDest, champ_sfModTransOper,  _sm->get(idSource, champ_sfModTransOper));
-    }
-
-    // Mise en place des liens (les éléments cachés ayant disparus)
-    AttributeValue val;
-    foreach (int i, _sm->getSiblings(idSource))
-    {
-        idSource.indexMod = i;
-        if (_sm->get(idSource, champ_sfModDestOper).wValue >= 32768)
-        {
-            idDest.indexMod = indMod[i];
-            val.wValue = 32768 + indMod[_sm->get(idSource, champ_sfModDestOper).wValue - 32768];
-            _sm->set(idDest, champ_sfModDestOper, val);
-        }
-    }
+    _sm->copyModulators(idSource, idDest);
 }
 
 void Duplicator::copyDefaultModulators(int sf2Source, int sf2Dest)

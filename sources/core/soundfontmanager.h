@@ -154,6 +154,14 @@ public:
     ModulatorData getModulator(EltID idMod);
     int addModulator(EltID idMod, const ModulatorData &modulator);
 
+    // Copy all modulators of an element after the ones of another element (same types as above), the links being adapted
+    // to the new indexes. A modulator linked to a missing modulator has no effect in the copy (see disconnectModulator).
+    void copyModulators(EltID idModFrom, EltID idModTo);
+
+    // Remove the link of a modulator, its target being not available anymore: the destination is the first one and the
+    // amount is 0, so that another parameter is not modulated instead
+    void disconnectModulator(EltID idMod);
+
     // Find the samples identical to a previous one (configuration and data), stereo samples being compared by pairs
     // Result: index of each duplicated sample => index of the identical sample immediately before
     QMap<int, int> getDuplicateSamples(int sf2Index);

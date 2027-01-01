@@ -654,16 +654,7 @@ EltID MissingSampleCreator::copyDivision(SoundfontManager * sm, EltID idDivision
     idModFrom.typeElement = elementInstSmplMod;
     EltID idModTo = idCopy;
     idModTo.typeElement = elementInstSmplMod;
-    foreach (int index, sm->getSiblings(idModFrom))
-    {
-        idModFrom.indexMod = index;
-        idModTo.indexMod = sm->add(idModTo);
-        sm->set(idModTo, champ_modAmount, sm->get(idModFrom, champ_modAmount));
-        sm->set(idModTo, champ_sfModSrcOper, sm->get(idModFrom, champ_sfModSrcOper));
-        sm->set(idModTo, champ_sfModAmtSrcOper, sm->get(idModFrom, champ_sfModAmtSrcOper));
-        sm->set(idModTo, champ_sfModDestOper, sm->get(idModFrom, champ_sfModDestOper));
-        sm->set(idModTo, champ_sfModTransOper, sm->get(idModFrom, champ_sfModTransOper));
-    }
+    sm->copyModulators(idModFrom, idModTo);
     return idCopy;
 }
 

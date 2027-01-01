@@ -14,6 +14,8 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (fix) the resonance of an open filter was lost during a dls export
   * (fix) linked modulators had no effect since version 2.4, and their input now covers the whole range (0 to 1 or -1 to 1)
   * (fix) a link to a missing modulator could cause a crash, and the modulators linked to an overwritten modulator are now ignored
+  * (fix) linked modulators: deleting the target of a link, or saving a link to a missing modulator, could shift the start of the samples
+  * (fix) linked modulators: absolute value lost when copying to another soundfont, links possibly broken when duplicating a division
   * (fix) volumes in sfz files: differences lost if a volume was positive, volume of a group ignored with stereo samples, volume written twice in a region added
   * (fix) volumes in sfz files: a region using the amplitude LFO (amplfo_depth) was made louder by the LFO depth during an import, and could be made quieter during an export
   * (fix) sfz import: opcodes were lost when separated by tabs or written right after a header ("<region>sample=...")

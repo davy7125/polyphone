@@ -1128,9 +1128,7 @@ int SoundfontManager::remove(EltID id, bool permanently, bool storeAction, int *
             {
                 EltID id2 = id;
                 id2.indexMod = mod->_id;
-                AttributeValue value;
-                value.dwValue = 0;
-                this->set(id2, champ_sfModDestOper, value);
+                this->disconnectModulator(id2);
             }
         }
 
@@ -2438,6 +2436,45 @@ int SoundfontManager::addModulator(EltID idMod, const ModulatorData &modulator)
     value.shValue = modulator.amount;
     this->set(idMod, champ_modAmount, value);
     return idMod.indexMod;
+}
+
+void SoundfontManager::copyModulators(EltID idModFrom, EltID idModTo)
+{
+    QMutexLocker locker(&_mutex);
+
+    // Copy everything, the indexes possibly changing (the deleted modulators are not copied)
+    QMap<int, int> newIndexes;
+    foreach (int i, this->getSiblings(idModFrom))
+    {
+        idModFrom.indexMod = i;
+        newIndexes[i] = this->addModulator(idModTo, this->getModulator(idModFrom));
+    }
+
+    // Adapt the links
+    foreach (int newIndex, newIndexes)
+    {
+        idModTo.indexMod = newIndex;
+        AttributeValue value = this->get(idModTo, champ_sfModDestOper);
+        if (value.wValue < 32768)
+            continue;
+        int target = value.wValue - 32768;
+        if (newIndexes.contains(target))
+        {
+            value.wValue = static_cast<quint16>(32768 + newIndexes[target]);
+            this->set(idModTo, champ_sfModDestOper, value);
+        }
+        else
+            this->disconnectModulator(idModTo);
+    }
+}
+
+void SoundfontManager::disconnectModulator(EltID idMod)
+{
+    QMutexLocker locker(&_mutex);
+    AttributeValue value;
+    value.dwValue = 0;
+    this->set(idMod, champ_sfModDestOper, value);
+    this->set(idMod, champ_modAmount, value);
 }
 
 QMap<int, int> SoundfontManager::getDuplicateSamples(int sf2Index)

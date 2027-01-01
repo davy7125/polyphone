@@ -172,9 +172,8 @@ void ModulatorComboDest::onCurrentIndexChanged(int index)
             sm->set(otherModId, champ_sfModSrcOper, val2);
         }
 
-        // If this is not a link anymore, possibly change source 1 of the target modulator to "1"
-        // if there is no other input
-        if (val.wValue >= 32768 && index < 32768)
+        // If this was a link, possibly change source 1 of the previous target to "1" if there is no other input
+        if (val.wValue >= 32768 && sm->getSiblings(_id).contains(val.wValue - 32768))
         {
             // Check that no other modulators are feeding the modulator that received the current output
             EltID otherModId = _id;

@@ -62,6 +62,12 @@ private:
     static QJsonValue sourceToJson(SFModulator source);
     static SFModulator readSource(QJsonValue value, QString fieldName);
     static QString nativeUnit(AttributeType champ);
+
+    // Links between modulators, kept consistent as in the modulator editor
+    static bool isLink(SFModulator source);
+    static QList<EltID> getInputs(EltID idMod); // Modulators linked to a modulator
+    static void removeInputs(EltID idMod); // The modulators linked to a modulator no longer feed it
+    static void updateLinkSource(EltID idMod, quint16 destination); // Source of a target: "link" if it has inputs
 };
 
 #endif // MCPMODULATORS_H

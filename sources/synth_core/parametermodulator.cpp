@@ -198,9 +198,10 @@ bool ParameterModulator::computeOutput()
     // Apply the output
     if (_outputModulator != nullptr)
     {
-        // Compute min / max
-        int min, max;
-        _data.getRange(min, max);
+        // Compute min / max. Without an input range, this modulator has no effect: its own range doesn't count either
+        int min = 0, max = 0;
+        if (!noRange)
+            _data.getRange(min, max);
 
         // Send the value to another modulator
         _outputModulator->setInput(result, min, max);

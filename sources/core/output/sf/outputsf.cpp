@@ -522,8 +522,12 @@ void OutputSf::loadMods(EltID idMod, QVector<Sf2PdtaPart_mod> &mods, quint32 &in
     {
         idMod.indexMod = i;
         mods[index]._sfModSrcOper = _sm->get(idMod, champ_sfModSrcOper).sfModValue;
-        mods[index]._sfModDestOper = converterMod2.getIndexOf(_sm->get(idMod, champ_sfModDestOper).wValue, true);
+        int destination = _sm->get(idMod, champ_sfModDestOper).wValue;
+        int newDestination = converterMod2.getIndexOf(destination, true);
+        mods[index]._sfModDestOper = newDestination;
         mods[index]._modAmount = _sm->get(idMod, champ_modAmount).wValue;
+        if (destination >= 32768 && newDestination < 32768)
+            mods[index]._modAmount = 0; // Link to a missing modulator: no other parameter must be modulated instead
         mods[index]._sfModAmtSrcOper = _sm->get(idMod, champ_sfModAmtSrcOper).sfModValue;
         mods[index]._sfModTransOper = _sm->get(idMod, champ_sfModTransOper).wValue;
         index++;

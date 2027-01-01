@@ -161,7 +161,7 @@ void ModulatorComboSrc::onCurrentIndexChanged(int index)
     AttributeValue val = sm->get(_id, _source1 ? champ_sfModSrcOper : champ_sfModAmtSrcOper);
     if (val.sfModValue.Index != index || val.sfModValue.CC != isCC)
     {
-        // If this was a link, change the destination of the targeting modulator(s) to 0
+        // If this was a link, disconnect the targeting modulator(s)
         if (val.sfModValue.Index == 127 && val.sfModValue.CC == 0)
         {
             foreach (int i, sm->getSiblings(_id))
@@ -172,11 +172,7 @@ void ModulatorComboSrc::onCurrentIndexChanged(int index)
                 otherModId.indexMod = i;
                 int destIndex = sm->get(otherModId, champ_sfModDestOper).wValue;
                 if (destIndex == 32768 + _id.indexMod)
-                {
-                    AttributeValue val2;
-                    val2.wValue = 0;
-                    sm->set(otherModId, champ_sfModDestOper, val2);
-                }
+                    sm->disconnectModulator(otherModId);
             }
         }
 

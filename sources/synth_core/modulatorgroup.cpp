@@ -89,12 +89,14 @@ void ModulatorGroup::findTargets(const ModulatorData * const modData, int modula
             targets[i] = TARGET_PARAMETER;
         else if (output >= 32768)
         {
-            // The target is another modulator of the list
+            // The target is another modulator of the list, whose source must be "link" (otherwise it keeps its own source
+            // and the modulator linked to it is ignored)
             for (int j = 0; j < modulatorNumber; ++j)
             {
                 if (i != j && modData[j].index == output - 32768)
                 {
-                    targets[i] = j;
+                    if (!modData[j].srcOper.CC && modData[j].srcOper.Index == GC_link)
+                        targets[i] = j;
                     break;
                 }
             }

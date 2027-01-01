@@ -501,23 +501,7 @@ void ModulatorEditor::on_pushDelete_clicked()
     SoundfontManager * sm = SoundfontManager::getInstance();
     foreach (EltID id, listIDs)
     {
-        // First remove all links toward the modulator to delete
-        foreach (int i, sm->getSiblings(id))
-        {
-            if (i == id.indexMod)
-                continue;
-
-            EltID otherModId = id;
-            otherModId.indexMod = i;
-            int destIndex = sm->get(otherModId, champ_sfModDestOper).wValue;
-            if (destIndex == 32768 + id.indexMod)
-            {
-                AttributeValue val2;
-                val2.wValue = 0;
-                sm->set(otherModId, champ_sfModDestOper, val2);
-            }
-        }
-
+        // The modulators linked to it are disconnected
         sm->remove(id);
     }
 
@@ -584,7 +568,11 @@ QList<ModulatorData> ModulatorEditor::getModList(EltID id)
             if (listIndex.contains(link))
                 mod.destOper = static_cast<quint16>(32768 + listIndex.indexOf(link));
             else
+            {
+                // Nothing is modulated instead
                 mod.destOper = champ_fineTune;
+                mod.amount = 0;
+            }
         }
 
         // Indexes start at 0

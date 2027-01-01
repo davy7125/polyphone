@@ -336,14 +336,5 @@ void DuplicationTool::duplicateGenMod(EltID idFrom, EltID idTo)
 
     // Copy mods
     idFrom.typeElement = idTo.typeElement = _isInst ? elementInstSmplMod : elementPrstInstMod;
-    foreach (int j, _sf2->getSiblings(idFrom))
-    {
-        idFrom.indexMod = j;
-        idTo.indexMod = _sf2->add(idTo);
-        _sf2->set(idTo, champ_modAmount, _sf2->get(idFrom, champ_modAmount));
-        _sf2->set(idTo, champ_sfModSrcOper, _sf2->get(idFrom, champ_sfModSrcOper));
-        _sf2->set(idTo, champ_sfModAmtSrcOper, _sf2->get(idFrom, champ_sfModAmtSrcOper));
-        _sf2->set(idTo, champ_sfModDestOper, _sf2->get(idFrom, champ_sfModDestOper));
-        _sf2->set(idTo, champ_sfModTransOper, _sf2->get(idFrom, champ_sfModTransOper));
-    }
+    _sf2->copyModulators(idFrom, idTo);
 }
