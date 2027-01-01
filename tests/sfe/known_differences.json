@@ -1,0 +1,14 @@
+{
+    "comment": "Cases where Polyphone follows a ticket of spessasynth_sfe instead of the draft 3: for each test, regular expressions of the measures that can differ. Any other failure is an error.",
+    "tests": {
+        "CON-15": [
+            "^the Link source,",
+            "^the Link amount source,",
+            "^a destination with bit 15,",
+            "^a destination with bit 15 on the number of fineTune,",
+            "^the destination 92,",
+            "^the reserved general controller 20 as the source,",
+            "^the reserved general controller 20 as the amount source,"
+        ]
+    }
+}
