@@ -322,9 +322,7 @@ void PageOverviewSmpl::findLinkedSample(EltID id)
 
 QString PageOverviewSmpl::compression(EltID id, int &status)
 {
-    EltID(elementSf2, id.indexSf2);
-    SfVersionTag version = _sf2->get(EltID(elementSf2, id.indexSf2), champ_IFIL).sfVerValue;
-    if (version.wMajor == 3 && _sf2->getSound(id)->isRawDataUnchanged())
+    if (_sf2->getFormat(id.indexSf2) == FORMAT_SF3 && _sf2->getSound(id)->isRawDataUnchanged())
     {
         status = 1;
         return tr("yes");

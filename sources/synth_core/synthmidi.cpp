@@ -34,6 +34,11 @@ SynthMidi::SynthMidi(SynthCore * core, ISynthSoundfonts * soundfonts, int sf2Id)
         _presetIndexes[i] = -2;
 }
 
+bool SynthMidi::isDrumProgram(int program, ISynthSoundfont * soundfont)
+{
+    return isDrumBank((program / 128) & 0xFF, soundfont == nullptr ? FORMAT_SF2 : soundfont->getFormat());
+}
+
 int SynthMidi::findPreset(ISynthSoundfont * soundfont, int bank, int preset)
 {
     for (int i = 0; i < soundfont->getPresetCount(); i++)

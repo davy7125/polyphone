@@ -105,6 +105,9 @@ class ISynthSoundfont
 public:
     virtual ~ISynthSoundfont() {}
 
+    /// Format of the soundfont, which gives the rules for playing it
+    virtual SoundfontFormat getFormat() = 0;
+
     /// Elements by index, null if the index is not used
     virtual ISynthSample * getSynthSample(int index) = 0;
     virtual ISynthInstPrst * getSynthInstrument(int index) = 0;

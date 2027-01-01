@@ -212,7 +212,7 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
             {
                 // Same file, if it is a sf2 / sf3 file
                 file = sm->getQstr(idSf2, champ_filenameInitial);
-                bool isSf3 = sm->get(idSf2, champ_IFIL).sfVerValue.wMajor == 3;
+                bool isSf3 = sm->getFormat(idSf2.indexSf2) == FORMAT_SF3;
                 if (file.isEmpty() || sm->getQstr(idSf2, champ_filenameForData) != file ||
                     !file.toLower().endsWith(isSf3 ? ".sf3" : ".sf2"))
                     throw McpException("a file path is required (\"file\")");

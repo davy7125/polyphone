@@ -117,8 +117,9 @@ public:
 
     // Set the soundfont version 3.00 (compression allowed, 16 bits) or 2.04 (no compression) if needed
     void setSoundfontVersion(int sf2Index, bool isSf3);
+    SoundfontFormat getFormat(int sf2Index);
 
-    // Set the version of the sf2 format (champ_IFIL). When the version 2.00 is left, the default modulator "velocity to
+    // Set the version of the sf2 format (champ_IFIL) and the format, sf2 or sf3 (champ_format). When the version 2.00 is left, the default modulator "velocity to
     // filter cutoff", which doesn't exist in this version, is disabled in the instruments: the sound does not change when
     // the file is opened again.
     void setFormatVersion(int sf2Index, quint16 major, quint16 minor);

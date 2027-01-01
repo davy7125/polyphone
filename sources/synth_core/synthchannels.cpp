@@ -100,21 +100,27 @@ bool SynthChannels::getPreset(int channel, int key, int &sf2Index, int &presetIn
     if (sf2Index < 0 || program < 0)
         return false;
 
+    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(sf2Index);
+    if (soundfont == nullptr)
+        return false;
+
     // Transposition, except for the percussions
     playedKey = key;
-    if (((program / 128) & 0xFF) != 128) // Whatever the bank LSB
+    if (!SynthMidi::isDrumProgram(program, soundfont))
         playedKey += _transposition;
     if (playedKey < 0 || playedKey > 127)
         return false;
 
-    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(sf2Index);
-    presetIndex = soundfont == nullptr ? -1 : SynthMidi::findPreset(soundfont, program / 128, program % 128);
+    presetIndex = SynthMidi::findPreset(soundfont, program / 128, program % 128);
     return presetIndex >= 0;
 }
 
 bool SynthChannels::isMonophonic(int channel) const
 {
-    return _playMode != PLAY_MODE_POLY && ((getProgram(channel) / 128) & 0xFF) != 128;
+    if (_playMode == PLAY_MODE_POLY)
+        return false;
+    ISynthSoundfont * soundfont = _sf2Indexes[channel] < 0 ? nullptr : _soundfonts->getSynthSoundfont(_sf2Indexes[channel]);
+    return !SynthMidi::isDrumProgram(getProgram(channel), soundfont);
 }
 
 bool SynthChannels::processKey(int channel, int key, int vel)

@@ -286,8 +286,7 @@ void PageSmpl::updateInterface(QString editingSource)
     ui->comboType->setEnabled(sampleCount == 1 && !ui->pushLecture->isChecked());
 
     // Compression state / command
-    id2.typeElement = elementSf2;
-    if (_sf2->get(id2, champ_IFIL).sfVerValue.wMajor == 3)
+    if (_sf2->getFormat(id2.indexSf2) == FORMAT_SF3)
     {
         // Show the compression button
         int index = ui->gridLayout_2->indexOf(ui->pushCompress);

@@ -460,15 +460,16 @@ bool MidiFilePlayer::processKey(int channel, int key, int vel)
     if (sf2Index < 0 || program < 0)
         return true;
 
+    QMutexLocker locker(_mutexSoundfonts);
+    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(sf2Index);
+
     // Transposition, except for the percussions
     int playedKey = key;
-    if (((program / 128) & 0xFF) != 128) // Whatever the bank LSB
+    if (!SynthMidi::isDrumProgram(program, soundfont))
         playedKey += _transposition;
     if (playedKey < 0 || playedKey > 127)
         return true;
 
-    QMutexLocker locker(_mutexSoundfonts);
-    ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(sf2Index);
     int presetIndex = soundfont == nullptr ? -1 : SynthMidi::findPreset(soundfont, program / 128, program % 128);
     if (presetIndex >= 0)
     {

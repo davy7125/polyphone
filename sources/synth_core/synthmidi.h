@@ -41,6 +41,9 @@ public:
     // none, -1 otherwise
     static int findPreset(ISynthSoundfont * soundfont, int bank, int preset);
 
+    // True if a program ("bank * 128 + preset") is a drum preset of a soundfont (sf2 if null), whatever the bank LSB
+    static bool isDrumProgram(int program, ISynthSoundfont * soundfont);
+
     // IMidiListener implementation
     bool processKey(int channel, int key, int vel) override;
     bool processPolyPressureChanged(int channel, int key, int pressure) override;

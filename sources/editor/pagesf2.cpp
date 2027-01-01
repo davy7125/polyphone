@@ -179,7 +179,7 @@ void PageSf2::updateInterface(QString editingSource)
 
     // Format: compressed soundfont (sf3) or not
     ui->comboFormat->blockSignals(true);
-    ui->comboFormat->setCurrentIndex(_sf2->get(_currentID, champ_IFIL).sfVerValue.wMajor == 3 ? 1 : 0);
+    ui->comboFormat->setCurrentIndex(_sf2->getFormat(_currentID.indexSf2) == FORMAT_SF3 ? 1 : 0);
     ui->comboFormat->blockSignals(false);
     updateSampleFormat();
 
@@ -471,7 +471,7 @@ void PageSf2::on_comboFormat_currentIndexChanged(int index)
 void PageSf2::updateSampleFormat()
 {
     // Bit depth: 16 or 24 bits in a standard soundfont, 16 bits in a compressed one
-    bool isCompressed = (_sf2->get(_currentID, champ_IFIL).sfVerValue.wMajor == 3);
+    bool isCompressed = (_sf2->getFormat(_currentID.indexSf2) == FORMAT_SF3);
     ui->comboBitDepth->blockSignals(true);
     ui->comboBitDepth->setCurrentIndex(!isCompressed && _sf2->get(_currentID, champ_wBpsSave).wValue == 24 ? 1 : 0);
     ui->comboBitDepth->setEnabled(!isCompressed);

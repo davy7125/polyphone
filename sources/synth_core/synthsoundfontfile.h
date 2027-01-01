@@ -105,6 +105,7 @@ public:
     bool setAlwaysPlayed(bool isPreset, int index, bool isAlwaysPlayed);
 
     // ISynthSoundfont implementation
+    SoundfontFormat getFormat() override { return _format; }
     ISynthSample * getSynthSample(int index) override;
     ISynthInstPrst * getSynthInstrument(int index) override;
     ISynthInstPrst * getSynthPreset(int index) override;
@@ -148,6 +149,7 @@ private:
     std::vector<std::unique_ptr<Element>> _instruments;
     std::vector<std::unique_ptr<Element>> _presets;
     std::unique_ptr<Zone> _defaultModulators; // Null without DMOD chunk
+    SoundfontFormat _format;
     int _velToFilterType;
 
     // Reading of the sample data: the source is read by one thread at a time, and released once everything is read

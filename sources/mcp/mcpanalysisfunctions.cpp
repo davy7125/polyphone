@@ -309,7 +309,7 @@ static QStringList renderSettings(const IdList &elements, double duration, const
         }
         int bank = sm->get(id, champ_wBank).wValue;
         int channel;
-        if (bank == 128)
+        if (isDrumBank(bank, sm->getFormat(id.indexSf2)))
         {
             if (percussionUsed)
                 throw McpException("only one preset of the bank 128 can be played at once");

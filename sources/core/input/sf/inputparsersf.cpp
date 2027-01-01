@@ -87,6 +87,8 @@ void InputParserSf::fillSf2(const Sf2Reader &reader, int &sf2Index)
     _sm->set(id, champ_ICMT, QString::fromStdString(reader.getInfo("ICMT")));
     _sm->set(id, champ_ISFT, QString::fromStdString(reader.getInfo("ISFT")));
     AttributeValue value;
+    value.wValue = static_cast<quint16>(reader.getFormat());
+    _sm->set(id, champ_format, value);
     value.sfVerValue = reader.getVersion("ifil");
     _sm->set(id, champ_IFIL, value);
     value.sfVerValue = reader.getVersion("iver");

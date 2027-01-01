@@ -52,6 +52,7 @@ Soundfont::Soundfont(EltID id) :
     _presetTreeItem = new TreeItemFirstLevel(QObject::tr("Presets"), (IndexedElementList<TreeItem *> *)&_prst, _rootItem, EltID(elementRootPrst, _id.indexSf2, -1, -1, -1));
 
     // Default attributes for a soundfont
+    _format = FORMAT_SF2;
     SfVersionTag sfVersionTmp;
     sfVersionTmp.wMajor = 2;
     sfVersionTmp.wMinor = 4;

@@ -98,9 +98,10 @@ QString ConversionSfz::convert(QString dirPath, EltID idSf2, bool presetPrefix, 
         }
         if (_gmSortEnabled)
         {
-            if (numBank == 128)
+            if (isDrumBank(numBank, _sf2->getFormat(presetId.indexSf2)))
             {
-                if (_bankSortEnabled || uniqueBankNumber == 128)
+                if (_bankSortEnabled || 
+                    (uniqueBankNumber != -1 && isDrumBank(uniqueBankNumber, _sf2->getFormat(presetId.indexSf2))))
                     sourceDir += "/" + getDrumCategory(numPreset);
                 else
                     sourceDir += "/" + getDirectoryName(128);
@@ -147,7 +148,7 @@ void ConversionSfz::exportPrst(QString dir, EltID id, bool presetPrefix)
 
         // Instrument parameters
         SfzParamList * paramInst = new SfzParamList(_sf2, paramPrst, idInst);
-        writeGroup(paramInst, numBank == 128);
+        writeGroup(paramInst, isDrumBank(numBank, _sf2->getFormat(id.indexSf2)));
 
         // Write each division of the instrument, ordered by keyRange.byLo
         QList<EltID> listInstSmpl;

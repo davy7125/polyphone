@@ -138,6 +138,9 @@ public:
     std::string getInfo(const std::string &key) const;
     const std::map<std::string, std::string> &getInfos() const { return _infos; }
 
+    // Format of the file, from its form type and its version
+    SoundfontFormat getFormat() const;
+
     // Version "ifil" or "iver", 0.0 if missing
     SfVersionTag getVersion(const std::string &key) const;
 

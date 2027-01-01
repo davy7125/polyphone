@@ -41,7 +41,7 @@ void OutputSf::processInternal(QString fileName, SoundfontManager * sm, bool &su
 
     // Get the quality value if a compression of all uncompressed samples is required
     EltID id(elementSf2, sf2Index);
-    bool isSf3 = _sm->get(id, champ_IFIL).sfVerValue.wMajor == 3;
+    bool isSf3 = _sm->getFormat(sf2Index) == FORMAT_SF3;
     double qualityValue = -1.0;
     if (isSf3 && options.contains("quality"))
     {
@@ -77,7 +77,7 @@ void OutputSf::processInternal(QString fileName, SoundfontManager * sm, bool &su
 void OutputSf::save(QString fileName, bool &success, QString &error, int sf2Index, double qualityValue)
 {
     EltID id(elementSf2, sf2Index, 0, 0, 0);
-    bool isSf3 = _sm->get(id, champ_IFIL).sfVerValue.wMajor == 3;
+    bool isSf3 = _sm->getFormat(sf2Index) == FORMAT_SF3;
 
     // Update the editing software
     _sm->set(id, champ_ISFT, QString("Polyphone"));

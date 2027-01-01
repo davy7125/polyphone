@@ -169,12 +169,12 @@ static bool isHeldNoteMatching(int sf2Index, int eltIndex, int filterSf2Index, i
 
 bool Synth::isPercussion(EltID id)
 {
-    // Preset of the bank 128
+    // Drum preset
     if ((id.typeElement != elementPrst && id.typeElement != elementPrstInst) || id.indexElt < 0)
         return false;
     ISynthSoundfont * soundfont = _soundfonts->getSynthSoundfont(id.indexSf2);
     ISynthInstPrst * preset = soundfont == nullptr ? nullptr : soundfont->getSynthPreset(id.indexElt);
-    return preset != nullptr && preset->getBankNumber() == 128;
+    return preset != nullptr && isDrumBank(preset->getBankNumber(), soundfont->getFormat());
 }
 
 int Synth::holdNote(EltID id, int channel, int key)

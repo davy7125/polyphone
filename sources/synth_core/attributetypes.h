@@ -132,6 +132,7 @@ typedef enum
     champ_customDefaultMods = 161, // 1 if the soundfont has its own default modulators (sf2)
 
     champ_extendedLimits = 162, // 1 if the file of the soundfont uses the xdta list (sf2)
+    champ_format = 151, // SoundfontFormat (sf2)
 
     champ_filenameInitial = 163,   // QString (sf2)
     champ_filenameForData = 164,
@@ -167,6 +168,22 @@ typedef enum
     RomLeftSample = 0x8004,
     RomLinkedSample = 0x8008
 } SFSampleLink;
+
+// Format of a soundfont. It is not deduced from the version "ifil": an SFe file is recognized by its form type.
+typedef enum
+{
+    FORMAT_SF2 = 0,
+    FORMAT_SF3 = 1, // As sf2, with samples that can be compressed with Ogg Vorbis
+    FORMAT_SFE = 2
+} SoundfontFormat;
+
+// True if a preset having this bank (wBank) is a drum preset
+// SFe has a flag for it (bit 7), that can be combined with any MSB and LSB. In sf2 and sf3 files only the bank 128 is for the
+// drums.
+inline bool isDrumBank(int bank, SoundfontFormat format)
+{
+    return format == FORMAT_SFE ? (bank & 0x80) != 0 : bank == 128;
+}
 
 typedef struct
 {

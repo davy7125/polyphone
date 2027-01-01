@@ -722,7 +722,7 @@ void Sf2Reader::createSamples(const Parts &parts)
 {
     // The last header (EOS) is not a sample
     const std::vector<Parts::SampleHeader> &headers = parts.sampleHeaders;
-    bool isSf3 = (getVersion("ifil").wMajor >= 3);
+    bool isSf3 = (getFormat() == FORMAT_SF3);
     for (size_t i = 0; i + 1 < headers.size(); i++)
     {
         const Parts::SampleHeader &header = headers[i];
@@ -877,6 +877,12 @@ std::string Sf2Reader::getInfo(const std::string &key) const
 {
     auto it = _infos.find(key);
     return it == _infos.end() ? "" : it->second;
+}
+
+SoundfontFormat Sf2Reader::getFormat() const
+{
+    // The SFe files are refused when the header is read (see isSfe)
+    return getVersion("ifil").wMajor >= 3 ? FORMAT_SF3 : FORMAT_SF2;
 }
 
 SfVersionTag Sf2Reader::getVersion(const std::string &key) const

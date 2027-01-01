@@ -47,7 +47,7 @@ bool SoundfontSaver::save(int indexSf2, bool saveAs)
         return false;
 
     // Sf3?
-    bool isSf3 = sm->get(id, champ_IFIL).sfVerValue.wMajor == 3;
+    bool isSf3 = sm->getFormat(indexSf2) == FORMAT_SF3;
 
     // Confirmation if the file becomes unreadable by some software because of its size (not asked again once it is saved)
     SfSize size(sm, id.indexSf2);

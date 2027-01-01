@@ -96,7 +96,7 @@ void FooterPrst::updateInterface()
         EltID id = _currentParentIds.first();
         ui->spinBank->showBank(sf2->get(id, champ_wBank).wValue);
         ui->spinPreset->setValue(sf2->get(id, champ_wPreset).wValue);
-        ui->labelPercussion->setVisible(sf2->get(id, champ_wBank).wValue == 128);
+        ui->labelPercussion->setVisible(isDrumBank(sf2->get(id, champ_wBank).wValue, sf2->getFormat(id.indexSf2)));
     }
     else
     {
@@ -197,7 +197,7 @@ void FooterPrst::setBank(int upDown)
 
     // Update the GUI
     ui->spinBank->showBank(static_cast<quint16>(bank));
-    ui->labelPercussion->setVisible(bank == 128);
+    ui->labelPercussion->setVisible(isDrumBank(bank, SoundfontManager::getInstance()->getFormat(_currentParentIds.first().indexSf2)));
 }
 
 bool FooterPrst::isBankAvailable(quint16 wBank)

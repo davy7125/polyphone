@@ -136,7 +136,8 @@ ConversionDls::Instrument ConversionDls::getInstrument(int presetIndex)
     instrument.name = _sm->getQstr(idPrst, champ_name);
     int bank = _sm->get(idPrst, champ_wBank).wValue;
     int msb = bank & 0xFF, lsb = (bank >> 8) & 0x7F;
-    instrument.bank = (msb == 128 ? Dls::F_INSTRUMENT_DRUMS : static_cast<quint32>((msb & 0x7F) << 8 | lsb));
+    instrument.bank = (isDrumBank(msb, _sm->getFormat(_sf2Index)) ? Dls::F_INSTRUMENT_DRUMS :
+                                                                     static_cast<quint32>((msb & 0x7F) << 8 | lsb));
     instrument.program = _sm->get(idPrst, champ_wPreset).wValue & 0x7F;
 
     // Regions: combinations of the preset and instrument divisions

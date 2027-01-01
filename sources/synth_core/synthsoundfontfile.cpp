@@ -493,6 +493,7 @@ private:
 /// Soundfont
 
 SynthSoundfontFile::SynthSoundfontFile() :
+    _format(FORMAT_SF2),
     _velToFilterType(VEL_TO_FILTER_2_04),
     _sourceType(SOURCE_SF2),
     _hasCompressedSamples(false),
@@ -760,6 +761,7 @@ SynthSoundfontFile * SynthSoundfontFile::openSf2(std::unique_ptr<Sf2Reader::Sour
     std::unique_ptr<SynthSoundfontFile> soundfont(new SynthSoundfontFile());
     try
     {
+        soundfont->_format = reader.getFormat();
         soundfont->_infos = reader.getInfos();
         if (reader.hasDefaultModulators())
             soundfont->_defaultModulators.reset(new Zone(reader.getDefaultModulators()));

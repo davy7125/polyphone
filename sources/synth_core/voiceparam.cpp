@@ -55,7 +55,8 @@ void VoiceParam::initialize(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPr
     _sf2Id = sf2Id;
     _presetId = (prst != nullptr ? prst->getIndex() : -1);
     _wPresetNumber = (prst != nullptr ? prst->getPresetNumber() : -1);
-    _isGlobalEnvelopeApplied = (type == 0 && prst != nullptr && prst->getBankNumber() != 128);
+    _isGlobalEnvelopeApplied = (type == 0 && prst != nullptr &&
+                                !isDrumBank(prst->getBankNumber(), soundfont == nullptr ? FORMAT_SF2 : soundfont->getFormat()));
 
     // Reset the parameters
     for (int i = 0; i < champ_endOper; i++)

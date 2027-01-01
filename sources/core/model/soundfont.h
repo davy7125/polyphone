@@ -76,6 +76,7 @@ public:
     QAbstractItemModel * getModel() { return _model; }
 
     // ISynthSoundfont implementation
+    SoundfontFormat getFormat() override { return _format; }
     ISynthSample * getSynthSample(int index) override;
     ISynthInstPrst * getSynthInstrument(int index) override;
     ISynthInstPrst * getSynthPreset(int index) override;
@@ -85,6 +86,8 @@ public:
     ISynthInstPrst * getPresetAt(int position) override;
     ISynthZone * getDefaultModulators() override;
     int getVelToFilterType() override { return _velToFilterType; }
+
+    SoundfontFormat _format;
 
     // Doc: "max 255 characters except for "comments", ended by 1 or 2 \0 for an even number of bits"
     SfVersionTag _IFIL; // version of the Sound Font RIFF file     e.g. 2.01                                MANDATORY

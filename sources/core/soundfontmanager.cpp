@@ -178,6 +178,9 @@ AttributeValue SoundfontManager::get(EltID id, AttributeType champ)
         Soundfont *tmp = _soundfonts->getSoundfont(id.indexSf2);
         switch (champ)
         {
+        case champ_format:
+            value.wValue = static_cast<quint16>(tmp->_format);
+            break;
         case champ_IFIL:
             value.sfVerValue = tmp->_IFIL;
             break;
@@ -1217,6 +1220,9 @@ int SoundfontManager::set(EltID id, AttributeType champ, AttributeValue value)
         Soundfont *tmp = _soundfonts->getSoundfont(id.indexSf2);
         switch (champ)
         {
+        case champ_format:
+            oldValue.wValue = static_cast<quint16>(tmp->_format);
+            tmp->_format = static_cast<SoundfontFormat>(value.wValue); break;
         case champ_IFIL:
             oldValue.sfVerValue = tmp->_IFIL;
             tmp->_IFIL = value.sfVerValue; break;
@@ -2125,8 +2131,7 @@ void SoundfontManager::loadAllSamples(int sf2Index)
 void SoundfontManager::setSoundfontVersion(int sf2Index, bool isSf3)
 {
     EltID id(elementSf2, sf2Index);
-    bool isCurrentlySf3 = this->get(id, champ_IFIL).sfVerValue.wMajor == 3;
-    if (isSf3 == isCurrentlySf3)
+    if (isSf3 == (this->getFormat(sf2Index) == FORMAT_SF3))
         return;
 
     if (isSf3)
@@ -2160,6 +2165,15 @@ void SoundfontManager::setFormatVersion(int sf2Index, quint16 major, quint16 min
     value.sfVerValue.wMajor = major;
     value.sfVerValue.wMinor = minor;
     this->set(id, champ_IFIL, value);
+
+    AttributeValue format;
+    format.wValue = static_cast<quint16>(major == 3 ? FORMAT_SF3 : FORMAT_SF2);
+    this->set(id, champ_format, format);
+}
+
+SoundfontFormat SoundfontManager::getFormat(int sf2Index)
+{
+    return static_cast<SoundfontFormat>(this->get(EltID(elementSf2, sf2Index), champ_format).wValue);
 }
 
 void SoundfontManager::customizeDefaultModulators(int sf2Index, bool isCustom)
