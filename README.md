@@ -149,6 +149,7 @@ Download the latest version from the [website](https://www.polyphone.io/software
 | System | Package |
 |---|---|
 | Windows 10 or later (64-bit) | installer (.exe) or portable version (.zip) |
+| Windows 11 (ARM64) | installer (.exe) or portable version (.zip) |
 | macOS 12 or later | disk image (.dmg) for Apple silicon or Intel |
 | Linux (x86-64 or ARM64) | AppImage |
 

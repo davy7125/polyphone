@@ -1,0 +1,277 @@
+name: Build Polyphone for Windows aarch64
+
+# Same steps as build-windows-x64.yml, with Qt and the compiler of MSYS2 (CLANGARM64): Qt has no MinGW version for
+# Windows on ARM. If this build or its signature fails, hangs or is cancelled, the release is created without the files
+# for aarch64 (see create-release in release-on-tag.yml).
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    secrets:
+      SIGNPATH_API_TOKEN:
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        default: '0.0.0'
+        type: string
+      
+jobs:
+  build-windows-aarch64:
+    environment: production
+    runs-on: windows-11-arm
+    continue-on-error: true
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Set the version
+        run: python packaging/set_version.py "${{ inputs.tag }}"
+
+      - name: Install MSYS2 and required libraries
+        uses: msys2/setup-msys2@v2
+        timeout-minutes: 30
+        with:
+          msystem: CLANGARM64
+          install: >
+            mingw-w64-clang-aarch64-toolchain
+            mingw-w64-clang-aarch64-cmake
+            mingw-w64-clang-aarch64-ninja
+            mingw-w64-clang-aarch64-pkgconf
+            mingw-w64-clang-aarch64-zlib
+            mingw-w64-clang-aarch64-libogg
+            mingw-w64-clang-aarch64-libvorbis
+            mingw-w64-clang-aarch64-openssl
+            mingw-w64-clang-aarch64-flac
+            mingw-w64-clang-aarch64-libsndfile
+            mingw-w64-clang-aarch64-qt6-base
+            mingw-w64-clang-aarch64-qt6-svg
+            mingw-w64-clang-aarch64-qt6-tools
+
+      - name: Configure with CMake
+        shell: msys2 {0}
+        run: |
+          cmake -S sources -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DPOLYPHONE_OFFICIAL_BUILD=ON
+
+      - name: Build Polyphone
+        timeout-minutes: 60
+        shell: msys2 {0}
+        run: |
+          cmake --build build --parallel $(nproc)
+
+      - name: Prepare deployment with windeployqt
+        # Same plugins left out as for x64
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          mkdir deploy
+          cp build/bin/polyphone.exe deploy/
+          windeployqt6 \
+            --release \
+            --no-translations \
+            --no-system-d3d-compiler \
+            --no-opengl-sw \
+            --skip-plugin-types generic,networkinformation \
+            --exclude-plugins qopensslbackend,qcertonlybackend \
+            deploy/polyphone.exe
+          if [ ! -e deploy/tls/qschannelbackend.dll ]; then
+            echo "::error::tls/qschannelbackend.dll is not deployed: no HTTPS for the repository"
+            exit 1
+          fi
+
+      - name: Copy the libraries of MSYS2
+        # The libraries imported by a file of deploy, then the ones they import, until nothing is added
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          imports() {
+            find deploy -type f \( -iname '*.exe' -o -iname '*.dll' \) -exec objdump -p {} + |
+              awk '/DLL Name:/ {print $3}' | sort -fu
+          }
+          while true; do
+            added=0
+            for dll in $(imports); do
+              if [ ! -e "deploy/$dll" ] && [ -e "/clangarm64/bin/$dll" ]; then
+                cp "/clangarm64/bin/$dll" deploy/
+                echo "Copied $dll"
+                added=1
+              fi
+            done
+            if [ "$added" -eq 0 ]; then
+              break
+            fi
+          done
+
+      - name: Check the libraries
+        # Every library imported by a file of deploy is in deploy, or comes with Windows
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          SYSTEM_DIR=$(cygpath -u -S)
+          missing=()
+          for dll in $(find deploy -type f \( -iname '*.exe' -o -iname '*.dll' \) -exec objdump -p {} + |
+                       awk '/DLL Name:/ {print $3}' | sort -fu); do
+            if [ -e "deploy/$dll" ]; then
+              continue
+            fi
+            if [ -e "/clangarm64/bin/$dll" ]; then
+              missing+=("$dll")
+            elif [[ "${dll,,}" != api-ms-win-* && "${dll,,}" != ext-ms-* && ! -e "$SYSTEM_DIR/$dll" ]]; then
+              echo "::warning::$dll is imported but neither in deploy nor in $SYSTEM_DIR"
+            fi
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Libraries imported but not in deploy: ${missing[*]}"
+            exit 1
+          fi
+          echo "Libraries in deploy:"
+          ls deploy/*.dll
+
+      - name: Check that Media Foundation is not imported
+        # See build-windows-x64.yml
+        shell: bash
+        run: python packaging/windows/pe_imports.py --forbid '^mfplat\.dll$' $(find deploy -type f \( -iname '*.exe' -o -iname '*.dll' \))
+
+      - name: Check that the program starts
+        # polyphone.exe --version from deploy alone, without MSYS2 in PATH
+        shell: powershell
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\Wbem"
+          Remove-Item Env:QT_PLUGIN_PATH, Env:QML2_IMPORT_PATH -ErrorAction SilentlyContinue
+          # A library not found ends the process with an error code instead of showing a dialog box
+          Add-Type -Namespace Win32 -Name ErrorMode -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetErrorMode(uint mode);'
+          [Win32.ErrorMode]::SetErrorMode(0x8003) | Out-Null
+          $process = Start-Process -FilePath (Resolve-Path deploy\polyphone.exe).Path -ArgumentList '--version' -NoNewWindow -PassThru
+          $null = $process.Handle # Needed to read the exit code afterwards
+          if (-not $process.WaitForExit(60000)) {
+            $process.Kill()
+            throw "polyphone.exe --version did not end within 60 s"
+          }
+          if ($process.ExitCode -ne 0) {
+            throw ("polyphone.exe --version failed with the code 0x{0:X8} (0xC0000135: library not found, 0xC0000139: function not found in a library)" -f $process.ExitCode)
+          }
+
+      - name: Copy installer resources
+        shell: cmd
+        run: |
+          copy LICENSE.txt deploy\license.txt 2>nul || echo "No license file"
+          copy packaging\windows\polyphone.ico deploy\ 2>nul || echo "No icon file"
+
+      - name: Create portable archive
+        shell: pwsh
+        run: |
+          $portableName = "Polyphone_${{ inputs.tag }}-windows_aarch64-portable"
+          Compress-Archive -Path deploy\* -DestinationPath "$portableName.zip" -CompressionLevel Optimal
+          Write-Host "Created portable archive: $portableName.zip"
+
+      - name: Install Inno Setup
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          choco install innosetup -y
+
+          # Version and location of Inno Setup, read from its uninstall registry key
+          $keys = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup [0-9]*_is1",
+                  "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup [0-9]*_is1"
+          $innoSetup = Get-ItemProperty -Path $keys -ErrorAction SilentlyContinue | Sort-Object PSChildName | Select-Object -Last 1
+          if (-not $innoSetup) {
+            throw "Inno Setup installation not found"
+          }
+          $innoSetupDir = $innoSetup.InstallLocation.TrimEnd("\")
+          Write-Host "Inno Setup $($innoSetup.DisplayVersion) found in $innoSetupDir"
+          "INNO_SETUP_VERSION=$($innoSetup.DisplayVersion)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "INNO_SETUP_DIR=$innoSetupDir" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Download Inno Setup extra translations
+        shell: pwsh
+        run: |
+          # Translations missing from the installation, taken from the sources of the same version if available
+          $tag = "is-" + $env:INNO_SETUP_VERSION.Replace(".", "_")
+          foreach ($language in "ChineseSimplified", "SerbianCyrillic") {
+            $destination = "$env:INNO_SETUP_DIR\Languages\$language.isl"
+            if (Test-Path $destination) {
+              Write-Host "$language.isl is already an official translation"
+              continue
+            }
+            $url = "https://raw.githubusercontent.com/jrsoftware/issrc/$tag/Files/Languages/Unofficial/$language.isl"
+            try {
+              Invoke-WebRequest -Uri $url -OutFile $destination
+              Write-Host "$language.isl downloaded successfully"
+            } catch {
+              Remove-Item -Path $destination -ErrorAction SilentlyContinue
+              Write-Host "::warning::$language.isl not found for Inno Setup $env:INNO_SETUP_VERSION, the language is skipped"
+            }
+          }
+
+      - name: Create installer
+        shell: pwsh
+        run: |
+          & "$env:INNO_SETUP_DIR\ISCC.exe" /DMyAppVersion=${{ inputs.tag }} /DMyAppArch=aarch64 /DSourceDir=../../deploy packaging/windows/polyphone.iss
+
+      - name: Upload installer artifact
+        id: upload-installer-artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: polyphone-windows-aarch64-installer
+          path: packaging/windows/*.exe
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Upload portable artifact
+        id: upload-portable-artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: polyphone-windows-aarch64-portable
+          path: polyphone_*-portable.zip
+          retention-days: 7
+          if-no-files-found: error
+          
+      - name: Sign the installer artifact
+        uses: signpath/github-action-submit-signing-request@v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: polyphone
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: windows-installer
+          wait-for-completion: true
+          github-artifact-id: '${{ steps.upload-installer-artifact.outputs.artifact-id }}'
+          output-artifact-directory: 'signed'
+          
+      - name: Sign the portable artifact
+        uses: signpath/github-action-submit-signing-request@v2
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: polyphone
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: windows-portable
+          wait-for-completion: true
+          github-artifact-id: '${{ steps.upload-portable-artifact.outputs.artifact-id }}'
+          output-artifact-directory: 'signed'
+
+      - name: Upload the signed installer as an artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: "signed/*.exe"
+          name: polyphone-windows-aarch64-installer-signed
+          if-no-files-found: error
+
+      - name: Upload the signed archive as an artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: "signed/*.zip"
+          name: polyphone-windows-aarch64-portable-signed
+          if-no-files-found: error

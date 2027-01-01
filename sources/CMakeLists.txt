@@ -39,6 +39,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # -std=c++17, not gnu++17: with GNU extensions, GCC may fuse multiplications and additions (FMA, ARM) and the
 # renderings would differ
 set(CMAKE_CXX_EXTENSIONS OFF)
+# Clang fuses them in both modes: turned off for Windows on ARM
+if(MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    add_compile_options(-ffp-contract=off)
+endif()
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
