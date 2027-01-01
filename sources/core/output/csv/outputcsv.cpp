@@ -98,7 +98,7 @@ QString OutputCsv::write(SoundfontManager * sm, int sf2Index, QString dirPath, b
         quint16 preset = sm->get(prstId, champ_wPreset).wValue;
 
         CsvFileInstPrst csvPreset(
-            dirPath + QString("/preset %1_%2 %3.csv").arg((long)bank, 3, 10, QChar('0')).arg((long)preset, 3, 10, QChar('0')).arg(name),
+            dirPath + QString("/preset %1_%2 %3.csv").arg(Utils::bankToString(bank)).arg((long)preset, 3, 10, QChar('0')).arg(name),
             true, rawValues);
         if (!csvPreset.write(sm, prstId))
             return csvPreset.getError();

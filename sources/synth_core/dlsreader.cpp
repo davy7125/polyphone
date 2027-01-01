@@ -1021,7 +1021,10 @@ void DlsReader::createInstrument(const Instrument &instrument, std::vector<Zone>
     {
         int msb = (instrument.bank >> 8) & 0x7F;
         int lsb = instrument.bank & 0x7F;
-        bank = (msb != 0 ? msb : lsb);
+        if (msb != 0 && lsb != 0)
+            bank = (lsb << 8) | msb; // As in the SFe format, many players of sf2 files only read the banks until 128
+        else
+            bank = (msb != 0 ? msb : lsb); // Same bank for all players
     }
     if (!_sm->isAvailable(bank, preset))
     {

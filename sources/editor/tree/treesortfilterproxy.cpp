@@ -119,8 +119,9 @@ bool TreeSortFilterProxy::lessThan(const QModelIndex &left, const QModelIndex &r
     case elementPrst:
     {
         EltID id2 = right.data(Qt::UserRole).value<EltID>();
-        result = ((_sm->get(id, champ_wBank).wValue * 1000 + _sm->get(id, champ_wPreset).wValue) <
-                  (_sm->get(id2, champ_wBank).wValue * 1000 + _sm->get(id2, champ_wPreset).wValue));
+        quint16 bank = Utils::bankOrder(_sm->get(id, champ_wBank).wValue);
+        quint16 bank2 = Utils::bankOrder(_sm->get(id2, champ_wBank).wValue);
+        result = (bank != bank2 ? bank < bank2 : _sm->get(id, champ_wPreset).wValue < _sm->get(id2, champ_wPreset).wValue);
     }
         break;
     default: // Inst, Smpl

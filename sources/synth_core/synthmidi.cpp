@@ -43,7 +43,9 @@ int SynthMidi::findPreset(ISynthSoundfont * soundfont, int bank, int preset)
         if (prst->isPlayable() && prst->getBankNumber() == bank && prst->getPresetNumber() == preset)
             return prst->getIndex();
     }
-    return -1;
+
+    // Without this variation (bank LSB), the main sound is played
+    return bank > 0xFF ? findPreset(soundfont, bank & 0xFF, preset) : -1;
 }
 
 int SynthMidi::findPreset(int bank, int preset)

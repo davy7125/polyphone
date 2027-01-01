@@ -102,7 +102,7 @@ bool SynthChannels::getPreset(int channel, int key, int &sf2Index, int &presetIn
 
     // Transposition, except for the percussions
     playedKey = key;
-    if (program / 128 != 128)
+    if (((program / 128) & 0xFF) != 128) // Whatever the bank LSB
         playedKey += _transposition;
     if (playedKey < 0 || playedKey > 127)
         return false;
@@ -114,7 +114,7 @@ bool SynthChannels::getPreset(int channel, int key, int &sf2Index, int &presetIn
 
 bool SynthChannels::isMonophonic(int channel) const
 {
-    return _playMode != PLAY_MODE_POLY && getProgram(channel) / 128 != 128;
+    return _playMode != PLAY_MODE_POLY && ((getProgram(channel) / 128) & 0xFF) != 128;
 }
 
 bool SynthChannels::processKey(int channel, int key, int vel)

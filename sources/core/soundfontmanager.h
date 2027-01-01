@@ -91,6 +91,9 @@ public:
     int closestAvailablePreset(EltID id, quint16 wBank, quint16 wPreset);
     bool isAvailable(EltID id, quint16 wBank, quint16 wPreset);
 
+    // True if at least one preset of the soundfont has a bank LSB (upper byte of champ_wBank)
+    bool isBankLsbUsed(EltID id);
+
     // Access to the solo manager
     SoloManager * solo() { return _solo; }
 

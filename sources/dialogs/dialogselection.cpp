@@ -26,6 +26,7 @@
 #include "ui_dialogselection.h"
 #include "soundfontmanager.h"
 #include "utils.h"
+#include "presettextdelegate.h"
 #include <QShortcut>
 #include <QKeyEvent>
 #include <QMouseEvent>
@@ -43,6 +44,10 @@ DialogSelection::DialogSelection(SoundfontManager *sf2, EltID id, QWidget *paren
     this->setAttribute(Qt::WA_DeleteOnClose);
     this->setWindowFlags((windowFlags() & ~Qt::WindowContextHelpButtonHint));
 
+    // Bank LSB of the presets as a superscript
+    if (_isPreset)
+        ui->listWidget->setItemDelegate(new PresetTextDelegate(ui->listWidget));
+
     // Fill the list
     QString qStr;
     int initIndex = id.indexElt;
@@ -55,7 +60,7 @@ DialogSelection::DialogSelection(SoundfontManager *sf2, EltID id, QWidget *paren
                 qStr = sf2->getQstr(id, champ_name);
             else
                 qStr = QString("%1:%2 %3")
-                        .arg(sf2->get(id, champ_wBank).wValue, 3, 10, QChar('0'))
+                        .arg(Utils::bankToString(sf2->get(id, champ_wBank).wValue, 3, sf2->isBankLsbUsed(id)))
                         .arg(sf2->get(id, champ_wPreset).wValue, 3, 10, QChar('0'))
                         .arg(sf2->getQstr(id, champ_name));
             QListWidgetItem * item = new QListWidgetItem(qStr);

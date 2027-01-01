@@ -27,6 +27,7 @@
 #include "contextmanager.h"
 #include "sortedtablewidgetitem.h"
 #include "pageoverviewsampledelegate.h"
+#include "presettextdelegate.h"
 
 PageOverview::PageOverview(ElementType typeElement, QWidget *parent) :
     Page(parent, typeElement == elementSmpl ? "page:ov_smpl" : (typeElement == elementInst ? "page:ov_inst" : "page:ov_prst")),
@@ -41,6 +42,10 @@ PageOverview::PageOverview(ElementType typeElement, QWidget *parent) :
     // Custom display for sample modes
     if (typeElement == elementInst)
         ui->table->setItemDelegateForColumn(9, new PageOverviewSampleDelegate(ui->table));
+
+    // Bank LSB as a superscript
+    if (typeElement == elementPrst)
+        ui->table->setItemDelegateForColumn(2, new PresetTextDelegate(ui->table));
 }
 
 PageOverview::~PageOverview()

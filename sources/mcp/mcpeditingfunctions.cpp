@@ -27,6 +27,7 @@
 #include "mcpattributes.h"
 #include "mcpmodulators.h"
 #include "soundfontmanager.h"
+#include "utils.h"
 #include "mcpeditor.h"
 #include "inputfactory.h"
 #include "outputfactory.h"
@@ -391,17 +392,20 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
             "name":{"type":"string","description":"Name (20 characters max)"},
             "instruments":{"type":"array","items":{"type":"string"},"description":"Instruments to use"},
             "bank":{"type":"integer","minimum":0,"maximum":128,"description":"Bank (128 = percussions)"},
+            "bank_lsb":{"type":"integer","minimum":0,"maximum":127,"description":"Bank LSB (MIDI controller 32), 0 by default, ignored without a bank. Other than 0, many players cannot play the preset"},
             "preset":{"type":"integer","minimum":0,"maximum":127,"description":"Preset number"}},
             "required":["soundfont","name"]})JSON",
         [](const McpArguments &args) -> McpResult {
             EltID idSf2 = args.getId("soundfont", { elementSf2 });
             SoundfontManager * sm = SoundfontManager::getInstance();
             int bank = args.getInt("bank", 0, 128, -1);
+            if (bank >= 0)
+                bank |= args.getInt("bank_lsb", 0, 127, 0) << 8;
             int preset = args.getInt("preset", 0, 127, -1);
             if (bank >= 0 && preset >= 0)
             {
                 if (!sm->isAvailable(idSf2, static_cast<quint16>(bank), static_cast<quint16>(preset)))
-                    throw McpException(QString("preset %1:%2 is already used").arg(bank).arg(preset));
+                    throw McpException(QString("preset %1:%2 is already used").arg(Utils::bankToString(bank, 0)).arg(preset));
             }
             else
             {
@@ -427,7 +431,9 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
             addDivisions(id, instruments);
 
             QJsonObject result = McpUtils::brief(id);
-            result["bank"] = bank;
+            result["bank"] = bank & 0xFF;
+            if (bank > 0xFF)
+                result["bank_lsb"] = bank >> 8;
             result["preset"] = preset;
             return result;
         });
@@ -651,23 +657,27 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
         R"JSON({"properties":{
             "preset":{"type":"string","description":"Preset identifier"},
             "bank":{"type":"integer","minimum":0,"maximum":128},
+            "bank_lsb":{"type":"integer","minimum":0,"maximum":127,"description":"Bank LSB (MIDI controller 32), not changed by default. Other than 0, many players cannot play the preset"},
             "number":{"type":"integer","minimum":0,"maximum":127}},
             "required":["preset","bank","number"]})JSON",
         [](const McpArguments &args) -> McpResult {
             EltID id = args.getId("preset", { elementPrst });
-            int bank = args.getInt("bank", 0, 128);
             int number = args.getInt("number", 0, 127);
             SoundfontManager * sm = SoundfontManager::getInstance();
+            int bank = args.getInt("bank", 0, 128) |
+                       (args.getInt("bank_lsb", 0, 127, (sm->get(id, champ_wBank).wValue >> 8) & 0x7F) << 8);
             if ((sm->get(id, champ_wBank).wValue != bank || sm->get(id, champ_wPreset).wValue != number) &&
                 !sm->isAvailable(id, static_cast<quint16>(bank), static_cast<quint16>(number)))
-                throw McpException(QString("preset %1:%2 is already used").arg(bank).arg(number));
+                throw McpException(QString("preset %1:%2 is already used").arg(Utils::bankToString(bank, 0)).arg(number));
             AttributeValue val;
             val.wValue = static_cast<quint16>(bank);
             sm->set(id, champ_wBank, val);
             val.wValue = static_cast<quint16>(number);
             sm->set(id, champ_wPreset, val);
             QJsonObject result = McpUtils::brief(id);
-            result["bank"] = bank;
+            result["bank"] = bank & 0xFF;
+            if (bank > 0xFF)
+                result["bank_lsb"] = bank >> 8;
             result["preset"] = number;
             return result;
         });

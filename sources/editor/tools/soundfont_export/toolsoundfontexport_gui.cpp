@@ -28,12 +28,27 @@
 #include "contextmanager.h"
 #include "soundfontmanager.h"
 #include "utils.h"
+#include "presettextdelegate.h"
 #include "scrollbarcornerfiller.h"
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QRegularExpression>
 #include <QShortcut>
 #include <QKeyEvent>
+
+// Bank LSB of the presets as a superscript: first column, except the titles of the soundfonts
+class ExportListDelegate : public PresetTextDelegate
+{
+public:
+    explicit ExportListDelegate(QObject * parent) : PresetTextDelegate(parent) {}
+    void paint(QPainter * painter, const QStyleOptionViewItem &option, const QModelIndex &index) const override
+    {
+        if (index.column() == 0 && index.parent().isValid())
+            PresetTextDelegate::paint(painter, option, index);
+        else
+            QStyledItemDelegate::paint(painter, option, index);
+    }
+};
 
 ToolSoundfontExport_gui::ToolSoundfontExport_gui(QWidget *parent) :
     AbstractToolGui(parent),
@@ -58,6 +73,7 @@ ToolSoundfontExport_gui::ToolSoundfontExport_gui(QWidget *parent) :
     ui->listPresets->viewport()->installEventFilter(this);
     connect(ui->listPresets, SIGNAL(itemChanged(QTreeWidgetItem*,int)), this, SLOT(updateCheckedCount()));
     ScrollBarCornerFiller::install(ui->listPresets);
+    ui->listPresets->setItemDelegate(new ExportListDelegate(ui->listPresets));
 }
 
 ToolSoundfontExport_gui::~ToolSoundfontExport_gui()
@@ -97,7 +113,7 @@ void ToolSoundfontExport_gui::updateInterface(AbstractToolParameters * parameter
             id.indexElt = i;
             // Bank:preset, then the name in a second column so that the names are aligned
             QTreeWidgetItem * item = new QTreeWidgetItem(
-                        QStringList() << QString("%1:%2").arg(QString::number(sm->get(id, champ_wBank).wValue), 3, QChar('0'))
+                        QStringList() << QString("%1:%2").arg(Utils::bankToString(sm->get(id, champ_wBank).wValue, 3, sm->isBankLsbUsed(id)))
                         .arg(QString::number(sm->get(id, champ_wPreset).wValue), 3, QChar('0'))
                         << sm->getQstr(id, champ_name));
             item->setCheckState(0, Qt::Checked);

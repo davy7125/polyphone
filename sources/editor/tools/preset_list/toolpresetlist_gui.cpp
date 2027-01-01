@@ -29,6 +29,7 @@
 #include <QClipboard>
 #include <QPushButton>
 #include "soundfontmanager.h"
+#include "utils.h"
 
 ToolPresetList_gui::ToolPresetList_gui(QWidget *parent) :
     AbstractToolGui(parent),
@@ -95,7 +96,7 @@ void ToolPresetList_gui::on_radioCsv_clicked()
     // Format a css
     QString str = "";
     QList<int> listBank = _mapName.keys();
-    std::sort(listBank.begin(), listBank.end());
+    std::sort(listBank.begin(), listBank.end(), [](int a, int b) { return Utils::bankOrder(a) < Utils::bankOrder(b); });
     for (int i = 0; i < listBank.count(); i++)
     {
         int bankNumber = listBank[i];
@@ -106,7 +107,7 @@ void ToolPresetList_gui::on_radioCsv_clicked()
             int presetNumber = listPreset[j];
             if (!str.isEmpty())
                 str += "\n";
-            str += QString::number(bankNumber) + "\t" +
+            str += Utils::bankToString(bankNumber, 0) + "\t" +
                     QString::number(presetNumber) + "\t" +
                     _mapName[bankNumber][presetNumber];
         }
@@ -120,7 +121,7 @@ void ToolPresetList_gui::on_radioHtml_clicked()
     // Format a html table
     QString str = "<table><thead><tr><th>Bank</th><th>Preset</th><th>Name</th></tr></thead><tbody>";
     QList<int> listBank = _mapName.keys();
-    std::sort(listBank.begin(), listBank.end());
+    std::sort(listBank.begin(), listBank.end(), [](int a, int b) { return Utils::bankOrder(a) < Utils::bankOrder(b); });
     for (int i = 0; i < listBank.count(); i++)
     {
         int bankNumber = listBank[i];
@@ -129,7 +130,7 @@ void ToolPresetList_gui::on_radioHtml_clicked()
         for (int j = 0; j < listPreset.count(); j++)
         {
             int presetNumber = listPreset[j];
-            str += "<tr><td>" + QString::number(bankNumber) + "</td><td>" +
+            str += "<tr><td>" + Utils::bankToString(bankNumber, 0) + "</td><td>" +
                     QString::number(presetNumber) + "</td><td>" +
                     _mapName[bankNumber][presetNumber] + "</td></tr>";
         }

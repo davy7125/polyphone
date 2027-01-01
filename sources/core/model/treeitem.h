@@ -54,7 +54,7 @@ public:
     virtual QString display() = 0;
     virtual QString sortText();
     EltID getId() { return _id; }
-    void setHidden(bool isHidden);
+    virtual void setHidden(bool isHidden);
     bool isHidden() { return _isHidden; }
     virtual bool isMute() { return false; }
     virtual bool isAlwaysPlayed() { return false; }

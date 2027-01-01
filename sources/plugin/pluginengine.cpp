@@ -29,6 +29,7 @@
 #include "synthcore.h"
 #include "synthchannels.h"
 #include "midiprocessor.h"
+#include "synthmidi.h"
 #include "synthsoundfontfile.h"
 #include "synthsoundfontset.h"
 
@@ -125,6 +126,10 @@ bool PluginEngine::setSoundfont(std::shared_ptr<SynthSoundfontFile> soundfont)
         }
     }
     std::stable_sort(_presets.begin(), _presets.end(), [](const Preset &a, const Preset &b) {
+        // By MSB (lower byte of the bank), LSB (upper byte) then preset number
+        int bankA = a.program / 128, bankB = b.program / 128;
+        if (bankA != bankB)
+            return (bankA & 0xFF) != (bankB & 0xFF) ? (bankA & 0xFF) < (bankB & 0xFF) : bankA < bankB;
         return a.program < b.program;
     });
 
@@ -270,15 +275,9 @@ void PluginEngine::prioritizeProgram(int program)
 {
     if (program < 0 || _soundfont == nullptr || _soundfont->isLoaded())
         return;
-    for (int i = 0; i < _soundfont->getPresetCount(); i++)
-    {
-        ISynthInstPrst * preset = _soundfont->getPresetAt(i);
-        if (preset->getBankNumber() * 128 + preset->getPresetNumber() == program)
-        {
-            _soundfont->prioritizePreset(preset->getIndex());
-            return;
-        }
-    }
+    int presetIndex = SynthMidi::findPreset(_soundfont.get(), program / 128, program % 128);
+    if (presetIndex != -1)
+        _soundfont->prioritizePreset(presetIndex);
 }
 
 float PluginEngine::getLoadedRatio()

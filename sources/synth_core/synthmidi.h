@@ -37,7 +37,8 @@ class SynthMidi: public IMidiListener
 public:
     SynthMidi(SynthCore * core, ISynthSoundfonts * soundfonts, int sf2Id);
 
-    // Index of the preset having this bank and this number, -1 if there is none
+    // Index of the preset having this bank and this number, or the same bank without its LSB (bits 8 to 14) if there is
+    // none, -1 otherwise
     static int findPreset(ISynthSoundfont * soundfont, int bank, int preset);
 
     // IMidiListener implementation

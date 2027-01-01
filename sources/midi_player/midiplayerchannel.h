@@ -93,6 +93,7 @@ private:
     void updatePresetText();
     QString getPresetText(int program);
     bool hasPreset(int program);
+    int getPlayedProgram(int program); // The one without bank LSB if the soundfont does not have the program
     void loadSamples();
     QString getSelectionText();
     static QString getProgramText(int program);

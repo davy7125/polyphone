@@ -31,6 +31,8 @@
 #include "directorypreview.h"
 #include "temporarysoundfonts.h"
 #include "midiplayerchannel.h"
+#include "synthmidi.h"
+#include "soundfonts.h"
 
 MidiPlayerSelection::MidiPlayerSelection() : QObject(nullptr),
     _isActive(false),
@@ -192,6 +194,11 @@ void MidiPlayerSelection::startLoading(int sf2Index, QString fileName)
     QList<EltID> sampleIds;
     {
         QMutexLocker locker(sm->getMutex());
+        ISynthSoundfont * soundfont = sm->getSoundfonts()->getSynthSoundfont(sf2Index);
+        QSet<int> presetIndexes;
+        if (soundfont != nullptr)
+            foreach (int program, _programs)
+                presetIndexes << SynthMidi::findPreset(soundfont, program / 128, program % 128);
         QSet<int> sampleIndexes;
         EltID idPrst(elementPrst, sf2Index);
         EltID idPrstInst(elementPrstInst, sf2Index);
@@ -199,8 +206,7 @@ void MidiPlayerSelection::startLoading(int sf2Index, QString fileName)
         EltID idSmpl(elementSmpl, sf2Index);
         foreach (int presetIndex, sm->getSiblings(idPrst))
         {
-            idPrst.indexElt = presetIndex;
-            if (!_programs.contains(sm->get(idPrst, champ_wBank).wValue * 128 + sm->get(idPrst, champ_wPreset).wValue))
+            if (!presetIndexes.contains(presetIndex))
                 continue;
 
             idPrstInst.indexElt = presetIndex;

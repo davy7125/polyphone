@@ -1,13 +1,17 @@
 polyphone (2.8) UNRELEASED; urgency=low
 
-  * (improvement) faster text searches
-  * (improvement) the behavior of the default modulator "velocity to filter cutoff" (SoundFont 2.01, 2.04 or none) is found automatically for each soundfont, in Polyphone and in the plugin
+  * (new) bank LSB of the presets (MIDI controller 32), shown when it is used or requested, and kept during the import and export of dls and sfz files
+  * (new) soundfonts with more than 65535 divisions, parameters or modulators can be opened and saved (xdta extension of the sf2 format, written only if necessary with a warning)
   * (improvement) the table of the instruments and presets can show only the parameters having a value (button "Used"), another one being added with "+"
   * (improvement) the page of the envelopes becomes "Envelopes, LFOs, filter": the LFOs are drawn on the time axis of the envelopes and the response of the filter shows the range swept by the modulation envelope and LFO
   * (improvement) the delay and the frequency of the LFOs, the cutoff and the resonance of the filter can be changed by moving points in the graphs
+  * (improvement) a MIDI program requesting a bank LSB that the soundfont does not have plays the preset of the same bank without LSB, instead of nothing
+  * (improvement) faster text searches
+  * (improvement) the behavior of the default modulator "velocity to filter cutoff" (SoundFont 2.01, 2.04 or none) is found automatically for each soundfont, in Polyphone and in the plugin
   * (improvement) a clear message is displayed when opening a file in the SFe format, which is not supported yet
-  * (new) soundfonts with more than 65535 divisions, parameters or modulators can be opened and saved (xdta extension of the sf2 format, written only if necessary with a warning)
   * (fix) parameters were silently lost when opening a soundfont using the xdta extension
+  * (fix) possible crash in the player with soundfonts using a bank LSB
+  * (fix) tooltips at the bottom of the windows were hidden immediately with Wayland
   * (fix) a full disk could leave a truncated soundfont without any error message
   * (fix) samples with the same name could be lost during a wav export
   * (fix) samples stored in the ROM of a sound card were played with unrelated data and their address was lost when saving: they are now silent and kept unchanged

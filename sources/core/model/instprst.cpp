@@ -109,7 +109,7 @@ QString InstPrst::display()
 {
     QString display = "";
     if (getExtraField(champ_wBank) != -1)
-        display = QString("%1:%2 ").arg(getExtraField(champ_wBank), 3, 10, QChar('0')).arg(getExtraField(champ_wPreset), 3, 10, QChar('0'));
+        display = QString("%1:%2 ").arg(Utils::bankToString(getExtraField(champ_wBank), 3, _soundfont->isBankLsbUsed())).arg(getExtraField(champ_wPreset), 3, 10, QChar('0'));
     display += (_name.isEmpty() ? "..." : _name);
     return display;
 }
@@ -118,7 +118,7 @@ QString InstPrst::sortText()
 {
     QString sortText = "";
     if (getExtraField(champ_wBank) != -1)
-        sortText = QString("%1:%2 ").arg(getExtraField(champ_wBank), 3, 10, QChar('0')).arg(getExtraField(champ_wPreset), 3, 10, QChar('0'));
+        sortText = QString("%1:%2 ").arg(Utils::bankToString(getExtraField(champ_wBank), 3, _soundfont->isBankLsbUsed())).arg(getExtraField(champ_wPreset), 3, 10, QChar('0'));
     sortText += _nameSort;
     return sortText;
 }
@@ -133,9 +133,20 @@ void InstPrst::setName(QString name)
 void InstPrst::setExtraField(AttributeType champ, int value)
 {
     // champ_wPreset is the beginning of the extra fields
+    bool hadBankLsb = hasBankLsb();
     _extraFields[champ - champ_wPreset] = value;
     if (champ == champ_wPreset || champ == champ_wBank)
         notifyUpdate();
+    if (hasBankLsb() != hadBankLsb)
+        _soundfont->bankLsbChanged(!hadBankLsb);
+}
+
+void InstPrst::setHidden(bool isHidden)
+{
+    bool hadBankLsb = hasBankLsb();
+    TreeItem::setHidden(isHidden);
+    if (hasBankLsb() != hadBankLsb)
+        _soundfont->bankLsbChanged(!hadBankLsb);
 }
 
 int InstPrst::getExtraField(AttributeType champ)

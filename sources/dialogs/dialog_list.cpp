@@ -26,6 +26,7 @@
 #include "ui_dialog_list.h"
 #include "soundfontmanager.h"
 #include "utils.h"
+#include "presettextdelegate.h"
 #include <QKeyEvent>
 
 DialogList::DialogList(QWidget *parent) :
@@ -75,6 +76,12 @@ void DialogList::showDialog(EltID idSrc, bool isAssociation)
     if (!isAssociation)
         selectedId = sm->get(idSrc, idSrc.typeElement == elementInstSmpl ? champ_sampleID : champ_instrument).wValue;
 
+    // Bank LSB of the presets as a superscript
+    QAbstractItemDelegate * previousDelegate = ui->listWidget->itemDelegate();
+    ui->listWidget->setItemDelegate(element == elementPrst ? new PresetTextDelegate(ui->listWidget) :
+                                                             new QStyledItemDelegate(ui->listWidget));
+    delete previousDelegate;
+
     // Fill the list
     ui->listWidget->clear();
     ui->listWidget->clearSelection();
@@ -88,7 +95,7 @@ void DialogList::showDialog(EltID idSrc, bool isAssociation)
         id.indexElt = i;
         if (id.typeElement == elementPrst)
             item = new ListWidgetItem(QString("%1:%2 %3")
-                                      .arg(sm->get(id, champ_wBank).wValue, 3, 10, QChar('0'))
+                                      .arg(Utils::bankToString(sm->get(id, champ_wBank).wValue, 3, sm->isBankLsbUsed(id)))
                                       .arg(sm->get(id, champ_wPreset).wValue, 3, 10, QChar('0'))
                                       .arg(sm->getQstr(id, champ_name)));
         else

@@ -552,6 +552,17 @@ QStringList Utils::getDroppedPaths(const QMimeData * mimeData)
     return paths;
 }
 
+QString Utils::bankToString(int bank, int width, bool withLsb)
+{
+    withLsb |= (bank > 0xFF);
+    if (withLsb)
+        width = qMax(width, 3);
+    QString text = QString("%1").arg(bank & 0xFF, width, 10, QChar('0'));
+    if (withLsb)
+        text += QString(".%1").arg(bank >> 8, width, 10, QChar('0'));
+    return text;
+}
+
 QString Utils::removeForbiddenFilePathCharacters(QString str)
 {
     QRegularExpression reg = QRegularExpression(QString::fromUtf8("[`~*|:<>«»?/{}\"\\\\]"));

@@ -2,6 +2,24 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="es_ES">
 <context>
+    <name>BankSpinBox</name>
+    <message>
+        <location filename="../../editor/footers/footerprst.cpp" line="560"/>
+        <source>Bank MSB (MIDI controller 0), 128 being for the percussion.</source>
+        <translation>MSB del banco (controlador MIDI 0), 128 para la percusión.</translation>
+    </message>
+    <message>
+        <location filename="../../editor/footers/footerprst.cpp" line="563"/>
+        <source>Bank LSB (MIDI controller 32).</source>
+        <translation>LSB del banco (controlador MIDI 32).</translation>
+    </message>
+    <message>
+        <location filename="../../editor/footers/footerprst.cpp" line="47"/>
+        <source>Many players cannot play a preset if the LSB is not 0.</source>
+        <translation>Muchos reproductores no pueden reproducir un conjunto si el LSB no es 0.</translation>
+    </message>
+</context>
+<context>
     <name>AbstractInputParser</name>
     <message>
         <location filename="../../core/input/abstractinputparser.cpp" line="43"/>
@@ -3665,6 +3683,11 @@ una señal</translation>
         <location filename="../../editor/footers/footerprst.ui" line="103"/>
         <source>(percussion)</source>
         <translation>(percusión)</translation>
+    </message>
+    <message>
+        <location filename="../../editor/footers/footerprst.cpp" line="50"/>
+        <source>Use the bank LSB (MIDI controller 32): this feature may not be supported everywhere.</source>
+        <translation>Utilizar el LSB del banco (controlador MIDI 32): es posible que esta función no sea compatible en todas partes.</translation>
     </message>
 </context>
 <context>

@@ -62,6 +62,10 @@ public:
     const IndexedElementList<InstPrst *> & getPresets() { return _prst; }
     bool deletePreset(int index);
 
+    // True if at least one visible preset has a bank LSB: it is then written for all presets
+    bool isBankLsbUsed() { return _bankLsbCount > 0; }
+    void bankLsbChanged(bool isAdded); // Called when a preset begins or stops having one
+
     // Default modulators of the soundfont, used instead of the ones of the sf2 format if they are customized
     Division * getDefaultModulatorDivision() { return _defaultModulators; }
     void setCustomDefaultModulators(bool isCustom) { _customDefaultModulators = isCustom; }
@@ -114,6 +118,8 @@ private:
     Division * _defaultModulators; // Not in the tree, only its modulators are used
     bool _customDefaultModulators;
     int _velToFilterType; // Found when the file is opened, not changed afterwards: the sound does not depend on the editing
+
+    int _bankLsbCount; // Number of visible presets having a bank LSB
 
     QAbstractItemModel * _model;
     TreeItemRoot * _rootItem;

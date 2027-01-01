@@ -66,7 +66,7 @@ void ToolSoundfontExport::process(SoundfontManager * sm, IdList ids, AbstractToo
                 // Name of the file
                 EltID prstId = EltID(elementPrst, soundfontId, presetId);
                 QString name = QString("%1_%2 %3")
-                                   .arg(sm->get(prstId, champ_wBank).wValue, 3, 10, QLatin1Char('0'))
+                                   .arg(Utils::bankToString(sm->get(prstId, champ_wBank).wValue))
                                    .arg(sm->get(prstId, champ_wPreset).wValue, 3, 10, QLatin1Char('0'))
                                    .arg(sm->getQstr(prstId, champ_name));
                 name = Utils::removeForbiddenFilePathCharacters(name.trimmed());

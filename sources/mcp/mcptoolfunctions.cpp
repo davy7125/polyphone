@@ -1197,13 +1197,13 @@ static void addPresetAndSoundfontTools(QList<McpFunction *> &functions)
             foreach (int i, sm->getSiblings(id))
             {
                 id.indexElt = i;
-                list[sm->get(id, champ_wBank).wValue][sm->get(id, champ_wPreset).wValue] = sm->getQstr(id, champ_name);
+                list[Utils::bankOrder(sm->get(id, champ_wBank).wValue)][sm->get(id, champ_wPreset).wValue] = sm->getQstr(id, champ_name);
             }
             QStringList lines;
-            foreach (int bank, list.keys())
-                foreach (int preset, list[bank].keys())
-                    lines << (html ? QString("<tr><td>%1</td><td>%2</td><td>%3</td></tr>").arg(bank).arg(preset).arg(list[bank][preset].toHtmlEscaped()) :
-                                     QString("%1\t%2\t%3").arg(bank).arg(preset).arg(list[bank][preset]));
+            foreach (int order, list.keys())
+                foreach (int preset, list[order].keys())
+                    lines << (html ? QString("<tr><td>%1</td><td>%2</td><td>%3</td></tr>").arg(Utils::bankToString(Utils::bankOrder(order), 0)).arg(preset).arg(list[order][preset].toHtmlEscaped()) :
+                                     QString("%1\t%2\t%3").arg(Utils::bankToString(Utils::bankOrder(order), 0)).arg(preset).arg(list[order][preset]));
             if (html)
                 return QString("<table><thead><tr><th>Bank</th><th>Preset</th><th>Name</th></tr></thead><tbody>") +
                        lines.join("") + "</tbody></table>";

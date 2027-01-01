@@ -125,7 +125,7 @@ private:
     void updateSearchText();
 
     static void scanSmpl(QVectorIterator<Smpl*> &i, QList<DirectorySampleData> &list);
-    static void scanInstPrst(QVectorIterator<InstPrst*> &i, QList<DirectoryInstrumentPresetData> &list, bool isPrst);
+    static void scanInstPrst(QVectorIterator<InstPrst*> &i, QList<DirectoryInstrumentPresetData> &list, bool isPrst, bool withBankLsb = false);
 
     QString _path;
     QString _baseName;

@@ -35,7 +35,8 @@ Soundfont::Soundfont(EltID id) :
     _smpl(IndexedElementList<Smpl *>()),
     _defaultModulators(new Division(nullptr, this, nullptr, id)),
     _customDefaultModulators(false),
-    _velToFilterType(VEL_TO_FILTER_2_04)
+    _velToFilterType(VEL_TO_FILTER_2_04),
+    _bankLsbCount(0)
 {
     // Prepare the root items and the model
     _rootItem = new TreeItemRoot(EltID(elementUnknown));
@@ -280,6 +281,7 @@ bool Soundfont::deletePreset(int index)
         return false;
 
     // Delete the preset
+    bool hadBankLsb = prst->hasBankLsb();
     prst->notifyDeletion();
     delete _prst.takeAtIndex(index);
 
@@ -291,7 +293,20 @@ bool Soundfont::deletePreset(int index)
             elt->decrementRow();
     }
 
+    if (hadBankLsb)
+        bankLsbChanged(false);
+
     return true;
+}
+
+void Soundfont::bankLsbChanged(bool isAdded)
+{
+    bool wasUsed = isBankLsbUsed();
+    _bankLsbCount += (isAdded ? 1 : -1);
+
+    // The text of all presets depends on it
+    if (isBankLsbUsed() != wasUsed)
+        static_cast<TreeModel *>(_model)->presetsUpdated();
 }
 
 ISynthZone * Soundfont::getDefaultModulators()

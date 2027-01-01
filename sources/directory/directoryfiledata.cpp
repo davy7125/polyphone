@@ -110,7 +110,7 @@ bool DirectoryFileData::scan(int indexSf2)
     QVectorIterator<InstPrst*> iteratorInst(soundfont->getInstruments().values());
     scanInstPrst(iteratorInst, _instruments, false);
     QVectorIterator<InstPrst*> iteratorPrst(soundfont->getPresets().values());
-    scanInstPrst(iteratorPrst, _presets, true);
+    scanInstPrst(iteratorPrst, _presets, true, soundfont->isBankLsbUsed());
     updateSearchText();
 
     return true;
@@ -165,7 +165,7 @@ void DirectoryFileData::scanSmpl(QVectorIterator<Smpl*> &i, QList<DirectorySampl
     });
 }
 
-void DirectoryFileData::scanInstPrst(QVectorIterator<InstPrst*> &i, QList<DirectoryInstrumentPresetData> &list, bool isPrst)
+void DirectoryFileData::scanInstPrst(QVectorIterator<InstPrst*> &i, QList<DirectoryInstrumentPresetData> &list, bool isPrst, bool withBankLsb)
 {
     while (i.hasNext())
     {
@@ -175,7 +175,7 @@ void DirectoryFileData::scanInstPrst(QVectorIterator<InstPrst*> &i, QList<Direct
         DirectoryInstrumentPresetData data;
         data.id = elt->getId().indexElt;
         data.number = isPrst ? QString("%1:%2")
-                                   .arg(QString::number(elt->getExtraField(champ_wBank)), 3, QChar('0'))
+                                   .arg(Utils::bankToString(elt->getExtraField(champ_wBank), 3, withBankLsb))
                                    .arg(QString::number(elt->getExtraField(champ_wPreset)), 3, QChar('0'))
                              : "";
         data.elementName = elt->getName();

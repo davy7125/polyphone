@@ -48,6 +48,7 @@ private:
 
     int _indexSf2;
     QModelIndex _rootIndex;
+    // The banks are stored with Utils::bankOrder, for being sorted by MSB then LSB
     QMap<quint16, QMap<quint16, int> > _idByBankPreset;
     QMap<int, QPair<quint16, quint16> > _bankPresetById;
 };

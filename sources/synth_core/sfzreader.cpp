@@ -525,6 +525,13 @@ std::string SfzReader::getInstrumentName(const std::string &filePath, int &numBa
         numBank = toInt(nomDir.substr(0, 3));
         if (numBank < 0 || numBank > 127)
             numBank = 0;
+        else if (nomDir.size() == 7 && nomDir[3] == '.' && startsWithThreeDigits(nomDir.substr(4)))
+        {
+            // "MSB.LSB", as written by the sfz export
+            int lsb = toInt(nomDir.substr(4));
+            if (lsb <= 127)
+                numBank |= lsb << 8;
+        }
     }
 
     // Instrument name

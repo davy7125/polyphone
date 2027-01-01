@@ -108,7 +108,7 @@ the soundfont, from 0.
 
 | Event | Meaning |
 |---|---|
-| `program <channel> <bank> <preset>` | preset played by a channel (mandatory before its notes; bank 128 on the channel 9 only) |
+| `program <channel> <bank> <preset>` | preset played by a channel (mandatory before its notes; bank 128 on the channel 9 only, MSB + 256 * LSB on the others) |
 | `on <channel> <key> <velocity>` | note on (a velocity of 0 is a note off) |
 | `off <channel> <key> [velocity]` | note off, velocity 64 if omitted |
 | `cc <channel> <controller> <value>` | controller change |

@@ -30,6 +30,7 @@
 #include "basetypes.h"
 #include <QToolTip>
 #include <QHelpEvent>
+#include "presettextdelegate.h"
 
 TreeItemDelegate::Icons * TreeItemDelegate::s_icons = nullptr;
 TreeItemDelegate::Colors * TreeItemDelegate::s_colors = nullptr;
@@ -240,7 +241,6 @@ void TreeItemDelegate::drawElement(QPainter *painter, const QStyleOptionViewItem
                    (isMute ? " (" + tr("mute") + ")" : "") +
                    (isAlwaysPlayed ? " (" + tr("playing") + ")" : "") ;
     QFontMetrics metrics(option.font);
-    text = metrics.elidedText(text, Qt::ElideMiddle, rectText.width() - 1);
 
     // Draw
     rectText.adjust(0, (rectText.height() - metrics.height()) / 2, 0, 0);
@@ -249,7 +249,10 @@ void TreeItemDelegate::drawElement(QPainter *painter, const QStyleOptionViewItem
     font.setItalic(isMute);
     font.setBold(isAlwaysPlayed);
     painter->setFont(font);
-    painter->drawText(rectText, text);
+    if (index.data(Qt::UserRole).value<EltID>().typeElement == elementPrst)
+        PresetTextDelegate::drawText(painter, rectText, Qt::AlignLeft | Qt::AlignTop, text, Qt::ElideMiddle);
+    else
+        painter->drawText(rectText, metrics.elidedText(text, Qt::ElideMiddle, rectText.width() - 1));
 }
 
 bool TreeItemDelegate::helpEvent(QHelpEvent* e, QAbstractItemView* view, const QStyleOptionViewItem& option, const QModelIndex& index)

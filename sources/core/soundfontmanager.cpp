@@ -2023,6 +2023,13 @@ int SoundfontManager::closestAvailablePreset(EltID id, quint16 wBank, quint16 wP
     });
 }
 
+bool SoundfontManager::isBankLsbUsed(EltID id)
+{
+    QMutexLocker locker(&_mutex);
+    Soundfont * soundfont = _soundfonts->getSoundfont(id.indexSf2);
+    return soundfont != nullptr && soundfont->isBankLsbUsed();
+}
+
 bool SoundfontManager::isAvailable(EltID id, quint16 wBank, quint16 wPreset)
 {
     QMutexLocker locker(&_mutex);

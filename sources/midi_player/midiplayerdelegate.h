@@ -37,7 +37,8 @@ class MidiPlayerComboBox : public QComboBox
     Q_OBJECT
 
 public:
-    MidiPlayerComboBox(QWidget * parent = nullptr) : QComboBox(parent), _isFinished(false) {}
+    MidiPlayerComboBox(QWidget * parent = nullptr) : QComboBox(parent), _isFinished(false), _isPresetList(false) {}
+    void setPresetList(); // Bank LSB as a superscript
     void hidePopup() override;
 
 signals:
@@ -45,10 +46,12 @@ signals:
 
 protected:
     void showEvent(QShowEvent * event) override;
+    void paintEvent(QPaintEvent * event) override;
     bool eventFilter(QObject * watched, QEvent * event) override;
 
 private:
     bool _isFinished;
+    bool _isPresetList;
 };
 
 // Choice of the soundfont and of the preset of the channels in the table of the MIDI player, a row being a channel. The

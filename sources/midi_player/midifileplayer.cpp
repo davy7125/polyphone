@@ -462,7 +462,7 @@ bool MidiFilePlayer::processKey(int channel, int key, int vel)
 
     // Transposition, except for the percussions
     int playedKey = key;
-    if (program / 128 != 128)
+    if (((program / 128) & 0xFF) != 128) // Whatever the bank LSB
         playedKey += _transposition;
     if (playedKey < 0 || playedKey > 127)
         return true;

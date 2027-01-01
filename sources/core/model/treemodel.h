@@ -50,6 +50,7 @@ public:
     void elementBeingAdded(EltID id);
     void endOfAddition();
     void elementUpdated(EltID id);
+    void presetsUpdated(); // All of them
     void elementBeingDeleted(EltID id, bool storeExpandedState);
     void endOfDeletion();
     void visibilityChanged(EltID id);

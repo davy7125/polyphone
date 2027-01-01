@@ -30,6 +30,7 @@
 #include "contextmanager.h"
 #include "treesortfilterproxy.h"
 #include "soundfontmanager.h"
+#include "utils.h"
 #include "treemodel.h"
 #include "abstractinputparser.h"
 #include "customsplitter.h"
@@ -858,7 +859,7 @@ KeyboardDisplayContent Editor::getKeyboardDisplayContent()
         content.elementName = sm->getQstr(id, champ_name);
         if (id.typeElement == elementPrst)
             content.elementNumber = QString("%1:%2")
-                                        .arg(sm->get(id, champ_wBank).wValue, 3, 10, QChar('0'))
+                                        .arg(Utils::bankToString(sm->get(id, champ_wBank).wValue, 3, sm->isBankLsbUsed(id)))
                                         .arg(sm->get(id, champ_wPreset).wValue, 3, 10, QChar('0'));
     }
 

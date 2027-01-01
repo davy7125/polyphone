@@ -24,6 +24,7 @@
 
 #include "keyboarddisplay.h"
 #include "contextmanager.h"
+#include "presettextdelegate.h"
 #include <QApplication>
 #include <QGridLayout>
 #include <QPainter>
@@ -82,6 +83,21 @@ public:
         _x += fm.horizontalAdvance(text);
     }
 
+    // Number of a preset "bank:preset", the bank LSB (if any) being a superscript
+    void addPresetNumber(QString number, QColor color)
+    {
+        QString before, lsb, after;
+        if (!PresetTextDelegate::splitText(number, before, lsb, after))
+        {
+            addText(number, color);
+            return;
+        }
+        int start = _x;
+        addText(before, color);
+        addSuperscript(lsb, getTop(start, _x), color);
+        addText(after, color);
+    }
+
     void addIcon(QString svgPath, QColor color)
     {
         // Icon rendered bigger, a dot being on if at least 25% of its surface is covered (thin lines are kept)
@@ -109,6 +125,40 @@ public:
     }
 
 private:
+    // First row having a dot between two columns
+    int getTop(int firstColumn, int lastColumn) const
+    {
+        for (int row = 0; row < _image.height(); row++)
+            for (int column = firstColumn; column < qMin(lastColumn, _image.width()); column++)
+                if (qAlpha(_image.pixel(column, row)) > 127)
+                    return row;
+        return 0;
+    }
+
+    // Digits of 3 x 5 dots, a font being unreadable at this size
+    void addSuperscript(QString digits, int top, QColor color)
+    {
+        static const char * const DIGITS[10] = {
+            "111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001",
+            "111100111001111", "111100111101111", "111001001001001", "111101111101111", "111101111001111"
+        };
+        _x += 2;
+        for (int i = 0; i < digits.length(); i++)
+        {
+            int digit = digits[i].digitValue();
+            if (digit < 0 || digit > 9)
+                continue;
+            for (int dot = 0; dot < 15; dot++)
+            {
+                int column = _x + dot % 3;
+                int row = top + dot / 3;
+                if (DIGITS[digit][dot] == '1' && column < _image.width() && row < _image.height())
+                    _image.setPixel(column, row, color.rgba());
+            }
+            _x += 4;
+        }
+    }
+
     static QFont getFont(int rows)
     {
         QFont font = QApplication::font();
@@ -204,7 +254,7 @@ private:
             nameLine.addSpace(ICON_SPACING);
             if (!_number.isEmpty())
             {
-                nameLine.addText(_number, _numberColor);
+                nameLine.addPresetNumber(_number, _numberColor);
                 nameLine.addSpace(WORD_SPACING);
             }
             nameLine.addText(_name, _textColor);

@@ -192,6 +192,14 @@ void TreeModel::elementUpdated(EltID id)
     }
 }
 
+void TreeModel::presetsUpdated()
+{
+    QModelIndex indexRoot = this->index(3, 0); // RootPrst
+    int count = this->rowCount(indexRoot);
+    if (count > 0)
+        emit dataChanged(this->index(0, 0, indexRoot), this->index(count - 1, 0, indexRoot));
+}
+
 void TreeModel::elementBeingDeleted(EltID id, bool storeExpandedState)
 {
     int position;

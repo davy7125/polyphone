@@ -732,6 +732,8 @@ set(POLYPHONE_APP_FILES
     editor/widgets/menulabel.h
     editor/widgets/nullablespinbox.cpp
     editor/widgets/nullablespinbox.h
+    editor/widgets/presettextdelegate.cpp
+    editor/widgets/presettextdelegate.h
     editor/widgets/pushstereoediting.cpp
     editor/widgets/pushstereoediting.h
     editor/widgets/resettabledial.cpp
@@ -802,6 +804,8 @@ set(POLYPHONE_APP_FILES
     mainwindow/tab.h
     mainwindow/tabmanager.cpp
     mainwindow/tabmanager.h
+    mainwindow/tooltipplacer.cpp
+    mainwindow/tooltipplacer.h
     mainwindow/topbackground.cpp
     mainwindow/topbackground.h
     mainwindow/toprightwidget.cpp

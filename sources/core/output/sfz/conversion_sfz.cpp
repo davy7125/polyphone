@@ -91,7 +91,7 @@ QString ConversionSfz::convert(QString dirPath, EltID idSf2, bool presetPrefix, 
 
         if (_bankSortEnabled)
         {
-            QString numText = QString("%1").arg(numBank, 3, 10, QLatin1Char('0'));
+            QString numText = Utils::bankToString(numBank);
             sourceDir += "/" + numText;
             if (!QDir(sourceDir).exists())
                 QDir(sourceDir).mkdir(sourceDir);

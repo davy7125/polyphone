@@ -26,6 +26,7 @@
 #include <QPainter>
 #include <QApplication>
 #include "contextmanager.h"
+#include "presettextdelegate.h"
 
 const int DirectoryElementListDelegate::MARGIN = 6;
 
@@ -65,8 +66,10 @@ void DirectoryElementListDelegate::paint(QPainter *painter, const QStyleOptionVi
     QFont font = option.font;
     painter->setFont(font);
     const QFontMetrics fm(font);
-    name = fm.elidedText(name, Qt::ElideMiddle, rect.width());
-    painter->drawText(rect.left(), rect.top() + fm.ascent(), name);
+    if (index.data(Qt::UserRole + 7).toBool()) // Preset, possibly with a bank LSB
+        PresetTextDelegate::drawText(painter, rect, Qt::AlignLeft | Qt::AlignTop, name, Qt::ElideMiddle);
+    else
+        painter->drawText(rect.left(), rect.top() + fm.ascent(), fm.elidedText(name, Qt::ElideMiddle, rect.width()));
 
     // Other lines
     if (!_detailsDisplayed)

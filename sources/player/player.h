@@ -26,6 +26,7 @@
 #define PLAYER_H
 
 #include <QItemSelection>
+#include <QMap>
 #include "soundfonttab.h"
 #include "basetypes.h"
 class AbstractInputParser;
@@ -81,7 +82,7 @@ private:
     bool _initializing;
     int _currentSoundfontId;
     QList<EltID> _currentIds;
-    int _bankPositionByBankNumber[16384];
+    QMap<int, int> _bankPositionByBankNumber; // Numbers on 16 bits, with the LSB in the upper byte
     int _presetPositionByPresetNumber[128];
     int _currentKeyVelocities[128];
     QMap<int, QVector<bool> > _rangeByInst;

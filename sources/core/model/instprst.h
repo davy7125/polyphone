@@ -54,6 +54,8 @@ public:
     void setName(QString name);
     QString getName() { return _name; }
     void setExtraField(AttributeType champ, int value);
+    void setHidden(bool isHidden) override;
+    bool hasBankLsb() { return !_isHidden && getExtraField(champ_wBank) > 0xFF; }
     int getExtraField(AttributeType champ);
 
     // TreeItem implementation

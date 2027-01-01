@@ -25,6 +25,7 @@
 #include "playertreeproxymodel.h"
 #include <QListView>
 #include "soundfontmanager.h"
+#include "utils.h"
 #include "treeitem.h"
 
 PlayerTreeProxyModel::PlayerTreeProxyModel(int indexSf2, QAbstractItemModel * model) : QAbstractProxyModel(),
@@ -40,7 +41,7 @@ PlayerTreeProxyModel::PlayerTreeProxyModel(int indexSf2, QAbstractItemModel * mo
     {
         // Store the current preset id in the tree
         idPrst.indexElt = index;
-        quint16 bank = sm->get(idPrst, champ_wBank).wValue;
+        quint16 bank = Utils::bankOrder(sm->get(idPrst, champ_wBank).wValue);
         quint16 preset = sm->get(idPrst, champ_wPreset).wValue;
         _idByBankPreset[bank][preset] = index;
         _bankPresetById[index] = QPair<quint16, quint16>(bank, preset);
@@ -146,8 +147,8 @@ QVariant PlayerTreeProxyModel::data(const QModelIndex &proxyIndex, int role) con
             // Display the bank number
             if (proxyIndex.row() < _idByBankPreset.count())
             {
-                int bankNumber = _idByBankPreset.keys()[proxyIndex.row()];
-                return tr("Bank %1").arg(bankNumber) + "\n(" + QString::number(_idByBankPreset[bankNumber].count()) + ")";
+                int bank = _idByBankPreset.keys()[proxyIndex.row()];
+                return tr("Bank %1").arg(Utils::bankToString(Utils::bankOrder(bank), 0)) + "\n(" + QString::number(_idByBankPreset[bank].count()) + ")";
             }
         }
         else if (role == Qt::TextAlignmentRole)
@@ -158,7 +159,7 @@ QVariant PlayerTreeProxyModel::data(const QModelIndex &proxyIndex, int role) con
         {
             // Return the bank number
             if (proxyIndex.row() < _idByBankPreset.count())
-                return _idByBankPreset.keys()[proxyIndex.row()];
+                return Utils::bankOrder(_idByBankPreset.keys()[proxyIndex.row()]);
         }
     }
     else if (proxyIndex.isValid() && proxyIndex.internalPointer() != nullptr)

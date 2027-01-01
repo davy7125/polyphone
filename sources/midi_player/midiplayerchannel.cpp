@@ -32,13 +32,17 @@
 #include <QWidgetAction>
 #include <QApplication>
 #include <QRegularExpression>
+#include <QSet>
 #include "midifileplayer.h"
 #include "midiplayerdelegate.h"
 #include "resettableslider.h"
 #include "modulatorcombosrc.h"
 #include "contextmanager.h"
 #include "soundfontmanager.h"
+#include "utils.h"
 #include "midiplayerselection.h"
+#include "synthmidi.h"
+#include "soundfonts.h"
 
 MidiPlayerChannel::MidiPlayerChannel(MidiFilePlayer * player, MidiPlayerSelection * selection, int channel, QString name,
                                      QList<int> usedPrograms, QTableWidget * table, int row) : QObject(),
@@ -294,14 +298,18 @@ void MidiPlayerChannel::updatePresetList()
                                             sm->getQstr(idPrst, champ_name));
         }
         std::sort(_presets.begin(), _presets.end(), [](const QPair<int, QString> &a, const QPair<int, QString> &b) {
-            return a.first < b.first;
+            quint16 bankA = Utils::bankOrder(static_cast<quint16>(a.first / 128));
+            quint16 bankB = Utils::bankOrder(static_cast<quint16>(b.first / 128));
+            return bankA != bankB ? bankA < bankB : a.first < b.first;
         });
     }
 
-    // A forced program that the soundfont does not have is replaced by its first preset (by "auto" without preset)
+    // A forced program that the soundfont does not have is replaced by the one played instead, otherwise by its first
+    // preset (by "auto" without preset)
     if (_forcedProgram >= 0 && !hasPreset(_forcedProgram))
     {
-        setForcedProgram(_presets.isEmpty() ? -1 : _presets.first().first);
+        int program = getPlayedProgram(_forcedProgram);
+        setForcedProgram(hasPreset(program) ? program : (_presets.isEmpty() ? -1 : _presets.first().first));
         return;
     }
     updatePresetText();
@@ -311,7 +319,7 @@ QList<QPair<QString, int> > MidiPlayerChannel::getPresetChoices()
 {
     // "Auto" with the preset chosen by the file, then the presets of the soundfont
     QList<QPair<QString, int> > choices;
-    choices << QPair<QString, int>(tr("Auto (%1)").arg(getPresetText(_player->getFileProgram(_channel))), -1);
+    choices << QPair<QString, int>(tr("Auto (%1)").arg(getPresetText(getPlayedProgram(_player->getFileProgram(_channel)))), -1);
     for (int i = 0; i < _presets.count(); i++)
         choices << QPair<QString, int>(getProgramText(_presets[i].first) + " " + _presets[i].second, _presets[i].first);
     return choices;
@@ -334,8 +342,9 @@ void MidiPlayerChannel::updatePresetText()
     else
     {
         _displayedProgram = _player->getFileProgram(_channel);
-        _itemPreset->setText(tr("Auto (%1)").arg(getPresetText(_displayedProgram)));
-        isMissing = _sf2Index >= 0 && !hasPreset(_displayedProgram);
+        int program = getPlayedProgram(_displayedProgram);
+        _itemPreset->setText(tr("Auto (%1)").arg(getPresetText(program)));
+        isMissing = _sf2Index >= 0 && !hasPreset(program);
     }
     _itemPreset->setIcon(isMissing ? QIcon(_warning) : QIcon());
     _itemPreset->setToolTip(isMissing ? tr("The soundfont has no preset with this bank and this number: the notes are not played.") : "");
@@ -355,6 +364,13 @@ bool MidiPlayerChannel::hasPreset(int program)
         if (_presets[i].first == program)
             return true;
     return false;
+}
+
+int MidiPlayerChannel::getPlayedProgram(int program)
+{
+    // Same rule as SynthMidi::findPreset
+    int programWithoutLsb = ((program / 128) & 0xFF) * 128 + program % 128;
+    return !hasPreset(program) && hasPreset(programWithoutLsb) ? programWithoutLsb : program;
 }
 
 void MidiPlayerChannel::updateState()
@@ -458,14 +474,18 @@ void MidiPlayerChannel::loadSamples()
     QApplication::setOverrideCursor(Qt::WaitCursor);
     SoundfontManager * sm = SoundfontManager::getInstance();
     QMutexLocker locker(sm->getMutex()); // The synth might load them at the same time
+    ISynthSoundfont * soundfont = sm->getSoundfonts()->getSynthSoundfont(_sf2Index);
+    QSet<int> presetIndexes;
+    if (soundfont != nullptr)
+        foreach (int program, programs)
+            presetIndexes << SynthMidi::findPreset(soundfont, program / 128, program % 128);
     EltID idPrst(elementPrst, _sf2Index);
     EltID idPrstInst(elementPrstInst, _sf2Index);
     EltID idInstSmpl(elementInstSmpl, _sf2Index);
     EltID idSmpl(elementSmpl, _sf2Index);
     foreach (int presetIndex, sm->getSiblings(idPrst))
     {
-        idPrst.indexElt = presetIndex;
-        if (!programs.contains(sm->get(idPrst, champ_wBank).wValue * 128 + sm->get(idPrst, champ_wPreset).wValue))
+        if (!presetIndexes.contains(presetIndex))
             continue;
 
         idPrstInst.indexElt = presetIndex;
@@ -488,5 +508,5 @@ void MidiPlayerChannel::loadSamples()
 
 QString MidiPlayerChannel::getProgramText(int program)
 {
-    return QString("%1:%2").arg(program / 128, 3, 10, QChar('0')).arg(program % 128, 3, 10, QChar('0'));
+    return QString("%1:%2").arg(Utils::bankToString(program / 128)).arg(program % 128, 3, 10, QChar('0'));
 }

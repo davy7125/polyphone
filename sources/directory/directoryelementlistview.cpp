@@ -75,6 +75,7 @@ void DirectoryElementListView::setData(DirectoryFileData::DetailsData data, QStr
         // Number and name, for the display of the virtual keyboard
         item->setData(data.numbers.value(i), Qt::UserRole + 5);
         item->setData(data.elementNames.value(i), Qt::UserRole + 6);
+        item->setData(type == elementPrst, Qt::UserRole + 7);
 
         _model->appendRow(item);
     }

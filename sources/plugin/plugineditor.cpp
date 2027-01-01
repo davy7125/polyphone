@@ -134,6 +134,41 @@ static bool isSoundfontFile(const juce::String &path)
 
 /// Look and feel
 
+// Text of a preset with a bank LSB: "000.066:005 name"
+static bool isPresetWithLsb(const juce::String &text)
+{
+    return text.length() >= 11 && text[3] == '.' && text[7] == ':' &&
+           (text.substring(0, 3) + text.substring(4, 7) + text.substring(8, 11)).containsOnly("0123456789");
+}
+
+// Draw such a text, the LSB being a small bold superscript without the dot, as in the editor
+static void drawPresetWithLsb(juce::Graphics &g, const juce::String &text, const juce::Font &font,
+                              juce::Rectangle<int> area, float minimumHorizontalScale)
+{
+    // The top of the small digits is aligned with the top of the others
+    juce::Font smallFont = font.boldened().withHeight(0.65f * font.getHeight());
+    auto getDigitHeight = [](const juce::Font &digitFont) {
+        juce::GlyphArrangement glyphs;
+        glyphs.addLineOfText(digitFont, "0", 0.0f, 0.0f);
+        juce::Path path;
+        glyphs.createPath(path);
+        return path.getBounds().getHeight();
+    };
+    float x = static_cast<float>(area.getX());
+    float y = static_cast<float>(area.getY()) + 0.5f * (static_cast<float>(area.getHeight()) - font.getHeight()) +
+              font.getAscent();
+    juce::GlyphArrangement numbers;
+    numbers.addLineOfText(font, text.substring(0, 3), x, y);
+    x += juce::GlyphArrangement::getStringWidth(font, text.substring(0, 3)) + 1.0f;
+    numbers.addLineOfText(smallFont, text.substring(4, 7), x, y - getDigitHeight(font) + getDigitHeight(smallFont));
+    x += juce::GlyphArrangement::getStringWidth(smallFont, text.substring(4, 7)) + 1.0f;
+    numbers.draw(g);
+
+    g.setFont(font);
+    g.drawFittedText(text.substring(7), area.withLeft(juce::jmin(area.getRight(), juce::roundToInt(x))),
+                     juce::Justification::centredLeft, 1, minimumHorizontalScale);
+}
+
 class PluginEditor::LookAndFeel: public juce::LookAndFeel_V4
 {
 public:
@@ -270,6 +305,53 @@ public:
             .withParentComponent(box.getTopLevelComponent());
     }
 
+    // Bank LSB of a preset as a superscript in the combo boxes (items and current text) and the labels, otherwise as
+    // LookAndFeel_V4 (same colors, font and position)
+    void drawPopupMenuItem(juce::Graphics &g, const juce::Rectangle<int> &area, bool isSeparator, bool isActive,
+                           bool isHighlighted, bool isTicked, bool hasSubMenu, const juce::String &text,
+                           const juce::String &shortcutKeyText, const juce::Drawable * icon,
+                           const juce::Colour * textColour) override
+    {
+        juce::Rectangle<int> textArea = area.reduced(1);
+        textArea.reduce(juce::jmin(5, area.getWidth() / 20), 0);
+        float maxFontHeight = static_cast<float>(textArea.getHeight()) / 1.3f;
+        juce::Font font = getPopupMenuFont();
+        if (font.getHeight() > maxFontHeight)
+            font.setHeight(maxFontHeight);
+        textArea.removeFromLeft(juce::roundToInt(maxFontHeight));
+        textArea.removeFromRight(3);
+
+        // Everything except the text, then the text
+        bool hasLsb = !isSeparator && !hasSubMenu && icon == nullptr && isPresetWithLsb(text);
+        juce::LookAndFeel_V4::drawPopupMenuItem(g, area, isSeparator, isActive, isHighlighted, isTicked, hasSubMenu,
+                                                hasLsb ? juce::String() : text, shortcutKeyText, icon, textColour);
+        if (!hasLsb)
+            return;
+        if (isHighlighted && isActive)
+            g.setColour(findColour(juce::PopupMenu::highlightedTextColourId));
+        else
+            g.setColour((textColour == nullptr ? findColour(juce::PopupMenu::textColourId) : *textColour)
+                            .withMultipliedAlpha(isActive ? 1.0f : 0.5f));
+        drawPresetWithLsb(g, text, font, textArea, 0.0f);
+    }
+
+    void drawLabel(juce::Graphics &g, juce::Label &label) override
+    {
+        if (label.isBeingEdited() || !isPresetWithLsb(label.getText()))
+        {
+            juce::LookAndFeel_V4::drawLabel(g, label);
+            return;
+        }
+        float alpha = label.isEnabled() ? 1.0f : 0.5f;
+        g.fillAll(label.findColour(juce::Label::backgroundColourId));
+        g.setColour(label.findColour(juce::Label::textColourId).withMultipliedAlpha(alpha));
+        drawPresetWithLsb(g, label.getText(), getLabelFont(label),
+                          getLabelBorderSize(label).subtractedFrom(label.getLocalBounds()),
+                          label.getMinimumHorizontalScale());
+        g.setColour(label.findColour(juce::Label::outlineColourId).withMultipliedAlpha(alpha));
+        g.drawRect(label.getLocalBounds());
+    }
+
     // Tooltips aligned on the left (texts of several lines), the current value being in bold after the help, otherwise as
     // LookAndFeel_V4
     juce::TextLayout layoutTooltipText(const juce::String &text, juce::Colour colour)
@@ -383,8 +465,11 @@ private:
         g.fillAll(isSelected ? HIGHLIGHT_COLOR : (row % 2 == 0 ? LIST_COLOR : ALTERNATIVE_COLOR));
         g.setColour(isSelected ? HIGHLIGHTED_TEXT_COLOR : TEXT_COLOR);
         g.setFont(juce::FontOptions(14.0f));
-        g.drawText(_editor.getPresetText(_presets[static_cast<size_t>(row)].program), 8, 0, width - 12, height,
-                   juce::Justification::centredLeft, true);
+        juce::String text = _editor.getPresetText(_presets[static_cast<size_t>(row)].program);
+        if (isPresetWithLsb(text))
+            drawPresetWithLsb(g, text, g.getCurrentFont(), juce::Rectangle<int>(8, 0, width - 12, height), 1.0f);
+        else
+            g.drawText(text, 8, 0, width - 12, height, juce::Justification::centredLeft, true);
     }
 
     void selectedRowsChanged(int row) override
@@ -1255,11 +1340,21 @@ PluginEditor::Knob * PluginEditor::addKnob(const juce::String &parameterId)
 
 juce::String PluginEditor::getPresetText(int program) const
 {
-    juce::String text = juce::String(program / 128).paddedLeft('0', 3) + ":" +
+    // The bank has the MSB in its lower byte and the LSB in its upper byte, shown for all presets as soon as one uses it
+    int bank = program / 128;
+    juce::String text = juce::String(bank & 0xFF).paddedLeft('0', 3) +
+                        (_isBankLsbUsed || bank > 0xFF ? "." + juce::String(bank >> 8).paddedLeft('0', 3) : juce::String()) + ":" +
                         juce::String(program % 128).paddedLeft('0', 3);
     for (const PluginEngine::Preset &preset : _presets)
         if (preset.program == program)
             return text + " " + juce::String::fromUTF8(preset.name.c_str());
+
+    // The preset without bank LSB, if any, is played instead (see SynthMidi::findPreset)
+    int programWithoutLsb = (bank & 0xFF) * 128 + program % 128;
+    if (bank > 0xFF)
+        for (const PluginEngine::Preset &preset : _presets)
+            if (preset.program == programWithoutLsb)
+                return getPresetText(programWithoutLsb);
     return text + " " + tr("(no instrument)");
 }
 
@@ -1491,6 +1586,9 @@ void PluginEditor::refresh()
 
     // Presets played
     _presets = engine.getPresets();
+    _isBankLsbUsed = false;
+    for (const PluginEngine::Preset &preset : _presets)
+        _isBankLsbUsed = _isBankLsbUsed || preset.program / 128 > 0xFF;
     PluginEngine::Mode mode = engine.getMode();
     bool isOnePreset = (mode != PluginEngine::MODE_CHANNELS);
     _onePresetButton.setToggleState(mode == PluginEngine::MODE_ONE_PRESET, juce::dontSendNotification);

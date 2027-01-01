@@ -329,7 +329,7 @@ bool OfflineRenderer::readEvent(double time, QStringList words, int line)
     switch (event.type)
     {
     case EVENT_PROGRAM:
-        ok = readInt(words[1], 0, 128, event.number, line) && readInt(words[2], 0, 127, event.value, line);
+        ok = readInt(words[1], 0, 0x7F7F, event.number, line) && readInt(words[2], 0, 127, event.value, line);
         break;
     case EVENT_NOTE_ON: case EVENT_CONTROLLER: case EVENT_POLY_PRESSURE:
         ok = readInt(words[1], 0, 127, event.number, line) && readInt(words[2], 0, 127, event.value, line);
@@ -433,10 +433,11 @@ bool OfflineRenderer::resolveElements(int sf2Index)
         }
         else if (event.type == EVENT_PROGRAM)
         {
-            // The bank is selected by the controller 0, except on the channel 10 whose bank is 128
-            if ((event.channel == 9) != (event.number == 128))
+            // The bank is selected by the controllers 0 (MSB, lower byte) and 32 (LSB, upper byte), except on the
+            // channel 10 whose bank is 128
+            if (event.channel == 9 ? event.number != 128 : (event.number & 0x80) != 0)
             {
-                _error = QString("line %1: the bank is 128 on the channel 9 and from 0 to 127 on the others").arg(event.line);
+                _error = QString("line %1: the bank is 128 on the channel 9, and MSB + 256 * LSB (from 0 to 127 each) on the others").arg(event.line);
                 return false;
             }
             if (SynthMidi::findPreset(soundfont, event.number, event.value) == -1)
@@ -787,7 +788,10 @@ void OfflineRenderer::processEvents(T * synth, MidiProcessor * midiProcessor, in
         case EVENT_PROGRAM:
             // Bank select (the bank of the channel 10 is 128), then program change
             if (event.channel != 9)
-                midiProcessor->processControllerChanged(false, event.channel, 0, event.number);
+            {
+                midiProcessor->processControllerChanged(false, event.channel, 0, event.number & 0x7F);
+                midiProcessor->processControllerChanged(false, event.channel, 32, event.number >> 8);
+            }
             midiProcessor->processProgramChanged(event.channel, static_cast<uint8_t>(event.value));
             break;
         case EVENT_NOTE_ON:

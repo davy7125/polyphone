@@ -68,6 +68,14 @@ public:
     static QString fixFilePath(QString filePath);
     static QString removeForbiddenFilePathCharacters(QString str);
 
+    // Text of a bank number (champ_wBank): "003", or "000.066" (MSB and LSB: MIDI controllers 0 and 32) if it has an LSB,
+    // in the upper byte, or if the LSB is required. The numbers are padded with zeros until the width, which is at least
+    // 3 with an LSB so that the text is not read as a decimal number.
+    static QString bankToString(int bank, int width = 3, bool withLsb = false);
+
+    // Number for sorting the banks by MSB then LSB: both bytes of champ_wBank are swapped (also the way back)
+    static quint16 bankOrder(quint16 bank) { return static_cast<quint16>(bank << 8 | bank >> 8); }
+
     // Local files and directories of a drag & drop, written like the paths given by the file dialogs
     static QStringList getDroppedPaths(const QMimeData * mimeData);
 

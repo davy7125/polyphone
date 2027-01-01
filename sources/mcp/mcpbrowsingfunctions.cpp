@@ -138,7 +138,10 @@ static QJsonObject describeInstPrst(EltID id, bool detailed)
     QJsonObject result = McpUtils::brief(id);
     if (isPrst)
     {
-        result["bank"] = sm->get(id, champ_wBank).wValue;
+        int bank = sm->get(id, champ_wBank).wValue;
+        result["bank"] = bank & 0xFF;
+        if (bank > 0xFF)
+            result["bank_lsb"] = bank >> 8;
         result["preset"] = sm->get(id, champ_wPreset).wValue;
     }
 

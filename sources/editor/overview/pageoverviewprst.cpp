@@ -23,6 +23,7 @@
 ***************************************************************************/
 
 #include "pageoverviewprst.h"
+#include "utils.h"
 #include "contextmanager.h"
 
 PageOverviewPrst::PageOverviewPrst(QWidget * parent) : PageOverview(elementPrst, parent) {}
@@ -103,9 +104,11 @@ QString PageOverviewPrst::getBankAndPreset(EltID id, bool orderMode)
 {
     if (orderMode)
         return QString("%1-%2")
-                .arg(_sf2->get(id, champ_wBank).wValue, 3, 10, QChar('0'))
+                .arg(Utils::bankOrder(_sf2->get(id, champ_wBank).wValue), 5, 10, QChar('0'))
                 .arg(_sf2->get(id, champ_wPreset).wValue, 3, 10, QChar('0'));
-    return QString::number(_sf2->get(id, champ_wBank).wValue) + " - " + QString::number(_sf2->get(id, champ_wPreset).wValue);
+    return QString("%1 - %2")
+            .arg(Utils::bankToString(_sf2->get(id, champ_wBank).wValue, 3, _sf2->isBankLsbUsed(id)))
+            .arg(_sf2->get(id, champ_wPreset).wValue, 3, 10, QChar('0'));
 }
 
 QString PageOverviewPrst::getInstrumentNumber(EltID id)

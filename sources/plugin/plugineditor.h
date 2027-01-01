@@ -146,6 +146,7 @@ private:
     juce::TextButton _recentButton;
     std::unique_ptr<juce::FileChooser> _fileChooser;
     std::vector<PluginEngine::Preset> _presets;
+    bool _isBankLsbUsed = false; // By at least one preset
     bool _isDragging;
 
     // Presets played

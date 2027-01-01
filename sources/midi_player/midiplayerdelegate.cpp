@@ -25,11 +25,13 @@
 #include "midiplayerdelegate.h"
 #include <QTimer>
 #include <QPainter>
+#include <QStylePainter>
 #include <QApplication>
 #include <QTableView>
 #include <QVariantAnimation>
 #include "midiplayerchannel.h"
 #include "contextmanager.h"
+#include "presettextdelegate.h"
 
 const int MidiPlayerDelegate::SPINNER_SIZE = 16;
 
@@ -52,6 +54,32 @@ bool MidiPlayerComboBox::eventFilter(QObject * watched, QEvent * event)
         QTimer::singleShot(0, this, [this]() { this->showPopup(); });
     }
     return QComboBox::eventFilter(watched, event);
+}
+
+void MidiPlayerComboBox::setPresetList()
+{
+    _isPresetList = true;
+    this->setItemDelegate(new PresetTextDelegate(this));
+}
+
+void MidiPlayerComboBox::paintEvent(QPaintEvent * event)
+{
+    QString before, lsb, after;
+    if (!_isPresetList || !PresetTextDelegate::splitText(this->currentText(), before, lsb, after))
+    {
+        QComboBox::paintEvent(event);
+        return;
+    }
+
+    // Bank LSB as a superscript
+    QStylePainter painter(this);
+    QStyleOptionComboBox option;
+    this->initStyleOption(&option);
+    painter.drawComplexControl(QStyle::CC_ComboBox, option);
+    QRect rect = this->style()->subControlRect(QStyle::CC_ComboBox, &option, QStyle::SC_ComboBoxEditField, this);
+    painter.setPen(option.palette.color(QPalette::ButtonText));
+    PresetTextDelegate::drawText(&painter, rect.adjusted(1, 0, -1, 0), Qt::AlignLeft | Qt::AlignVCenter,
+                                 this->currentText(), Qt::ElideRight);
 }
 
 void MidiPlayerComboBox::hidePopup()
@@ -135,7 +163,15 @@ void MidiPlayerDelegate::initStyleOption(QStyleOptionViewItem * option, const QM
 
 void MidiPlayerDelegate::paint(QPainter * painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
-    QStyledItemDelegate::paint(painter, option, index);
+    // Bank LSB of the presets as a superscript
+    if (index.column() == COLUMN_PRESET)
+    {
+        QStyleOptionViewItem opt = option;
+        initStyleOption(&opt, index);
+        PresetTextDelegate::paintItem(painter, opt);
+    }
+    else
+        QStyledItemDelegate::paint(painter, option, index);
 
     // Spinner turning in the place of the icon
     if (isSpinnerShown(index))
@@ -180,6 +216,8 @@ QWidget * MidiPlayerDelegate::createEditor(QWidget * parent, const QStyleOptionV
     combobox->setMaxVisibleItems(20);
     for (int i = 0; i < choices.count(); i++)
         combobox->addItem(choices[i].first, choices[i].second);
+    if (index.column() == COLUMN_PRESET)
+        combobox->setPresetList();
 
     // The choice is applied and the editor closed when the list closes
     MidiPlayerDelegate * delegate = const_cast<MidiPlayerDelegate *>(this);

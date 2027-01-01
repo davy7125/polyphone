@@ -30,6 +30,9 @@
 #include "playertreeproxymodel.h"
 #include "playeroptions.h"
 #include "playerpresetlistdelegate.h"
+#include "presettextdelegate.h"
+#include "synthmidi.h"
+#include "soundfonts.h"
 
 bool Player::s_recorderOpen = false;
 bool Player::s_midiPlayerOpen = false;
@@ -45,6 +48,7 @@ Player::Player(PlayerOptions * playerOptions, QWidget * parent) : SoundfontTab(p
     ui->setupUi(this);
 
     ui->listPreset->setItemDelegate(new PlayerPresetListDelegate(ui->listPreset));
+    ui->listBank->setItemDelegate(new PresetTextDelegate(ui->listBank));
     QString highlightColorBackground = ContextManager::theme()->getColor(ThemeManager::HIGHLIGHTED_BACKGROUND).name();
     QString highlightColorText = ContextManager::theme()->getColor(ThemeManager::HIGHLIGHTED_TEXT).name();
     ui->topBar->setStyleSheet("QWidget#topBar{background-color:" + highlightColorBackground + "} QLabel{color:" + highlightColorText + "}");
@@ -102,8 +106,7 @@ void Player::tabInitialized(int indexSf2)
             this, SLOT(onPresetSelectionChanged(QItemSelection,QItemSelection)));
 
     // Scan the banks
-    for (int i = 0; i < 16384; i++)
-        _bankPositionByBankNumber[i] = -1;
+    _bankPositionByBankNumber.clear();
     for (int i = 0; i < ui->listBank->model()->rowCount(); i++)
     {
         QModelIndex bankIndex = ui->listBank->model()->index(i, 0);
@@ -115,7 +118,7 @@ void Player::tabInitialized(int indexSf2)
     ui->stackedMain->setCurrentWidget(ui->pagePlay);
 
     // Select bank 128 if it exists and if the current channel is 9, or select the first bank
-    if (_playerOptions->playerChannel() == 9 && _bankPositionByBankNumber[128] != -1)
+    if (_playerOptions->playerChannel() == 9 && _bankPositionByBankNumber.contains(128))
         ui->listBank->setCurrentIndex(ui->listBank->model()->index(_bankPositionByBankNumber[128], 0));
     else
         ui->listBank->setCurrentIndex(ui->listBank->model()->index(0, 0));
@@ -161,7 +164,8 @@ void Player::onBankSelectionChanged(QItemSelection selected, QItemSelection dese
     {
         QModelIndex presetIndex = ui->listPreset->model()->index(i, 0, indexes[0]);
         int presetNumber = presetIndex.data(Qt::UserRole + 1).toInt();
-        _presetPositionByPresetNumber[presetNumber] = i;
+        if (presetNumber < 128) // Not checked when the file is read
+            _presetPositionByPresetNumber[presetNumber] = i;
 
         // Possibly select the preset
         if (selectedPresetNumbers.contains(presetNumber))
@@ -268,7 +272,14 @@ bool Player::processProgramChanged(int channel, quint16 bank, quint8 preset)
     if (channel != _playerOptions->playerChannel() && _playerOptions->playerChannel() != -1)
         return false;
 
-    if (_bankPositionByBankNumber[bank] == -1)
+    // Preset played, possibly the one without bank LSB
+    SoundfontManager * sm = SoundfontManager::getInstance();
+    ISynthSoundfont * soundfont = sm->getSoundfonts()->getSynthSoundfont(_currentSoundfontId);
+    int presetIndex = soundfont == nullptr ? -1 : SynthMidi::findPreset(soundfont, bank, preset);
+    if (presetIndex != -1)
+        bank = sm->get(EltID(elementPrst, _currentSoundfontId, presetIndex), champ_wBank).wValue;
+
+    if (!_bankPositionByBankNumber.contains(bank))
         return true; // The bank does not exist
 
     // Possibly change the bank

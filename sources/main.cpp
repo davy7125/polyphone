@@ -29,6 +29,7 @@
 #include <QDir>
 #include <QScreen>
 #include "soundfontmanager.h"
+#include "utils.h"
 #include "soundfonts.h"
 #include "inputfactory.h"
 #include "abstractinputparser.h"
@@ -37,6 +38,7 @@
 #include "options.h"
 #include "contextmanager.h"
 #include "qtsingleapplication.h"
+#include "tooltipplacer.h"
 #include "mainwindow.h"
 #include "translationmanager.h"
 #include "synth.h"
@@ -303,7 +305,7 @@ int renderMidiFile(Options &options, QFileInfo inputFile, QString outputFile)
         {
             if (SynthMidi::findPreset(soundfont, program / 128, program % 128) == -1)
                 writeError(QObject::tr("Channel %1: no preset %2 in the soundfont, its notes are not played.").arg(channel + 1)
-                               .arg(QString("%1:%2").arg(program / 128, 3, 10, QChar('0')).arg(program % 128, 3, 10, QChar('0'))));
+                               .arg(QString("%1:%2").arg(Utils::bankToString(program / 128)).arg(program % 128, 3, 10, QChar('0'))));
         }
         renderer.setChannel(channel, sf2Index, -1, 0);
     }
@@ -498,6 +500,7 @@ int main(int argc, char *argv[])
 #endif
 
     QtSingleApplication app("polyphone", argc, argv);
+    new ToolTipPlacer(&app);
     QApplication::setApplicationName("Polyphone");
     QApplication::setOrganizationName("polyphone");
 #ifdef _WIN32
