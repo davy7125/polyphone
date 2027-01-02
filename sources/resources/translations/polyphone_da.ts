@@ -4611,8 +4611,8 @@ standardmod.</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="53"/>
-        <source>Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
-        <translation>Konverter filerne til sf2, sf3, sfz, csv eller dls. Uden dette tilvalg er formatet outputfilens filtype, hvis den er angivet.</translation>
+        <source>Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
+        <translation>Konverter filerne til sf2, sf3, sfe, sfz, csv eller dls. Uden dette tilvalg er formatet outputfilens filtype, hvis den er angivet.</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="55"/>

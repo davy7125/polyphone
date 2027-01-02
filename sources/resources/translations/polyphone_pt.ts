@@ -4578,8 +4578,8 @@ mod. padrão</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="53"/>
-        <source>Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
-        <translation>Converte os arquivos em sf2, sf3, sfz, csv ou dls. Sem esta opção, o formato é a extensão do arquivo de saída, se informado.</translation>
+        <source>Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
+        <translation>Converte os arquivos em sf2, sf3, sfe, sfz, csv ou dls. Sem esta opção, o formato é a extensão do arquivo de saída, se informado.</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="55"/>

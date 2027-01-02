@@ -4565,8 +4565,8 @@ mod. par défaut</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="53"/>
-        <source>Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
-        <translation>Convertit les fichiers en sf2, sf3, sfz, csv ou dls. Sans cette option, le format est l&apos;extension du fichier de sortie s&apos;il est indiqué.</translation>
+        <source>Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
+        <translation>Convertit les fichiers en sf2, sf3, sfe, sfz, csv ou dls. Sans cette option, le format est l&apos;extension du fichier de sortie s&apos;il est indiqué.</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="55"/>

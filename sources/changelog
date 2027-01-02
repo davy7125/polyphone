@@ -1,6 +1,7 @@
 polyphone (3.0) UNRELEASED; urgency=low
 
-  * (new) SFe 4.0 soundfonts read and played with the rules of this format (sound and MIDI behavior), with the command line only for the moment
+  * (new) SFe 4.0 soundfonts (.sfe) read, played, written and converted from and to the other formats, with the command line only for the moment (--convert sfe, --extended, --render)
+  * (fix) names of more than 20 characters kept in the sf2 files using the xdta extension, and names in UTF-8 read
 
  -- Davy Triponney <contact@polyphone.io>  Fri, 01 Jan 2027 21:00:00 +0100
 

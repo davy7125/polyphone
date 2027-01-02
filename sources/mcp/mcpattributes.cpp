@@ -27,6 +27,7 @@
 #include "utils.h"
 #include "mcpfunction.h"
 #include "soundfontmanager.h"
+#include "inputfactory.h"
 
 const QList<McpAttributes::Definition> &McpAttributes::getDefinitions()
 {
@@ -51,7 +52,8 @@ const QList<McpAttributes::Definition> &McpAttributes::getDefinitions()
          "Velocity forced for all notes." },
         { "sample_modes", champ_sampleModes, champ_unknown, true,
          "0 = no loop, 1 = continuous loop, 2 = played only when the key is released (release sample, extension of "
-         "Polyphone, 0 for the other synths), 3 = loop then play the end of the sample when the key is released", "",
+         "Polyphone, 0 for the other synths), 3 = loop then play the end of the sample when the key is released, 4 = alternating "
+         "loop (SFe format only)", "",
          "Loop mode of the sample." },
         { "exclusive_class", champ_exclusiveClass, champ_unknown, true, "0 (none) to 127", "",
          "A note stops the notes of the same class in the same preset (hi-hats for instance)." },
@@ -108,7 +110,52 @@ const QList<McpAttributes::Definition> &McpAttributes::getDefinitions()
         { "loop_start_offset", champ_startloopAddrsOffset, champ_startloopAddrsCoarseOffset, true, "samples", "",
          "Offset of the loop start." },
         { "loop_end_offset", champ_endloopAddrsOffset, champ_endloopAddrsCoarseOffset, true, "samples", "",
-         "Offset of the loop end." }
+         "Offset of the loop end." },
+
+        // SFe format
+        { "filter_type", champ_filterType, champ_unknown, true, "0 = low-pass, 1 = high-pass, 2 = band-pass, 3 = peak, 4 = notch", "",
+         "Type of the filter." },
+        { "filter_max_cutoff", champ_maxFilterFc, champ_unknown, false, "Hz (19.4 to 19914, 19914 = no limit)",
+         "factor multiplying the instrument value", "Highest cutoff frequency, modulations included." },
+        { "filter_resonance_offset", champ_filterQOffset, champ_unknown, false, "dB (-96 to 96)", "dB added",
+         "Added to the resonance without changing the level of the sound." },
+        { "vol_env_decay_2", champ_decay2VolEnv, champ_unknown, false, "s", "factor",
+         "Volume envelope: duration of a second decrease, after the first one (time for a 96 dB decrease)." },
+        { "vol_env_sustain_2", champ_sustain2VolEnv, champ_unknown, false, "dB (-144 to 144)", "dB added",
+         "Volume envelope: attenuation added to the sustain at the end of the second decrease (negative: the sound rises)." },
+        { "mod_env_2_delay", champ_delayModEnv2, champ_unknown, false, "s", "factor", "Second modulation envelope: delay." },
+        { "mod_env_2_attack", champ_attackModEnv2, champ_unknown, false, "s", "factor", "Second modulation envelope: attack." },
+        { "mod_env_2_hold", champ_holdModEnv2, champ_unknown, false, "s", "factor", "Second modulation envelope: hold." },
+        { "mod_env_2_decay", champ_decayModEnv2, champ_unknown, false, "s", "factor", "Second modulation envelope: decay." },
+        { "mod_env_2_sustain", champ_sustainModEnv2, champ_unknown, false, "% of decrease (0 to 100)", "added",
+         "Second modulation envelope: sustain level (0 = full level)." },
+        { "mod_env_2_release", champ_releaseModEnv2, champ_unknown, false, "s", "factor", "Second modulation envelope: release." },
+        { "key_to_mod_env_2_hold", champ_keynumToModEnv2Hold, champ_unknown, false, "timecents per key", "added",
+         "Second modulation envelope: change of the hold duration per key." },
+        { "key_to_mod_env_2_decay", champ_keynumToModEnv2Decay, champ_unknown, false, "timecents per key", "added",
+         "Second modulation envelope: change of the decay duration per key." },
+        { "mod_env_2_to_pitch", champ_modEnv2ToPitch, champ_unknown, false, "cents", "cents added",
+         "Effect of the second modulation envelope on the pitch." },
+        { "mod_env_2_to_filter", champ_modEnv2ToFilterFc, champ_unknown, false, "cents", "cents added",
+         "Effect of the second modulation envelope on the filter cutoff." },
+        { "mod_lfo_to_amplitude", champ_modLfoToAmplitude, champ_unknown, false, "% (-100 to 100)", "added",
+         "Modulation LFO: linear effect on the amplitude (tremolo, 100 = from silence to twice the amplitude)." },
+        { "mod_lfo_fade", champ_fadeModLFO, champ_unknown, false, "s", "factor", "Modulation LFO: fade-in after its delay." },
+        { "mod_lfo_waveform", champ_modLfoWaveform, champ_unknown, true, "0 = triangle, 1 = rising sawtooth, 2 = sine, 3 = square", "",
+         "Modulation LFO: waveform." },
+        { "mod_lfo_start_phase", champ_modLfoStartPhase, champ_unknown, false, "degrees (0 to 360)", "added", "Modulation LFO: position in its cycle when it starts." },
+        { "vib_lfo_to_filter", champ_vibLfoToFilterFc, champ_unknown, false, "cents", "cents added", "Vibrato LFO: effect on the filter cutoff." },
+        { "vib_lfo_to_volume", champ_vibLfoToVolume, champ_unknown, false, "dB (-96 to 96)", "dB added", "Vibrato LFO: effect on the volume." },
+        { "vib_lfo_to_amplitude", champ_vibLfoToAmplitude, champ_unknown, false, "% (-100 to 100)", "added",
+         "Vibrato LFO: linear effect on the amplitude." },
+        { "vib_lfo_fade", champ_fadeVibLFO, champ_unknown, false, "s", "factor", "Vibrato LFO: fade-in after its delay." },
+        { "vib_lfo_waveform", champ_vibLfoWaveform, champ_unknown, true, "0 = triangle, 1 = rising sawtooth, 2 = sine, 3 = square", "",
+         "Vibrato LFO: waveform." },
+        { "vib_lfo_start_phase", champ_vibLfoStartPhase, champ_unknown, false, "degrees (0 to 360)", "added", "Vibrato LFO: position in its cycle when it starts." },
+        { "gain", champ_gain, champ_unknown, false, "dB (-144 to 144)", "dB added", "Gain added to the volume, which can go above the level of the sample." },
+        { "voice_delay", champ_delayVoice, champ_unknown, false, "s", "factor", "Delay of the whole sound after the key is pressed." },
+        { "ignore_note_off", champ_ignoreNoteOff, champ_unknown, true, "0 = no, 1 = yes", "", "The sound continues when the key is released." },
+        { "variation_send", champ_variationEffectsSend, champ_unknown, false, "% (0 to 100)", "added", "Amount sent to the variation effect." }
     };
     return definitions;
 }
@@ -139,8 +186,14 @@ QStringList McpAttributes::getNames()
 {
     QStringList result;
     foreach (const Definition &definition, getDefinitions())
-        result << definition.name;
+        if (!isSfeOnly(definition.champ) || InputFactory::isSfeEnabled())
+            result << definition.name;
     return result;
+}
+
+bool McpAttributes::isSfeOnly(AttributeType champ)
+{
+    return champ >= champ_filterType && champ <= champ_variationEffectsSend;
 }
 
 bool McpAttributes::isOffset(QString name)
@@ -173,8 +226,12 @@ QJsonArray McpAttributes::getCatalog()
     QJsonArray result;
     foreach (const Definition &definition, getDefinitions())
     {
+        if (isSfeOnly(definition.champ) && !InputFactory::isSfeEnabled())
+            continue;
         QJsonObject item;
         item["name"] = definition.name;
+        if (isSfeOnly(definition.champ))
+            item["format"] = "sfe";
         item["description"] = definition.description;
         item["unit"] = definition.unit;
         if (definition.instrumentOnly)
@@ -237,6 +294,9 @@ void McpAttributes::setValue(EltID id, QString name, QJsonValue value)
         return;
     }
 
+    const bool isSfe = SoundfontManager::getInstance()->getFormat(id.indexSf2) == FORMAT_SFE;
+    if (isSfeOnly(definition->champ) && !isSfe)
+        throw McpException("parameter \"" + name + "\" only exists in the SFe format");
     bool isPrst = id.isPrst();
     if (isPrst && definition->instrumentOnly)
         throw McpException("parameter \"" + name + "\" is not allowed in a preset");
@@ -295,6 +355,13 @@ void McpAttributes::setValue(EltID id, QString name, QJsonValue value)
             storedValue.shValue = static_cast<int16_t>(coarse);
             sm->set(id, definition->coarseChamp, storedValue);
         }
+        return;
+    }
+
+    if (isSfe && definition->champ == champ_sampleModes && number == 4) // Alternating loop
+    {
+        storedValue.wValue = 4;
+        sm->set(id, definition->champ, storedValue);
         return;
     }
 

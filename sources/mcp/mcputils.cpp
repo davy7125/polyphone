@@ -25,6 +25,8 @@
 #include "mcputils.h"
 #include "mcpfunction.h"
 #include "soundfontmanager.h"
+#include "soundfonts.h"
+#include "soundfont.h"
 #include <QRegularExpression>
 
 QString McpUtils::idToString(EltID id)
@@ -197,6 +199,20 @@ QString McpUtils::sampleChannel(SFSampleLink link)
     case linkedSample: case RomLinkedSample: return "linked";
     default: return "unknown";
     }
+}
+
+QJsonArray McpUtils::curvesToJson(int indexSf2)
+{
+    QJsonArray curves;
+    int number = 0;
+    for (const SfeCurve &curve : SoundfontManager::getInstance()->getSoundfonts()->getSoundfont(indexSf2)->getCurves())
+    {
+        QJsonArray points;
+        for (const SfeCurve::Point &point : curve.points)
+            points.append(QJsonArray({ point.x, point.y }));
+        curves.append(QJsonObject({ { "curve", number++ }, { "name", QString::fromStdString(curve.name) }, { "points", points } }));
+    }
+    return curves;
 }
 
 QList<int> McpUtils::getSoundfontIndexes()

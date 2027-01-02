@@ -4569,8 +4569,8 @@ default mod.</source>
     </message>
     <message>
         <location filename="../../options.cpp" line="53"/>
-        <source>Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
-        <translation>Претвори датотеке у sf2, sf3, sfz, csv или dls. Без ове опције, формат је екстензија излазне датотеке ако је наведена.</translation>
+        <source>Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
+        <translation>Претвори датотеке у sf2, sf3, sfe, sfz, csv или dls. Без ове опције, формат је екстензија излазне датотеке ако је наведена.</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="55"/>

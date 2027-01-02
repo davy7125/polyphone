@@ -59,6 +59,9 @@ public:
     // True for the parameters stored in two attributes (offsets in samples)
     static bool isOffset(QString name);
 
+    // True for the parameters that only exist in the SFe format
+    static bool isSfeOnly(AttributeType champ);
+
     // True for the parameters that cannot be set in a preset
     static bool isInstrumentOnly(QString name);
 

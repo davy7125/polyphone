@@ -4564,8 +4564,8 @@ modulador per defecte</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="53"/>
-        <source>Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
-        <translation>Converteix els fitxers a sf2, sf3, sfz, csv o dls. Sense aquesta opció, el format és l&apos;extensió del fitxer de sortida si s&apos;indica.</translation>
+        <source>Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
+        <translation>Converteix els fitxers a sf2, sf3, sfe, sfz, csv o dls. Sense aquesta opció, el format és l&apos;extensió del fitxer de sortida si s&apos;indica.</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="55"/>

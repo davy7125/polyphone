@@ -27,6 +27,8 @@
 #include "mcputils.h"
 #include "mcpfunction.h"
 #include "soundfontmanager.h"
+#include "soundfonts.h"
+#include "soundfont.h"
 #include <QRegularExpression>
 
 const char * McpModulators::FORMAT =
@@ -39,7 +41,8 @@ const char * McpModulators::FORMAT =
     "becomes \"link\". The amount is an "
     "integer in the native soundfont unit of the destination (cents for pitch and filter cutoff, centibels for "
     "attenuation, timecents for durations, 0.1% for pan, sends and sustain levels). The transform is \"linear\" or "
-    "\"absolute\".";
+    "\"absolute\". In the SFe format, the source \"modulation_depth_range\" and the shape \"custom\", with the number of a \"curve\" of "
+    "the soundfont, are also allowed.";
 
 EltID McpModulators::getModId(EltID idParent, int indexMod)
 {
@@ -75,7 +78,7 @@ QJsonArray McpModulators::getAll(EltID idParent)
     return result;
 }
 
-QJsonValue McpModulators::sourceToJson(SFModulator source)
+QJsonValue McpModulators::sourceToJson(SFModulator source, quint32 curve)
 {
     QString controller;
     if (source.CC)
@@ -91,6 +94,7 @@ QJsonValue McpModulators::sourceToJson(SFModulator source)
         case GC_channelPressure: controller = "channel_pressure"; break;
         case GC_pitchWheel: controller = "pitch_wheel"; break;
         case GC_pitchWheelSensitivity: controller = "pitch_wheel_sensitivity"; break;
+        case GC_modulationDepthRange: controller = "modulation_depth_range"; break;
         case GC_link: controller = "link"; break;
         default: controller = QString("general_%1").arg(source.Index); break;
         }
@@ -101,7 +105,9 @@ QJsonValue McpModulators::sourceToJson(SFModulator source)
     static const char * shapes[4] = { "linear", "concave", "convex", "switch" };
     QJsonObject result;
     result["controller"] = controller;
-    result["shape"] = source.Type < 4 ? shapes[source.Type] : "unknown";
+    result["shape"] = source.Type < 4 ? shapes[source.Type] : (source.Type == typeCustom ? "custom" : "unknown");
+    if (source.Type == typeCustom)
+        result["curve"] = static_cast<double>(curve);
     result["polarity"] = source.isBipolar ? "bipolar" : "unipolar";
     result["direction"] = source.isDescending ? "decreasing" : "increasing";
     return result;
@@ -139,6 +145,7 @@ SFModulator McpModulators::readSource(QJsonValue value, QString fieldName)
         else if (controller == "channel_pressure") source.Index = GC_channelPressure;
         else if (controller == "pitch_wheel") source.Index = GC_pitchWheel;
         else if (controller == "pitch_wheel_sensitivity") source.Index = GC_pitchWheelSensitivity;
+        else if (controller == "modulation_depth_range") source.Index = GC_modulationDepthRange;
         else if (controller == "link") source.Index = GC_link;
         else
             throw McpException("\"" + fieldName + "\": unknown controller \"" + controller + "\"");
@@ -149,6 +156,7 @@ SFModulator McpModulators::readSource(QJsonValue value, QString fieldName)
     else if (shape == "concave") source.Type = typeConcave;
     else if (shape == "convex") source.Type = typeConvex;
     else if (shape == "switch") source.Type = typeSwitch;
+    else if (shape == "custom") source.Type = typeCustom;
     else
         throw McpException("\"" + fieldName + "\": unknown shape \"" + shape + "\"");
 
@@ -169,13 +177,20 @@ QString McpModulators::nativeUnit(AttributeType champ)
     switch (champ)
     {
     case champ_initialAttenuation: case champ_sustainVolEnv: case champ_modLfoToVolume: case champ_initialFilterQ:
+    case champ_filterQOffset: case champ_vibLfoToVolume: case champ_sustain2VolEnv: case champ_gain:
         return "centibels";
     case champ_pan: case champ_chorusEffectsSend: case champ_reverbEffectsSend: case champ_sustainModEnv:
+    case champ_sustainModEnv2: case champ_modLfoToAmplitude: case champ_vibLfoToAmplitude: case champ_variationEffectsSend:
         return "0.1%";
     case champ_delayModEnv: case champ_attackModEnv: case champ_holdModEnv: case champ_decayModEnv:
     case champ_releaseModEnv: case champ_delayVolEnv: case champ_attackVolEnv: case champ_holdVolEnv:
     case champ_decayVolEnv: case champ_releaseVolEnv: case champ_delayModLFO: case champ_delayVibLFO:
+    case champ_delayModEnv2: case champ_attackModEnv2: case champ_holdModEnv2: case champ_decayModEnv2: case champ_releaseModEnv2:
+    case champ_decay2VolEnv: case champ_fadeModLFO: case champ_fadeVibLFO: case champ_delayVoice:
         return "timecents";
+    case champ_modLfoStartPhase: case champ_vibLfoStartPhase:
+        return "degrees";
+    case champ_keynumToModEnv2Hold: case champ_keynumToModEnv2Decay:
     case champ_keynumToModEnvHold: case champ_keynumToModEnvDecay: case champ_keynumToVolEnvHold:
     case champ_keynumToVolEnvDecay:
         return "timecents per key";
@@ -189,13 +204,7 @@ QString McpModulators::nativeUnit(AttributeType champ)
 QJsonObject McpModulators::toJson(EltID idMod)
 {
     SoundfontManager * sm = SoundfontManager::getInstance();
-    ModulatorData modulator;
-    modulator.srcOper = sm->get(idMod, champ_sfModSrcOper).sfModValue;
-    modulator.amtSrcOper = sm->get(idMod, champ_sfModAmtSrcOper).sfModValue;
-    modulator.destOper = sm->get(idMod, champ_sfModDestOper).wValue;
-    modulator.amount = sm->get(idMod, champ_modAmount).shValue;
-    modulator.transOper = sm->get(idMod, champ_sfModTransOper).sfTransValue;
-    QJsonObject result = toJson(modulator);
+    QJsonObject result = toJson(sm->getModulator(idMod));
     result.insert("id", McpUtils::idToString(idMod));
     return result;
 }
@@ -203,8 +212,8 @@ QJsonObject McpModulators::toJson(EltID idMod)
 QJsonObject McpModulators::toJson(const ModulatorData &modulator)
 {
     QJsonObject result;
-    result["source"] = sourceToJson(modulator.srcOper);
-    result["amount_source"] = sourceToJson(modulator.amtSrcOper);
+    result["source"] = sourceToJson(modulator.srcOper, modulator.extension.srcCurve);
+    result["amount_source"] = sourceToJson(modulator.amtSrcOper, modulator.extension.amtSrcCurve);
 
     quint16 destination = modulator.destOper;
     if (destination >= 32768)
@@ -251,6 +260,8 @@ void McpModulators::setDefaults(int indexSf2, bool ownList, const QJsonArray * m
     EltID idSf2(elementSf2, indexSf2);
     if (!ownList)
     {
+        if (sm->getFormat(indexSf2) == FORMAT_SFE)
+            throw McpException("a soundfont in the SFe format always has its own list");
         sm->customizeDefaultModulators(indexSf2, false);
         return;
     }
@@ -340,6 +351,31 @@ void McpModulators::updateLinkSource(EltID idMod, quint16 destination)
     sm->set(idTarget, champ_sfModSrcOper, value);
 }
 
+void McpModulators::updateCurve(EltID idMod, SFModulator source, QJsonValue description, QString fieldName)
+{
+    SoundfontManager * sm = SoundfontManager::getInstance();
+    const bool isSfe = sm->getFormat(idMod.indexSf2) == FORMAT_SFE;
+    if (!isSfe && !source.CC && source.Index == GC_modulationDepthRange)
+        throw McpException("\"" + fieldName + "\": \"modulation_depth_range\" only exists in the SFe format");
+
+    ModulatorData modulator = sm->getModulator(idMod);
+    const bool isAmount = (fieldName == "amount_source");
+    (isAmount ? modulator.amtSrcOper : modulator.srcOper) = source;
+    quint32 curve = 0;
+    if (source.Type == typeCustom)
+    {
+        if (!isSfe)
+            throw McpException("\"" + fieldName + "\": the custom curves only exist in the SFe format");
+        const int number = description.toObject().value("curve").toInt(-1);
+        if (number < 0 || number >= static_cast<int>(sm->getSoundfonts()->getSoundfont(idMod.indexSf2)->getCurves().size()))
+            throw McpException("\"" + fieldName + "\": \"curve\" must be the number of a curve of the soundfont (see set_curve)");
+        curve = static_cast<quint32>(number);
+    }
+    (isAmount ? modulator.extension.amtSrcCurve : modulator.extension.srcCurve) = curve;
+    modulator.extension.isSet = (modulator.srcOper.Type == typeCustom || modulator.amtSrcOper.Type == typeCustom);
+    sm->setModulatorExtension(idMod, modulator.extension);
+}
+
 void McpModulators::update(EltID idMod, QJsonObject description)
 {
     SoundfontManager * sm = SoundfontManager::getInstance();
@@ -351,6 +387,7 @@ void McpModulators::update(EltID idMod, QJsonObject description)
         if (key == "source" || key == "amount_source")
         {
             value.sfModValue = readSource(it.value(), key);
+            updateCurve(idMod, value.sfModValue, it.value(), key);
             if (key == "source" && !isLink(value.sfModValue) && isLink(sm->get(idMod, champ_sfModSrcOper).sfModValue))
                 removeInputs(idMod);
             sm->set(idMod, key == "source" ? champ_sfModSrcOper : champ_sfModAmtSrcOper, value);
@@ -374,6 +411,8 @@ void McpModulators::update(EltID idMod, QJsonObject description)
                 AttributeType champ = McpAttributes::getChamp(it.value().toString());
                 if (champ == champ_unknown || champ == champ_keyRange || champ == champ_velRange)
                     throw McpException("\"destination\": unknown parameter \"" + it.value().toString() + "\"");
+                if (McpAttributes::isSfeOnly(champ) && sm->getFormat(idMod.indexSf2) != FORMAT_SFE)
+                    throw McpException("\"destination\": \"" + it.value().toString() + "\" only exists in the SFe format");
                 destination = static_cast<quint16>(champ);
             }
             else if (it.value().isDouble() && it.value().toInt(-1) >= 0 && it.value().toInt(-1) < champ_endOper)

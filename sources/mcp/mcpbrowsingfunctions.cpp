@@ -222,6 +222,10 @@ static QJsonObject describeSoundfontInfo(int indexSf2)
     result["unsaved_changes"] = sm->isEdited(indexSf2);
     SfVersionTag version = sm->get(id, champ_IFIL).sfVerValue;
     result["version"] = QString("%1.%2").arg(version.wMajor).arg(version.wMinor, 2, 10, QChar('0'));
+    const SoundfontFormat format = sm->getFormat(indexSf2);
+    result["format"] = format == FORMAT_SFE ? "sfe" : (format == FORMAT_SF3 ? "sf3" : "sf2");
+    if (format == FORMAT_SFE)
+        result["curves"] = McpUtils::curvesToJson(indexSf2);
     result["author"] = sm->getQstr(id, champ_IENG);
     result["copyright"] = sm->getQstr(id, champ_ICOP);
     result["comment"] = sm->getQstr(id, champ_ICMT);

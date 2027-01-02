@@ -4567,8 +4567,8 @@ default mod.</source>
     </message>
     <message>
         <location filename="../../options.cpp" line="53"/>
-        <source>Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
-        <translation>ファイルを sf2、sf3、sfz、csv、dls に変換します。このオプションがない場合、出力ファイルが指定されていればその拡張子が形式になります。</translation>
+        <source>Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
+        <translation>ファイルを sf2、sf3、sfe、sfz、csv、dls に変換します。このオプションがない場合、出力ファイルが指定されていればその拡張子が形式になります。</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="55"/>

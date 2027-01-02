@@ -4542,8 +4542,8 @@ default mod.</source>
     </message>
     <message>
         <location filename="../../options.cpp" line="53"/>
-        <source>Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
-        <translation>将文件转换为 sf2、sf3、sfz、csv 或 dls。如果没有此选项，格式为输出文件（如有指定）的扩展名。</translation>
+        <source>Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
+        <translation>将文件转换为 sf2、sf3、sfe、sfz、csv 或 dls。如果没有此选项，格式为输出文件（如有指定）的扩展名。</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="55"/>

@@ -244,6 +244,8 @@ QString CsvFileInstPrst::getRValue(AttributeType type)
 QString CsvFileInstPrst::getShValue(AttributeType type)
 {
     AttributeValue * value = getAttributeValue(type);
+    if (_isSfe && !_rawValues && value->shValue == -32768)
+        return "0"; // Time of 0 s in this format
     return _rawValues ?
                QString::number(value->shValue) :
                QString::number(Attribute::toRealValue(type, _isPrst, *value));

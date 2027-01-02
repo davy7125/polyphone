@@ -4588,8 +4588,8 @@ výchozího mod.</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="53"/>
-        <source>Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
-        <translation>Převést soubory do sf2, sf3, sfz, csv nebo dls. Bez této volby je formát dán příponou výstupního souboru, je-li zadán.</translation>
+        <source>Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.</source>
+        <translation>Převést soubory do sf2, sf3, sfe, sfz, csv nebo dls. Bez této volby je formát dán příponou výstupního souboru, je-li zadán.</translation>
     </message>
     <message>
         <location filename="../../options.cpp" line="55"/>

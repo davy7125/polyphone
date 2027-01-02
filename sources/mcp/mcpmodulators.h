@@ -59,9 +59,12 @@ public:
 
 private:
     static EltID getModId(EltID idParent, int indexMod);
-    static QJsonValue sourceToJson(SFModulator source);
+    static QJsonValue sourceToJson(SFModulator source, quint32 curve);
     static SFModulator readSource(QJsonValue value, QString fieldName);
     static QString nativeUnit(AttributeType champ);
+
+    // Curve of a source (SFe), that must be allowed in the soundfont
+    static void updateCurve(EltID idMod, SFModulator source, QJsonValue description, QString fieldName);
 
     // Links between modulators, kept consistent as in the modulator editor
     static bool isLink(SFModulator source);

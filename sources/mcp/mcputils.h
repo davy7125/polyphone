@@ -56,6 +56,9 @@ public:
     // Channel of a sample: "mono", "left", "right", "linked"
     static QString sampleChannel(SFSampleLink link);
 
+    // Custom curves of a soundfont in the SFe format
+    static QJsonArray curvesToJson(int indexSf2);
+
     // Indexes of the open soundfonts (temporary soundfonts of the explorer excluded)
     static QList<int> getSoundfontIndexes();
 };

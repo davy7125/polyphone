@@ -27,6 +27,9 @@
 #include "mcpattributes.h"
 #include "mcpmodulators.h"
 #include "soundfontmanager.h"
+#include "soundfonts.h"
+#include "soundfont.h"
+#include "sfeconversion.h"
 #include "utils.h"
 #include "mcpeditor.h"
 #include "inputfactory.h"
@@ -197,8 +200,18 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
 
     functions << new McpFunction(
         "save_soundfont", McpFunction::CATEGORY_EDITING, false,
-        "Save a soundfont on the disk, in its own file or in a new sf2 / sf3 file (sf3: samples compressed with "
-        "Ogg Vorbis). Only save when the user asks for it. Saving cannot be undone.",
+        QString("Save a soundfont on the disk, in its own file or in a new sf2 / sf3 file (sf3: samples compressed with "
+                "Ogg Vorbis). Only save when the user asks for it. Saving cannot be undone.") +
+            (InputFactory::isSfeEnabled() ? " A file with the extension .sfe is in the SFe 4.0 format (more parameters, samples compressed "
+                                            "without loss). The soundfont is converted to the format of the file, \"losses\" telling what this "
+                                            "format cannot store." : ""),
+        InputFactory::isSfeEnabled() ?
+        R"JSON({"properties":{
+            "soundfont":{"type":"string","description":"Soundfont identifier"},
+            "file":{"type":"string","description":"Absolute path of a .sf2, .sf3 or .sfe file. Required if the soundfont is new or was imported from another format"},
+            "sf3_quality":{"type":"string","enum":["low","medium","high"],"description":"Compression quality for a sf3 file (default medium)"},
+            "sfe_extended":{"type":"boolean","description":"Conversion to a .sfe file: default modulators of the SFe format instead of the ones of the sf2 format, the sound being different (default false)"}},
+            "required":["soundfont"]})JSON" :
         R"JSON({"properties":{
             "soundfont":{"type":"string","description":"Soundfont identifier"},
             "file":{"type":"string","description":"Absolute path of a .sf2 or .sf3 file. Required if the soundfont is new or was imported from another format"},
@@ -212,26 +225,38 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
             {
                 // Same file, if it is a sf2 / sf3 file
                 file = sm->getQstr(idSf2, champ_filenameInitial);
-                bool isSf3 = sm->getFormat(idSf2.indexSf2) == FORMAT_SF3;
+                const SoundfontFormat format = sm->getFormat(idSf2.indexSf2);
                 if (file.isEmpty() || sm->getQstr(idSf2, champ_filenameForData) != file ||
-                    !file.toLower().endsWith(isSf3 ? ".sf3" : ".sf2"))
+                    !file.toLower().endsWith(format == FORMAT_SFE ? ".sfe" : (format == FORMAT_SF3 ? ".sf3" : ".sf2")))
                     throw McpException("a file path is required (\"file\")");
             }
             else
                 file = QFileInfo(file).absoluteFilePath();
 
             QString suffix = QFileInfo(file).suffix().toLower();
-            if (suffix != "sf2" && suffix != "sf3")
-                throw McpException("the file must have the extension .sf2 or .sf3");
+            const bool isSfe = (suffix == "sfe" && InputFactory::isSfeEnabled());
+            if (suffix != "sf2" && suffix != "sf3" && !isSfe)
+                throw McpException(InputFactory::isSfeEnabled() ? "the file must have the extension .sf2, .sf3 or .sfe" :
+                                                                  "the file must have the extension .sf2 or .sf3");
             if (!QFileInfo(QFileInfo(file).absolutePath()).isDir())
                 throw McpException("the directory of \"" + file + "\" doesn't exist");
-            sm->setSoundfontVersion(idSf2.indexSf2, suffix == "sf3");
 
             bool success;
             QString error, warning;
+            QStringList losses;
             {
                 // Possible error or warning in English
                 TranslationManager::SourceLanguage sourceLanguage;
+                SfeConversion conversion(sm);
+                if (isSfe)
+                    conversion.convertToSfe(idSf2.indexSf2, args.getBool("sfe_extended", false));
+                else
+                {
+                    conversion.convertFromSfe(idSf2.indexSf2, suffix == "sf3");
+                    sm->setSoundfontVersion(idSf2.indexSf2, suffix == "sf3");
+                }
+                losses = conversion.getLosses();
+                sm->endEditing("command:mcp"); // The conversion can be undone, unlike the saving
                 AbstractOutput * output = OutputFactory::getOutput(file);
                 QString quality = args.getString("sf3_quality", "medium");
                 output->setOption("quality", quality == "low" ? 0 : (quality == "high" ? 2 : 1));
@@ -251,6 +276,8 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
             result["size_bytes"] = static_cast<double>(QFileInfo(file).size());
             if (!warning.isEmpty())
                 result["warning"] = warning;
+            if (!losses.isEmpty())
+                result["losses"] = QJsonArray::fromStringList(losses);
             return result;
         });
 
@@ -820,6 +847,54 @@ void McpFunctions::addEditingFunctions(QList<McpFunction *> &functions)
             McpModulators::setDefaults(idSf2.indexSf2, ownList, args.contains("modulators") ? &modulators : nullptr);
             return McpModulators::getDefaults(idSf2.indexSf2);
         });
+
+    if (InputFactory::isSfeEnabled())
+    {
+        functions << new McpFunction(
+            "set_curve", McpFunction::CATEGORY_EDITING, false,
+            "Add or change a custom curve of a soundfont in the SFe format, used by the sources of the modulators having the shape "
+            "\"custom\". The curve gives the output of the source for each value of its controller, both from 0 to 16384, with straight "
+            "lines between the points. get_soundfont (section info) returns the curves. Returns all the curves.",
+            R"JSON({"properties":{
+                "soundfont":{"type":"string","description":"Soundfont identifier"},
+                "curve":{"type":"integer","description":"Number of the curve to change, a new curve being added without it"},
+                "name":{"type":"string","description":"Name, 40 bytes at most"},
+                "points":{"type":"array","items":{"type":"array","items":{"type":"integer"}},"description":"At least 2 points [x, y], x never decreasing. Required for a new curve"}},
+                "required":["soundfont"]})JSON",
+            [](const McpArguments &args) -> McpResult {
+                EltID idSf2 = args.getId("soundfont", { elementSf2 });
+                SoundfontManager * sm = SoundfontManager::getInstance();
+                if (sm->getFormat(idSf2.indexSf2) != FORMAT_SFE)
+                    throw McpException("the custom curves only exist in the SFe format");
+
+                std::vector<SfeCurve> curves = sm->getSoundfonts()->getSoundfont(idSf2.indexSf2)->getCurves();
+                if (!args.contains("curve"))
+                    curves.emplace_back();
+                else if (curves.empty())
+                    throw McpException("the soundfont has no curves");
+                const int lastNumber = static_cast<int>(curves.size()) - 1;
+                SfeCurve &curve = curves[static_cast<size_t>(args.getInt("curve", 0, lastNumber, lastNumber))];
+                if (args.contains("name"))
+                    curve.name = args.getString("name", "").toStdString();
+                if (args.contains("points"))
+                {
+                    curve.points.clear();
+                    foreach (QJsonValue value, args.getArray("points"))
+                    {
+                        const QJsonArray point = value.toArray();
+                        const int x = point.count() == 2 ? point[0].toInt(-1) : -1;
+                        const int y = point.count() == 2 ? point[1].toInt(-1) : -1;
+                        if (x < 0 || x > SfeCurve::MAX_VALUE || y < 0 || y > SfeCurve::MAX_VALUE)
+                            throw McpException("\"points\" must contain [x, y] with integers from 0 to 16384");
+                        curve.points.push_back({ static_cast<uint16_t>(x), static_cast<uint16_t>(y) });
+                    }
+                }
+                if (!curve.isValid())
+                    throw McpException("a curve needs at least 2 points, whose x never decreases");
+                sm->set(idSf2, champ_curves, Soundfont::curvesToString(curves));
+                return QJsonObject({ { "curves", McpUtils::curvesToJson(idSf2.indexSf2) } });
+            });
+    }
 
     functions << new McpFunction(
         "undo", McpFunction::CATEGORY_EDITING, false,
