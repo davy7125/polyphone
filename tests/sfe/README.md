@@ -49,6 +49,24 @@ cmake -S tests/synth_core -B build/synth_core_tests && cmake --build build/synth
 python3 tests/sfe/run_reader_tests.py build/synth_core_tests/dump_soundfont <working directory>
 ```
 
+## Writing of the files
+
+`run_writer_tests.py` checks the files written by Polyphone and the conversions:
+
+- each bank of the compliance tests is saved twice: same content, same containers, same sound, second file identical to the first one;
+- samples of any length, sample rate and resolution written in FLAC, and decoded by the reference decoder if `flac` is installed;
+- sf2 to SFe (faithful and extended), SFe to sf2 and sf3, with the list of what is lost;
+- disk full and writing interrupted: the file replaced is intact (Linux or macOS);
+- with `edit_soundfonts` (`tests/core`): editions, undo, and elements copied between soundfonts of different formats.
+
+```bash
+python3 tests/sfe/run_writer_tests.py <polyphone executable> build/synth_core_tests <working directory> [build/core_tests/edit_soundfonts]
+```
+
+A soundfont converted from sf2 to SFe does not sound exactly the same, the rules of both formats being different. Measured with the
+cases of `tests/render`: 0.1 dB quieter most of the time (a controller reaches its maximum at 127 in SFe, hence the curve of the
+volume). The decay of the volume envelope is the same in both formats, a straight line in decibels.
+
 ## Files
 
 `sfe4-tests.tar.xz` is a copy of the tests, because the files of the release `latest` of spessasynth_sfe change. Version: commit

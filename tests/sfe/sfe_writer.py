@@ -160,6 +160,31 @@ class SfeFile:
             file.write(after)
 
 
+    def write_sf2(self, path, sample_data, version=(2, 1)):
+        """Same elements in an sf2 file, without xdta list and with the default modulators of sf2. sample_data: list of 16-bit values of
+        each sample, None if it is in a ROM"""
+        smpl, shdr = b"", b""
+        for (name, _, _, loop, rate, key, length, link, sample_type), values in zip(self.samples, sample_data):
+            start = len(smpl) // 2
+            if values is None:
+                sample_type, start = sample_type | 0x8000, 5000
+            else:
+                length = len(values)
+                smpl += struct.pack("<%dh" % length, *values) + bytes(92)
+            shdr += self.names(name)[0] + struct.pack("<IIIIIBbHH", start, start + length, start + loop[0], start + loop[1], rate, key, 0,
+                                                      link, sample_type)
+        shdr += b"EOS".ljust(46, b"\0")
+        info = b"INFO" + self.chunk(b"ifil", struct.pack("<HH", *version))
+        for name, text in self.infos:
+            data = text if isinstance(text, bytes) else text.encode("utf-8") + b"\0"
+            info += self.chunk(name, data + b"\0" * (len(data) % 2))
+        pdta = b"pdta" + b"".join(self.chunk(*part) for part in
+                                  self._level(self.presets, True)[0] + self._level(self.instruments, False)[0] + [(b"shdr", shdr)])
+        content = b"sfbk" + self.chunk(b"LIST", info) + self.chunk(b"LIST", b"sdta" + self.chunk(b"smpl", smpl)) + self.chunk(b"LIST", pdta)
+        with open(path, "wb") as file:
+            file.write(self.chunk(b"RIFF", content))
+
+
 def wav(values, bits=16, rate=48000, channels=1, is_float=False):
     """values: integers, or numbers if is_float"""
     if is_float:
