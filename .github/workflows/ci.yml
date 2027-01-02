@@ -249,6 +249,20 @@ jobs:
       - name: Extended limits of the sf2 format (xdta)
         run: python3 tests/xdta/run_tests.py build/editor/bin/polyphone renders/xdta
 
+      - name: SFe format
+        # Compliance tests (sound and MIDI behavior), then reading, writing and conversions
+        run: |
+          cmake -S tests/synth_core -B build/synth_core_tests
+          cmake --build build/synth_core_tests --parallel 4
+          cmake -S tests/core -B build/core_tests
+          cmake --build build/core_tests --target edit_soundfonts --parallel 4
+          status=0
+          python3 tests/sfe/run_tests.py build/editor/bin/polyphone renders/sfe || status=1
+          python3 tests/sfe/run_reader_tests.py build/synth_core_tests/dump_soundfont renders/sfe_reader || status=1
+          python3 tests/sfe/run_writer_tests.py build/editor/bin/polyphone build/synth_core_tests renders/sfe_writer \
+            build/core_tests/edit_soundfonts || status=1
+          exit $status
+
       - name: Formats of the plugin
         # Same renderings as the editor, bit for bit (both are built by the same compiler)
         run: |

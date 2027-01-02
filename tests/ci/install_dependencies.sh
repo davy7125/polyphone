@@ -5,7 +5,7 @@
 #   qt5         build of the editor with the Qt 5 of the system
 #   synth_core  build of the synth core alone (tests/synth_core)
 #   plugin      build of the plugin and of its test host (JUCE), execution without display
-#   tests       soundfonts of the rendering tests
+#   tests       soundfonts of the rendering tests, FLAC encoder and decoder
 #   container   tools of the GitHub runners missing in a Debian image (git for the FetchContent of the plugin, curl,
 #               unzip, xauth for xvfb-run, file, python3)
 
@@ -35,7 +35,7 @@ for group in "$@"; do
                        libxi-dev libxrandr-dev libxrender-dev libgl-dev xvfb)
             ;;
         tests)
-            packages+=(fluid-soundfont-gm timgm6mb-soundfont python3)
+            packages+=(fluid-soundfont-gm timgm6mb-soundfont python3 flac)
             ;;
         container)
             packages+=(git curl unzip xauth file python3 ca-certificates)
