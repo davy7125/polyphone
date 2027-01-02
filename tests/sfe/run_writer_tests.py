@@ -244,8 +244,8 @@ def get_modulators(zone):
 
 def test_to_sfe(tester):
     make_sf2(tester)
-    messages = tester.convert(tester.path("source.sf2"), tester.path("faithful.sfe"))
-    source, content = tester.read(tester.path("source.sf2")), tester.read(tester.path("faithful.sfe"))
+    messages = tester.convert(tester.path("source.sf2"), tester.path("preserving.sfe"))
+    source, content = tester.read(tester.path("source.sf2")), tester.read(tester.path("preserving.sfe"))
     check("sf2 to SFe: ROM sample replaced by silence", "in a ROM" in messages and max(map(abs, struct.unpack("<500f", content["values"][1]))) == 0 and
           content["values"][0] == source["values"][0], messages)
     check("sf2 to SFe: general information", content["infos"].get("ICRD") == "1996-10-24" and content["infos"]["isng"] == "SFe 4" and
@@ -267,7 +267,7 @@ def test_to_sfe(tester):
     check("sf2 to SFe: default modulators of sf2", get_modulators(content["defaultModulators"]) == sorted(defaults), content["defaultModulators"])
 
     # Back to sf2: same file, the attenuations being rounded and the modulators without effect removed
-    messages = tester.convert(tester.path("faithful.sfe"), tester.path("back.sf2"))
+    messages = tester.convert(tester.path("preserving.sfe"), tester.path("back.sf2"))
     back = tester.read(tester.path("back.sf2"))
     errors = []
     for (name, zone1), (_, zone2) in zip(get_zones(source), get_zones(back)):
@@ -320,6 +320,46 @@ def test_from_sfe(tester):
               get_modulators(zones["vibrato"][0]) == [(CC1, VIB_LFO_TO_PITCH, 80, 0)] and len(zones["unknown"]) == 1 and
               sorted(get_modulators(content["defaultModulators"])) == sorted([(0x0502, 48, 960, 0), (CC1, VIB_LFO_TO_PITCH, 50, 0), (0x00DB, 16, 1000, 0)]),
               (content["samples"], zones, content["defaultModulators"]))
+
+
+def test_removed_elements(tester):
+    """Divisions that are not played because of an unknown parameter: an instrument or a preset having no other one is removed. The flag
+    "required" is never written for a known generator."""
+    required = (95 | 0x8000, 1)
+    file = SfeFile()
+    sample = file.add_sample("三味線" * 3, wav([1000] * 100), 100)
+    file.instruments = [
+        ("emptied", [Zone([required, (53, sample)]), Zone([required, (53, sample)])]),
+        ("emptied by its global zone", [Zone([required]), Zone([(53, sample)])]),
+        ("played", [Zone([(53, sample)]), Zone([required, (53, sample)])]),
+        ("already empty", [Zone([(51, 1)])]),
+    ]
+    file.presets = [
+        ("without instrument", 0, 0, [Zone([(41, 0)]), Zone([(41, 1)])]),
+        ("partly played", 1, 0, [Zone([(41, 0)]), Zone([(61 | 0x8000, 1), (41, 2)]), Zone([(41, 1)])]),
+        ("not played", 2, 0, [Zone([required, (41, 2)])]),
+        ("already empty", 3, 0, [Zone([(51, 1)])]),
+    ]
+    file.write(tester.path("removed.sfe"))
+    for extension in ("sf2", "sf3"):
+        messages = tester.convert(tester.path("removed.sfe"), tester.path("removed." + extension))
+        content = tester.read(tester.path("removed." + extension))
+        check("SFe to %s: elements without division removed" % extension,
+              [(element["name"], len(element["zones"])) for element in content["instruments"]] == [("played", 1), ("already empty", 0)] and
+              [(element["name"], len(element["zones"])) for element in content["presets"]] == [("partly played", 1), ("already empty", 0)] and
+              content["presets"][0]["zones"][0]["generators"].get("41", 0) == 0 and
+              "removed: emptied, emptied by its global zone, without instrument, not played" in messages,
+              (messages, content["instruments"], content["presets"]))
+        check("SFe to %s: name of more than 20 bytes" % extension, content["samples"][0]["name"] == "三味線" * 3, content["samples"])
+
+    tester.convert(tester.path("removed.sfe"), tester.path("removed2.sfe"))
+    data = get_bytes(tester.path("removed2.sfe"))
+    pdta = data.rindex(b"pdta")
+    flags = []
+    for name in (b"pgen", b"igen"):
+        start = data.index(name, pdta)
+        flags += [number for number, _ in struct.iter_unpack("<HH", data[start + 8:start + 8 + struct.unpack_from("<I", data, start + 4)[0]]) if number & 0x8000]
+    check("SFe to SFe: flag of the unknown generators only", flags == [95 | 0x8000] * 5, flags)
 
 
 def test_imports(tester):
@@ -482,6 +522,7 @@ def main():
     test_flac(tester)
     test_to_sfe(tester)
     test_from_sfe(tester)
+    test_removed_elements(tester)
     test_imports(tester)
     test_exports(tester)
     test_failures(tester)

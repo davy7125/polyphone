@@ -26,13 +26,14 @@
 
 #include <QCoreApplication>
 #include <QMap>
+#include <QSet>
 #include <QStringList>
 #include "basetypes.h"
 #include "sfecurve.h"
 class SoundfontManager;
 
-// Conversion of an open soundfont between the formats sf2 / sf3 and SFe (sections 9.1 and 9.2 of the specification of SFe and
-// its ticket 18). The soundfont sounds as close as possible to the original one, and the changes can be undone.
+// Conversion of an open soundfont between the formats sf2 / sf3 and SFe (sections 9.1 and 9.2 of the specification of SFe:
+// preserving or extended conversion). The soundfont sounds as close as possible to the original one, and the changes can be undone.
 class SfeConversion
 {
     Q_DECLARE_TR_FUNCTIONS(SfeConversion)
@@ -119,7 +120,8 @@ private:
     void convertSamplesFromSfe(bool isSf3);
     void convertPresetsFromSfe();
     void convertElementFromSfe(EltID idElement, const QList<ModulatorData> &defaultModulators, const std::vector<SfeCurve> &curves);
-    void removeIgnoredDivisions(EltID idElement);
+    void removeIgnoredDivisions();
+    bool removeIgnoredDivisions(EltID idElement, const QSet<int> &removedInstruments); // True if no division is left
     void convertGeneratorsFromSfe(EltID idDivision);
     void resetLosses();
 

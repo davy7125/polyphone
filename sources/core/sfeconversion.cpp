@@ -172,8 +172,11 @@ void SfeConversion::convertCopy(EltID idElement, int sourceIndex)
     if (isFromSfe == (_sm->getFormat(_sf2Index) == FORMAT_SFE))
         return;
     if (isFromSfe)
+    {
+        this->removeIgnoredDivisions(idElement, QSet<int>());
         this->convertElementFromSfe(idElement, isPreset ? QList<ModulatorData>() : _sm->getDefaultModulators(sourceIndex),
                                     _sm->getSoundfonts()->getSoundfont(sourceIndex)->getCurves());
+    }
     else
         this->convertElementToSfe(idElement, this->getDefaultModulators(sourceIndex, FORMAT_SFE), false, false);
 }
@@ -313,14 +316,15 @@ void SfeConversion::convertToSfe(int sf2Index, bool isExtended)
     else
     {
         newDefaults = getResult(convertModulatorsToSfe(_sm->getDefaultModulators(sf2Index), QList<ModulatorData>(), isExtended));
-        if (isExtended && !newDefaults.isEmpty())
+        if (isExtended && !_sm->getDefaultModulators(sf2Index).isEmpty())
         {
             // Controllers of SFe added to the list of the soundfont
             auto hasController = [&newDefaults](std::initializer_list<int> controllers) {
                 for (const ModulatorData &modulator : newDefaults)
                     for (int controller : controllers)
-                        if ((modulator.srcOper.CC && modulator.srcOper.Index == controller) ||
-                            (modulator.amtSrcOper.CC && modulator.amtSrcOper.Index == controller))
+                        if (!SfeRules::isModulatorIgnored(modulator, false, std::vector<SfeCurve>()) &&
+                            ((modulator.srcOper.CC && modulator.srcOper.Index == controller) ||
+                             (modulator.amtSrcOper.CC && modulator.amtSrcOper.Index == controller)))
                             return true;
                 return false;
             };
@@ -379,7 +383,8 @@ void SfeConversion::convertElementToSfe(EltID idElement, const QList<ModulatorDa
         {
             bool hasResonance = false;
             for (const ModulatorData &modulator : modulators)
-                hasResonance |= modulator.srcOper.CC && modulator.srcOper.Index == 71 && modulator.destOper == champ_initialFilterQ;
+                hasResonance |= modulator.srcOper.CC && modulator.srcOper.Index == 71 && modulator.destOper == champ_initialFilterQ &&
+                                !SfeRules::isModulatorIgnored(modulator, false, std::vector<SfeCurve>());
             if (hasResonance)
             {
                 foreach (ModulatorData modulator, getSfeDefaultModulators(0))
@@ -585,6 +590,8 @@ void SfeConversion::convertElementsFromSfe()
     const int sf2Index = _sf2Index;
     EltID id(elementSf2, sf2Index);
 
+    this->removeIgnoredDivisions();
+
     // Instruments and presets, with the default modulators and the curves of the SFe file
     const std::vector<SfeCurve> curves = _sm->getSoundfonts()->getSoundfont(sf2Index)->getCurves();
     const QList<ModulatorData> defaultModulators = _sm->getDefaultModulators(sf2Index);
@@ -687,7 +694,6 @@ void SfeConversion::addElementLosses(QString format)
 
 void SfeConversion::convertElementFromSfe(EltID idElement, const QList<ModulatorData> &defaultModulators, const std::vector<SfeCurve> &curves)
 {
-    this->removeIgnoredDivisions(idElement);
     QList<ModulatorData> inheritedModulators = defaultModulators;
     foreach (EltID idDivision, getDivisions(idElement))
     {
@@ -758,19 +764,55 @@ void SfeConversion::convertPresetsFromSfe()
     addSampleLoss(tr("presets having the same numbers as another one: %1"), duplicates);
 }
 
-void SfeConversion::removeIgnoredDivisions(EltID idElement)
+void SfeConversion::removeIgnoredDivisions()
 {
+    // An instrument without any division left is removed too, with the divisions of the presets using it, then the presets
+    QStringList names;
+    QSet<int> removedInstruments;
+    for (ElementType type : { elementInst, elementPrst })
+    {
+        EltID idElement(type, _sf2Index);
+        QList<EltID> removedElements;
+        foreach (int i, _sm->getSiblings(idElement))
+        {
+            idElement.indexElt = i;
+            if (!this->removeIgnoredDivisions(idElement, removedInstruments))
+                continue;
+            removedElements << idElement;
+            names << _sm->getQstr(idElement, champ_name);
+        }
+        for (const EltID &id : removedElements)
+        {
+            if (type == elementInst)
+                removedInstruments << id.indexElt;
+            else
+                _sm->remove(id);
+        }
+    }
+
+    // Not used anymore
+    foreach (int i, removedInstruments)
+        _sm->remove(EltID(elementInst, _sf2Index, i));
+    addSampleLoss(tr("instruments and presets without any division left, removed: %1"), names);
+}
+
+bool SfeConversion::removeIgnoredDivisions(EltID idElement, const QSet<int> &removedInstruments)
+{
+    bool isRemoved = false;
     Soundfont * soundfont = _sm->getSoundfonts()->getSoundfont(_sf2Index);
     InstPrst * element = idElement.typeElement == elementPrst ? soundfont->getPreset(idElement.indexElt) : soundfont->getInstrument(idElement.indexElt);
     EltID idDivision(idElement.typeElement == elementPrst ? elementPrstInst : elementInstSmpl, _sf2Index, idElement.indexElt);
     foreach (int i, _sm->getSiblings(idDivision))
     {
-        if (!element->getDivision(i)->isIgnored())
-            continue;
         idDivision.indexElt2 = i;
+        const bool isIgnored = element->getDivision(i)->isIgnored();
+        if (!isIgnored && (idElement.typeElement == elementInst || !removedInstruments.contains(_sm->get(idDivision, champ_instrument).dwValue)))
+            continue;
         _sm->remove(idDivision);
-        _ignoredDivisions++;
+        _ignoredDivisions += isIgnored;
+        isRemoved = true;
     }
+    return isRemoved && _sm->getSiblings(idDivision).isEmpty();
 }
 
 void SfeConversion::convertGeneratorsFromSfe(EltID idDivision)
