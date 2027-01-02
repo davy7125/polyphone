@@ -34,7 +34,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: polyphone-linux-x64-appimage
-          path: Polyphone*.AppImage
+          path: |
+            Polyphone*.AppImage
+            Polyphone*.AppImage.zsync
           retention-days: 7
           if-no-files-found: error
 
