@@ -105,13 +105,11 @@ More than 30 tools automate the repetitive work, for example:
     </td>
   </tr>
   <tr>
-    <td colspan="2">
+    <td width="50%" valign="top">
       <img src="screenshots/Envelopes.png" alt="Envelopes, LFOs and filter of an instrument: the envelopes and the LFOs on the same time axis, and the response of the filter">
       <p align="center">Envelopes, LFOs and filter</p>
     </td>
-  </tr>
-  <tr>
-    <td colspan="2">
+    <td width="50%" valign="top">
       <img src="screenshots/TimbreView.png" alt="Timbre view: the level of each harmonic heard on every key of an instrument">
       <p align="center">Timbre view</p>
     </td>
