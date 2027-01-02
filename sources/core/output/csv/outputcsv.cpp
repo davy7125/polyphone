@@ -69,6 +69,7 @@ QString OutputCsv::write(SoundfontManager * sm, int sf2Index, QString dirPath, b
         return csvSamples.getError();
 
     // Instrument data
+    const bool isSfe = (sm->getFormat(sf2Index) == FORMAT_SFE);
     EltID instId(elementInst, sf2Index);
     foreach (int instNumber, sm->getSiblings(instId))
     {
@@ -79,7 +80,7 @@ QString OutputCsv::write(SoundfontManager * sm, int sf2Index, QString dirPath, b
 
         CsvFileInstPrst csvInstrument(
             dirPath + QString("/instrument %1 %2.csv").arg(instNumber, 3, 10, QChar('0')).arg(name),
-            false, rawValues);
+            false, isSfe, rawValues);
         if (!csvInstrument.write(sm, instId))
             return csvInstrument.getError();
     }
@@ -99,7 +100,7 @@ QString OutputCsv::write(SoundfontManager * sm, int sf2Index, QString dirPath, b
 
         CsvFileInstPrst csvPreset(
             dirPath + QString("/preset %1_%2 %3.csv").arg(Utils::bankToString(bank)).arg((long)preset, 3, 10, QChar('0')).arg(name),
-            true, rawValues);
+            true, isSfe, rawValues);
         if (!csvPreset.write(sm, prstId))
             return csvPreset.getError();
     }

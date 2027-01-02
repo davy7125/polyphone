@@ -47,6 +47,12 @@ public:
     // From SFe to sf2 or sf3
     void convertFromSfe(int sf2Index, bool isSf3);
 
+    // Changes before an export in another format, that reads the other parameters of the SFe soundfont itself: the soundfont is then
+    // neither in the SFe format nor in the sf2 format, it must not be used for anything else. The gain is kept for a dls file. For an sfz
+    // file, only the samples are changed (limited to the maximum, or silent if they cannot be read).
+    void convertForDls(int sf2Index);
+    void convertForSfz(int sf2Index);
+
     // What the last conversion has lost or changed, a sentence for each kind, empty if there is nothing
     const QStringList &getLosses() const { return _losses; }
 
@@ -66,6 +72,9 @@ public:
     // Default modulators of the SFe format, and their curves (the number of the first one being firstCurve)
     static QList<ModulatorData> getSfeDefaultModulators(quint32 firstCurve);
     static std::vector<SfeCurve> getSfeDefaultCurves();
+
+    // Name of a generator of SFe in the specification
+    static QString getGeneratorName(int generator);
 
 private:
     // Modulators of a division or of the soundfont once they are converted
@@ -101,14 +110,12 @@ private:
     static bool isDefaultSend(const ModulatorData &modulator);
     static qint16 toSfeSend(qint16 amount) { return static_cast<qint16>(qBound(-32768, 5 * amount, 1000)); }
 
-    // Name of a generator of SFe in the specification
-    static QString getGeneratorName(int generator);
-
     void convertInfoToSfe();
     void convertSamplesToSfe();
     void convertElementToSfe(EltID idElement, const QList<ModulatorData> &defaultModulators, bool isExtended, bool hasOwnDefaults);
     void convertGeneratorsToSfe(EltID idDivision, bool isPreset);
 
+    void convertElementsFromSfe();
     void convertSamplesFromSfe(bool isSf3);
     void convertPresetsFromSfe();
     void convertElementFromSfe(EltID idElement, const QList<ModulatorData> &defaultModulators, const std::vector<SfeCurve> &curves);
@@ -117,11 +124,13 @@ private:
     void resetLosses();
 
     void addLoss(QString text) { _losses << text; }
+    void addElementLosses(QString format);
     void addSampleLoss(QString text, const QStringList &names);
 
     SoundfontManager * _sm;
     int _sf2Index;
     QStringList _losses;
+    bool _isGainKept;
     QMap<int, int> _lostGenerators; // Number of divisions for each generator
     int _lostModulators, _lostCurves, _alternatingLoops, _ignoredDivisions, _unknownGenerators;
 };

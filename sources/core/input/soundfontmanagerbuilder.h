@@ -36,6 +36,14 @@ class SoundfontManagerBuilder: public ISoundfontBuilder
 public:
     // Soundfont already existing, or created by the reader (sf2Index -1)
     SoundfontManagerBuilder(SoundfontManager * sm, int sf2Index);
+
+    // New soundfonts created in the SFe format, instead of sf2
+    static void createSfe(bool isSfe) { s_isSfe = isSfe; }
+
+    // End of the reading: a soundfont created in the SFe format is converted
+    void finish();
+
+    bool isSfe() const override { return _isSfe; }
     int getSf2Index() const { return _sf2Index; }
 
     int add(const Id &id) override;
@@ -56,6 +64,8 @@ private:
 
     SoundfontManager * _sm;
     int _sf2Index;
+    bool _isSfe;
+    static bool s_isSfe;
 };
 
 #endif // SOUNDFONTMANAGERBUILDER_H

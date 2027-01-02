@@ -129,7 +129,7 @@ bool SfzReader::read(const std::string &fileName, ISoundfontBuilder &builder, bo
         _presetList[i].adjustCorrection(path);
 
         // Process / reject filters
-        _presetList[i].checkFilter();
+        _presetList[i].checkFilter(builder.isSfe());
         _presetList[i].checkKeyTrackedFilter();
 
         // Maximum amplification
@@ -139,8 +139,8 @@ bool SfzReader::read(const std::string &fileName, ISoundfontBuilder &builder, bo
         isChannel10 &= _presetList[i].isChannel10();
     }
 
-    // Lower all volumes if the max amplification is > 0 (an attenuation cannot be negative)
-    if (ampliMax > 0)
+    // Lower all volumes if the max amplification is > 0 (an attenuation cannot be negative, the SFe format having a gain)
+    if (ampliMax > 0 && !builder.isSfe())
         for (size_t i = 0; i < _presetList.size(); i++)
             _presetList[i].adjustVolume(ampliMax);
 
@@ -478,6 +478,9 @@ void SfzReader::createSf2(ISoundfontBuilder &sm, const std::string &filename, bo
         sm.simplify(idInst, champ_holdVolEnv);
         sm.simplify(idInst, champ_sustainVolEnv);
         sm.simplify(idInst, champ_releaseVolEnv);
+        if (sm.isSfe())
+            for (AttributeType champ : { champ_gain, champ_filterType, champ_ignoreNoteOff, champ_delayVoice })
+                sm.simplify(idInst, champ);
 
         // Delete keyrange and velocity range of the global division in the instrument
         sm.reset(idInst, champ_velRange);

@@ -61,7 +61,7 @@ public:
     void moveModInSamples();
     void moveModInSamples(const std::vector<SfzParameter::OpCode> &opCodeList);
     void checkSampleValid(const std::string &path);
-    void checkFilter();
+    void checkFilter(bool isSfe);
     void checkKeyTrackedFilter();
     void adjustCorrection(const std::string &path);
     bool isChannel10();

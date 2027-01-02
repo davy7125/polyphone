@@ -82,6 +82,22 @@ static bool containsIgnoreCase(const std::vector<std::string> &list, const std::
     return false;
 }
 
+// Value of the generator filterType of the SFe format, -1 if there is no equivalent
+static int getSfeFilterType(const std::string &type)
+{
+    if (type == "lpf_2p" || type == "lpf_1p")
+        return 0;
+    if (type == "hpf_2p" || type == "hpf_1p")
+        return 1;
+    if (type == "bpf_2p" || type == "bpf_1p")
+        return 2;
+    if (type == "pkf_2p")
+        return 3;
+    if (type == "brf_2p" || type == "brf_1p")
+        return 4;
+    return -1;
+}
+
 std::vector<int> SfzParameterRegion::getSampleIndex(ISoundfontBuilder * sf2, Id idElt, const std::string &pathSfz) const
 {
     std::vector<int> sampleIndex;
@@ -254,13 +270,13 @@ bool SfzParameterRegion::sampleValid(const std::string &path)
     return bRet;
 }
 
-void SfzParameterRegion::checkFilter()
+void SfzParameterRegion::checkFilter(bool isSfe)
 {
     bool removeFilter = false;
     if (isDefined(SfzParameter::op_filterType))
     {
         std::string type = getStrValue(SfzParameter::op_filterType);
-        if (type != "lpf_2p" && type != "lpf_1p") // 1 pôle : acceptable
+        if (type != "lpf_2p" && type != "lpf_1p" && !(isSfe && getSfeFilterType(type) > 0)) // 1 pôle : acceptable
             removeFilter = true;
     }
 
@@ -440,6 +456,11 @@ void SfzParameterRegion::decode(ISoundfontBuilder * sf2, Id idElt, int velToFilt
             break;
         case SfzParameter::op_delay:
             dTmp = _listeParam.at(i).getDoubleValue();
+            if (sf2->isSfe())
+            {
+                addSeconds(dTmp, champ_delayVoice, sf2, idElt);
+                break;
+            }
             addSeconds(dTmp, champ_delayModEnv, sf2, idElt);
             addSeconds(dTmp, champ_delayModLFO, sf2, idElt);
             addSeconds(dTmp, champ_delayVibLFO, sf2, idElt);
@@ -492,9 +513,17 @@ void SfzParameterRegion::decode(ISoundfontBuilder * sf2, Id idElt, int velToFilt
                 val.wValue = 0;
             else if (_listeParam.at(i).getStringValue() == "one_shot")
             {
+                if (sf2->isSfe())
+                {
+                    val.wValue = 1;
+                    sf2->set(idElt, champ_ignoreNoteOff, val);
+                }
+                else
+                {
+                    addSeconds(100, champ_releaseVolEnv, sf2, idElt);
+                    addSeconds(100, champ_releaseModEnv, sf2, idElt);
+                }
                 val.wValue = 0;
-                addSeconds(100, champ_releaseVolEnv, sf2, idElt);
-                addSeconds(100, champ_releaseModEnv, sf2, idElt);
             }
             else if (_listeParam.at(i).getStringValue() == "loop_continuous")
                 val.wValue = 1;
@@ -510,6 +539,13 @@ void SfzParameterRegion::decode(ISoundfontBuilder * sf2, Id idElt, int velToFilt
             if (sf2->isSet(idElt, champ_initialAttenuation))
                 dTmp += (double)sf2->get(idElt, champ_initialAttenuation).shValue / 10.;
             val.shValue = qtRound(10. * dTmp);
+            if (sf2->isSfe() && dTmp < 0.)
+            {
+                // Gain in cB
+                val.shValue = qtRound(-10. * dTmp * DB_SF2_TO_REAL_DB);
+                sf2->set(idElt, champ_gain, val);
+                val.shValue = 0;
+            }
             sf2->set(idElt, champ_initialAttenuation, val);
             break;
         case SfzParameter::op_tuningScale:
@@ -825,6 +861,9 @@ void SfzParameterRegion::decode(ISoundfontBuilder * sf2, Id idElt, int velToFilt
         }
     }
 
+    if (sf2->isSfe())
+        decodeSfe(sf2, idElt);
+
     // Disable the default modulators if they are not already defined and
     if (idElt.type == ISoundfontBuilder::TYPE_INSTRUMENT)
         disableDefaultModulators();
@@ -832,6 +871,62 @@ void SfzParameterRegion::decode(ISoundfontBuilder * sf2, Id idElt, int velToFilt
     // Save the modulator list in the soundfont
     for (ModulatorData modData : _decodedModulators)
         saveModulator(sf2, idElt, modData, velToFilterType);
+}
+
+void SfzParameterRegion::decodeSfe(ISoundfontBuilder * sf2, const Id &idElt)
+{
+    AttributeValue val;
+    auto setValue = [&](AttributeType champ, double value) {
+        val.dwValue = 0;
+        val.shValue = static_cast<int16_t>(qtRound(value));
+        sf2->set(idElt, champ, val);
+    };
+    auto setTime = [&](AttributeType champ, SfzParameter::OpCode opCode) {
+        if (isDefined(opCode))
+            setValue(champ, getDoubleValue(opCode) <= 0.0005 ? -12000 : log2m1200(getDoubleValue(opCode)));
+    };
+
+    if (isDefined(SfzParameter::op_filterType))
+    {
+        const int type = getSfeFilterType(getStrValue(SfzParameter::op_filterType));
+        if (type >= 0)
+            setValue(champ_filterType, type);
+    }
+    if (isDefined(SfzParameter::op_loop_type) && getStrValue(SfzParameter::op_loop_type) == "alternate" &&
+        sf2->isSet(idElt, champ_sampleModes) && sf2->get(idElt, champ_sampleModes).wValue == 1)
+        setValue(champ_sampleModes, 4);
+    if (isDefined(SfzParameter::op_effect3))
+        setValue(champ_variationEffectsSend, 10. * getDoubleValue(SfzParameter::op_effect3));
+
+    // Envelope of the filter different from the one of the pitch
+    if (isDefined(SfzParameter::op_modEnvToFilter) && !sf2->isSet(idElt, champ_modEnvToFilterFc))
+    {
+        setTime(champ_delayModEnv2, SfzParameter::op_fileg_delay);
+        setTime(champ_attackModEnv2, SfzParameter::op_fileg_attack);
+        setTime(champ_holdModEnv2, SfzParameter::op_fileg_hold);
+        setTime(champ_decayModEnv2, SfzParameter::op_fileg_decay);
+        setTime(champ_releaseModEnv2, SfzParameter::op_fileg_release);
+        if (isDefined(SfzParameter::op_fileg_sustain))
+            setValue(champ_sustainModEnv2, 1000. - 10. * getDoubleValue(SfzParameter::op_fileg_sustain));
+        setValue(champ_modEnv2ToFilterFc, getIntValue(SfzParameter::op_modEnvToFilter));
+    }
+
+    // LFO of the filter different from the one of the volume: the other LFO is used if it is free
+    bool isVibratoUsed = isDefined(SfzParameter::op_vibLFOtoTon);
+    if (isDefined(SfzParameter::op_modLFOtoFilter) && !sf2->isSet(idElt, champ_modLfoToFilterFc) && !isVibratoUsed)
+    {
+        isVibratoUsed = true;
+        setTime(champ_delayVibLFO, SfzParameter::op_filLFOdelay);
+        setTime(champ_fadeVibLFO, SfzParameter::op_filLFOfade);
+        if (isDefined(SfzParameter::op_filLFOfreq))
+            setValue(champ_freqVibLFO, log2m1200(getDoubleValue(SfzParameter::op_filLFOfreq) / 8.176));
+        setValue(champ_vibLfoToFilterFc, getIntValue(SfzParameter::op_modLFOtoFilter));
+    }
+
+    // Fades of the LFOs
+    setTime(champ_fadeModLFO, isDefined(SfzParameter::op_modLFOtoVolume) ? SfzParameter::op_modLFOfade : SfzParameter::op_filLFOfade);
+    if (isDefined(SfzParameter::op_vibLFOtoTon))
+        setTime(champ_fadeVibLFO, SfzParameter::op_vibLFOfade);
 }
 
 void SfzParameterRegion::getKeynumValues(double &baseValue, int &keynum,

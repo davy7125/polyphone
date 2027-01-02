@@ -307,7 +307,7 @@ def test_from_sfe(tester):
     for extension in ("sf2", "sf3"):
         messages = tester.convert(tester.path("source.sfe"), tester.path("from." + extension))
         content = tester.read(tester.path("from." + extension))
-        for text in ("filterType (1), gain (1)", "custom curve: 1", "a parameter or a source that does not exist in the sf2 format: 1",
+        for text in ("filterType (1), gain (1)", "custom curve: 1", "a parameter or a source that does not exist in the %s format: 1" % extension,
                      "forward loops: 1", "removed: 1", "unknown parameters: 1", "silence: stereo", "clipped: a name that", "128: drums 2",
                      "same numbers as another one: drums 2"):
             check("SFe to %s: warning \"%s\"" % (extension, text), text in messages, messages)
@@ -320,6 +320,56 @@ def test_from_sfe(tester):
               get_modulators(zones["vibrato"][0]) == [(CC1, VIB_LFO_TO_PITCH, 80, 0)] and len(zones["unknown"]) == 1 and
               sorted(get_modulators(content["defaultModulators"])) == sorted([(0x0502, 48, 960, 0), (CC1, VIB_LFO_TO_PITCH, 50, 0), (0x00DB, 16, 1000, 0)]),
               (content["samples"], zones, content["defaultModulators"]))
+
+
+def get_elements(path_content):
+    """Generators of each instrument of one division, the global division included"""
+    result = {}
+    for element in path_content["instruments"]:
+        generators = dict(element["global"]["generators"])
+        generators.update(element["zones"][0]["generators"])
+        result[element["name"]] = {int(key): value for key, value in generators.items()}
+    return result
+
+
+def test_exports(tester):
+    """Parameters of SFe having an equivalent: same values after an export and an import"""
+    file = SfeFile()
+    values = [round(20000 * math.sin(i / 20.0)) for i in range(3000)]
+    sample = file.add_sample("sine", wav(values), 3000, loop=(100, 2900))
+    file.default_modulators = [modulator(0x0502, 48, 960)]
+    cases = {
+        "highpass": {61: 1, 8: 7000, 9: 120}, "bandpass": {61: 2, 8: 7000}, "peak": {61: 3, 8: 7000}, "notch": {61: 4, 8: 7000},
+        "envelopes": {7: 300, 25: -1200, 26: -2400, 27: -600, 28: 0, 29: 300, 30: 100,
+                      75: 1500, 76: -2400, 77: 0, 78: 100, 79: 1200, 80: 500, 81: -300},
+        "lfos": {13: 50, 21: 0, 22: 300, 68: -600, 64: 700, 23: -1200, 24: -300, 69: -2400},
+        "vibrato": {6: 40, 23: 0, 24: 500, 69: -1200},
+        "playback": {54: 4, 86: 60, 87: -1200, 89: 300},
+        "not released": {88: 1},
+    }
+    for i, (name, generators) in enumerate(cases.items()):
+        file.add_simple(sample, i, name, sorted(generators.items()))
+    file.presets.append(("drums", 5, 0x0382, [Zone([(41, 0)])]))
+    file.write(tester.path("exports.sfe"))
+
+    directory = tester.path("sfz")
+    shutil.rmtree(directory, ignore_errors=True)
+    os.makedirs(directory)
+    messages = subprocess.run([tester.polyphone, "--convert", "sfz", tester.path("exports.sfe"), "-d", directory], stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, env=tester.environment).stdout.decode("utf-8")
+    check("SFe to sfz: nothing lost", "without equivalent" not in messages, messages)
+    for name, generators in cases.items():
+        tester.convert(os.path.join(directory, "exports", name + ".sfz"), tester.path("import.sfe"))
+        result = next(iter(get_elements(tester.read(tester.path("import.sfe"))).values()))
+        differences = {key: (value, result.get(key)) for key, value in generators.items() if abs(value - result.get(key, 99999)) > 2}
+        check("SFe to sfz and back: %s" % name, not differences, differences)
+
+    messages = tester.convert(tester.path("exports.sfe"), tester.path("exports.dls"))
+    check("SFe to dls: warnings", "filterType (4)" in messages and "gain" not in messages, messages)
+    tester.convert(tester.path("exports.dls"), tester.path("import.sfe"))
+    content = tester.read(tester.path("import.sfe"))
+    check("SFe to dls and back: gain and drums", get_elements(content)["playback"].get(86) == 60 and
+          [preset["bank"] for preset in content["presets"] if preset["name"] == "drums"] == [0x0382], (get_elements(content)["playback"], content["presets"]))
 
 
 def test_failures(tester):
@@ -400,6 +450,7 @@ def main():
     test_flac(tester)
     test_to_sfe(tester)
     test_from_sfe(tester)
+    test_exports(tester)
     test_failures(tester)
     if len(sys.argv) == 5:
         test_copies(tester, os.path.abspath(sys.argv[4]))

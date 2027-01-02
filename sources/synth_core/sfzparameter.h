@@ -68,6 +68,7 @@ public:
         op_loop_start,
         op_loop_end,
         op_loop_mode,
+        op_loop_type,
         op_trigger,
         op_volume,
         op_pan,
@@ -76,6 +77,7 @@ public:
         op_tuningScale,
         op_chorus,
         op_reverb,
+        op_effect3,
 
         // Filter
         op_filterType,
@@ -101,6 +103,7 @@ public:
         // LFO volume
         op_modLFOdelay,
         op_modLFOfreq,
+        op_modLFOfade,
         op_modLFOtoVolume,
 
         // Envelop pitch
@@ -117,6 +120,7 @@ public:
         // LFO pitch
         op_vibLFOdelay,
         op_vibLFOfreq,
+        op_vibLFOfade,
         op_vibLFOtoTon,
 
         // Envelope filter (if equivalent to envelope pitch, or if envelope pitch not used)
@@ -133,6 +137,7 @@ public:
         // LFO filter (if equivalent to the LFO volume or if LFO volume not used)
         op_filLFOdelay,
         op_filLFOfreq,
+        op_filLFOfade,
         op_modLFOtoFilter
     };
 

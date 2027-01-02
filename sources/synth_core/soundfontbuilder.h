@@ -64,6 +64,9 @@ public:
 
     virtual ~ISoundfontBuilder() {}
 
+    // True if the parameters of the SFe format are kept: the readers use them when they are closer to the original
+    virtual bool isSfe() const { return false; }
+
     // New element (sample, instrument, preset, division of an instrument or a preset, modulator): its index
     virtual int add(const Id &id) = 0;
 

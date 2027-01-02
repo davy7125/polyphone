@@ -105,10 +105,12 @@ void SfzParameterGroup::moveModInSamples()
                        SfzParameter::op_fileg_sustain });
     moveModInSamples({ SfzParameter::op_modLFOtoVolume,
                        SfzParameter::op_modLFOdelay,
-                       SfzParameter::op_modLFOfreq });
+                       SfzParameter::op_modLFOfreq,
+                       SfzParameter::op_modLFOfade });
     moveModInSamples({ SfzParameter::op_modLFOtoFilter,
                        SfzParameter::op_filLFOdelay,
-                       SfzParameter::op_filLFOfreq });
+                       SfzParameter::op_filLFOfreq,
+                       SfzParameter::op_filLFOfade });
 }
 
 void SfzParameterGroup::moveModInSamples(const std::vector<SfzParameter::OpCode> &opCodeList)
@@ -160,11 +162,11 @@ void SfzParameterGroup::checkSampleValid(const std::string &path)
             _regionList.erase(_regionList.begin() + i);
 }
 
-void SfzParameterGroup::checkFilter()
+void SfzParameterGroup::checkFilter(bool isSfe)
 {
-    _paramGlobaux.checkFilter();
+    _paramGlobaux.checkFilter(isSfe);
     for (size_t i = 0; i < _regionList.size(); i++)
-        _regionList[i].checkFilter();
+        _regionList[i].checkFilter(isSfe);
 }
 
 void SfzParameterGroup::checkKeyTrackedFilter()

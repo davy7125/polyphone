@@ -32,7 +32,7 @@ class SoundfontManager;
 class CsvFileInstPrst: public AbstractCsvFile
 {
 public:
-    CsvFileInstPrst(QString filePath, bool isPrst, bool rawValues);
+    CsvFileInstPrst(QString filePath, bool isPrst, bool isSfe, bool rawValues);
     bool write(SoundfontManager * sm, EltID idElt);
 
 protected:
@@ -45,6 +45,7 @@ private:
     AttributeValue * getAttributeValue(AttributeType type);
 
     bool _isPrst;
+    bool _isSfe; // Parameters of the SFe format written too
     bool _rawValues;
 
     AttributeValue _defaultValue;

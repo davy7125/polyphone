@@ -28,6 +28,9 @@
 #include "synthmath.h"
 #include "fastmaths.h"
 
+// Time of 0 s in the SFe files
+static const int16_t ZERO_TIME = -32768;
+
 AttributeBase::AttributeBase(AttributeType champ, bool isPrst) :
     _champ(champ),
     _realValue(0),
@@ -113,6 +116,7 @@ double AttributeBase::toRealValue(AttributeType champ, bool isPrst, AttributeVal
     case champ_decayModEnv: case champ_decayVolEnv:
     case champ_releaseModEnv: case champ_releaseVolEnv:
     case champ_delayModLFO: case champ_delayVibLFO:
+    case champ_decayModEnv2: case champ_releaseModEnv2: case champ_decay2VolEnv:
         realValue = (double)FastMaths::fastPow2(0.000833333f * storedValue.shValue); // 0.000833333 = 1/1200
         break;
     case champ_fineTune: case champ_coarseTune: case champ_keynumToVolEnvHold: case champ_keynumToVolEnvDecay:
@@ -121,6 +125,8 @@ double AttributeBase::toRealValue(AttributeType champ, bool isPrst, AttributeVal
     case champ_vibLfoToPitch: case champ_scaleTuning:
     case champ_startloopAddrsOffset: case champ_startAddrsOffset: case champ_endloopAddrsOffset:
     case champ_endAddrsOffset:
+    case champ_vibLfoToFilterFc: case champ_modEnv2ToPitch: case champ_modEnv2ToFilterFc:
+    case champ_keynumToModEnv2Hold: case champ_keynumToModEnv2Decay: case champ_modLfoStartPhase: case champ_vibLfoStartPhase:
     case champ_overridingRootKey: case champ_keynum: case champ_velocity: // can be -1 (not defined)
         realValue = storedValue.shValue;
         break;
@@ -131,16 +137,25 @@ double AttributeBase::toRealValue(AttributeType champ, bool isPrst, AttributeVal
     case champ_pan: case champ_initialFilterQ: case champ_sustainVolEnv:
     case champ_sustainModEnv: case champ_modLfoToVolume: case champ_reverbEffectsSend:
     case champ_chorusEffectsSend:
+    case champ_filterQOffset: case champ_vibLfoToVolume: case champ_modLfoToAmplitude: case champ_vibLfoToAmplitude:
+    case champ_sustainModEnv2: case champ_sustain2VolEnv: case champ_gain: case champ_variationEffectsSend:
         realValue = 0.1 * static_cast<double>(storedValue.shValue);
         break;
     case champ_sampleModes:
     case champ_exclusiveClass: case champ_sampleID:
+    case champ_filterType: case champ_modLfoWaveform: case champ_vibLfoWaveform: case champ_ignoreNoteOff:
         realValue = storedValue.wValue;
         break;
     case champ_startloopAddrsCoarseOffset: case champ_endloopAddrsCoarseOffset:
     case champ_startAddrsCoarseOffset: case champ_endAddrsCoarseOffset:
         realValue = storedValue.shValue * 32768;
         break;
+    case champ_fadeModLFO: case champ_fadeVibLFO: case champ_delayModEnv2: case champ_attackModEnv2: case champ_holdModEnv2:
+    case champ_delayVoice:
+        // The default value of these times is 0
+        realValue = (storedValue.shValue == ZERO_TIME) ? 0.0 : (double)FastMaths::fastPow2(0.000833333f * storedValue.shValue);
+        break;
+    case champ_maxFilterFc:
     case champ_initialFilterFc: case champ_freqModLFO: case champ_freqVibLFO:
         if (isPrst)
             realValue = (double)FastMaths::fastPow2(0.000833333f * storedValue.shValue); // 0.000833333 = 1/1200
@@ -177,6 +192,8 @@ AttributeValue AttributeBase::fromRealValue(AttributeType champ, bool isPrst, do
     case champ_keynumToModEnvHold: case champ_keynumToModEnvDecay: case champ_modEnvToPitch:
     case champ_modEnvToFilterFc: case champ_modLfoToPitch: case champ_modLfoToFilterFc:
     case champ_vibLfoToPitch: case champ_scaleTuning:
+    case champ_vibLfoToFilterFc: case champ_modEnv2ToPitch: case champ_modEnv2ToFilterFc:
+    case champ_keynumToModEnv2Hold: case champ_keynumToModEnv2Decay: case champ_modLfoStartPhase: case champ_vibLfoStartPhase:
     case champ_overridingRootKey: case champ_keynum: case champ_velocity: // can be -1 (not defined)
         storedValue.shValue = SynthMath::round16(realValue);
         break;
@@ -187,9 +204,12 @@ AttributeValue AttributeBase::fromRealValue(AttributeType champ, bool isPrst, do
     case champ_pan: case champ_initialFilterQ: case champ_sustainVolEnv:
     case champ_sustainModEnv: case champ_modLfoToVolume: case champ_reverbEffectsSend:
     case champ_chorusEffectsSend:
+    case champ_filterQOffset: case champ_vibLfoToVolume: case champ_modLfoToAmplitude: case champ_vibLfoToAmplitude:
+    case champ_sustainModEnv2: case champ_sustain2VolEnv: case champ_gain: case champ_variationEffectsSend:
         storedValue.shValue = SynthMath::round16(realValue * 10.);
         break;
     case champ_sampleModes: case champ_exclusiveClass: case champ_sampleID:
+    case champ_filterType: case champ_modLfoWaveform: case champ_vibLfoWaveform: case champ_ignoreNoteOff:
         storedValue.wValue = static_cast<uint16_t>(realValue + 0.5); // Only positive
         break;
     case champ_startloopAddrsCoarseOffset: case champ_endloopAddrsCoarseOffset:
@@ -210,8 +230,15 @@ AttributeValue AttributeBase::fromRealValue(AttributeType champ, bool isPrst, do
     case champ_attackModEnv: case champ_attackVolEnv:
     case champ_decayModEnv: case champ_decayVolEnv:
     case champ_releaseModEnv: case champ_releaseVolEnv:
+    case champ_decayModEnv2: case champ_releaseModEnv2: case champ_decay2VolEnv:
         storedValue.shValue = SynthMath::round16(1200. * std::log(SynthMath::max(0.001, realValue)) / 0.69314718056);
         break;
+    case champ_fadeModLFO: case champ_fadeVibLFO: case champ_delayModEnv2: case champ_attackModEnv2: case champ_holdModEnv2:
+    case champ_delayVoice:
+        storedValue.shValue = (!isPrst && realValue <= 0.0) ? ZERO_TIME :
+            SynthMath::round16(1200. * std::log(SynthMath::max(0.001, realValue)) / 0.69314718056);
+        break;
+    case champ_maxFilterFc:
     case champ_initialFilterFc:
         if (isPrst)
             storedValue.shValue = SynthMath::round16(1200. * std::log(SynthMath::max(0.001, realValue)) / 0.69314718056);
@@ -266,6 +293,7 @@ AttributeValue AttributeBase::getDefaultStoredValue(AttributeType champ, bool is
     case champ_holdModEnv: case champ_holdVolEnv:
     case champ_decayModEnv: case champ_decayVolEnv:
     case champ_releaseModEnv: case champ_releaseVolEnv:
+    case champ_decayModEnv2: case champ_releaseModEnv2: case champ_decay2VolEnv:
         value.shValue = isPrst ? 0 : -12000;
         break;
     case champ_velRange: case champ_keyRange:
@@ -278,10 +306,14 @@ AttributeValue AttributeBase::getDefaultStoredValue(AttributeType champ, bool is
     case champ_scaleTuning:
         value.shValue = isPrst ? 0 : 100;
         break;
-    case champ_initialFilterFc:
+    case champ_initialFilterFc: case champ_maxFilterFc:
         value.wValue = isPrst ? 0 : 13500;
         break;
-    default:
+    case champ_fadeModLFO: case champ_fadeVibLFO: case champ_delayModEnv2: case champ_attackModEnv2: case champ_holdModEnv2:
+    case champ_delayVoice:
+        value.shValue = isPrst ? 0 : ZERO_TIME;
+        break;
+    default: // 0
         break;
     }
 
@@ -316,6 +348,7 @@ void AttributeBase::getLimit(AttributeType champ, bool isPrst, int &min, int &ma
         break;
     case champ_modEnvToPitch: case champ_modLfoToPitch: case champ_vibLfoToPitch:
     case champ_modLfoToFilterFc: case champ_modEnvToFilterFc:
+    case champ_vibLfoToFilterFc: case champ_modEnv2ToPitch: case champ_modEnv2ToFilterFc:
         min = isPrst ? -24000 : -12000;
         max = isPrst ? 24000 : 12000;
         break;
@@ -331,7 +364,7 @@ void AttributeBase::getLimit(AttributeType champ, bool isPrst, int &min, int &ma
         min = isPrst ? -960 : 0;
         max = 960;
         break;
-    case champ_modLfoToVolume:
+    case champ_modLfoToVolume: case champ_vibLfoToVolume: case champ_filterQOffset:
         min = isPrst ? -1920 : -960;
         max = isPrst ? 1920 : 960;
         break;
@@ -352,7 +385,7 @@ void AttributeBase::getLimit(AttributeType champ, bool isPrst, int &min, int &ma
         min = isPrst ? -21000 : -12000;
         max = isPrst ? 21000 : 5000;
         break;
-    case champ_initialFilterFc:
+    case champ_initialFilterFc: case champ_maxFilterFc:
         min = isPrst ? -21000 : 1500;
         max = isPrst ? 21000 : 13500;
         break;
@@ -363,6 +396,7 @@ void AttributeBase::getLimit(AttributeType champ, bool isPrst, int &min, int &ma
     case champ_attackModEnv: case champ_attackVolEnv:
     case champ_decayModEnv: case champ_decayVolEnv:
     case champ_releaseModEnv: case champ_releaseVolEnv:
+    case champ_decayModEnv2: case champ_releaseModEnv2: case champ_decay2VolEnv:
         min = isPrst ? -21000 : -12000;
         max = isPrst ? 21000 : 8000;
         break;
@@ -371,13 +405,47 @@ void AttributeBase::getLimit(AttributeType champ, bool isPrst, int &min, int &ma
         max = 1440;
         break;
     case champ_sustainModEnv: case champ_reverbEffectsSend: case champ_chorusEffectsSend:
+    case champ_sustainModEnv2: case champ_variationEffectsSend:
         min = isPrst ? -1000 : 0;
         max = 1000;
         break;
     case champ_keynumToModEnvDecay: case champ_keynumToVolEnvDecay:
     case champ_keynumToModEnvHold: case champ_keynumToVolEnvHold:
+    case champ_keynumToModEnv2Hold: case champ_keynumToModEnv2Decay:
         min = isPrst ? -2400 : -1200;
         max = isPrst ? 2400 : 1200;
+        break;
+    case champ_filterType:
+        min = 0;
+        max = 4;
+        break;
+    case champ_modLfoWaveform: case champ_vibLfoWaveform:
+        min = 0;
+        max = 3;
+        break;
+    case champ_ignoreNoteOff:
+        min = 0;
+        max = 1;
+        break;
+    case champ_modLfoStartPhase: case champ_vibLfoStartPhase:
+        min = isPrst ? -360 : 0;
+        max = 360;
+        break;
+    case champ_modLfoToAmplitude: case champ_vibLfoToAmplitude:
+        min = isPrst ? -2000 : -1000;
+        max = isPrst ? 2000 : 1000;
+        break;
+    case champ_sustain2VolEnv: case champ_gain:
+        min = isPrst ? -2880 : -1440;
+        max = isPrst ? 2880 : 1440;
+        break;
+    case champ_fadeModLFO: case champ_fadeVibLFO: case champ_delayModEnv2: case champ_holdModEnv2: case champ_delayVoice:
+        min = isPrst ? -21000 : ZERO_TIME;
+        max = isPrst ? 21000 : 5000;
+        break;
+    case champ_attackModEnv2:
+        min = isPrst ? -21000 : ZERO_TIME;
+        max = isPrst ? 21000 : 8000;
         break;
     default:
         break;
@@ -433,6 +501,8 @@ AttributeValue AttributeBase::limit(AttributeType champ, AttributeValue value, b
         value.wValue = limit(value.wValue, min, max);
         break;
     default:
+        if (champ >= champ_filterType && champ <= champ_variationEffectsSend)
+            value.shValue = limit(value.shValue, min, max);
         break;
     }
 

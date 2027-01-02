@@ -28,6 +28,7 @@
 #include <QString>
 #include <QList>
 #include <QMap>
+#include <QSet>
 #include <QTextStream>
 #include "qmath.h"
 #include "basetypes.h"
@@ -49,6 +50,9 @@ public:
     /// dirPath is the root directory and must be created yet (otherwise a suffix will be added)
     QString convert(QString dirPath, EltID idSf2, bool presetPrefix, bool bankDir, bool gmSort);
 
+    /// Parameters of an SFe soundfont that could not be written
+    QStringList getLostParameters() const;
+
 private:
     SoundfontManager * _sf2;
     QMap<int, QPair<int, QString> > _mapSamples;
@@ -57,6 +61,7 @@ private:
     bool _bankSortEnabled, _gmSortEnabled;
     SfzWriter * _sfzWriter;
     QString _error; // First file that could not be written
+    QSet<int> _lostParameters;
 
     void exportPrst(QString dir, EltID id, bool presetPrefix);
     void checkWriting(bool isWritten, QString filePath);
@@ -69,6 +74,7 @@ private:
     void writeGroup(SfzParamList * listeParam, bool isPercKit);
     void writeRegion(SfzParamList * listeParam, QString pathSample, BalanceParameters *balance);
     void writeElement(AttributeType champ, double value);
+    void writeSfeParameters(SfzParamList * group, SfzParamList * region);
     void writeModulator(ModulatorData modData);
     bool isIncluded(SfzParamList * paramPrst, EltID idInstSmpl);
     static double dbToPercent(double dB) { return 100. * pow(10, -dB / 20); }

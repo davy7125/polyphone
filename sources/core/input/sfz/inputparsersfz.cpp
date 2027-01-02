@@ -53,7 +53,10 @@ void InputParserSfz::processInternal(QString fileName, SoundfontManager * sm, bo
     SfzReader reader;
     success = reader.read(fileName.toStdString(), builder, sf2Index == -1, options);
     if (success)
+    {
+        builder.finish();
         sf2Index = builder.getSf2Index();
+    }
     else if (reader.getError() == SfzReader::ERROR_RECURSION)
         error = tr("File recursion") + " (#include)";
     else

@@ -26,11 +26,21 @@
 #include "soundfontmanagerbuilder.h"
 #include "soundfontmanager.h"
 #include "sound.h"
+#include "sfeconversion.h"
+
+bool SoundfontManagerBuilder::s_isSfe = false;
 
 SoundfontManagerBuilder::SoundfontManagerBuilder(SoundfontManager * sm, int sf2Index) :
     _sm(sm),
-    _sf2Index(sf2Index)
+    _sf2Index(sf2Index),
+    _isSfe(s_isSfe && sf2Index == -1)
 {}
+
+void SoundfontManagerBuilder::finish()
+{
+    if (_isSfe)
+        SfeConversion(_sm).convertToSfe(_sf2Index, false);
+}
 
 EltID SoundfontManagerBuilder::toEltId(const Id &id) const
 {

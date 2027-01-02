@@ -129,6 +129,11 @@ SfzParameter::SfzParameter(std::string opcode, std::string valeur, const SfzCont
         _opcode = op_loop_mode;
         _strValue = valeurLow;
     }
+    else if (opcode == "looptype")
+    {
+        _opcode = op_loop_type;
+        _strValue = valeurLow;
+    }
     else if (opcode == "trigger")
     {
         _opcode = op_trigger;
@@ -207,6 +212,26 @@ SfzParameter::SfzParameter(std::string opcode, std::string valeur, const SfzCont
     else if (opcode == "effect2")
     {
         _opcode = op_chorus;
+        _dblValue = toDouble(valeurLow);
+    }
+    else if (opcode == "effect3")
+    {
+        _opcode = op_effect3;
+        _dblValue = toDouble(valeurLow);
+    }
+    else if (opcode == "amplfofade")
+    {
+        _opcode = op_modLFOfade;
+        _dblValue = toDouble(valeurLow);
+    }
+    else if (opcode == "fillfofade")
+    {
+        _opcode = op_filLFOfade;
+        _dblValue = toDouble(valeurLow);
+    }
+    else if (opcode == "pitchlfofade")
+    {
+        _opcode = op_vibLFOfade;
         _dblValue = toDouble(valeurLow);
     }
     else if (opcode == "filtype")

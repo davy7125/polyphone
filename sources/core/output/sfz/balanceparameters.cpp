@@ -73,6 +73,10 @@ void BalanceParameters::storeAttenuationAndPan(SoundfontManager * sf2, EltID idI
         }
     }
 
+    // Gain (SFe): another volume, positive if it is louder
+    SfzParamList paramInstSmpl(sf2, paramPrst, idInstSmpl);
+    attenuationDb -= SfzParamList::getValue(paramInst, &paramInstSmpl, champ_gain);
+
     // Compute the pan
     double pan = 0;
     if (sf2->isSet(idInstSmpl, champ_pan))

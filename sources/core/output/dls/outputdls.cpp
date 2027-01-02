@@ -24,14 +24,17 @@
 
 #include "outputdls.h"
 #include "conversion_dls.h"
+#include "sfeconversion.h"
 
 OutputDls::OutputDls() : AbstractOutput() {}
 
 void OutputDls::processInternal(QString fileName, SoundfontManager * sm, bool &success, QString &error, int sf2Index, QMap<QString, QVariant> & options)
 {
-    Q_UNUSED(sm)
     Q_UNUSED(options)
 
+    SfeConversion conversion(sm);
+    conversion.convertForDls(sf2Index);
     error = ConversionDls().convert(fileName, sf2Index);
     success = error.isEmpty();
+    setWarning(conversion.getLosses().join("; "));
 }

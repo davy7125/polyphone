@@ -136,8 +136,10 @@ ConversionDls::Instrument ConversionDls::getInstrument(int presetIndex)
     instrument.name = _sm->getQstr(idPrst, champ_name);
     int bank = _sm->get(idPrst, champ_wBank).wValue;
     int msb = bank & 0xFF, lsb = (bank >> 8) & 0x7F;
-    instrument.bank = (isDrumBank(msb, _sm->getFormat(_sf2Index)) ? Dls::F_INSTRUMENT_DRUMS :
-                                                                     static_cast<quint32>((msb & 0x7F) << 8 | lsb));
+    const SoundfontFormat format = _sm->getFormat(_sf2Index);
+    instrument.bank = (isDrumBank(msb, format) ? Dls::F_INSTRUMENT_DRUMS : 0);
+    if (instrument.bank == 0 || format == FORMAT_SFE) // In the SFe format, the drums have a bank too
+        instrument.bank |= static_cast<quint32>((msb & 0x7F) << 8 | lsb);
     instrument.program = _sm->get(idPrst, champ_wPreset).wValue & 0x7F;
 
     // Regions: combinations of the preset and instrument divisions
@@ -291,7 +293,9 @@ bool ConversionDls::getRegion(EltID idPrstInst, EltID idInstSmpl, Region &region
     region.fineTune = static_cast<qint16>(qBound(-32768, tuning, 32767));
 
     // Gain (the sf2 attenuations are multiplied by 0.4 in the synthesizers)
-    region.gain = static_cast<qint32>(qRound(-generators[champ_initialAttenuation] * DB_SF2_TO_REAL_DB * Dls::UNIT_SCALE));
+    // and the gain of an SFe soundfont
+    region.gain = static_cast<qint32>(qRound((qBound(-1440, generators[champ_gain], 1440) - generators[champ_initialAttenuation] * DB_SF2_TO_REAL_DB) *
+                                             Dls::UNIT_SCALE));
 
     // Loop
     qint64 loopStart = static_cast<qint64>(_sm->get(idSmpl, champ_dwStartLoop).dwValue) - start +

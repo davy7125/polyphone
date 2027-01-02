@@ -25,7 +25,8 @@
 #include "sfzparamlist.h"
 #include "soundfontmanager.h"
 
-SfzParamList::SfzParamList(SoundfontManager * sf2, EltID id)
+SfzParamList::SfzParamList(SoundfontManager * sf2, EltID id) :
+    _isSfe(sf2->getFormat(id.indexSf2) == FORMAT_SFE)
 {
     if (id.typeElement == elementPrstInst)
     {
@@ -39,7 +40,8 @@ SfzParamList::SfzParamList(SoundfontManager * sf2, EltID id)
     }
 }
 
-SfzParamList::SfzParamList(SoundfontManager * sf2, SfzParamList * paramPrst, EltID idInst)
+SfzParamList::SfzParamList(SoundfontManager * sf2, SfzParamList * paramPrst, EltID idInst) :
+    _isSfe(sf2->getFormat(idInst.indexSf2) == FORMAT_SFE)
 {
     if (idInst.typeElement == elementInst)
     {
@@ -192,7 +194,8 @@ SfzParamList::SfzParamList(SoundfontManager * sf2, SfzParamList * paramPrst, Elt
     }
 
     // Try to remove modLfoToPitch if vib LFO exists
-    if (_attributes.contains(champ_modLfoToPitch) && !_attributes.contains(champ_vibLfoToPitch))
+    if (_attributes.contains(champ_modLfoToPitch) && !_attributes.contains(champ_vibLfoToPitch) &&
+        !_attributes.contains(champ_vibLfoToFilterFc) && !_attributes.contains(champ_vibLfoToVolume))
     {
         int index = _attributes.indexOf(champ_modLfoToPitch);
         _attributes << champ_vibLfoToPitch;
@@ -275,6 +278,17 @@ SfzParamList::SfzParamList(SoundfontManager * sf2, SfzParamList * paramPrst, Elt
     prepend(champ_keynum);
     prepend(champ_overridingRootKey);
     prepend(champ_keyRange);
+}
+
+double SfzParamList::getValue(SfzParamList * group, SfzParamList * region, AttributeType champ)
+{
+    for (SfzParamList * list : { region, group })
+    {
+        const int index = list->findAttribute(champ);
+        if (index != -1)
+            return list->getValue(index);
+    }
+    return Attribute::getDefaultRealValue(champ, false);
 }
 
 void SfzParamList::adaptKeynum2()
@@ -616,6 +630,10 @@ void SfzParamList::merge(AttributeType attributeType, double value)
     case champ_sustainVolEnv: case champ_keynumToModEnvHold: case champ_keynumToModEnvDecay:
     case champ_sustainModEnv: case champ_modEnvToPitch: case champ_modEnvToFilterFc: case champ_modLfoToPitch:
     case champ_modLfoToFilterFc: case champ_vibLfoToPitch: case champ_modLfoToVolume:
+    case champ_filterQOffset: case champ_vibLfoToFilterFc: case champ_vibLfoToVolume: case champ_modLfoToAmplitude:
+    case champ_vibLfoToAmplitude: case champ_modLfoStartPhase: case champ_vibLfoStartPhase: case champ_modEnv2ToPitch:
+    case champ_modEnv2ToFilterFc: case champ_sustainModEnv2: case champ_keynumToModEnv2Hold: case champ_keynumToModEnv2Decay:
+    case champ_sustain2VolEnv: case champ_gain: case champ_variationEffectsSend:
         _attributeValues[index] += value;
         break;
     case champ_keynum: case champ_overridingRootKey: case champ_velocity: case champ_exclusiveClass:
@@ -626,6 +644,8 @@ void SfzParamList::merge(AttributeType attributeType, double value)
     case champ_decayVolEnv: case champ_releaseVolEnv: case champ_delayModEnv: case champ_attackModEnv:
     case champ_holdModEnv: case champ_decayModEnv: case champ_releaseModEnv: case champ_delayModLFO:
     case champ_freqModLFO: case champ_delayVibLFO: case champ_freqVibLFO:
+    case champ_maxFilterFc: case champ_fadeModLFO: case champ_fadeVibLFO: case champ_delayModEnv2: case champ_attackModEnv2:
+    case champ_holdModEnv2: case champ_decayModEnv2: case champ_releaseModEnv2: case champ_decay2VolEnv: case champ_delayVoice:
         _attributeValues[index] *= value;
         break;
     case champ_keyRange: case champ_velRange:{
@@ -669,6 +689,10 @@ double SfzParamList::limit(double val, AttributeType champ)
         champ == champ_startloopAddrsOffset || champ == champ_endloopAddrsOffset)
         return val;
 
+    // Alternating loop, in the SFe format only
+    if (champ == champ_sampleModes && _isSfe && val == 4.0)
+        return val;
+
     // Limits applied in method "fromRealValue"
     AttributeValue value = Attribute::fromRealValue(champ, false, val);
     return Attribute::toRealValue(champ, false, value);
@@ -680,7 +704,7 @@ void SfzParamList::processDescendingVelocityModulators()
     {
         ModulatorData modData = _modulators[i];
         if (!modData.srcOper.CC && modData.srcOper.Index == GeneralController::GC_noteOnVelocity &&
-            modData.srcOper.isDescending && !modData.srcOper.isBipolar && modData.srcOper.Type != ModType::typeSwitch &&
+            modData.srcOper.isDescending && !modData.srcOper.isBipolar && modData.srcOper.Type < ModType::typeSwitch &&
             !modData.amtSrcOper.CC && modData.amtSrcOper.Index == GeneralController::GC_noController &&
             modData.transOper == SFTransform::linear)
         {

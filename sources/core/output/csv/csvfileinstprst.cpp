@@ -28,9 +28,26 @@
 #include "soundfont.h"
 #include "instprst.h"
 #include "division.h"
+#include "sferules.h"
 
-CsvFileInstPrst::CsvFileInstPrst(QString filePath, bool isPrst, bool rawValues) : AbstractCsvFile(filePath),
+// Parameters of the SFe format, with their name
+static const QList<QPair<AttributeType, QString>> SFE_PARAMETERS = {
+    { champ_filterType, "filter type" }, { champ_maxFilterFc, "filter max cutoff" }, { champ_filterQOffset, "filter resonance offset" },
+    { champ_decay2VolEnv, "vol env decay 2" }, { champ_sustain2VolEnv, "vol env sustain 2" },
+    { champ_delayModEnv2, "mod env 2 delay" }, { champ_attackModEnv2, "mod env 2 attack" }, { champ_holdModEnv2, "mod env 2 hold" },
+    { champ_decayModEnv2, "mod env 2 decay" }, { champ_sustainModEnv2, "mod env 2 sustain" }, { champ_releaseModEnv2, "mod env 2 release" },
+    { champ_modEnv2ToPitch, "mod env 2 → pitch" }, { champ_modEnv2ToFilterFc, "mod env 2 → filter" },
+    { champ_keynumToModEnv2Hold, "key → mod env 2 hold" }, { champ_keynumToModEnv2Decay, "key → mod env 2 decay" },
+    { champ_modLfoToAmplitude, "mod LFO → amplitude" }, { champ_fadeModLFO, "mod LFO fade" }, { champ_modLfoWaveform, "mod LFO waveform" },
+    { champ_modLfoStartPhase, "mod LFO start phase" }, { champ_vibLfoToFilterFc, "vib LFO → filter" }, { champ_vibLfoToVolume, "vib LFO → volume" },
+    { champ_vibLfoToAmplitude, "vib LFO → amplitude" }, { champ_fadeVibLFO, "vib LFO fade" }, { champ_vibLfoWaveform, "vib LFO waveform" },
+    { champ_vibLfoStartPhase, "vib LFO start phase" }, { champ_gain, "gain" }, { champ_delayVoice, "voice delay" },
+    { champ_ignoreNoteOff, "ignore note-off" }, { champ_variationEffectsSend, "variation" }
+};
+
+CsvFileInstPrst::CsvFileInstPrst(QString filePath, bool isPrst, bool isSfe, bool rawValues) : AbstractCsvFile(filePath),
     _isPrst(isPrst),
+    _isSfe(isSfe),
     _rawValues(rawValues)
 {}
 
@@ -96,6 +113,10 @@ QList<QString> CsvFileInstPrst::getHeaders()
                 << "loop end offset"
                 << "loop end coarse offset";
     }
+    if (_isSfe)
+        for (const QPair<AttributeType, QString> &parameter : SFE_PARAMETERS)
+            if (!_isPrst || !SfeRules::isInstrumentOnly(parameter.first))
+                headers << parameter.second;
 
     return headers;
 }
@@ -138,6 +159,7 @@ bool CsvFileInstPrst::write(SoundfontManager * sm, EltID idElt)
             case 1: elements << "loop"; break;
             case 2: elements << "end only"; break;
             case 3: elements << "loop + end"; break;
+            case 4: elements << (_isSfe ? "alternating loop" : "4"); break;
             default: elements << QString::number(val->wValue); break;
             }
 
@@ -201,6 +223,10 @@ bool CsvFileInstPrst::write(SoundfontManager * sm, EltID idElt)
             elements << getShValue(champ_endloopAddrsOffset);
             elements << getShValue(champ_endloopAddrsCoarseOffset);
         }
+        if (_isSfe)
+            for (const QPair<AttributeType, QString> &parameter : SFE_PARAMETERS)
+                if (!_isPrst || !SfeRules::isInstrumentOnly(parameter.first))
+                    elements << getShValue(parameter.first);
 
         if (!this->writeLine(elements))
             return false;

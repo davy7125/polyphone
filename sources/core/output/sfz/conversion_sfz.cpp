@@ -23,6 +23,7 @@
 ***************************************************************************/
 
 #include "conversion_sfz.h"
+#include "sfeconversion.h"
 #include "soundfontmanager.h"
 #include "sampleutils.h"
 #include "samplewriterwav.h"
@@ -227,6 +228,8 @@ void ConversionSfz::exportPrst(QString dir, EltID id, bool presetPrefix)
             balance.computeSfzParameters();
             SfzParamList * paramInstSmpl = new SfzParamList(_sf2, paramPrst, idInstSmpl);
             writeRegion(paramInstSmpl, samplePath, &balance);
+            if (_sf2->getFormat(id.indexSf2) == FORMAT_SFE)
+                writeSfeParameters(paramInst, paramInstSmpl);
             delete paramInstSmpl;
             listProcessedInstSmpl << idInstSmpl;
         }
@@ -467,7 +470,7 @@ void ConversionSfz::writeElement(AttributeType champ, double value)
     case champ_sampleModes:
         if (value == 0.)
             _sfzWriter->addLine("loop_mode", "no_loop");
-        else if (value == 1.)
+        else if (value == 1. || value == 4.)
             _sfzWriter->addLine("loop_mode", "loop_continuous");
         else if (value == 2.)
         {
@@ -482,6 +485,109 @@ void ConversionSfz::writeElement(AttributeType champ, double value)
     }
 }
 
+void ConversionSfz::writeSfeParameters(SfzParamList * group, SfzParamList * region)
+{
+    // Parameters of the SFe format that have an equivalent, in each region since they may replace opcodes already written
+    auto get = [group, region](AttributeType champ) { return SfzParamList::getValue(group, region, champ); };
+    auto addLost = [this](AttributeType champ) { _lostParameters.insert(champ); };
+
+    // Filter
+    static const char * const FILTER_TYPES[] = { "lpf_2p", "hpf_2p", "bpf_2p", "pkf_2p", "brf_2p" };
+    const int filterType = qRound(get(champ_filterType));
+    if (filterType > 0 && filterType < 5)
+        _sfzWriter->addLine("fil_type", FILTER_TYPES[filterType]);
+    if (get(champ_filterQOffset) != 0.)
+        _sfzWriter->addLine("resonance", qMax(0., get(champ_initialFilterQ) + get(champ_filterQOffset)));
+
+    // The sfz format has an LFO for each of the pitch, the filter and the volume: only one of both LFOs can act on a target
+    auto writeLfo = [&](QString prefix, AttributeType depth, AttributeType otherDepth, bool isVibrato) {
+        bool isOther = false;
+        if (get(depth) == 0.)
+        {
+            if (get(otherDepth) == 0.)
+                return;
+            isOther = true;
+            isVibrato = !isVibrato;
+        }
+        else if (get(otherDepth) != 0. && otherDepth > champ_endOper)
+            addLost(otherDepth);
+        if (isOther)
+        {
+            _sfzWriter->addLine(prefix + "_delay", get(isVibrato ? champ_delayVibLFO : champ_delayModLFO));
+            _sfzWriter->addLine(prefix + "_freq", get(isVibrato ? champ_freqVibLFO : champ_freqModLFO));
+            _sfzWriter->addLine(prefix + "_depth", get(otherDepth));
+        }
+        const double fade = get(isVibrato ? champ_fadeVibLFO : champ_fadeModLFO);
+        if (fade > 0.)
+            _sfzWriter->addLine(prefix + "_fade", fade);
+        if (get(isVibrato ? champ_vibLfoWaveform : champ_modLfoWaveform) != 0.)
+            addLost(isVibrato ? champ_vibLfoWaveform : champ_modLfoWaveform);
+        if (get(isVibrato ? champ_vibLfoStartPhase : champ_modLfoStartPhase) != 0.)
+            addLost(isVibrato ? champ_vibLfoStartPhase : champ_modLfoStartPhase);
+    };
+    writeLfo("pitchlfo", champ_vibLfoToPitch, champ_modLfoToPitch, true);
+    writeLfo("fillfo", champ_modLfoToFilterFc, champ_vibLfoToFilterFc, false);
+    writeLfo("amplfo", champ_modLfoToVolume, champ_vibLfoToVolume, false);
+
+    // Same thing for the modulation envelopes, for the pitch and the filter
+    auto writeEnvelope = [&](QString prefix, AttributeType depth, AttributeType depth2) {
+        if (get(depth2) == 0.)
+            return;
+        if (get(depth) != 0.)
+        {
+            addLost(depth2);
+            return;
+        }
+        _sfzWriter->addLine(prefix + "_delay", get(champ_delayModEnv2));
+        _sfzWriter->addLine(prefix + "_attack", get(champ_attackModEnv2));
+        _sfzWriter->addLine(prefix + "_hold", get(champ_holdModEnv2));
+        _sfzWriter->addLine(prefix + "_decay", get(champ_decayModEnv2));
+        _sfzWriter->addLine(prefix + "_sustain", 100. - get(champ_sustainModEnv2));
+        _sfzWriter->addLine(prefix + "_release", get(champ_releaseModEnv2));
+        _sfzWriter->addLine(prefix + "_depth", qRound(get(depth2)));
+        if (get(champ_keynumToModEnvHold) != 0.)
+            _sfzWriter->addLine(prefix + "_holdcc133", 0);
+        if (get(champ_keynumToModEnvDecay) != 0.)
+            _sfzWriter->addLine(prefix + "_decaycc133", 0);
+        for (AttributeType champ : { champ_keynumToModEnv2Hold, champ_keynumToModEnv2Decay })
+            if (get(champ) != 0.)
+                addLost(champ);
+    };
+    writeEnvelope("pitcheg", champ_modEnvToPitch, champ_modEnv2ToPitch);
+    writeEnvelope("fileg", champ_modEnvToFilterFc, champ_modEnv2ToFilterFc);
+
+    // Playback
+    const int loopMode = qRound(get(champ_sampleModes));
+    if (loopMode == 4)
+        _sfzWriter->addLine("loop_type", "alternate");
+    if (get(champ_ignoreNoteOff) != 0.)
+    {
+        if (loopMode == 0)
+            _sfzWriter->addLine("loop_mode", "one_shot");
+        else
+            addLost(champ_ignoreNoteOff);
+    }
+    if (get(champ_delayVoice) > 0.)
+        _sfzWriter->addLine("delay", get(champ_delayVoice));
+    if (get(champ_variationEffectsSend) != 0.)
+        _sfzWriter->addLine("effect3", get(champ_variationEffectsSend));
+
+    // No equivalent
+    for (AttributeType champ : { champ_maxFilterFc, champ_modLfoToAmplitude, champ_vibLfoToAmplitude, champ_sustain2VolEnv })
+        if (get(champ) != Attribute::getDefaultRealValue(champ, false))
+            addLost(champ);
+}
+
+QStringList ConversionSfz::getLostParameters() const
+{
+    QList<int> parameters = _lostParameters.values();
+    std::sort(parameters.begin(), parameters.end());
+    QStringList names;
+    foreach (int parameter, parameters)
+        names << SfeConversion::getGeneratorName(parameter);
+    return names;
+}
+
 void ConversionSfz::writeModulator(ModulatorData modData)
 {
     // If the second source of the modulator is not set
@@ -494,7 +600,7 @@ void ConversionSfz::writeModulator(ModulatorData modData)
             if (modData.destOper == champ_initialFilterFc)
             {
                 // Further checks
-                if (modData.srcOper.Type == typeSwitch || modData.srcOper.isBipolar || modData.srcOper.isDescending)
+                if (modData.srcOper.Type >= typeSwitch || modData.srcOper.isBipolar || modData.srcOper.isDescending)
                     return;
 
                 _sfzWriter->addLine("fil_veltrack", modData.amount);
@@ -504,7 +610,7 @@ void ConversionSfz::writeModulator(ModulatorData modData)
             if (modData.destOper == champ_initialAttenuation)
             {
                 // Further checks
-                if (modData.srcOper.Type == typeSwitch || modData.srcOper.isBipolar)
+                if (modData.srcOper.Type >= typeSwitch || modData.srcOper.isBipolar)
                     return;
 
                 int value = static_cast<int>(modData.amount / 9.6 + 0.5);
@@ -522,7 +628,7 @@ void ConversionSfz::writeModulator(ModulatorData modData)
             if (modData.destOper == champ_initialFilterFc)
             {
                 // Further checks
-                if (modData.srcOper.Type == typeSwitch)
+                if (modData.srcOper.Type >= typeSwitch)
                     return;
 
                 // Key center and amount

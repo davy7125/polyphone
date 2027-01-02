@@ -37,13 +37,10 @@ static const quint32 MAX_SILENCE = 28800000;
 
 SfeConversion::SfeConversion(SoundfontManager * sm) :
     _sm(sm),
-    _sf2Index(-1),
-    _lostModulators(0),
-    _lostCurves(0),
-    _alternatingLoops(0),
-    _ignoredDivisions(0),
-    _unknownGenerators(0)
-{}
+    _sf2Index(-1)
+{
+    this->resetLosses();
+}
 
 /// Access to the soundfont
 
@@ -298,7 +295,7 @@ std::vector<SfeCurve> SfeConversion::getSfeDefaultCurves()
 
 void SfeConversion::convertToSfe(int sf2Index, bool isExtended)
 {
-    _losses.clear();
+    this->resetLosses();
     _sf2Index = sf2Index;
     EltID id(elementSf2, sf2Index);
     if (!_sm->isValid(id) || _sm->getFormat(sf2Index) == FORMAT_SFE)
@@ -556,17 +553,37 @@ SfeConversion::ModulatorConversion SfeConversion::convertModulatorsToSfe(const Q
 void SfeConversion::resetLosses()
 {
     _losses.clear();
+    _isGainKept = false;
     _lostGenerators.clear();
     _lostModulators = _lostCurves = _alternatingLoops = _ignoredDivisions = _unknownGenerators = 0;
 }
 
-void SfeConversion::convertFromSfe(int sf2Index, bool isSf3)
+void SfeConversion::convertForDls(int sf2Index)
 {
     this->resetLosses();
     _sf2Index = sf2Index;
     EltID id(elementSf2, sf2Index);
     if (!_sm->isValid(id) || _sm->getFormat(sf2Index) != FORMAT_SFE)
         return;
+    _isGainKept = true;
+    this->convertElementsFromSfe();
+    this->convertSamplesFromSfe(false);
+    this->addElementLosses("dls");
+}
+
+void SfeConversion::convertForSfz(int sf2Index)
+{
+    this->resetLosses();
+    _sf2Index = sf2Index;
+    EltID id(elementSf2, sf2Index);
+    if (_sm->isValid(id) && _sm->getFormat(sf2Index) == FORMAT_SFE)
+        this->convertSamplesFromSfe(false);
+}
+
+void SfeConversion::convertElementsFromSfe()
+{
+    const int sf2Index = _sf2Index;
+    EltID id(elementSf2, sf2Index);
 
     // Instruments and presets, with the default modulators and the curves of the SFe file
     const std::vector<SfeCurve> curves = _sm->getSoundfonts()->getSoundfont(sf2Index)->getCurves();
@@ -601,6 +618,16 @@ void SfeConversion::convertFromSfe(int sf2Index, bool isSf3)
     }
     if (!curves.empty())
         _sm->set(id, champ_curves, QString());
+}
+
+void SfeConversion::convertFromSfe(int sf2Index, bool isSf3)
+{
+    this->resetLosses();
+    _sf2Index = sf2Index;
+    EltID id(elementSf2, sf2Index);
+    if (!_sm->isValid(id) || _sm->getFormat(sf2Index) != FORMAT_SFE)
+        return;
+    this->convertElementsFromSfe();
     this->convertSamplesFromSfe(isSf3);
     this->convertPresetsFromSfe();
 
@@ -634,14 +661,20 @@ void SfeConversion::convertFromSfe(int sf2Index, bool isSf3)
         isTextShortened |= (_sm->getQstr(id, champ) != text);
     }
 
-    // Everything that is lost
+    this->addElementLosses(isSf3 ? "sf3" : "sf2");
+    if (isTextShortened)
+        addLoss(tr("general information longer than 255 characters, shortened"));
+}
+
+void SfeConversion::addElementLosses(QString format)
+{
     QStringList generators;
     for (QMap<int, int>::const_iterator it = _lostGenerators.constBegin(); it != _lostGenerators.constEnd(); ++it)
         generators << QString("%1 (%2)").arg(getGeneratorName(it.key())).arg(it.value());
     if (!generators.isEmpty())
-        addLoss(tr("parameters that do not exist in the sf2 format, with their number of divisions: %1").arg(generators.join(", ")));
+        addLoss(tr("parameters that do not exist in the %1 format, with their number of divisions: %2").arg(format).arg(generators.join(", ")));
     if (_lostModulators > 0)
-        addLoss(tr("modulators using a parameter or a source that does not exist in the sf2 format: %1").arg(_lostModulators));
+        addLoss(tr("modulators using a parameter or a source that does not exist in the %1 format: %2").arg(format).arg(_lostModulators));
     if (_lostCurves > 0)
         addLoss(tr("modulators using a custom curve: %1").arg(_lostCurves));
     if (_alternatingLoops > 0)
@@ -650,8 +683,6 @@ void SfeConversion::convertFromSfe(int sf2Index, bool isSf3)
         addLoss(tr("divisions that are not played because of an unknown parameter, removed: %1").arg(_ignoredDivisions));
     if (_unknownGenerators > 0)
         addLoss(tr("unknown parameters: %1").arg(_unknownGenerators));
-    if (isTextShortened)
-        addLoss(tr("general information longer than 255 characters, shortened"));
 }
 
 void SfeConversion::convertElementFromSfe(EltID idElement, const QList<ModulatorData> &defaultModulators, const std::vector<SfeCurve> &curves)
@@ -748,7 +779,7 @@ void SfeConversion::convertGeneratorsFromSfe(EltID idDivision)
     EltID idGen = getGeneratorId(idDivision);
     foreach (int i, _sm->getSiblings(idGen))
     {
-        if (i <= champ_endOper)
+        if (i <= champ_endOper || (i == champ_gain && _isGainKept))
             continue;
         _sm->reset(idDivision, static_cast<AttributeType>(i));
         _lostGenerators[i]++;

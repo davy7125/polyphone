@@ -48,11 +48,12 @@ public:
 
     // Decode (velToFilterType: default modulator of the velocity to the filter, see ModulatorData)
     void decode(ISoundfontBuilder * sf2, ISoundfontBuilder::Id idElt, int velToFilterType);
+    void decodeSfe(ISoundfontBuilder * sf2, const ISoundfontBuilder::Id &idElt); // What the SFe format adds
     std::vector<int> getSampleIndex(ISoundfontBuilder * sf2, ISoundfontBuilder::Id idElt, const std::string &pathSfz) const;
     void adaptLoop(int startLoop, int endLoop, int length);
     void adjustCorrection(const std::string &path, int defaultCorrection);
     bool sampleValid(const std::string &path);
-    void checkFilter();
+    void checkFilter(bool isSfe);
     void checkKeyTrackedFilter(bool remove);
     void adjustVolume(double offset);
     void adjustCorrection(int offset, int defaultCorrection);

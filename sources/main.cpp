@@ -29,6 +29,7 @@
 #include <QDir>
 #include <QScreen>
 #include "sfeconversion.h"
+#include "soundfontmanagerbuilder.h"
 #include "soundfontmanager.h"
 #include "utils.h"
 #include "soundfonts.h"
@@ -174,6 +175,7 @@ int convertFile(Options &options, QString inputPath)
     // Load input file
     writeLine(QObject::tr("Loading file \"%1\"...").arg(inputPath));
     AbstractInputParser * input = InputFactory::getInput(inputFile.absoluteFilePath());
+    SoundfontManagerBuilder::createSfe(options.mode() == Options::MODE_CONVERSION_TO_SFE);
     input->process(false);
     if (!input->isSuccess())
     {

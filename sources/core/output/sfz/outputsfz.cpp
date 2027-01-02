@@ -25,13 +25,12 @@
 #include "outputsfz.h"
 #include "soundfontmanager.h"
 #include "conversion_sfz.h"
+#include "sfeconversion.h"
 
 OutputSfz::OutputSfz() : AbstractOutput() {}
 
 void OutputSfz::processInternal(QString fileName, SoundfontManager * sm, bool &success, QString &error, int sf2Index, QMap<QString, QVariant> & options)
 {
-    Q_UNUSED(sm)
-
     // Directory (possibly remove the extension .sfz)
     if (fileName.endsWith(".sfz"))
         fileName = QFileInfo(fileName).absolutePath() + "/" + QFileInfo(fileName).completeBaseName();
@@ -42,6 +41,15 @@ void OutputSfz::processInternal(QString fileName, SoundfontManager * sm, bool &s
     bool gmSort = options["gmsort"].toBool();
 
     // Convert
-    error = ConversionSfz().convert(fileName, EltID(elementSf2, sf2Index), presetPrefix, bankDir, gmSort);
+    SfeConversion sfeConversion(sm);
+    sfeConversion.convertForSfz(sf2Index);
+    ConversionSfz conversion;
+    error = conversion.convert(fileName, EltID(elementSf2, sf2Index), presetPrefix, bankDir, gmSort);
     success = error.isEmpty();
+    QStringList losses = sfeConversion.getLosses();
+    const QStringList lostParameters = conversion.getLostParameters();
+    if (!lostParameters.isEmpty())
+        losses << QCoreApplication::translate("SfeConversion", "parameters without equivalent in the %1 format: %2")
+                      .arg("sfz").arg(lostParameters.join(", "));
+    setWarning(losses.join("; "));
 }

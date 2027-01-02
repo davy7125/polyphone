@@ -41,11 +41,15 @@ public:
     int attributeCount() { return _attributes.count(); }
     int findAttribute(AttributeType champ) { return _attributes.indexOf(champ); }
 
+    // Value of an attribute in a region, otherwise in its group, otherwise the default one
+    static double getValue(SfzParamList * group, SfzParamList * region, AttributeType champ);
+
     // Modulators
     int modulatorCount() { return _modulators.count(); }
     ModulatorData getModulator(int num) { return _modulators.at(num); }
 
 private:
+    bool _isSfe;
     QList<AttributeType> _attributes;
     QList<double> _attributeValues;
     QList<ModulatorData> _modulators;

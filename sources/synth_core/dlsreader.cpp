@@ -920,7 +920,7 @@ void DlsReader::createInstrument(const Instrument &instrument, std::vector<Zone>
     double minAttenuation = 0;
     for (const Zone &zone : zones)
         minAttenuation = std::min(minAttenuation, zone.attenuation);
-    int presetAttenuation = std::max(-1440, qtRound(minAttenuation));
+    int presetAttenuation = _sm->isSfe() ? 0 : std::max(-1440, qtRound(minAttenuation));
 
     // Instrument
     Id idInst(ISoundfontBuilder::TYPE_INSTRUMENT);
@@ -993,6 +993,12 @@ void DlsReader::createInstrument(const Instrument &instrument, std::vector<Zone>
         value.shValue = static_cast<int16_t>(bound(0, qtRound(zone.attenuation) - presetAttenuation, 1440));
         if (value.shValue != 0)
             _sm->set(idInstSmpl, champ_initialAttenuation, value);
+        if (_sm->isSfe() && zone.attenuation < 0)
+        {
+            // In true cB
+            value.shValue = static_cast<int16_t>(bound(0, qtRound(-zone.attenuation * DB_SF2_TO_REAL_DB), 1440));
+            _sm->set(idInstSmpl, champ_gain, value);
+        }
 
         writeModulators(_sm, idInstSmpl, zone.modulators, modulatorIndex);
     }
@@ -1011,12 +1017,18 @@ void DlsReader::createInstrument(const Instrument &instrument, std::vector<Zone>
             break;
         }
     }
+    if (_sm->isSfe())
+        _sm->simplify(idInst, champ_gain);
 
     // Preset, drums being in the bank 128
     int bank;
     int preset = instrument.program & 0x7F;
     if (instrument.bank & Dls::F_INSTRUMENT_DRUMS)
+    {
         bank = 128;
+        if (_sm->isSfe()) // The drums have a bank too
+            bank |= ((instrument.bank >> 8) & 0x7F) | ((instrument.bank & 0x7F) << 8);
+    }
     else
     {
         int msb = (instrument.bank >> 8) & 0x7F;

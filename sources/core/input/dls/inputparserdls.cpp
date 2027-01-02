@@ -56,7 +56,10 @@ void InputParserDls::processInternal(QString fileName, SoundfontManager * sm, bo
     success = reader.read(source, fileName.toStdString(), builder);
     file.close();
     if (success)
+    {
+        builder.finish();
         sf2Index = builder.getSf2Index();
+    }
     else
         error = tr("This is not a DLS file.");
 }
