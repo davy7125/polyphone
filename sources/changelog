@@ -2,6 +2,7 @@ polyphone (2.8) UNRELEASED; urgency=low
 
   * (new) bank LSB of the presets (MIDI controller 32), shown when it is used or requested, and kept during the import and export of dls and sfz files
   * (new) soundfonts with more than 65535 divisions, parameters or modulators can be opened and saved (xdta extension of the sf2 format, written only if necessary with a warning)
+  * (new) version for Windows on ARM64 processors (installer and portable version)
   * (improvement) the table of the instruments and presets can show only the parameters having a value (button "Used"), another one being added with "+"
   * (improvement) the page of the envelopes becomes "Envelopes, LFOs, filter": the LFOs are drawn on the time axis of the envelopes and the response of the filter shows the range swept by the modulation envelope and LFO
   * (improvement) the delay and the frequency of the LFOs, the cutoff and the resonance of the filter can be changed by moving points in the graphs
