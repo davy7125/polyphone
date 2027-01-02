@@ -69,6 +69,7 @@ Three buttons above the list of instruments (the presets of the soundfont) choos
 : Each MIDI channel plays its own instrument, chosen in its row.
   The choice :guilabel:`Program change` plays the instrument chosen by the bank select and program change messages received by the channel, as a General MIDI synthesizer does: the bank 128 is then used on the channel 10, for the drums.
   The instrument played is displayed on the right of each row.
+  If the soundfont doesn't have the bank LSB requested (controller 32), the instrument of the same bank without LSB is played.
   This mode is convenient for playing a MIDI file arranged for several instruments.
 
 :guilabel:`MPE`

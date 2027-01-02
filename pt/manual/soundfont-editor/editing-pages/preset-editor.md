@@ -34,3 +34,15 @@ Uma predefinição é identificada por um número de predefinição e um número
 Cada banco comporta 128 predefinições (numeradas de 0 a 127).
 
 O último banco (128) é geralmente usado para kits de percussão.
+
+
+### LSB do banco {#doc_lsb}
+
+
+O número de banco é aquele escolhido pelo controlador MIDI 0, também chamado de MSB.
+O botão :guilabel:`+ LSB`, ao lado do número de banco, exibe um segundo número entre 0 e 127: o LSB do banco, escolhido pelo controlador MIDI 32.
+Ele é usado, por exemplo, pelo [padrão XG](manual/annexes/midi-standards.md#doc_xg) para oferecer variações de um instrumento.
+Assim que uma predefinição da soundfont usa um LSB, ele é exibido para todas as predefinições e escrito em caracteres pequenos após o número de banco nas listas.
+
+Muitos reprodutores não conseguem tocar uma predefinição cujo LSB não seja 0: use-o somente se a soundfont for destinada a um reprodutor compatível.
+No Polyphone e em seu [plugin](manual/plugin.md), quando o LSB pedido por uma mensagem MIDI não existe na soundfont, a predefinição do mesmo banco sem LSB é tocada.

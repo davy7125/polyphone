@@ -34,3 +34,15 @@ Un conjunto se identifica con un número de conjunto y un número de banco; esta
 Cada banco contiene 128 conjuntos (numerados de 0 a 127).
 
 El último banco (128) se usa normalmente para los kits de percusión.
+
+
+### LSB del banco {#doc_lsb}
+
+
+El número de banco es el que elige el controlador MIDI 0, también llamado MSB.
+El botón :guilabel:`+ LSB`, junto al número de banco, muestra un segundo número entre 0 y 127: el LSB del banco, que elige el controlador MIDI 32.
+Lo usa, por ejemplo, el [estándar XG](manual/annexes/midi-standards.md#doc_xg) para ofrecer variaciones de un instrumento.
+En cuanto un conjunto del soundfont usa un LSB, este se muestra para todos los conjuntos y se escribe en caracteres pequeños tras el número de banco en las listas.
+
+Muchos reproductores no pueden reproducir un conjunto cuyo LSB no sea 0: úsalo solo si el soundfont está destinado a un reproductor compatible.
+En Polyphone y en su [plugin](manual/plugin.md), cuando el LSB pedido por un mensaje MIDI no existe en el soundfont, se toca el conjunto del mismo banco sin LSB.

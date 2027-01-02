@@ -47,7 +47,7 @@ Los elementos de la parte izquierda de la barra de herramientas sirven para las 
 
 En la parte derecha de la barra de herramientas pueden aparecer algunos iconos según el [editor](manual/soundfont-editor/editing-pages/index.md) que se muestre:
 
-* al editar un instrumento, se puede cambiar entre la ![tabla](images/toolbar_table.png "tabla"){.inline} [vista de tabla](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), el ![rangos](images/toolbar_range.png "rangos"){.inline} [editor de rangos](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), el ![envolvente](images/toolbar_adsr.png "envolvente"){.inline} [editor de envolventes](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) y la ![timbre](images/toolbar_timbre.png "timbre"){.inline} [vista de timbre](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre),
+* al editar un instrumento, se puede cambiar entre la ![tabla](images/toolbar_table.png "tabla"){.inline} [vista de tabla](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), el ![rangos](images/toolbar_range.png "rangos"){.inline} [editor de rangos](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), la página ![envolvente](images/toolbar_adsr.png "envolvente"){.inline} [envolventes, LFO y filtro](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) y la ![timbre](images/toolbar_timbre.png "timbre"){.inline} [vista de timbre](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre),
 * al editar un conjunto, se puede cambiar entre la ![tabla](images/toolbar_table.png "tabla"){.inline} vista de tabla y el ![rangos](images/toolbar_range.png "rangos"){.inline} editor de rangos,
 * se puede cambiar entre la [información general](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md) y los [moduladores por defecto](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) del soundfont cuando se selecciona el encabezado :guilabel:`General`,
 * en los demás casos no se muestra nada.
@@ -342,7 +342,8 @@ Soundfont
 Conjunto
 : Con :guilabel:`Auto`, los conjuntos se eligen mediante los cambios de programa del archivo (banco 128 en el canal 10, para la percusión) y el conjunto actual se muestra entre paréntesis.
   En caso contrario, se toca el conjunto elegido en la lista, pida lo que pida el archivo.
-  Si el soundfont no tiene el conjunto pedido por el archivo, se muestra un icono de aviso y las notas del canal no se tocan.
+  Si el archivo pide un LSB de banco (controlador 32) que el soundfont no tiene, se toca el conjunto del mismo banco sin LSB.
+  Si este conjunto tampoco existe, se muestra un icono de aviso y las notas del canal no se tocan.
 
 Volumen
 : El LED se enciende cuando empiezan notas, y el deslizador cambia el volumen del canal de -40 a +10 dB (un doble clic lo devuelve a 0 dB).

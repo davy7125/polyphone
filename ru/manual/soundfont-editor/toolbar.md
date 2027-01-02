@@ -47,7 +47,7 @@
 
 В правой части панели инструментов в зависимости от отображаемого [редактора](manual/soundfont-editor/editing-pages/index.md) могут появляться значки:
 
-* при редактировании инструмента можно переключаться между ![таблица](images/toolbar_table.png "таблица"){.inline} [табличным видом](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), ![диапазоны](images/toolbar_range.png "диапазоны"){.inline} [редактором диапазонов](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), ![огибающие](images/toolbar_adsr.png "огибающие"){.inline} [редактором огибающих](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) и ![тембр](images/toolbar_timbre.png "тембр"){.inline} [видом тембра](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre),
+* при редактировании инструмента можно переключаться между ![таблица](images/toolbar_table.png "таблица"){.inline} [табличным видом](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), ![диапазоны](images/toolbar_range.png "диапазоны"){.inline} [редактором диапазонов](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), ![огибающие](images/toolbar_adsr.png "огибающие"){.inline} [огибающими, ГНЧ и фильтром](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) и ![тембр](images/toolbar_timbre.png "тембр"){.inline} [видом тембра](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre),
 * при редактировании пресета можно переключаться между ![таблица](images/toolbar_table.png "таблица"){.inline} табличным видом и ![диапазоны](images/toolbar_range.png "диапазоны"){.inline} редактором диапазонов,
 * можно переключаться между [общей информацией](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md) и [модуляторами по умолчанию](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) SoundFont, когда выбран заголовок :guilabel:`Общее`,
 * в остальных случаях ничего не отображается.
@@ -342,7 +342,8 @@ SoundFont
 Пресет
 : При значении :guilabel:`Авто` пресеты выбираются сообщениями смены программы из файла (банк 128 на канале 10, для ударных), а текущий пресет отображается в скобках.
   В противном случае играет пресет, выбранный в списке, независимо от того, что запрашивает файл.
-  Если в SoundFont нет пресета, запрошенного файлом, отображается значок предупреждения и ноты канала не воспроизводятся.
+  Если файл запрашивает LSB банка (контроллер 32), которого нет в SoundFont, воспроизводится пресет того же банка без LSB.
+  Если нет и этого пресета, отображается значок предупреждения и ноты канала не воспроизводятся.
 
 Громкость
 : Индикатор загорается, когда начинаются ноты, а ползунок меняет громкость канала от -40 до +10 дБ (двойной щелчок возвращает её к 0 дБ).

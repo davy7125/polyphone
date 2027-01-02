@@ -47,7 +47,7 @@ Die Elemente im linken Teil der Werkzeugleiste dienen häufig verwendeten Bearbe
 
 Im rechten Teil der Werkzeugleiste können je nach angezeigtem [Editor](manual/soundfont-editor/editing-pages/index.md) einige Symbole erscheinen:
 
-* beim Bearbeiten eines Instruments kann zwischen der ![Tabelle](images/toolbar_table.png "Tabelle"){.inline} [Tabellenansicht](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), dem ![Bereiche](images/toolbar_range.png "Bereiche"){.inline} [Bereichseditor](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), dem ![Hüllkurven](images/toolbar_adsr.png "Hüllkurven"){.inline} [Hüllkurveneditor](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) und der ![Klangfarbe](images/toolbar_timbre.png "Klangfarbe"){.inline} [Klangfarbenansicht](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) gewechselt werden,
+* beim Bearbeiten eines Instruments kann zwischen der ![Tabelle](images/toolbar_table.png "Tabelle"){.inline} [Tabellenansicht](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), dem ![Bereiche](images/toolbar_range.png "Bereiche"){.inline} [Bereichseditor](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), der Seite ![Hüllkurven](images/toolbar_adsr.png "Hüllkurven"){.inline} [Hüllkurven, LFOs und Filter](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) und der ![Klangfarbe](images/toolbar_timbre.png "Klangfarbe"){.inline} [Klangfarbenansicht](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) gewechselt werden,
 * beim Bearbeiten eines Presets kann zwischen der ![Tabelle](images/toolbar_table.png "Tabelle"){.inline} Tabellenansicht und dem ![Bereiche](images/toolbar_range.png "Bereiche"){.inline} Bereichseditor gewechselt werden,
 * bei ausgewählter Überschrift :guilabel:`Allgemein` kann zwischen den [allgemeinen Informationen](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md) und den [Standardmodulatoren](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) des Soundfonts gewechselt werden,
 * andernfalls wird nichts angezeigt.
@@ -342,7 +342,8 @@ Soundfont
 Preset
 : Mit :guilabel:`Auto` werden die Presets durch die Programmwechsel der Datei gewählt (Bank 128 auf Kanal 10, für das Schlagzeug), und das aktuelle Preset wird in Klammern angezeigt.
   Andernfalls wird das in der Liste gewählte Preset gespielt, unabhängig davon, was die Datei anfordert.
-  Enthält der Soundfont das von der Datei angeforderte Preset nicht, wird ein Warnsymbol angezeigt und die Noten des Kanals werden nicht gespielt.
+  Fordert die Datei ein Bank-LSB (Controller 32) an, das der Soundfont nicht enthält, wird das Preset derselben Bank ohne LSB gespielt.
+  Gibt es auch dieses Preset nicht, wird ein Warnsymbol angezeigt und die Noten des Kanals werden nicht gespielt.
 
 Lautstärke
 : Die LED leuchtet auf, wenn Noten beginnen, und der Schieberegler ändert die Lautstärke des Kanals von -40 bis +10 dB (ein Doppelklick setzt sie auf 0 dB zurück).

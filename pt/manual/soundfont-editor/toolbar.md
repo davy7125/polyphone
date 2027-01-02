@@ -47,7 +47,7 @@ Os elementos da parte esquerda da barra de ferramentas servem para as funções 
 
 Na parte direita da barra de ferramentas, alguns ícones podem aparecer, dependendo do [editor](manual/soundfont-editor/editing-pages/index.md) exibido:
 
-* é possível alternar entre a ![tabela](images/toolbar_table.png "tabela"){.inline} [visualização em tabela](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), o ![alcances](images/toolbar_range.png "alcances"){.inline} [editor de alcances](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), o ![envelope](images/toolbar_adsr.png "envelope"){.inline} [editor de envelopes](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) e a ![timbre](images/toolbar_timbre.png "timbre"){.inline} [visualização do timbre](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) ao editar um instrumento,
+* é possível alternar entre a ![tabela](images/toolbar_table.png "tabela"){.inline} [visualização em tabela](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), o ![alcances](images/toolbar_range.png "alcances"){.inline} [editor de alcances](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), a página ![envelope](images/toolbar_adsr.png "envelope"){.inline} [envelopes, LFOs e filtro](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) e a ![timbre](images/toolbar_timbre.png "timbre"){.inline} [visualização do timbre](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) ao editar um instrumento,
 * é possível alternar entre a ![tabela](images/toolbar_table.png "tabela"){.inline} visualização em tabela e o ![alcances](images/toolbar_range.png "alcances"){.inline} editor de alcances ao editar uma predefinição,
 * é possível alternar entre as [informações gerais](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md) e os [moduladores padrão](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) da soundfont quando o cabeçalho :guilabel:`Geral` está selecionado,
 * nada é exibido nos demais casos.
@@ -342,7 +342,8 @@ Soundfont
 Predefinição
 : Com :guilabel:`Auto`, as predefinições são escolhidas pelas mudanças de programa do arquivo (banco 128 no canal 10, para a percussão) e a predefinição atual é exibida entre parênteses.
   Caso contrário, a predefinição escolhida na lista é tocada, independentemente do que o arquivo pedir.
-  Se a soundfont não tiver a predefinição pedida pelo arquivo, um ícone de aviso é exibido e as notas do canal não são tocadas.
+  Se o arquivo pedir um LSB de banco (controlador 32) que a soundfont não tem, a predefinição do mesmo banco sem LSB é tocada.
+  Se essa predefinição também não existir, um ícone de aviso é exibido e as notas do canal não são tocadas.
 
 Volume
 : O LED acende quando notas começam, e o controle deslizante altera o volume do canal de -40 a +10 dB (um clique duplo o restaura para 0 dB).

@@ -34,14 +34,14 @@ Direitos autorais
 Comentários
 : Informações não incluídas em nenhuma das categorias anteriores (o texto pode conter qualquer caractere UTF-8).
 
-Profundidade de bits
-: Indica se as amostras são armazenadas com resolução de 16 bits ou de 24 bits (neste caso, a compressão não é permitida).
-  Observe que amostras de 24 bits podem não ser suportadas por alguns sintetizadores.
+Formato
+: Formato em que a soundfont é salva. :guilabel:`Padrão (.sf2)` é lido por todos os reprodutores.
+  :guilabel:`Comprimido (.sf3)` é o [formato sf3](manual/annexes/the-different-soundfont-formats.md#doc_sf3), lido apenas por alguns reprodutores: as amostras podem ser comprimidas uma a uma, para um arquivo muito menor, com um botão exibido nesse caso no [editor de amostras](manual/soundfont-editor/editing-pages/sample-editor.md).
+  O Polyphone altera a extensão do arquivo .sf2 / .sf3 ao salvar, se necessário.
 
-Compressão
-: Ativa a compressão das amostras (neste caso, a profundidade de bits é definida como 16 bits). Se esta opção estiver ativada, um botão de compressão é exibido no [editor de amostras](manual/soundfont-editor/editing-pages/sample-editor.md).
-  A compressão é um recurso oferecido pelo [formato sf3](manual/annexes/the-different-soundfont-formats.md#doc_sf3) e pode não ser suportada por todos os sintetizadores.
-  Ativar ou desativar esta opção determina o formato do arquivo ao salvar, e o Polyphone altera a extensão do arquivo .sf2 / .sf3 se necessário.
+Resolução
+: Indica se as amostras são armazenadas com resolução de 16 bits ou de 24 bits (sempre 16 bits no formato comprimido).
+  Observe que amostras de 24 bits podem não ser suportadas por alguns sintetizadores.
 
 
 ## Informações gerais {#doc_info}
@@ -72,7 +72,7 @@ Nome e tamanho do arquivo
 
 É feita uma contagem:
 
-* do número de [amostras](manual/soundfont-editor/editing-pages/sample-editor.md), de amostras não utilizadas e de amostras duplicadas,
+* do número de [amostras](manual/soundfont-editor/editing-pages/sample-editor.md), de amostras não utilizadas e de amostras duplicadas, bem como de amostras comprimidas se o formato for :guilabel:`Comprimido (.sf3)`,
 * do número de [instrumentos](manual/soundfont-editor/editing-pages/instrument-editor.md) e de instrumentos não utilizados,
 * do número de [predefinições](manual/soundfont-editor/editing-pages/preset-editor.md),
 * do número de parâmetros e de moduladores editados nos instrumentos,
@@ -83,8 +83,8 @@ O botão :guilabel:`Detalhes` ao lado das amostras, dos instrumentos e das prede
 Amostras e instrumentos não utilizados podem ser removidos facilmente com a ferramenta “[Remover elementos não utilizados](manual/soundfont-editor/tools/global-tools.md#doc_unused)”.
 Amostras duplicadas podem ser removidas com a ferramenta “[Limpar duplicatas](manual/soundfont-editor/tools/global-tools.md#doc_duplicates)”.
 
-**Observação:** o número de 65536 parâmetros nos instrumentos e nas predefinições não deve ser ultrapassado.
-Alguns sintetizadores podem não conseguir ler todos eles.
+**Observação:** o formato sf2 é limitado a 65535 parâmetros e 65535 moduladores nos instrumentos, e outros tantos nas predefinições.
+Acima disso, um ícone de aviso é exibido ao lado do número: o excedente é salvo com a [extensão xdta](manual/annexes/the-different-soundfont-formats.md#doc_xdta), que pode não ser suportada por todos os softwares.
 
 
 

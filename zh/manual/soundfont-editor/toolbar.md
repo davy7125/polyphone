@@ -47,7 +47,7 @@
 
 根据当前显示的[编辑器](manual/soundfont-editor/editing-pages/index.md)，工具栏右侧可能会出现一些图标：
 
-* 编辑乐器时，可以在 ![表格](images/toolbar_table.png "表格"){.inline} [表格视图](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table)、![范围](images/toolbar_range.png "范围"){.inline} [范围编辑器](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range)、![包络](images/toolbar_adsr.png "包络"){.inline} [包络编辑器](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope)和 ![音色](images/toolbar_timbre.png "音色"){.inline} [音色视图](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre)之间切换，
+* 编辑乐器时，可以在 ![表格](images/toolbar_table.png "表格"){.inline} [表格视图](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table)、![范围](images/toolbar_range.png "范围"){.inline} [范围编辑器](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range)、![包络](images/toolbar_adsr.png "包络"){.inline} [包络、LFO 和滤波器](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope)和 ![音色](images/toolbar_timbre.png "音色"){.inline} [音色视图](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre)之间切换，
 * 编辑预设时，可以在 ![表格](images/toolbar_table.png "表格"){.inline} 表格视图和 ![范围](images/toolbar_range.png "范围"){.inline} 范围编辑器之间切换，
 * 选中 :guilabel:`通用` 标题时，可以在[一般信息](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md)和音色库的[默认调制器](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod)之间切换，
 * 其他情况下不显示任何图标。
@@ -342,7 +342,8 @@ MIDI 信号
 预设
 : 选择 :guilabel:`自动` 时，预设由文件中的程序变更选择（打击乐使用通道 10 上的库 128），当前预设显示在括号中。
   否则，无论文件请求什么，都会演奏在列表中选择的预设。
-  如果音色库中没有文件请求的预设，则会显示警告图标，并且该通道的音符不会被演奏。
+  如果文件请求的库编号 LSB（控制器 32）在音色库中不存在，则会演奏同一库中不带 LSB 的预设。
+  如果该预设也不存在，则会显示警告图标，并且该通道的音符不会被演奏。
 
 音量
 : 音符开始时指示灯会亮起，滑块可在 -40 到 +10 dB 之间改变该通道的音量（双击可恢复为 0 dB）。

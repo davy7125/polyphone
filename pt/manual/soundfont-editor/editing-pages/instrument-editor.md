@@ -4,7 +4,7 @@ Esta página contém várias partes:
 
 * a [tabela](#doc_table),
 * o [editor de alcances](#doc_range), quando o botão :guilabel:`Alcances` da [barra de ferramentas](manual/soundfont-editor/toolbar.md#doc_view) é clicado,
-* o [editor de envelopes](#doc_envelope), quando o botão :guilabel:`Envelopes` da [barra de ferramentas](manual/soundfont-editor/toolbar.md#doc_view) é clicado,
+* os [envelopes, os LFOs e o filtro](#doc_envelope), quando o botão :guilabel:`Envelopes, LFOs, filtro` da [barra de ferramentas](manual/soundfont-editor/toolbar.md#doc_view) é clicado,
 * a [visualização do timbre](#doc_timbre), quando o botão :guilabel:`Timbre` da [barra de ferramentas](manual/soundfont-editor/toolbar.md#doc_view) é clicado,
 * a [seção dos moduladores](#doc_modulator).
 
@@ -30,6 +30,14 @@ A tabela oferece uma visão geral e permite editar a configuração de um instru
 Uma alteração de um parâmetro na divisão :guilabel:`Global` se aplica a todas as divisões, exceto às divisões em que o mesmo parâmetro já está especificado (substituição local).
 
 As linhas escritas em itálico (:guilabel:`Nota base da amostra`, :guilabel:`Comprimento da amostra` e :guilabel:`Loop`) não podem ser editadas: elas apenas lembram, a título informativo, as propriedades da amostra vinculada a cada divisão.
+
+Os botões no canto superior esquerdo da tabela escolhem os parâmetros exibidos:
+
+* :guilabel:`Todos`: todos os parâmetros;
+* :guilabel:`Usados`: apenas os parâmetros que têm um valor ou que são alterados por um modulador, em pelo menos uma das colunas;
+* :guilabel:`+`: com :guilabel:`Usados`, adiciona outro parâmetro à tabela, escolhido em um menu em que eles são agrupados por tema.
+
+A escolha entre :guilabel:`Todos` e :guilabel:`Usados` é memorizada, separadamente para os instrumentos e para as predefinições.
 
 Os parâmetros editáveis são:
 
@@ -179,18 +187,30 @@ Um clique com o botão do meio toca uma nota: a nota é dada pela posição hori
 Um teclado logo acima da barra de rolagem horizontal mostra as teclas brancas e pretas e acompanha o zoom e o deslocamento do gráfico. Um clique em uma tecla toca a nota correspondente; a velocidade é definida de acordo com a posição vertical do clique, como no [teclado virtual](manual/soundfont-editor/toolbar.md#doc_keyboard). A roda do mouse sobre este teclado rola o gráfico horizontalmente.
 
 
-## Editor de envelopes {#doc_envelope}
+## Envelopes, LFOs, filtro {#doc_envelope}
 
 
-O editor de envelopes oferece uma visão gráfica dos 8 parâmetros que definem o envelope de volume e dos 8 parâmetros que definem o envelope de modulação.
-É, portanto, uma ferramenta para entender melhor o impacto de cada um desses parâmetros.
+Esta página exibe três gráficos, de cima para baixo: os [envelopes](#doc_envelopes), os [LFOs](#doc_lfo) e a resposta do [filtro](#doc_filter).
+É, portanto, uma ferramenta para entender melhor o impacto de cada um de seus parâmetros e para alterá-los com o mouse.
 
 
-![Editor de envelopes](images/edit_envelope.png "Editor de envelopes")
+![Envelopes, LFOs, filtro](images/edit_envelope.png "Envelopes, LFOs, filtro")
 
 
-Os botões acima do gráfico selecionam alternadamente o envelope de volume (exibido em verde) ou o envelope de modulação (exibido em vermelho) para edição.
-Durante a edição do envelope de modulação, o envelope de volume é exibido com uma linha fina.
+Os parâmetros de cada gráfico e seus valores são listados à sua direita.
+O nome de um parâmetro que tem seu próprio valor fica em negrito, e a seta à direita do valor o remove: volta a valer o valor da divisão :guilabel:`Global` ou o valor padrão.
+Os valores só podem ser digitados quando uma única divisão ou um único instrumento está selecionado.
+
+Os envelopes e os LFOs compartilham o mesmo eixo de tempo.
+Quando o mouse está sobre um desses dois gráficos, uma linha vertical indica o mesmo instante no outro, e o terceiro gráfico mostra a resposta do filtro nesse instante.
+
+
+### Envelopes {#doc_envelopes}
+
+
+Os botões :guilabel:`Volume` e :guilabel:`Modulação` selecionam o envelope a editar: o envelope de volume (exibido em verde) ou o envelope de modulação (exibido em vermelho), cada um definido por 8 parâmetros.
+O outro envelope é exibido com uma linha fina.
+Para o envelope de modulação, dois parâmetros adicionais, :guilabel:`→ Altura` e :guilabel:`→ Filtro`, definem seu efeito sobre a altura e sobre a frequência de corte do filtro, em cents.
 
 A parte esquerda do gráfico representa a evolução do envelope quando uma tecla é **pressionada**.
 7 dos 8 parâmetros participam dessa representação:
@@ -205,7 +225,7 @@ Hold
 : Duração, após o **attack**, durante a qual o envelope mantém seu valor máximo.
 
 Decay
-: Duração, após o **hold**, durante a qual o envelope passa progressivamente do valor máximo ao valor especificado pelo **sustain**. Quando nenhuma redução é especificada no **sustain** (0 dB, o valor padrão), o volume durante o **decay** permanece no máximo, qualquer que seja o valor especificado.
+: Duração, após o **hold**, durante a qual o envelope desce em linha reta até o valor especificado pelo **sustain**. O valor informado é o tempo necessário para uma queda de 96 dB (100% para o envelope de modulação): o **sustain** é, portanto, alcançado antes. Por exemplo, com um **decay** de 4 segundos e um **sustain** de 24 dB, a queda dura 1 segundo. Quando nenhuma redução é especificada no **sustain** (0 dB, o valor padrão), o volume durante o **decay** permanece no máximo, qualquer que seja o valor especificado.
 
 Sustain
 : Valor, após o **decay**, mantido enquanto a tecla pressionada não for solta. Assim como a **atenuação**, o valor de sustain é uma redução expressa em decibéis. Caso se queira reduzir o volume pela metade após o tempo de decay, é preciso definir um valor de 6 dB. O número “144” pode ser especificado se quisermos silenciar o som completamente.
@@ -226,17 +246,17 @@ Esses parâmetros podem ser úteis ao criar um violão ou um piano com o pedal d
 
 A parte direita representa a evolução do envelope quando uma tecla é **solta**.
 Apenas a duração do **release** participa dessa representação.
-O envelope volta gradualmente a 0 durante essa duração.
+O envelope volta gradualmente a 0. Assim como no **decay**, o valor informado é o tempo necessário para uma queda de 96 dB (100% para o envelope de modulação): o silêncio é alcançado antes se o envelope não estiver no máximo quando a tecla é solta.
 Sons de violinos ou de pads de sintetizador têm um tempo de release relativamente longo, enquanto o de outros sons, como os de órgão, é muito curto. Na prática, mesmo para tempos de release curtos, é recomendável definir uma duração de pelo menos 0,2 segundo, porque um tempo de release curto demais não soa agradável nem natural (mas isso também depende do que temos em mente para o instrumento que queremos criar).
 
 Quando apenas uma divisão de um instrumento está selecionada na árvore, a [amostra](manual/soundfont-editor/editing-pages/sample-editor.md) sonora correspondente é exibida ao fundo.
 Assim, é possível visualizar melhor a evolução do envelope em relação à amostra tocada.
 
 
-### Mover os pontos
+#### Mover os pontos
 
 
-Cada ponto da curva pode ser movido com o botão esquerdo:
+Cada ponto do envelope em edição pode ser movido com o botão esquerdo:
 
 * os finais de **delay**, **attack**, **hold** e **release** se movem horizontalmente;
 * o final do **decay** se move nas duas direções: horizontalmente para o **decay**, verticalmente para o **sustain**;
@@ -255,6 +275,38 @@ A tecla :kbd:`Esc` cancela uma alteração em andamento.
 Um clique duplo em um ponto redefine seus parâmetros (apenas **Nota → Hold** ou **Nota → Decay** para uma extremidade da régua): volta a valer o valor da divisão :guilabel:`Global` ou o valor padrão.
 
 Se várias divisões ou instrumentos estiverem selecionados, todos os seus envelopes são alterados juntos: as durações na mesma proporção, os outros valores na mesma quantidade.
+Nesse caso, os LFOs e o filtro são apenas exibidos.
+
+
+### LFOs {#doc_lfo}
+
+
+Os LFOs (osciladores de baixa frequência) produzem as modulações periódicas, como um vibrato ou um tremolo.
+Cada um deles é uma onda triangular que começa após um **delay**.
+
+Os botões :guilabel:`Modulação` e :guilabel:`Vibrato` selecionam o LFO a editar, sendo o outro exibido com uma linha fina.
+O LFO de modulação pode agir sobre a altura (:guilabel:`→ Altura`, em cents), sobre a frequência de corte do filtro (:guilabel:`→ Filtro`, em cents) e sobre o volume (:guilabel:`→ Volume`, em decibéis), enquanto o LFO de vibrato age apenas sobre a altura.
+A amplitude da curva é sempre a mesma: ela não representa a intensidade desses efeitos.
+
+Dois pontos se movem horizontalmente com o botão esquerdo:
+
+* o primeiro, onde começam as oscilações, para o **delay**;
+* o segundo, no fim de um período, para a **frequência** (a duração do período também é exibida).
+
+As teclas :kbd:`Shift` e :kbd:`Esc` e o clique duplo têm o mesmo efeito que nos envelopes.
+Se os períodos estiverem próximos demais para serem desenhados, uma faixa colorida os substitui: aumente o zoom para vê-los.
+
+
+### Filtro {#doc_filter}
+
+
+O terceiro gráfico mostra a resposta do filtro passa-baixas: a atenuação ou a amplificação de cada frequência, em decibéis.
+Seu ponto se move nas duas direções com o botão esquerdo: horizontalmente para o **corte**, verticalmente para a **ressonância**.
+As teclas :kbd:`Shift` e :kbd:`Esc` e o clique duplo têm o mesmo efeito que nos envelopes.
+
+Se o envelope de modulação ou o LFO de modulação alterar a frequência de corte, uma faixa colorida mostra as frequências percorridas durante uma nota, e duas curvas tracejadas mostram a resposta nas duas extremidades dessa faixa.
+A frequência mais baixa e a mais alta são escritas no canto superior direito.
+O efeito dos [moduladores](#doc_modulator) não é representado.
 
 
 ### Deslocamento e zoom
@@ -263,6 +315,7 @@ Se várias divisões ou instrumentos estiverem selecionados, todos os seus envel
 Manter o clique direito pressionado permite alterar o zoom em torno do ponto selecionado.
 
 Manter o clique esquerdo pressionado permite deslocar o gráfico se o clique não começar sobre um ponto da curva.
+Os envelopes e os LFOs se deslocam juntos.
 
 
 ## Visualização do timbre {#doc_timbre}

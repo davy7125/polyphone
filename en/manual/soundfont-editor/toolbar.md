@@ -47,7 +47,7 @@ The elements in the left part of the toolbar are for common editing functions:
 
 In the right part of the toolbar, some icons may appear depending on which [editor](manual/soundfont-editor/editing-pages/index.md) is displayed:
 
-* switching between the ![table](images/toolbar_table.png "table"){.inline} [table view](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), the ![range](images/toolbar_range.png "range"){.inline} [range editor](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), the ![envelope](images/toolbar_adsr.png "envelope"){.inline} [envelope editor](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) and the ![timbre](images/toolbar_timbre.png "timbre"){.inline} [timbre view](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) is possible when editing an instrument,
+* switching between the ![table](images/toolbar_table.png "table"){.inline} [table view](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table), the ![range](images/toolbar_range.png "range"){.inline} [range editor](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), the ![envelope](images/toolbar_adsr.png "envelope"){.inline} [envelopes, LFOs and filter](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) and the ![timbre](images/toolbar_timbre.png "timbre"){.inline} [timbre view](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) is possible when editing an instrument,
 * switching between the ![table](images/toolbar_table.png "table"){.inline} table view and the ![range](images/toolbar_range.png "range"){.inline} range editor is possible when editing a preset,
 * switching between the [general information](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md) and the [default modulators](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) of the soundfont is possible when the header :guilabel:`General` is selected,
 * nothing displayed otherwise.
@@ -342,7 +342,8 @@ Soundfont
 Preset
 : With :guilabel:`Auto`, the presets are chosen by the program changes of the file (bank 128 on channel 10, for the percussions) and the current one is displayed in brackets.
   Otherwise, the preset chosen in the list is played whatever the file requests.
-  If the soundfont doesn't have the preset requested by the file, a warning icon is displayed and the notes of the channel are not played.
+  If the file requests a bank LSB (controller 32) that the soundfont doesn't have, the preset of the same bank without LSB is played.
+  If there is no such preset either, a warning icon is displayed and the notes of the channel are not played.
 
 Volume
 : The led lights up when notes start, and the slider changes the volume of the channel from -40 to +10 dB (a double click resets it to 0 dB).

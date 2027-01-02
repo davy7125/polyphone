@@ -4,7 +4,7 @@ This page comprises several parts:
 
 * the [table](#doc_table),
 * the [range editor](#doc_range) when the button :guilabel:`Edit ranges` from the [toolbar](manual/soundfont-editor/toolbar.md#doc_view) is clicked,
-* the [envelope editor](#doc_envelope) when the button :guilabel:`Edit envelope` from the [toolbar](manual/soundfont-editor/toolbar.md#doc_view) is clicked,
+* the [envelopes, LFOs and filter](#doc_envelope) when the button :guilabel:`Envelopes, LFOs, filter` from the [toolbar](manual/soundfont-editor/toolbar.md#doc_view) is clicked,
 * the [timbre view](#doc_timbre) when the button :guilabel:`Timbre` from the [toolbar](manual/soundfont-editor/toolbar.md#doc_view) is clicked,
 * the [modulator section](#doc_modulator).
 
@@ -30,6 +30,14 @@ The table allows a global view and the editing of an instrument configuration.
 A change of a parameter in the :guilabel:`Global` division applies to all divisions, except for divisions whose same parameter is already specified (local override).
 
 The rows written in italic (:guilabel:`Sample root key`, :guilabel:`Sample length` and :guilabel:`Loop`) cannot be edited: they only remind the properties of the sample linked to each division, for information.
+
+The buttons in the top left corner of the table select the parameters displayed:
+
+* :guilabel:`All`: all parameters;
+* :guilabel:`Used`: only the parameters having a value or modified by a modulator, in at least one of the columns;
+* :guilabel:`+`: with :guilabel:`Used`, adds another parameter to the table, chosen in a menu where they are grouped by theme.
+
+The choice between :guilabel:`All` and :guilabel:`Used` is remembered, separately for the instruments and for the presets.
 
 The editable parameters are:
 
@@ -179,18 +187,30 @@ A click on the middle button plays a note: the key is given by the horizontal po
 A keyboard just above the horizontal scroll bar shows the white and black keys and follows the zoom and the scroll of the graph. A click on a key plays the corresponding note, the velocity being defined by the vertical position of the click as on the [virtual keyboard](manual/soundfont-editor/toolbar.md#doc_keyboard). The mouse wheel over this keyboard scrolls the graph horizontally.
 
 
-## Envelope editor {#doc_envelope}
+## Envelopes, LFOs, filter {#doc_envelope}
 
 
-The envelope editor provides a graphical overview of the 8 parameters defining the volume envelope and the 8 parameters defining the modulation envelope.
-This is thus a tool for better understanding the impact of each of these parameters.
+This page displays three graphs, from top to bottom: the [envelopes](#doc_envelopes), the [LFOs](#doc_lfo) and the response of the [filter](#doc_filter).
+It is thus a tool for better understanding the impact of each of their parameters, and for changing them with the mouse.
 
 
-![Envelope editor](images/edit_envelope.png "Envelope editor")
+![Envelopes, LFOs, filter](images/edit_envelope.png "Envelopes, LFOs, filter")
 
 
-The buttons above the graph select alternatively the volume envelope (displayed in green) or the modulation envelope (displayed in red) for the editing.
-During the editing of the modulation envelope, the volume envelope is displayed with a thin line.
+The parameters of each graph and their values are listed on its right.
+The name of a parameter that has its own value is in bold, and the arrow on the right of the value removes it: the value of the :guilabel:`Global` division or the default value applies again.
+The values can only be typed when a single division or instrument is selected.
+
+The envelopes and the LFOs share the same time axis.
+When the mouse is over one of these two graphs, a vertical line shows the same time in the other one, and the third graph shows the response of the filter at this time.
+
+
+### Envelopes {#doc_envelopes}
+
+
+The buttons :guilabel:`Volume` and :guilabel:`Modulation` select the envelope to edit: the volume envelope (displayed in green) or the modulation envelope (displayed in red), each of them being defined by 8 parameters.
+The other envelope is displayed with a thin line.
+For the modulation envelope, two more parameters, :guilabel:`→ Pitch` and :guilabel:`→ Filter`, set its effect on the pitch and on the cutoff frequency of the filter, in cents.
 
 The left part of the graph represents the evolution of the envelope when a key is **pressed**.
 7 out of the 8 parameters are involved in this representation:
@@ -205,7 +225,7 @@ Hold
 : Duration after **attack** during which the envelope keeps its maximum value.
 
 Decay
-: Duration after **hold** during which the envelope progressively goes from the maximum value to the value specified by **sustain**. When no reduction is specified in **sustain** (0 dB, the default value), the volume during the **decay** will stay at its maximum no matter which value is specified.
+: Duration after **hold** during which the envelope goes down in a straight line until the value specified by **sustain**. The value entered is the time needed for a decrease of 96 dB (100% for the modulation envelope): **sustain** is thus reached earlier. For example, with a **decay** of 4 seconds and a **sustain** of 24 dB, the decrease lasts 1 second. When no reduction is specified in **sustain** (0 dB, the default value), the volume during the **decay** will stay at its maximum no matter which value is specified.
 
 Sustain
 : Value after **decay** sustained as long as the pressed key is not released. Just like the **attenuation**, the sustain value is a reduction expressed in decibels. In the case where we want to reduce the volume by half after the decay time, a value of 6 dB must be set. The number “144” can be specified if we want to completely mute the sound.
@@ -226,17 +246,17 @@ These parameters can be useful when designing a guitar or a piano with the susta
 
 The right part represents the evolution of the envelope when a key is **released**.
 Only the **release** duration is involved in this representation.
-The envelope gradually returns to 0 during this duration.
+The envelope gradually returns to 0. As for the **decay**, the value entered is the time needed for a decrease of 96 dB (100% for the modulation envelope): the silence is reached earlier if the envelope is not at its maximum when the key is released.
 Sounds of violins or synth-pads have a relatively long release time, while that of other sounds such as organs are very short. In practice, even for short release times, it is advisable to set a duration of at least 0.2 seconds, because a release time which is too short doesn't sound pleasant or natural (however it also depends on what we have in mind for the instrument we want to create).
 
 When only one division of an instrument is selected in the tree, the corresponding sound [sample](manual/soundfont-editor/editing-pages/sample-editor.md) is displayed on the background.
 It is thus possible to better visualize the evolution of the envelope relative to the sample being played.
 
 
-### Moving the points
+#### Moving the points
 
 
-Each point of the curve can be moved with the left button:
+Each point of the envelope being edited can be moved with the left button:
 
 * the ends of **delay**, **attack**, **hold** and **release** move horizontally;
 * the end of **decay** moves in both directions: horizontally for the **decay**, vertically for the **sustain**;
@@ -255,6 +275,38 @@ The key :kbd:`Esc` cancels a change in progress.
 A double-click on a point resets its parameters (only **Key → Hold** or **Key → Decay** for an end of the ruler): the value of the :guilabel:`Global` division or the default value applies again.
 
 If several divisions or instruments are selected, all their envelopes are changed together: durations in the same proportion, the other values by the same amount.
+The LFOs and the filter are then only displayed.
+
+
+### LFOs {#doc_lfo}
+
+
+The LFOs (low frequency oscillators) produce the periodic modulations, such as a vibrato or a tremolo.
+Each of them is a triangle wave starting after a **delay**.
+
+The buttons :guilabel:`Modulation` and :guilabel:`Vibrato` select the LFO to edit, the other one being displayed with a thin line.
+The modulation LFO can act on the pitch (:guilabel:`→ Pitch`, in cents), on the cutoff frequency of the filter (:guilabel:`→ Filter`, in cents) and on the volume (:guilabel:`→ Volume`, in decibels), whereas the vibrato LFO only acts on the pitch.
+The height of the curve is always the same: it does not represent the strength of these effects.
+
+Two points move horizontally with the left button:
+
+* the first one, where the oscillations begin, for the **delay**;
+* the second one, at the end of a period, for the **frequency** (the duration of the period is also displayed).
+
+The keys :kbd:`Shift` and :kbd:`Esc` and the double-click have the same effect as for the envelopes.
+If the periods are too close to each other to be drawn, a colored band replaces them: zoom in to see them.
+
+
+### Filter {#doc_filter}
+
+
+The third graph shows the response of the low-pass filter: the attenuation or the amplification of each frequency, in decibels.
+Its point moves in both directions with the left button: horizontally for the **cutoff**, vertically for the **resonance**.
+The keys :kbd:`Shift` and :kbd:`Esc` and the double-click have the same effect as for the envelopes.
+
+If the modulation envelope or the modulation LFO changes the cutoff frequency, a colored band shows the frequencies swept during a note, and two dashed curves show the response at both ends of this range.
+The lowest and the highest frequencies are written in the top right corner.
+The effect of the [modulators](#doc_modulator) is not represented.
 
 
 ### Drag & zoom
@@ -263,6 +315,7 @@ If several divisions or instruments are selected, all their envelopes are change
 Maintaining the right click allows you to change the zoom around the selected point.
 
 Maintaining the left click allows you to move the graphic if the click does not start on a point of the curve.
+The envelopes and the LFOs move together.
 
 
 ## Timbre view {#doc_timbre}

@@ -4,7 +4,7 @@ Questa pagina comprende diverse parti:
 
 * la [tabella](#doc_table),
 * l'[editor degli intervalli](#doc_range), quando si fa clic sul pulsante :guilabel:`Intervalli` della [barra degli strumenti](manual/soundfont-editor/toolbar.md#doc_view),
-* l'[editor degli inviluppi](#doc_envelope), quando si fa clic sul pulsante :guilabel:`Inviluppi` della [barra degli strumenti](manual/soundfont-editor/toolbar.md#doc_view),
+* gli [inviluppi, gli LFO e il filtro](#doc_envelope), quando si fa clic sul pulsante :guilabel:`Inviluppi, LFO, filtro` della [barra degli strumenti](manual/soundfont-editor/toolbar.md#doc_view),
 * la [vista del timbro](#doc_timbre), quando si fa clic sul pulsante :guilabel:`Timbro` della [barra degli strumenti](manual/soundfont-editor/toolbar.md#doc_view),
 * la [sezione dei modulatori](#doc_modulator).
 
@@ -30,6 +30,14 @@ La tabella offre una vista d'insieme della configurazione di uno strumento e ne 
 Una modifica di un parametro nella divisione :guilabel:`Globale` si applica a tutte le divisioni, tranne a quelle in cui lo stesso parametro è già specificato (sovrascrittura locale).
 
 Le righe scritte in corsivo (:guilabel:`Nota di base del campione`, :guilabel:`Lunghezza del campione` e :guilabel:`Loop`) non sono modificabili: ricordano soltanto, a titolo informativo, le proprietà del campione collegato a ciascuna divisione.
+
+I pulsanti nell'angolo superiore sinistro della tabella scelgono i parametri mostrati:
+
+* :guilabel:`Tutti`: tutti i parametri;
+* :guilabel:`Usati`: solo i parametri che hanno un valore o che sono modificati da un modulatore, in almeno una delle colonne;
+* :guilabel:`+`: con :guilabel:`Usati`, aggiunge un altro parametro alla tabella, scelto in un menu in cui sono raggruppati per tema.
+
+La scelta tra :guilabel:`Tutti` e :guilabel:`Usati` viene ricordata, separatamente per gli strumenti e per i preset.
 
 I parametri modificabili sono:
 
@@ -179,18 +187,30 @@ Un clic con il tasto centrale suona una nota: la nota è data dalla posizione or
 Una tastiera subito sopra la barra di scorrimento orizzontale mostra i tasti bianchi e neri e segue lo zoom e lo scorrimento del grafico. Un clic su un tasto suona la nota corrispondente; la velocità dipende dalla posizione verticale del clic, come sulla [tastiera virtuale](manual/soundfont-editor/toolbar.md#doc_keyboard). La rotellina del mouse sopra questa tastiera fa scorrere il grafico in orizzontale.
 
 
-## Editor degli inviluppi {#doc_envelope}
+## Inviluppi, LFO, filtro {#doc_envelope}
 
 
-L'editor degli inviluppi offre una visione grafica degli 8 parametri che definiscono l'inviluppo del volume e degli 8 parametri che definiscono l'inviluppo di modulazione.
-È quindi uno strumento per capire meglio l'effetto di ciascuno di questi parametri.
+Questa pagina mostra tre grafici, dall'alto in basso: gli [inviluppi](#doc_envelopes), gli [LFO](#doc_lfo) e la risposta del [filtro](#doc_filter).
+È quindi uno strumento per capire meglio l'effetto di ciascuno dei loro parametri e per modificarli con il mouse.
 
 
-![Editor degli inviluppi](images/edit_envelope.png "Editor degli inviluppi")
+![Inviluppi, LFO, filtro](images/edit_envelope.png "Inviluppi, LFO, filtro")
 
 
-I pulsanti sopra il grafico selezionano alternativamente per la modifica l'inviluppo del volume (mostrato in verde) o l'inviluppo di modulazione (mostrato in rosso).
-Durante la modifica dell'inviluppo di modulazione, l'inviluppo del volume viene mostrato con una linea sottile.
+I parametri di ogni grafico e i loro valori sono elencati alla sua destra.
+Il nome di un parametro che ha un proprio valore è in grassetto, e la freccia a destra del valore lo elimina: torna ad applicarsi il valore della divisione :guilabel:`Globale` o il valore predefinito.
+I valori possono essere digitati solo quando è selezionata una sola divisione o un solo strumento.
+
+Gli inviluppi e gli LFO condividono lo stesso asse del tempo.
+Quando il mouse si trova su uno di questi due grafici, una linea verticale indica lo stesso istante nell'altro, e il terzo grafico mostra la risposta del filtro in quell'istante.
+
+
+### Inviluppi {#doc_envelopes}
+
+
+I pulsanti :guilabel:`Volume` e :guilabel:`Modulazione` selezionano l'inviluppo da modificare: l'inviluppo del volume (mostrato in verde) o l'inviluppo di modulazione (mostrato in rosso), ciascuno definito da 8 parametri.
+L'altro inviluppo viene mostrato con una linea sottile.
+Per l'inviluppo di modulazione, altri due parametri, :guilabel:`→ Pitch` e :guilabel:`→ Filtro`, regolano il suo effetto sull'intonazione e sulla frequenza di taglio del filtro, in centesimi di semitono.
 
 La parte sinistra del grafico rappresenta l'evoluzione dell'inviluppo quando un tasto viene **premuto**.
 7 degli 8 parametri intervengono in questa rappresentazione:
@@ -205,7 +225,7 @@ Hold
 : Durata dopo l'**attack** durante la quale l'inviluppo mantiene il valore massimo.
 
 Decay
-: Durata dopo l'**hold** durante la quale l'inviluppo passa progressivamente dal valore massimo al valore specificato dal **sustain**. Se nel **sustain** non è specificata alcuna riduzione (0 dB, il valore predefinito), durante il **decay** il volume resta al massimo qualunque sia il valore specificato.
+: Durata dopo l'**hold** durante la quale l'inviluppo scende in linea retta fino al valore specificato dal **sustain**. Il valore indicato è il tempo necessario per una diminuzione di 96 dB (100% per l'inviluppo di modulazione): il **sustain** viene quindi raggiunto prima. Ad esempio, con un **decay** di 4 secondi e un **sustain** di 24 dB, la discesa dura 1 secondo. Se nel **sustain** non è specificata alcuna riduzione (0 dB, il valore predefinito), durante il **decay** il volume resta al massimo qualunque sia il valore specificato.
 
 Sustain
 : Valore dopo il **decay**, mantenuto finché il tasto premuto non viene rilasciato. Come l'**attenuazione**, il valore del sustain è una riduzione espressa in decibel. Se si vuole dimezzare il volume dopo il tempo di decay, bisogna impostare un valore di 6 dB. Si può indicare il valore «144» se si vuole silenziare completamente il suono.
@@ -226,17 +246,17 @@ Questi parametri possono essere utili quando si crea una chitarra o un pianofort
 
 La parte destra rappresenta l'evoluzione dell'inviluppo quando un tasto viene **rilasciato**.
 In questa rappresentazione interviene solo la durata del **release**.
-Durante questa durata l'inviluppo torna gradualmente a 0.
+L'inviluppo torna gradualmente a 0. Come per il **decay**, il valore indicato è il tempo necessario per una diminuzione di 96 dB (100% per l'inviluppo di modulazione): il silenzio viene raggiunto prima se l'inviluppo non è al massimo quando il tasto viene rilasciato.
 I suoni di violino o i pad di sintetizzatore hanno un tempo di release relativamente lungo, mentre quello di altri suoni, come l'organo, è molto breve. In pratica, anche per tempi di release brevi, è consigliabile impostare una durata di almeno 0,2 secondi, perché un release troppo breve non risulta piacevole né naturale (dipende comunque da ciò che si ha in mente per lo strumento da creare).
 
 Quando nell'albero è selezionata una sola divisione di uno strumento, il [campione](manual/soundfont-editor/editing-pages/sample-editor.md) corrispondente viene mostrato sullo sfondo.
 È così possibile visualizzare meglio l'evoluzione dell'inviluppo rispetto al campione riprodotto.
 
 
-### Spostare i punti
+#### Spostare i punti
 
 
-Ogni punto della curva può essere spostato con il tasto sinistro:
+Ogni punto dell'inviluppo in corso di modifica può essere spostato con il tasto sinistro:
 
 * i punti finali di **delay**, **attack**, **hold** e **release** si spostano orizzontalmente;
 * il punto finale del **decay** si sposta in entrambe le direzioni: orizzontalmente per il **decay**, verticalmente per il **sustain**;
@@ -255,6 +275,38 @@ Il tasto :kbd:`Esc` annulla una modifica in corso.
 Un doppio clic su un punto reimposta i suoi parametri (solo **Key → Hold** o **Key → Decay** per un'estremità del righello): torna ad applicarsi il valore della divisione :guilabel:`Globale` o il valore predefinito.
 
 Se sono selezionati più divisioni o strumenti, tutti i loro inviluppi vengono modificati insieme: le durate nella stessa proporzione, gli altri valori della stessa quantità.
+In questo caso gli LFO e il filtro vengono solo mostrati.
+
+
+### LFO {#doc_lfo}
+
+
+Gli LFO (oscillatori a bassa frequenza) producono le modulazioni periodiche, come un vibrato o un tremolo.
+Ciascuno di essi è un'onda triangolare che inizia dopo un **delay**.
+
+I pulsanti :guilabel:`Modulazione` e :guilabel:`Vibrato` selezionano l'LFO da modificare, mentre l'altro viene mostrato con una linea sottile.
+L'LFO di modulazione può agire sull'intonazione (:guilabel:`→ Pitch`, in centesimi di semitono), sulla frequenza di taglio del filtro (:guilabel:`→ Filtro`, in centesimi di semitono) e sul volume (:guilabel:`→ Volume`, in decibel), mentre l'LFO di vibrato agisce solo sull'intonazione.
+L'altezza della curva è sempre la stessa: non rappresenta l'intensità di questi effetti.
+
+Due punti si spostano orizzontalmente con il tasto sinistro:
+
+* il primo, dove iniziano le oscillazioni, per il **delay**;
+* il secondo, alla fine di un periodo, per la **frequenza** (viene mostrata anche la durata del periodo).
+
+I tasti :kbd:`Shift` ed :kbd:`Esc` e il doppio clic hanno lo stesso effetto che hanno per gli inviluppi.
+Se i periodi sono troppo ravvicinati per essere disegnati, una banda colorata li sostituisce: basta ingrandire per vederli.
+
+
+### Filtro {#doc_filter}
+
+
+Il terzo grafico mostra la risposta del filtro passa-basso: l'attenuazione o l'amplificazione di ogni frequenza, in decibel.
+Il suo punto si sposta in entrambe le direzioni con il tasto sinistro: orizzontalmente per il **taglio**, verticalmente per la **risonanza**.
+I tasti :kbd:`Shift` ed :kbd:`Esc` e il doppio clic hanno lo stesso effetto che hanno per gli inviluppi.
+
+Se l'inviluppo di modulazione o l'LFO di modulazione cambia la frequenza di taglio, una banda colorata mostra le frequenze percorse durante una nota, e due curve tratteggiate mostrano la risposta ai due estremi di questo intervallo.
+La frequenza più bassa e quella più alta sono scritte nell'angolo superiore destro.
+L'effetto dei [modulatori](#doc_modulator) non è rappresentato.
 
 
 ### Trascinamento e zoom
@@ -263,6 +315,7 @@ Se sono selezionati più divisioni o strumenti, tutti i loro inviluppi vengono m
 Tenendo premuto il tasto destro si può cambiare lo zoom attorno al punto selezionato.
 
 Tenendo premuto il tasto sinistro si può spostare il grafico, se il clic non inizia su un punto della curva.
+Gli inviluppi e gli LFO si spostano insieme.
 
 
 ## Vista del timbro {#doc_timbre}

@@ -69,6 +69,7 @@ Tre pulsanti sopra l'elenco degli strumenti (i preset del soundfont) scelgono il
 : Ogni canale MIDI suona il proprio strumento, scelto nella sua riga.
   La scelta :guilabel:`Cambio programma` suona lo strumento scelto dai messaggi di bank select e di program change ricevuti dal canale, come fa un sintetizzatore General MIDI: il banco 128 viene allora usato sul canale 10, per la batteria.
   Lo strumento suonato è mostrato a destra di ogni riga.
+  Se il soundfont non contiene l'LSB di banco richiesto (controller 32), viene suonato lo strumento dello stesso banco senza LSB.
   Questa modalità è comoda per suonare un file MIDI arrangiato per più strumenti.
 
 :guilabel:`MPE`

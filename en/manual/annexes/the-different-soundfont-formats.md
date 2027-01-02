@@ -32,6 +32,20 @@ The sf2 specifications are available [here](files/sf_specifications_v2.01.pdf) f
 The [default modulators](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) of a soundfont can be replaced by its own list, saved in a DMOD chunk: this extension, <a href="https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md" target="_blank">proposed in 2024</a>, is read by FluidSynth 2.5 and later, SpessaSynth and Polyphone 2.7 and later, and ignored by the other synthesizers.
 
 
+### Large soundfonts (xdta extension) {#doc_xdta}
+
+
+In an sf2 or sf3 file, the instruments cannot have more than 65535 divisions, parameters or modulators in total, and neither can the presets.
+Polyphone 2.8 and later can exceed these limits with the <a href="https://github.com/spessasus/soundfont-proposals/blob/main/extended_limits.md" target="_blank">xdta extension</a>, which is used only if necessary and after a warning: software that does not support this extension will read the file incorrectly.
+The number of samples and the number of instruments remain limited to 65536.
+
+
+### SFe format
+
+
+The SFe format, an evolution of the sf2 format, is not supported by Polyphone 2.8: these files require Polyphone 3.0 or later, and a message says so when opening one of them.
+
+
 ## Sf3 soundfonts {#doc_sf3}
 
 
@@ -112,7 +126,7 @@ A DLS file imported is not modified when the soundfont is saved: the soundfont i
 
 * Some parameters have no equivalent in the sf2 format and are ignored: the shutdown time of the volume envelope, the outputs other than the stereo pan (center, rear and LFE channels), the vibrato LFO sent to the volume or the filter, and the modulation envelope sent to the volume.
 * A note played again stops the previous one in a DLS synthesizer, whereas both notes are heard in a sf2 synthesizer.
-* Only the bank MSB (CC0) is kept, or the bank LSB (CC32) if the MSB is 0. If several instruments have the same bank and program number, the program number of one of them is changed.
+* The bank MSB (CC0) and the bank LSB (CC32) are both kept, unless the MSB is 0: the LSB then becomes the bank number. If several instruments have the same bank and program number, the program number of one of them is changed.
 
 
 ### Limitations on the DLS export

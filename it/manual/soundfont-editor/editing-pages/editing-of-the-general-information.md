@@ -34,14 +34,14 @@ Copyright
 Commenti
 : Informazioni non comprese in nessuna delle categorie precedenti (il testo può contenere qualsiasi carattere UTF-8).
 
-Profondità di bit
-: Indica se i campioni sono memorizzati con una risoluzione di 16 bit o di 24 bit (nel qual caso la compressione non è consentita).
-  Tieni presente che alcuni sintetizzatori potrebbero non supportare i campioni a 24 bit.
+Formato
+: Formato in cui viene salvato il soundfont. :guilabel:`Standard (.sf2)` è letto da tutti i lettori.
+  :guilabel:`Compresso (.sf3)` è il [formato sf3](manual/annexes/the-different-soundfont-formats.md#doc_sf3), letto solo da alcuni lettori: i campioni possono essere compressi uno per uno, per un file molto più piccolo, con un pulsante mostrato in tal caso nell'[editor dei campioni](manual/soundfont-editor/editing-pages/sample-editor.md).
+  Polyphone cambia l'estensione .sf2 / .sf3 del file al salvataggio, se necessario.
 
-Compressione
-: Attiva la compressione dei campioni (nel qual caso la profondità di bit viene impostata a 16 bit). Se questa opzione è attiva, nell'[editor dei campioni](manual/soundfont-editor/editing-pages/sample-editor.md) viene mostrato un pulsante per la compressione.
-  La compressione è una funzionalità offerta dal [formato sf3](manual/annexes/the-different-soundfont-formats.md#doc_sf3) e potrebbe non essere supportata da tutti i sintetizzatori.
-  Attivare o disattivare questa opzione determina il formato del file al salvataggio, e Polyphone cambia l'estensione .sf2 / .sf3 se necessario.
+Risoluzione
+: Indica se i campioni sono memorizzati con una risoluzione di 16 bit o di 24 bit (sempre 16 bit nel formato compresso).
+  Tieni presente che alcuni sintetizzatori potrebbero non supportare i campioni a 24 bit.
 
 
 ## Informazioni generali {#doc_info}
@@ -72,7 +72,7 @@ Nome e dimensione del file
 
 Vengono conteggiati:
 
-* il numero di [campioni](manual/soundfont-editor/editing-pages/sample-editor.md), di campioni non utilizzati e di campioni duplicati,
+* il numero di [campioni](manual/soundfont-editor/editing-pages/sample-editor.md), di campioni non utilizzati e di campioni duplicati, nonché i campioni compressi se il formato è :guilabel:`Compresso (.sf3)`,
 * il numero di [strumenti](manual/soundfont-editor/editing-pages/instrument-editor.md) e di strumenti non utilizzati,
 * il numero di [preset](manual/soundfont-editor/editing-pages/preset-editor.md),
 * il numero di parametri e modulatori modificati per gli strumenti,
@@ -83,8 +83,8 @@ Il pulsante :guilabel:`Dettagli` accanto ai campioni, agli strumenti e ai preset
 I campioni e gli strumenti non utilizzati possono essere rimossi facilmente con la funzione «[Rimuovi elementi non utilizzati](manual/soundfont-editor/tools/global-tools.md#doc_unused)».
 I campioni duplicati possono essere rimossi con la funzione «[Pulisci i duplicati](manual/soundfont-editor/tools/global-tools.md#doc_duplicates)».
 
-**Nota:** il numero di 65536 parametri negli strumenti e nei preset non dovrebbe essere superato.
-Alcuni sintetizzatori potrebbero non riuscire a leggerli tutti.
+**Nota:** il formato sf2 è limitato a 65535 parametri e 65535 modulatori negli strumenti, e altrettanti nei preset.
+Oltre questo limite, accanto al numero viene mostrata un'icona di avviso: l'eccedenza viene salvata con l'[estensione xdta](manual/annexes/the-different-soundfont-formats.md#doc_xdta), che potrebbe non essere supportata da tutti i software.
 
 
 

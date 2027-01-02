@@ -34,3 +34,15 @@ Un preset è identificato da un numero di preset e da un numero di banco; questa
 Ogni banco comprende 128 preset (numerati da 0 a 127).
 
 L'ultimo banco (128) è di solito usato per i kit di percussioni.
+
+
+### LSB del banco {#doc_lsb}
+
+
+Il numero di banco è quello scelto dal controller MIDI 0, chiamato anche MSB.
+Il pulsante :guilabel:`+ LSB`, accanto al numero di banco, mostra un secondo numero compreso tra 0 e 127: l'LSB del banco, scelto dal controller MIDI 32.
+È usato ad esempio dallo [standard XG](manual/annexes/midi-standards.md#doc_xg) per offrire varianti di uno strumento.
+Non appena un preset del soundfont usa un LSB, questo viene mostrato per tutti i preset e scritto in caratteri piccoli dopo il numero di banco negli elenchi.
+
+Molti lettori non possono riprodurre un preset il cui LSB non è 0: usalo solo se il soundfont è destinato a un lettore compatibile.
+In Polyphone e nel suo [plugin](manual/plugin.md), quando l'LSB richiesto da un messaggio MIDI non esiste nel soundfont, viene suonato il preset dello stesso banco senza LSB.

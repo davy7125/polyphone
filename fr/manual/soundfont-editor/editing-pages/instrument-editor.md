@@ -4,7 +4,7 @@ Cette interface comprend plusieurs parties&nbsp;:
 
 * la [table](#doc_table),
 * l'[éditeur d'étendues](#doc_range) quand le bouton :guilabel:`Éditer les étendues` de la [barre d'outils](manual/soundfont-editor/toolbar.md#doc_view) est cliqué,
-* l'[éditeur d'enveloppes](#doc_envelope) quand le bouton :guilabel:`Éditer les enveloppes` de la [barre d'outils](manual/soundfont-editor/toolbar.md#doc_view) est cliqué,
+* les [enveloppes, les LFOs et le filtre](#doc_envelope) quand le bouton :guilabel:`Enveloppes, LFOs, filtre` de la [barre d'outils](manual/soundfont-editor/toolbar.md#doc_view) est cliqué,
 * la [vue du timbre](#doc_timbre) quand le bouton :guilabel:`Timbre` de la [barre d'outils](manual/soundfont-editor/toolbar.md#doc_view) est cliqué,
 * la [section modulateurs](#doc_modulator).
 
@@ -30,6 +30,14 @@ La table offre une vue globale de la configuration d'un instrument et permet son
 Une modification d'un paramètre dans la division :guilabel:`Global` s'applique à toutes les divisions, sauf à celles dont le même paramètre est déjà spécifié (surcharge locale).
 
 Les lignes écrites en italique (:guilabel:`Note de l'échantillon`, :guilabel:`Longueur de l'échantillon` et :guilabel:`Boucle`) ne sont pas éditables&nbsp;: elles rappellent seulement, à titre d'information, les propriétés de l'échantillon lié à chaque division.
+
+Les boutons dans le coin supérieur gauche de la table choisissent les paramètres affichés&nbsp;:
+
+* :guilabel:`Tous`&nbsp;: tous les paramètres&nbsp;;
+* :guilabel:`Utilisés`&nbsp;: seulement les paramètres ayant une valeur ou modifiés par un modulateur, dans au moins une des colonnes&nbsp;;
+* :guilabel:`+`&nbsp;: avec :guilabel:`Utilisés`, ajoute un autre paramètre à la table, choisi dans un menu où ils sont regroupés par thème.
+
+Le choix entre :guilabel:`Tous` et :guilabel:`Utilisés` est mémorisé, séparément pour les instruments et pour les ensembles.
 
 Les paramètres éditables sont&nbsp;:
 
@@ -179,18 +187,30 @@ Un clic sur le bouton du milieu joue une note&nbsp;: la note est donnée par la 
 Un clavier juste au-dessus de la barre de défilement horizontale montre les touches blanches et noires et suit le zoom et le défilement du graphique. Un clic sur une touche joue la note correspondante, la vélocité étant déterminée par la position verticale du clic comme sur le [clavier virtuel](manual/soundfont-editor/toolbar.md#doc_keyboard). La molette de la souris au-dessus de ce clavier fait défiler le graphique horizontalement.
 
 
-## Éditeur d'enveloppes {#doc_envelope}
+## Enveloppes, LFOs, filtre {#doc_envelope}
 
 
-L'éditeur d'enveloppes fournit un aperçu graphique des 8 paramètres définissant l'enveloppe de volume et des 8 paramètres définissant l'enveloppe de modulation.
-C'est ainsi un outil permettant de mieux comprendre l'impact de chacun de ces paramètres.
+Cette page affiche trois graphiques, de haut en bas&nbsp;: les [enveloppes](#doc_envelopes), les [LFOs](#doc_lfo) et la réponse du [filtre](#doc_filter).
+C'est ainsi un outil permettant de mieux comprendre l'impact de chacun de leurs paramètres, et de les modifier à la souris.
 
 
-![Éditeur d'enveloppes](images/edit_envelope.png "Éditeur d'enveloppes")
+![Enveloppes, LFOs, filtre](images/edit_envelope.png "Enveloppes, LFOs, filtre")
 
 
-Les boutons au-dessus du graphique sélectionnent alternativement l'enveloppe de volume (affichée en vert) ou l'enveloppe de modulation (affichée en rouge) pour l'édition.
-Pendant l'édition de l'enveloppe de modulation, l'enveloppe de volume est affichée en trait fin.
+Les paramètres de chaque graphique et leurs valeurs sont listés sur sa droite.
+Le nom d'un paramètre ayant sa propre valeur est en gras, et la flèche à droite de la valeur supprime celle-ci&nbsp;: la valeur de la division :guilabel:`Global` ou la valeur par défaut s'applique à nouveau.
+Les valeurs ne peuvent être saisies que si une seule division ou un seul instrument est sélectionné.
+
+Les enveloppes et les LFOs partagent le même axe de temps.
+Lorsque la souris survole l'un de ces deux graphiques, une ligne verticale indique le même instant dans l'autre, et le troisième graphique montre la réponse du filtre à cet instant.
+
+
+### Enveloppes {#doc_envelopes}
+
+
+Les boutons :guilabel:`Volume` et :guilabel:`Modulation` sélectionnent l'enveloppe à éditer&nbsp;: l'enveloppe de volume (affichée en vert) ou l'enveloppe de modulation (affichée en rouge), chacune étant définie par 8 paramètres.
+L'autre enveloppe est affichée en trait fin.
+Pour l'enveloppe de modulation, deux paramètres supplémentaires, :guilabel:`→ Note` et :guilabel:`→ Filtre`, règlent son effet sur la hauteur de la note et sur la fréquence de coupure du filtre, en centièmes de demi-ton.
 
 La partie gauche du graphique représente l'évolution de l'enveloppe lorsqu'une touche est **appuyée**.
 7 des 8 paramètres sont impliqués dans cette représentation&nbsp;:
@@ -205,7 +225,7 @@ Maintien
 : Durée après l'**attaque** pendant laquelle l'enveloppe se maintient à sa valeur maximale.
 
 Déclin
-: Durée après le **maintien** pendant laquelle l'enveloppe passe progressivement de sa valeur maximale à la valeur spécifiée dans le **soutien**. Lorsqu'aucune réduction n'est spécifiée dans le **soutien** (0 dB, valeur par défaut), le volume pendant le **déclin** reste à son maximum quelle que soit la valeur renseignée.
+: Durée après le **maintien** pendant laquelle l'enveloppe descend en ligne droite jusqu'à la valeur spécifiée dans le **soutien**. La valeur renseignée est le temps nécessaire à une baisse de 96 dB (100&nbsp;% pour l'enveloppe de modulation)&nbsp;: le **soutien** est donc atteint plus tôt. Par exemple, avec un **déclin** de 4 secondes et un **soutien** de 24 dB, la baisse dure 1 seconde. Lorsqu'aucune réduction n'est spécifiée dans le **soutien** (0 dB, valeur par défaut), le volume pendant le **déclin** reste à son maximum quelle que soit la valeur renseignée.
 
 Soutien
 : Valeur maintenue après le **déclin** tant que la touche enfoncée n'est pas relâchée. Tout comme l'**atténuation**, la valeur de soutien s'exprime en réduction de décibels. Dans le cas où l'on souhaite diminuer le son de moitié après la phase de déclin, une valeur de 6 dB devra être renseignée. Le nombre «&nbsp;144&nbsp;» peut être renseigné si l'on souhaite couper complètement le son.
@@ -226,17 +246,17 @@ Ces paramètres peuvent être utiles lors de la conception d'une guitare ou d'un
 
 La partie droite représente l'évolution de l'enveloppe quand une touche est **relâchée**.
 Seule la durée de **relâche** est impliquée dans cette représentation.
-L'enveloppe retourne progressivement à la valeur 0 pendant cette durée.
+L'enveloppe retourne progressivement à la valeur 0. Comme pour le **déclin**, la valeur renseignée est le temps nécessaire à une baisse de 96 dB (100&nbsp;% pour l'enveloppe de modulation)&nbsp;: le silence est atteint plus tôt si l'enveloppe n'est pas à son maximum lorsque la touche est relâchée.
 Les sons de violons ou de pads ont une durée de relâche relativement longue, alors que d'autres sons comme ceux de l'orgue s'arrêtent plus brutalement. Dans la pratique, même pour des relâches courtes, il est conseillé d'utiliser une valeur d'au moins 0,2 s car une valeur plus faible ne donne pas un rendu très plaisant ou naturel (mais cela dépend de l'instrument que l'on souhaite créer).
 
 Lorsqu'une seule division d'un instrument est sélectionnée dans l'arborescence, le son de l'[échantillon](manual/soundfont-editor/editing-pages/sample-editor.md) correspondant est affiché en fond.
 Il est ainsi possible de mieux visualiser l'évolution de l'enveloppe par rapport à l'échantillon en train d'être joué.
 
 
-### Déplacer les points
+#### Déplacer les points
 
 
-Chaque point de la courbe peut être déplacé avec le bouton gauche de la souris&nbsp;:
+Chaque point de l'enveloppe en cours d'édition peut être déplacé avec le bouton gauche de la souris&nbsp;:
 
 * les fins du **délai**, de l'**attaque**, du **maintien** et de la **relâche** se déplacent horizontalement&nbsp;;
 * la fin du **déclin** se déplace dans les deux directions&nbsp;: horizontalement pour le **déclin**, verticalement pour le **soutien**&nbsp;;
@@ -255,6 +275,38 @@ La touche :kbd:`Échap` annule un changement en cours.
 Un double-clic sur un point réinitialise ses paramètres (uniquement **Note → Maintien** ou **Note → Déclin** pour une extrémité de la réglette)&nbsp;: la valeur de la division :guilabel:`Global` ou la valeur par défaut s'applique à nouveau.
 
 Si plusieurs divisions ou instruments sont sélectionnés, toutes leurs enveloppes sont modifiées ensemble&nbsp;: les durées dans la même proportion, les autres valeurs du même écart.
+Les LFOs et le filtre sont alors seulement affichés.
+
+
+### LFOs {#doc_lfo}
+
+
+Les LFOs (oscillateurs basse fréquence) produisent les modulations périodiques, comme un vibrato ou un trémolo.
+Chacun d'eux est une onde triangulaire qui démarre après un **délai**.
+
+Les boutons :guilabel:`Modulation` et :guilabel:`Vibrato` sélectionnent le LFO à éditer, l'autre étant affiché en trait fin.
+Le LFO de modulation peut agir sur la hauteur de la note (:guilabel:`→ Note`, en centièmes de demi-ton), sur la fréquence de coupure du filtre (:guilabel:`→ Filtre`, en centièmes de demi-ton) et sur le volume (:guilabel:`→ Volume`, en décibels), alors que le LFO de vibrato n'agit que sur la hauteur de la note.
+La hauteur de la courbe est toujours la même&nbsp;: elle ne représente pas l'intensité de ces effets.
+
+Deux points se déplacent horizontalement avec le bouton gauche de la souris&nbsp;:
+
+* le premier, là où commencent les oscillations, pour le **délai**&nbsp;;
+* le second, à la fin d'une période, pour la **fréquence** (la durée de la période est aussi affichée).
+
+Les touches :kbd:`Maj` et :kbd:`Échap` et le double-clic ont le même effet que pour les enveloppes.
+Si les périodes sont trop rapprochées pour être dessinées, une bande colorée les remplace&nbsp;: un zoom avant permet de les voir.
+
+
+### Filtre {#doc_filter}
+
+
+Le troisième graphique montre la réponse du filtre passe-bas&nbsp;: l'atténuation ou l'amplification de chaque fréquence, en décibels.
+Son point se déplace dans les deux directions avec le bouton gauche de la souris&nbsp;: horizontalement pour la **coupure**, verticalement pour la **résonance**.
+Les touches :kbd:`Maj` et :kbd:`Échap` et le double-clic ont le même effet que pour les enveloppes.
+
+Si l'enveloppe de modulation ou le LFO de modulation modifie la fréquence de coupure, une bande colorée indique les fréquences parcourues pendant une note, et deux courbes en pointillés montrent la réponse aux deux extrémités de cette plage.
+La fréquence la plus basse et la plus haute sont écrites dans le coin supérieur droit.
+L'effet des [modulateurs](#doc_modulator) n'est pas représenté.
 
 
 ### Déplacement et zoom
@@ -263,6 +315,7 @@ Si plusieurs divisions ou instruments sont sélectionnés, toutes leurs envelopp
 Maintenir le clic droit permet de modifier le zoom autour du point de départ.
 
 Maintenir le clic gauche permet de déplacer le graphique si le clic ne commence pas sur un point de la courbe.
+Les enveloppes et les LFOs se déplacent ensemble.
 
 
 ## Vue du timbre {#doc_timbre}

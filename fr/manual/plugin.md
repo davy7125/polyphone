@@ -69,6 +69,7 @@ Trois boutons au-dessus de la liste des instruments (les ensembles de la banque 
 : Chaque canal MIDI joue son propre instrument, choisi sur sa ligne.
   Le choix :guilabel:`Program change` joue l'instrument désigné par les messages de sélection de banque et de changement de programme reçus par le canal, comme le fait un synthétiseur General MIDI&nbsp;: la banque 128 est alors utilisée sur le canal 10, pour les percussions.
   L'instrument joué est affiché à droite de chaque ligne.
+  Si la banque de sons ne contient pas le LSB de banque demandé (contrôleur 32), l'instrument de la même banque sans LSB est joué.
   Ce mode est pratique pour jouer un fichier MIDI arrangé pour plusieurs instruments.
 
 :guilabel:`MPE`

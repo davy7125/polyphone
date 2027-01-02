@@ -4,7 +4,7 @@ Esta página consta de varias partes:
 
 * la [tabla](#doc_table),
 * el [editor de rangos](#doc_range), cuando se pulsa el botón :guilabel:`Rangos` de la [barra de herramientas](manual/soundfont-editor/toolbar.md#doc_view),
-* el [editor de envolventes](#doc_envelope), cuando se pulsa el botón :guilabel:`Envolventes` de la [barra de herramientas](manual/soundfont-editor/toolbar.md#doc_view),
+* las [envolventes, los LFO y el filtro](#doc_envelope), cuando se pulsa el botón :guilabel:`Envolventes, LFO, filtro` de la [barra de herramientas](manual/soundfont-editor/toolbar.md#doc_view),
 * la [vista de timbre](#doc_timbre), cuando se pulsa el botón :guilabel:`Timbre` de la [barra de herramientas](manual/soundfont-editor/toolbar.md#doc_view),
 * la [sección de moduladores](#doc_modulator).
 
@@ -30,6 +30,14 @@ La tabla ofrece una vista de conjunto y permite editar la configuración de un i
 Un cambio de un parámetro en la división :guilabel:`Global` se aplica a todas las divisiones, salvo a aquellas en las que el mismo parámetro ya está especificado (sustitución local).
 
 Las filas escritas en cursiva (:guilabel:`Nota raíz de la muestra`, :guilabel:`Longitud de la muestra` y :guilabel:`Bucle`) no se pueden editar: solo recuerdan, a título informativo, las propiedades de la muestra enlazada a cada división.
+
+Los botones de la esquina superior izquierda de la tabla eligen los parámetros que se muestran:
+
+* :guilabel:`Todos`: todos los parámetros;
+* :guilabel:`Usados`: solo los parámetros que tienen un valor o que modifica un modulador, en al menos una de las columnas;
+* :guilabel:`+`: con :guilabel:`Usados`, añade otro parámetro a la tabla, elegido en un menú donde están agrupados por temas.
+
+La elección entre :guilabel:`Todos` y :guilabel:`Usados` se recuerda, por separado para los instrumentos y para los conjuntos.
 
 Los parámetros editables son:
 
@@ -179,18 +187,30 @@ Un clic con el botón central toca una nota: la nota la da la posición horizont
 Un teclado justo encima de la barra de desplazamiento horizontal muestra las teclas blancas y negras y sigue el zoom y el desplazamiento del gráfico. Un clic en una tecla toca la nota correspondiente; la velocidad se define según la posición vertical del clic, como en el [teclado virtual](manual/soundfont-editor/toolbar.md#doc_keyboard). La rueda del ratón sobre este teclado desplaza el gráfico horizontalmente.
 
 
-## Editor de envolventes {#doc_envelope}
+## Envolventes, LFO, filtro {#doc_envelope}
 
 
-El editor de envolventes ofrece una vista gráfica de los 8 parámetros que definen la envolvente de volumen y de los 8 parámetros que definen la envolvente de modulación.
-Es, por tanto, una herramienta para entender mejor el efecto de cada uno de estos parámetros.
+Esta página muestra tres gráficos, de arriba abajo: las [envolventes](#doc_envelopes), los [LFO](#doc_lfo) y la respuesta del [filtro](#doc_filter).
+Es, por tanto, una herramienta para entender mejor el efecto de cada uno de sus parámetros y para modificarlos con el ratón.
 
 
-![Editor de envolventes](images/edit_envelope.png "Editor de envolventes")
+![Envolventes, LFO, filtro](images/edit_envelope.png "Envolventes, LFO, filtro")
 
 
-Los botones situados encima del gráfico seleccionan alternativamente la envolvente de volumen (mostrada en verde) o la envolvente de modulación (mostrada en rojo) para editarla.
-Mientras se edita la envolvente de modulación, la envolvente de volumen se muestra con una línea fina.
+Los parámetros de cada gráfico y sus valores aparecen a su derecha.
+El nombre de un parámetro que tiene su propio valor está en negrita, y la flecha situada a la derecha del valor lo elimina: vuelve a aplicarse el valor de la división :guilabel:`Global` o el valor por defecto.
+Los valores solo se pueden escribir cuando hay una única división o un único instrumento seleccionado.
+
+Las envolventes y los LFO comparten el mismo eje de tiempo.
+Cuando el ratón está sobre uno de estos dos gráficos, una línea vertical indica el mismo instante en el otro, y el tercer gráfico muestra la respuesta del filtro en ese instante.
+
+
+### Envolventes {#doc_envelopes}
+
+
+Los botones :guilabel:`Volumen` y :guilabel:`Modulación` seleccionan la envolvente que se edita: la envolvente de volumen (mostrada en verde) o la envolvente de modulación (mostrada en rojo), cada una definida por 8 parámetros.
+La otra envolvente se muestra con una línea fina.
+Para la envolvente de modulación, dos parámetros más, :guilabel:`→ Tono` y :guilabel:`→ Filtro`, ajustan su efecto sobre el tono y sobre la frecuencia de corte del filtro, en centésimas de semitono.
 
 La parte izquierda del gráfico representa la evolución de la envolvente cuando se **pulsa** una tecla.
 En esta representación intervienen 7 de los 8 parámetros:
@@ -205,7 +225,7 @@ Mantenimiento
 : Duración, tras el **ataque**, durante la que la envolvente mantiene su valor máximo.
 
 Decaimiento
-: Duración, tras el **mantenimiento**, durante la que la envolvente pasa progresivamente del valor máximo al valor indicado por el **sostenido**. Cuando no se indica ninguna reducción en el **sostenido** (0 dB, el valor por defecto), el volumen durante el **decaimiento** se mantiene al máximo, sea cual sea el valor indicado.
+: Duración, tras el **mantenimiento**, durante la que la envolvente baja en línea recta hasta el valor indicado por el **sostenido**. El valor indicado es el tiempo necesario para una bajada de 96 dB (100 % para la envolvente de modulación): el **sostenido** se alcanza, por tanto, antes. Por ejemplo, con un **decaimiento** de 4 segundos y un **sostenido** de 24 dB, la bajada dura 1 segundo. Cuando no se indica ninguna reducción en el **sostenido** (0 dB, el valor por defecto), el volumen durante el **decaimiento** se mantiene al máximo, sea cual sea el valor indicado.
 
 Sostenido
 : Valor, tras el **decaimiento**, que se mantiene mientras no se suelte la tecla pulsada. Al igual que la **atenuación**, el valor de sostenido es una reducción expresada en decibelios. Si queremos reducir el volumen a la mitad tras el tiempo de decaimiento, hay que indicar un valor de 6 dB. Se puede indicar el número «144» si queremos silenciar el sonido por completo.
@@ -226,17 +246,17 @@ Estos parámetros pueden ser útiles para diseñar una guitarra o un piano con e
 
 La parte derecha representa la evolución de la envolvente cuando se **suelta** una tecla.
 En esta representación solo interviene la duración de la **liberación**.
-La envolvente vuelve progresivamente a 0 durante esta duración.
+La envolvente vuelve progresivamente a 0. Como en el **decaimiento**, el valor indicado es el tiempo necesario para una bajada de 96 dB (100 % para la envolvente de modulación): el silencio se alcanza antes si la envolvente no está al máximo cuando se suelta la tecla.
 Los sonidos de violines o de pads de sintetizador tienen un tiempo de liberación relativamente largo, mientras que el de otros sonidos, como los de órgano, es muy corto. En la práctica, incluso para tiempos de liberación cortos, es aconsejable indicar una duración de al menos 0,2 segundos, porque un tiempo de liberación demasiado corto no resulta agradable ni natural (aunque también depende de lo que tengamos en mente para el instrumento que queremos crear).
 
 Cuando solo hay una división de un instrumento seleccionada en el árbol, la [muestra](manual/soundfont-editor/editing-pages/sample-editor.md) sonora correspondiente se muestra de fondo.
 Así se puede visualizar mejor la evolución de la envolvente con respecto a la muestra reproducida.
 
 
-### Mover los puntos
+#### Mover los puntos
 
 
-Cada punto de la curva se puede mover con el botón izquierdo:
+Cada punto de la envolvente que se está editando se puede mover con el botón izquierdo:
 
 * los finales del **retraso**, del **ataque**, del **mantenimiento** y de la **liberación** se mueven horizontalmente;
 * el final del **decaimiento** se mueve en ambas direcciones: horizontalmente para el **decaimiento**, verticalmente para el **sostenido**;
@@ -255,6 +275,38 @@ La tecla :kbd:`Esc` cancela un cambio en curso.
 Un doble clic en un punto restablece sus parámetros (solo **Nota → Mantenimiento** o **Nota → Decaimiento** para un extremo de la regla): vuelve a aplicarse el valor de la división :guilabel:`Global` o el valor por defecto.
 
 Si hay varias divisiones o instrumentos seleccionados, todas sus envolventes se modifican a la vez: las duraciones en la misma proporción, los demás valores en la misma cantidad.
+En ese caso, los LFO y el filtro solo se muestran.
+
+
+### LFO {#doc_lfo}
+
+
+Los LFO (osciladores de baja frecuencia) producen las modulaciones periódicas, como un vibrato o un trémolo.
+Cada uno de ellos es una onda triangular que empieza tras un **retraso**.
+
+Los botones :guilabel:`Modulación` y :guilabel:`Vibrato` seleccionan el LFO que se edita, y el otro se muestra con una línea fina.
+El LFO de modulación puede actuar sobre el tono (:guilabel:`→ Tono`, en centésimas de semitono), sobre la frecuencia de corte del filtro (:guilabel:`→ Filtro`, en centésimas de semitono) y sobre el volumen (:guilabel:`→ Volumen`, en decibelios), mientras que el LFO de vibrato solo actúa sobre el tono.
+La altura de la curva es siempre la misma: no representa la intensidad de estos efectos.
+
+Dos puntos se mueven horizontalmente con el botón izquierdo:
+
+* el primero, donde empiezan las oscilaciones, para el **retraso**;
+* el segundo, al final de un período, para la **frecuencia** (también se muestra la duración del período).
+
+Las teclas :kbd:`Shift` y :kbd:`Esc` y el doble clic tienen el mismo efecto que en las envolventes.
+Si los períodos están demasiado juntos para dibujarlos, una banda de color los sustituye: amplía el zoom para verlos.
+
+
+### Filtro {#doc_filter}
+
+
+El tercer gráfico muestra la respuesta del filtro paso bajo: la atenuación o la amplificación de cada frecuencia, en decibelios.
+Su punto se mueve en ambas direcciones con el botón izquierdo: horizontalmente para el **corte**, verticalmente para la **resonancia**.
+Las teclas :kbd:`Shift` y :kbd:`Esc` y el doble clic tienen el mismo efecto que en las envolventes.
+
+Si la envolvente de modulación o el LFO de modulación cambian la frecuencia de corte, una banda de color muestra las frecuencias recorridas durante una nota, y dos curvas discontinuas muestran la respuesta en ambos extremos de este rango.
+La frecuencia más baja y la más alta se indican en la esquina superior derecha.
+El efecto de los [moduladores](#doc_modulator) no se representa.
 
 
 ### Desplazamiento y zoom
@@ -263,6 +315,7 @@ Si hay varias divisiones o instrumentos seleccionados, todas sus envolventes se 
 Mantener pulsado el clic derecho permite cambiar el zoom alrededor del punto seleccionado.
 
 Mantener pulsado el clic izquierdo permite desplazar el gráfico si el clic no empieza sobre un punto de la curva.
+Las envolventes y los LFO se desplazan juntos.
 
 
 ## Vista de timbre {#doc_timbre}

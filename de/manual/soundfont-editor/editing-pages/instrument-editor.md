@@ -4,7 +4,7 @@ Diese Seite umfasst mehrere Teile:
 
 * die [Tabelle](#doc_table),
 * den [Bereichseditor](#doc_range), wenn in der [Werkzeugleiste](manual/soundfont-editor/toolbar.md#doc_view) auf den Button :guilabel:`Bereiche` geklickt wird,
-* den [Hüllkurveneditor](#doc_envelope), wenn in der [Werkzeugleiste](manual/soundfont-editor/toolbar.md#doc_view) auf den Button :guilabel:`Hüllkurven` geklickt wird,
+* die [Hüllkurven, die LFOs und den Filter](#doc_envelope), wenn in der [Werkzeugleiste](manual/soundfont-editor/toolbar.md#doc_view) auf den Button :guilabel:`Hüllkurven, LFOs, Filter` geklickt wird,
 * die [Klangfarbenansicht](#doc_timbre), wenn in der [Werkzeugleiste](manual/soundfont-editor/toolbar.md#doc_view) auf den Button :guilabel:`Klangfarbe` geklickt wird,
 * den [Modulatorbereich](#doc_modulator).
 
@@ -30,6 +30,14 @@ Die Tabelle bietet eine Gesamtansicht der Konfiguration eines Instruments und er
 Eine Änderung eines Parameters in der Aufteilung :guilabel:`Global` gilt für alle Aufteilungen, außer für Aufteilungen, in denen derselbe Parameter bereits festgelegt ist (lokale Überschreibung).
 
 Die kursiv geschriebenen Zeilen (:guilabel:`Sample-Basisnote`, :guilabel:`Samplelänge` und :guilabel:`Loop`) können nicht bearbeitet werden: Sie erinnern nur zur Information an die Eigenschaften des Samples, das mit der jeweiligen Aufteilung verknüpft ist.
+
+Die Buttons in der linken oberen Ecke der Tabelle legen fest, welche Parameter angezeigt werden:
+
+* :guilabel:`Alle`: alle Parameter;
+* :guilabel:`Verwendete`: nur die Parameter, die in mindestens einer der Spalten einen Wert haben oder von einem Modulator verändert werden;
+* :guilabel:`+`: fügt der Tabelle bei :guilabel:`Verwendete` einen weiteren Parameter hinzu, der in einem nach Themen gegliederten Menü gewählt wird.
+
+Die Wahl zwischen :guilabel:`Alle` und :guilabel:`Verwendete` wird gespeichert, getrennt für Instrumente und Presets.
 
 Die bearbeitbaren Parameter sind:
 
@@ -179,18 +187,30 @@ Ein Klick mit der mittleren Maustaste spielt eine Note: Die Taste ergibt sich au
 Eine Tastatur direkt über der horizontalen Bildlaufleiste zeigt die weißen und schwarzen Tasten und folgt dem Zoom und dem Verschieben der Grafik. Ein Klick auf eine Taste spielt die entsprechende Note; die Anschlagsstärke richtet sich wie bei der [virtuellen Tastatur](manual/soundfont-editor/toolbar.md#doc_keyboard) nach der vertikalen Position des Klicks. Das Mausrad über dieser Tastatur verschiebt die Grafik horizontal.
 
 
-## Hüllkurveneditor {#doc_envelope}
+## Hüllkurven, LFOs, Filter {#doc_envelope}
 
 
-Der Hüllkurveneditor bietet einen grafischen Überblick über die 8 Parameter, die die Lautstärke-Hüllkurve festlegen, und die 8 Parameter, die die Modulations-Hüllkurve festlegen.
-Er ist damit ein Werkzeug, um die Auswirkung jedes dieser Parameter besser zu verstehen.
+Diese Seite zeigt drei Grafiken, von oben nach unten: die [Hüllkurven](#doc_envelopes), die [LFOs](#doc_lfo) und den Frequenzgang des [Filters](#doc_filter).
+Sie ist damit ein Werkzeug, um die Auswirkung jedes ihrer Parameter besser zu verstehen und sie mit der Maus zu ändern.
 
 
-![Hüllkurveneditor](images/edit_envelope.png "Hüllkurveneditor")
+![Hüllkurven, LFOs, Filter](images/edit_envelope.png "Hüllkurven, LFOs, Filter")
 
 
-Mit den Buttons über der Grafik wird abwechselnd die Lautstärke-Hüllkurve (grün dargestellt) oder die Modulations-Hüllkurve (rot dargestellt) zur Bearbeitung ausgewählt.
-Während der Bearbeitung der Modulations-Hüllkurve wird die Lautstärke-Hüllkurve als dünne Linie angezeigt.
+Die Parameter jeder Grafik und ihre Werte sind rechts daneben aufgelistet.
+Der Name eines Parameters mit eigenem Wert ist fett geschrieben, und der Pfeil rechts neben dem Wert entfernt diesen: Es gilt wieder der Wert der Aufteilung :guilabel:`Global` oder der Standardwert.
+Die Werte können nur eingegeben werden, wenn eine einzelne Aufteilung oder ein einzelnes Instrument ausgewählt ist.
+
+Die Hüllkurven und die LFOs haben dieselbe Zeitachse.
+Befindet sich die Maus über einer dieser beiden Grafiken, zeigt eine vertikale Linie denselben Zeitpunkt in der anderen an, und die dritte Grafik zeigt den Frequenzgang des Filters zu diesem Zeitpunkt.
+
+
+### Hüllkurven {#doc_envelopes}
+
+
+Mit den Buttons :guilabel:`Lautstärke` und :guilabel:`Modulation` wird die zu bearbeitende Hüllkurve ausgewählt: die Lautstärke-Hüllkurve (grün dargestellt) oder die Modulations-Hüllkurve (rot dargestellt), die jeweils durch 8 Parameter festgelegt sind.
+Die andere Hüllkurve wird als dünne Linie angezeigt.
+Bei der Modulations-Hüllkurve legen zwei weitere Parameter, :guilabel:`→ Pitch` und :guilabel:`→ Filter`, ihre Wirkung auf die Tonhöhe und auf die Cutoff-Frequenz des Filters in Cent fest.
 
 Der linke Teil der Grafik stellt den Verlauf der Hüllkurve dar, wenn eine Taste **gedrückt** wird.
 7 der 8 Parameter sind an dieser Darstellung beteiligt:
@@ -205,7 +225,7 @@ Hold
 : Dauer nach dem **Attack**, während der die Hüllkurve ihren Maximalwert beibehält.
 
 Decay
-: Dauer nach dem **Hold**, während der die Hüllkurve allmählich vom Maximalwert auf den durch **Sustain** festgelegten Wert absinkt. Ist bei **Sustain** keine Absenkung festgelegt (0 dB, der Standardwert), bleibt die Lautstärke während des **Decay** unabhängig vom angegebenen Wert auf ihrem Maximum.
+: Dauer nach dem **Hold**, während der die Hüllkurve geradlinig auf den durch **Sustain** festgelegten Wert absinkt. Der angegebene Wert ist die Zeit, die für ein Absinken um 96 dB (100 % bei der Modulations-Hüllkurve) nötig ist: **Sustain** wird also früher erreicht. Bei einem **Decay** von 4 Sekunden und einem **Sustain** von 24 dB dauert das Absinken zum Beispiel 1 Sekunde. Ist bei **Sustain** keine Absenkung festgelegt (0 dB, der Standardwert), bleibt die Lautstärke während des **Decay** unabhängig vom angegebenen Wert auf ihrem Maximum.
 
 Sustain
 : Wert nach dem **Decay**, der gehalten wird, solange die gedrückte Taste nicht losgelassen wird. Wie die **Dämpfung** ist der Sustain-Wert eine in Dezibel ausgedrückte Absenkung. Soll die Lautstärke nach der Decay-Zeit halbiert werden, muss ein Wert von 6 dB eingestellt werden. Der Wert „144“ kann angegeben werden, wenn der Klang vollständig stummgeschaltet werden soll.
@@ -226,17 +246,17 @@ Diese Parameter können beim Erstellen einer Gitarre oder eines Klaviers mit get
 
 Der rechte Teil stellt den Verlauf der Hüllkurve dar, wenn eine Taste **losgelassen** wird.
 Nur die **Release**-Dauer ist an dieser Darstellung beteiligt.
-Während dieser Dauer kehrt die Hüllkurve allmählich auf 0 zurück.
+Die Hüllkurve kehrt allmählich auf 0 zurück. Wie beim **Decay** ist der angegebene Wert die Zeit, die für ein Absinken um 96 dB (100 % bei der Modulations-Hüllkurve) nötig ist: Die Stille wird früher erreicht, wenn die Hüllkurve beim Loslassen der Taste nicht auf ihrem Maximum ist.
 Violinen oder Synthesizer-Pads haben eine relativ lange Release-Zeit, während die anderer Klänge wie Orgeln sehr kurz ist. In der Praxis empfiehlt es sich, selbst für kurze Release-Zeiten mindestens 0,2 Sekunden einzustellen, da eine zu kurze Release-Zeit weder angenehm noch natürlich klingt (dies hängt jedoch auch davon ab, was man sich für das zu erstellende Instrument vorstellt).
 
 Ist in der Baumansicht nur eine Aufteilung eines Instruments ausgewählt, wird das zugehörige [Sample](manual/soundfont-editor/editing-pages/sample-editor.md) im Hintergrund angezeigt.
 So lässt sich der Verlauf der Hüllkurve im Verhältnis zum abgespielten Sample besser erkennen.
 
 
-### Punkte verschieben
+#### Punkte verschieben
 
 
-Jeder Punkt der Kurve lässt sich mit der linken Maustaste verschieben:
+Jeder Punkt der bearbeiteten Hüllkurve lässt sich mit der linken Maustaste verschieben:
 
 * die Enden von **Delay**, **Attack**, **Hold** und **Release** werden horizontal verschoben;
 * das Ende von **Decay** lässt sich in beide Richtungen verschieben: horizontal für **Decay**, vertikal für **Sustain**;
@@ -255,6 +275,38 @@ Die Taste :kbd:`Esc` bricht eine laufende Änderung ab.
 Ein Doppelklick auf einen Punkt setzt seine Parameter zurück (bei einem Ende des Lineals nur **Key → Hold** bzw. **Key → Decay**): Es gilt wieder der Wert der Aufteilung :guilabel:`Global` oder der Standardwert.
 
 Sind mehrere Aufteilungen oder Instrumente ausgewählt, werden alle ihre Hüllkurven gemeinsam geändert: die Dauern im gleichen Verhältnis, die übrigen Werte um denselben Betrag.
+Die LFOs und der Filter werden dann nur angezeigt.
+
+
+### LFOs {#doc_lfo}
+
+
+Die LFOs (Niederfrequenzoszillatoren) erzeugen periodische Modulationen wie ein Vibrato oder ein Tremolo.
+Jeder von ihnen ist eine Dreieckswelle, die nach einem **Delay** beginnt.
+
+Mit den Buttons :guilabel:`Modulation` und :guilabel:`Vibrato` wird der zu bearbeitende LFO ausgewählt, der andere wird als dünne Linie angezeigt.
+Der Modulations-LFO kann auf die Tonhöhe (:guilabel:`→ Pitch`, in Cent), auf die Cutoff-Frequenz des Filters (:guilabel:`→ Filter`, in Cent) und auf die Lautstärke (:guilabel:`→ Volume`, in Dezibel) wirken, der Vibrato-LFO dagegen nur auf die Tonhöhe.
+Die Höhe der Kurve ist immer gleich: Sie stellt nicht die Stärke dieser Effekte dar.
+
+Zwei Punkte lassen sich mit der linken Maustaste horizontal verschieben:
+
+* der erste, an dem die Schwingungen beginnen, für das **Delay**;
+* der zweite, am Ende einer Periode, für die **Frequenz** (die Dauer der Periode wird ebenfalls angezeigt).
+
+Die Tasten :kbd:`Shift` und :kbd:`Esc` und der Doppelklick haben dieselbe Wirkung wie bei den Hüllkurven.
+Liegen die Perioden zu dicht beieinander, um gezeichnet zu werden, ersetzt sie ein farbiges Band: Zoomen Sie hinein, um sie zu sehen.
+
+
+### Filter {#doc_filter}
+
+
+Die dritte Grafik zeigt den Frequenzgang des Tiefpassfilters: die Dämpfung oder Verstärkung jeder Frequenz in Dezibel.
+Ihr Punkt lässt sich mit der linken Maustaste in beide Richtungen verschieben: horizontal für den **Cutoff**, vertikal für die **Resonanz**.
+Die Tasten :kbd:`Shift` und :kbd:`Esc` und der Doppelklick haben dieselbe Wirkung wie bei den Hüllkurven.
+
+Verändert die Modulations-Hüllkurve oder der Modulations-LFO die Cutoff-Frequenz, zeigt ein farbiges Band die während einer Note durchlaufenen Frequenzen, und zwei gestrichelte Kurven zeigen den Frequenzgang an beiden Enden dieses Bereichs.
+Die niedrigste und die höchste Frequenz stehen in der rechten oberen Ecke.
+Die Wirkung der [Modulatoren](#doc_modulator) wird nicht dargestellt.
 
 
 ### Verschieben & Zoomen
@@ -263,6 +315,7 @@ Sind mehrere Aufteilungen oder Instrumente ausgewählt, werden alle ihre Hüllku
 Durch Gedrückthalten der rechten Maustaste lässt sich der Zoom um den gewählten Punkt herum ändern.
 
 Durch Gedrückthalten der linken Maustaste lässt sich die Grafik verschieben, wenn der Klick nicht auf einem Punkt der Kurve beginnt.
+Die Hüllkurven und die LFOs bewegen sich gemeinsam.
 
 
 ## Klangfarbenansicht {#doc_timbre}

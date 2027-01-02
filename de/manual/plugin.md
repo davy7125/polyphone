@@ -69,6 +69,7 @@ Drei Schaltflächen über der Liste der Instrumente (die Presets des Soundfonts)
 : Jeder MIDI-Kanal spielt sein eigenes Instrument, das in seiner Zeile gewählt wird.
   Die Auswahl :guilabel:`Programmwechsel` spielt das Instrument, das durch die vom Kanal empfangenen Bank-Select- und Program-Change-Nachrichten gewählt wird, wie es ein General-MIDI-Synthesizer tut: Auf Kanal 10 wird dann die Bank 128 für das Schlagzeug verwendet.
   Das gespielte Instrument wird rechts in jeder Zeile angezeigt.
+  Enthält der Soundfont das angeforderte Bank-LSB (Controller 32) nicht, wird das Instrument derselben Bank ohne LSB gespielt.
   Dieser Modus eignet sich zum Abspielen einer MIDI-Datei, die für mehrere Instrumente arrangiert ist.
 
 :guilabel:`MPE`

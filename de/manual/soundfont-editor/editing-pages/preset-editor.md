@@ -34,3 +34,15 @@ Ein Preset wird durch eine Presetnummer und eine Banknummer identifiziert; diese
 Jede Bank umfasst 128 Presets (nummeriert von 0 bis 127).
 
 Die letzte Bank (128) wird üblicherweise für Percussion-Kits verwendet.
+
+
+### Bank-LSB {#doc_lsb}
+
+
+Die Banknummer ist die vom MIDI-Controller 0 gewählte Nummer, auch MSB genannt.
+Der Button :guilabel:`+ LSB` neben der Banknummer zeigt eine zweite Nummer zwischen 0 und 127 an: das LSB der Bank, das vom MIDI-Controller 32 gewählt wird.
+Es wird zum Beispiel vom [XG-Standard](manual/annexes/midi-standards.md#doc_xg) verwendet, um Variationen eines Instruments anzubieten.
+Sobald ein Preset des Soundfonts ein LSB verwendet, wird es für alle Presets angezeigt und in den Listen in kleiner Schrift hinter der Banknummer geschrieben.
+
+Viele Player können ein Preset, dessen LSB nicht 0 ist, nicht abspielen: Verwenden Sie es nur, wenn der Soundfont für einen kompatiblen Player bestimmt ist.
+Ist das von einer MIDI-Nachricht angeforderte LSB im Soundfont nicht vorhanden, spielen Polyphone und sein [Plugin](manual/plugin.md) das Preset derselben Bank ohne LSB.

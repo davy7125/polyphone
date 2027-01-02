@@ -34,3 +34,15 @@ Un ensemble est identifié par un numéro d'ensemble et un numéro de banque, ce
 Chaque banque contient jusqu'à 128 ensembles (numérotés de 0 à 127).
 
 La dernière banque (128) est habituellement utilisée pour les kits de percussion.
+
+
+### LSB de la banque {#doc_lsb}
+
+
+Le numéro de banque est celui que choisit le contrôleur MIDI 0, aussi appelé MSB.
+Le bouton :guilabel:`+ LSB`, à côté du numéro de banque, affiche un second numéro compris entre 0 et 127&nbsp;: le LSB de la banque, choisi par le contrôleur MIDI 32.
+Il est utilisé par exemple par le [standard XG](manual/annexes/midi-standards.md#doc_xg) pour proposer des variantes d'un instrument.
+Dès qu'un ensemble de la banque de sons utilise un LSB, celui-ci est affiché pour tous les ensembles, et écrit en petits caractères après le numéro de banque dans les listes.
+
+De nombreux lecteurs ne peuvent pas jouer un ensemble dont le LSB est différent de 0&nbsp;: ne l'utilisez que si la banque de sons est destinée à un lecteur compatible.
+Dans Polyphone et son [plugin](manual/plugin.md), lorsque le LSB demandé par un message MIDI n'existe pas dans la banque de sons, l'ensemble de la même banque sans LSB est joué.

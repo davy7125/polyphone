@@ -32,6 +32,20 @@ sf2 规范的 2.01 版可在[这里](files/sf_specifications_v2.01.pdf)获取，
 音色库的[默认调制器](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod)可以替换为其自己的列表，保存在 DMOD 块中：这项扩展于 <a href="https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md" target="_blank">2024 年提出</a>，FluidSynth 2.5 及以上版本、SpessaSynth 以及 Polyphone 2.7 及以上版本可以读取，其他合成器会忽略它。
 
 
+### 大型音色库（xdta 扩展） {#doc_xdta}
+
+
+在 sf2 或 sf3 文件中，所有乐器的分区、参数或调制器总数各不能超过 65535 个，预设也是如此。
+Polyphone 2.8 及以上版本可以借助 <a href="https://github.com/spessasus/soundfont-proposals/blob/main/extended_limits.md" target="_blank">xdta 扩展</a>突破这些限制，该扩展仅在必要时并在发出警告后使用：不支持该扩展的软件将无法正确读取文件。
+采样数量和乐器数量仍然限制为 65536 个。
+
+
+### SFe 格式
+
+
+SFe 格式由 sf2 格式发展而来，Polyphone 2.8 不支持该格式：这类文件需要 Polyphone 3.0 或更高版本，打开时会显示相应的提示信息。
+
+
 ## sf3 音色库 {#doc_sf3}
 
 
@@ -112,7 +126,7 @@ Polyphone 可以导入两个级别的 DLS 文件（仅限 .dls 文件，不支�
 
 * 部分参数在 sf2 格式中没有对应项，因此会被忽略：音量包络的关断时间、立体声声像以外的输出（中置、后置和 LFE 声道）、作用于音量或滤波器的颤音 LFO，以及作用于音量的调制包络。
 * 在 DLS 合成器中，再次弹奏同一个音符会停止前一个音符，而在 sf2 合成器中两个音符都能听到。
-* 只保留库编号的 MSB（CC0），若 MSB 为 0 则保留库编号的 LSB（CC32）。如果多个乐器具有相同的库编号和程序编号，其中一个乐器的程序编号会被更改。
+* 库编号的 MSB（CC0）和 LSB（CC32）都会保留，但 MSB 为 0 时除外：此时 LSB 成为库编号。如果多个乐器具有相同的库编号和程序编号，其中一个乐器的程序编号会被更改。
 
 
 ### DLS 导出的限制

@@ -34,14 +34,14 @@ Copyright
 Comments
 : Information not included in any of the previous categories (the text can contain any UTF-8 character).
 
-Bit depth
-: Indicates whether the samples are stored with a 16-bit or 24-bit resolution (in which case the compression is not allowed).
-  Please note that 24-bit samples may not be supported in some synthesizers.
+Format
+: Format in which the soundfont is saved. :guilabel:`Standard (.sf2)` is read by all players.
+  :guilabel:`Compressed (.sf3)` is the [sf3 format](manual/annexes/the-different-soundfont-formats.md#doc_sf3), which is only read by some players: the samples can be compressed one by one, for a much smaller file, with a button then displayed in the [sample editor](manual/soundfont-editor/editing-pages/sample-editor.md).
+  Polyphone will change the file extension .sf2 / .sf3 if necessary when saving.
 
-Compression
-: Enables the sample compression (in which case the bit depth is set to 16 bits). If this option is enabled, a compress button will be displayed in the [sample editor](manual/soundfont-editor/editing-pages/sample-editor.md).
-  The compression is a feature provided by the [sf3 format](manual/annexes/the-different-soundfont-formats.md#doc_sf3) and might not be supported by all synthesizers.
-  Enabling or disabling this option will determine the file format when saving, and Polyphone will change the file extension .sf2 / .sf3 if necessary.
+Resolution
+: Indicates whether the samples are stored with a 16-bit or 24-bit resolution (always 16 bits in the compressed format).
+  Please note that 24-bit samples may not be supported in some synthesizers.
 
 
 ## General information {#doc_info}
@@ -72,7 +72,7 @@ File name and size
 
 A count is made on:
 
-* the number of [samples](manual/soundfont-editor/editing-pages/sample-editor.md), unused samples and duplicate samples,
+* the number of [samples](manual/soundfont-editor/editing-pages/sample-editor.md), unused samples and duplicate samples, as well as compressed samples if the format is :guilabel:`Compressed (.sf3)`,
 * the number of [instruments](manual/soundfont-editor/editing-pages/instrument-editor.md) and unused instruments,
 * the number of [presets](manual/soundfont-editor/editing-pages/preset-editor.md),
 * the number of parameters and modulators edited for the instruments,
@@ -83,8 +83,8 @@ The button :guilabel:`Details` next to the samples, the instruments and the pres
 Unused samples and instruments can be easily removed with the tool “[Remove unused elements](manual/soundfont-editor/tools/global-tools.md#doc_unused)”.
 Duplicate samples can be removed with the tool “[Clean duplicates](manual/soundfont-editor/tools/global-tools.md#doc_duplicates)”.
 
-**Note:** The number of 65536 parameters in the instruments and the presets should not be exceeded.
-Some synthesizers may not be able to read them all.
+**Note:** The sf2 format is limited to 65535 parameters and 65535 modulators in the instruments, and as many in the presets.
+Beyond that, a warning icon is displayed next to the number: the surplus is saved with the [xdta extension](manual/annexes/the-different-soundfont-formats.md#doc_xdta), which may not be supported by all software.
 
 
 

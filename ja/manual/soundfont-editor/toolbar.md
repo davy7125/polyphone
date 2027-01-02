@@ -47,7 +47,7 @@
 
 ツールバーの右側には、表示されている[エディター](manual/soundfont-editor/editing-pages/index.md)に応じていくつかのアイコンが表示されます。
 
-* インストゥルメントの編集中は、![テーブル](images/toolbar_table.png "テーブル"){.inline} [テーブル表示](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table)、![範囲](images/toolbar_range.png "範囲"){.inline} [範囲エディター](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range)、![エンベロープ](images/toolbar_adsr.png "エンベロープ"){.inline} [エンベロープエディター](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope)、![音色](images/toolbar_timbre.png "音色"){.inline} [音色ビュー](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre)を切り替えられます。
+* インストゥルメントの編集中は、![テーブル](images/toolbar_table.png "テーブル"){.inline} [テーブル表示](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table)、![範囲](images/toolbar_range.png "範囲"){.inline} [範囲エディター](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range)、![エンベロープ](images/toolbar_adsr.png "エンベロープ"){.inline} [エンベロープ、LFO、フィルター](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope)、![音色](images/toolbar_timbre.png "音色"){.inline} [音色ビュー](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre)を切り替えられます。
 * プリセットの編集中は、![テーブル](images/toolbar_table.png "テーブル"){.inline} テーブル表示と ![範囲](images/toolbar_range.png "範囲"){.inline} 範囲エディターを切り替えられます。
 * 見出し :guilabel:`一般` を選択しているときは、[一般情報](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md)とSoundFontの[デフォルトモジュレーター](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod)を切り替えられます。
 * それ以外の場合は何も表示されません。
@@ -342,7 +342,8 @@ SoundFont
 プリセット
 : :guilabel:`自動` の場合、プリセットはファイルのプログラムチェンジによって選ばれ（パーカッション用に、チャンネル10ではバンク128）、現在のプリセットが括弧内に表示されます。
   それ以外の場合は、ファイルの指定にかかわらず、リストで選んだプリセットが演奏されます。
-  ファイルが指定したプリセットがSoundFontにない場合は、警告アイコンが表示され、そのチャンネルのノートは演奏されません。
+  ファイルが指定したバンクLSB（コントローラー32）がSoundFontにない場合は、同じバンクのLSBなしのプリセットが演奏されます。
+  そのプリセットもない場合は、警告アイコンが表示され、そのチャンネルのノートは演奏されません。
 
 ボリューム
 : ノートが始まるとLEDが点灯し、スライダーでチャンネルの音量を-40から+10 dBの範囲で変更できます（ダブルクリックで0 dBに戻ります）。

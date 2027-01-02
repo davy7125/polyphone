@@ -34,14 +34,14 @@ Copyright
 Commentaires
 : Pour ajouter des informations non incluses dans les catégories précédentes (le texte peut contenir n'importe quel caractère UTF-8).
 
-Profondeur de bits
-: Indique si les échantillons sont stockés avec une précision de 16 bits ou de 24 bits (auquel cas la compression n'est pas autorisée).
-  Les échantillons 24 bits peuvent ne pas être pris en charge par tous les synthétiseurs.
+Format
+: Format dans lequel la banque de sons est enregistrée. :guilabel:`Standard (.sf2)` est lu par tous les lecteurs.
+  :guilabel:`Compressé (.sf3)` est le [format sf3](manual/annexes/the-different-soundfont-formats.md#doc_sf3), lu seulement par certains lecteurs&nbsp;: les échantillons peuvent être compressés un par un, pour un fichier beaucoup plus petit, avec un bouton affiché alors dans l'[éditeur d'échantillons](manual/soundfont-editor/editing-pages/sample-editor.md).
+  Polyphone change l'extension .sf2 / .sf3 du fichier si nécessaire lors de la sauvegarde.
 
-Compression
-: Rend possible la compression des échantillons (auquel cas la profondeur de bits est fixée à 16 bits). Si cette option est activée, un bouton de compression apparaît dans l'éditeur d'[échantillons](manual/soundfont-editor/editing-pages/sample-editor.md).
-  La compression est une fonctionnalité apportée par le [format sf3](manual/annexes/the-different-soundfont-formats.md#doc_sf3) et peut ne pas être prise en charge par tous les synthétiseurs.
-  L'activation ou la désactivation de cette option définit le format lors de la sauvegarde, et Polyphone propose un changement d'extension .sf2 / .sf3 si nécessaire.
+Résolution
+: Indique si les échantillons sont stockés avec une précision de 16 bits ou de 24 bits (toujours 16 bits dans le format compressé).
+  Les échantillons 24 bits peuvent ne pas être pris en charge par tous les synthétiseurs.
 
 
 ## Informations générales {#doc_info}
@@ -72,7 +72,7 @@ Nom et taille du fichier
 
 Un compte est effectué sur&nbsp;:
 
-* les [échantillons](manual/soundfont-editor/editing-pages/sample-editor.md), les échantillons non utilisés et les échantillons en double,
+* les [échantillons](manual/soundfont-editor/editing-pages/sample-editor.md), les échantillons non utilisés et les échantillons en double, ainsi que les échantillons compressés si le format est :guilabel:`Compressé (.sf3)`,
 * les [instruments](manual/soundfont-editor/editing-pages/instrument-editor.md) et les instruments non utilisés,
 * les [ensembles](manual/soundfont-editor/editing-pages/preset-editor.md),
 * les paramètres et modulateurs édités dans les instruments,
@@ -83,8 +83,8 @@ Le bouton :guilabel:`Détails` à côté des échantillons, des instruments et d
 Les échantillons et instruments non utilisés peuvent être facilement enlevés avec l'outil «&nbsp;[Enlever les éléments non utilisés](manual/soundfont-editor/tools/global-tools.md#doc_unused)&nbsp;».
 Les échantillons en double peuvent être enlevés avec l'outil «&nbsp;[Nettoyer les doublons](manual/soundfont-editor/tools/global-tools.md#doc_duplicates)&nbsp;».
 
-**Note&nbsp;:** Le nombre de 65536 paramètres dans les instruments et les ensembles ne devrait pas être dépassé.
-Certains synthétiseurs pourraient ne pas être en mesure de tous les lire.
+**Note&nbsp;:** Le format sf2 est limité à 65535 paramètres et 65535 modulateurs dans les instruments, et autant dans les ensembles.
+Au-delà, une icône d'avertissement est affichée à côté du nombre&nbsp;: le surplus est enregistré avec l'[extension xdta](manual/annexes/the-different-soundfont-formats.md#doc_xdta), qui peut ne pas être prise en charge par tous les logiciels.
 
 
 

@@ -34,14 +34,14 @@
 备注
 : 不属于上述任何类别的信息（文本可以包含任何 UTF-8 字符）。
 
-位深
-: 表示采样以 16 位还是 24 位分辨率存储（如果选择 24 位，则不允许压缩）。
-  请注意，某些合成器可能不支持 24 位采样。
+格式
+: 保存音色库所用的格式。:guilabel:`标准 (.sf2)` 可被所有播放器读取。
+  :guilabel:`压缩 (.sf3)` 即 [sf3 格式](manual/annexes/the-different-soundfont-formats.md#doc_sf3)，只有部分播放器能够读取：可以逐个压缩采样，使文件小得多，此时[采样编辑器](manual/soundfont-editor/editing-pages/sample-editor.md)中会显示一个压缩按钮。
+  保存时，必要时 Polyphone 会将文件扩展名改为 .sf2 / .sf3。
 
-压缩
-: 启用采样压缩（此时位深会设为 16 位）。启用此选项后，[采样编辑器](manual/soundfont-editor/editing-pages/sample-editor.md)中会显示一个压缩按钮。
-  压缩是 [sf3 格式](manual/annexes/the-different-soundfont-formats.md#doc_sf3)提供的功能，并非所有合成器都支持。
-  启用或禁用此选项决定了保存时的文件格式，必要时 Polyphone 会将文件扩展名改为 .sf2 / .sf3。
+分辨率
+: 表示采样以 16 位还是 24 位分辨率存储（压缩格式始终为 16 位）。
+  请注意，某些合成器可能不支持 24 位采样。
 
 
 ## 一般信息 {#doc_info}
@@ -72,7 +72,7 @@ ROM 名称和版本
 
 会统计以下数量：
 
-* [采样](manual/soundfont-editor/editing-pages/sample-editor.md)数量、未使用的采样数量以及重复的采样数量，
+* [采样](manual/soundfont-editor/editing-pages/sample-editor.md)数量、未使用的采样数量以及重复的采样数量，以及格式为 :guilabel:`压缩 (.sf3)` 时已压缩的采样数量，
 * [乐器](manual/soundfont-editor/editing-pages/instrument-editor.md)数量以及未使用的乐器数量，
 * [预设](manual/soundfont-editor/editing-pages/preset-editor.md)数量，
 * 乐器中已编辑的参数和调制器数量，
@@ -83,8 +83,8 @@ ROM 名称和版本
 未使用的采样和乐器可以用“[移除未使用的元素](manual/soundfont-editor/tools/global-tools.md#doc_unused)”工具轻松移除。
 重复的采样可以用“[清理重复项](manual/soundfont-editor/tools/global-tools.md#doc_duplicates)”工具移除。
 
-**注意：**乐器和预设中的参数数量不应超过 65536 个。
-某些合成器可能无法全部读取。
+**注意：**sf2 格式限制乐器中最多有 65535 个参数和 65535 个调制器，预设中也是如此。
+超出时，数量旁边会显示警告图标：超出部分使用 [xdta 扩展](manual/annexes/the-different-soundfont-formats.md#doc_xdta)保存，并非所有软件都支持该扩展。
 
 
 

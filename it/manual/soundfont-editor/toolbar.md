@@ -47,7 +47,7 @@ Gli elementi nella parte sinistra della barra degli strumenti servono per le fun
 
 Nella parte destra della barra degli strumenti possono comparire alcune icone, a seconda dell'[editor](manual/soundfont-editor/editing-pages/index.md) mostrato:
 
-* durante la modifica di uno strumento è possibile passare dalla ![tabella](images/toolbar_table.png "tabella"){.inline} [vista a tabella](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table) all'![intervalli](images/toolbar_range.png "intervalli"){.inline} [editor degli intervalli](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), all'![inviluppi](images/toolbar_adsr.png "inviluppi"){.inline} [editor degli inviluppi](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) e alla ![timbro](images/toolbar_timbre.png "timbro"){.inline} [vista del timbro](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) e viceversa,
+* durante la modifica di uno strumento è possibile passare dalla ![tabella](images/toolbar_table.png "tabella"){.inline} [vista a tabella](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table) all'![intervalli](images/toolbar_range.png "intervalli"){.inline} [editor degli intervalli](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range), alla pagina ![inviluppi](images/toolbar_adsr.png "inviluppi"){.inline} [inviluppi, LFO e filtro](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) e alla ![timbro](images/toolbar_timbre.png "timbro"){.inline} [vista del timbro](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) e viceversa,
 * durante la modifica di un preset è possibile passare dalla ![tabella](images/toolbar_table.png "tabella"){.inline} vista a tabella all'![intervalli](images/toolbar_range.png "intervalli"){.inline} editor degli intervalli e viceversa,
 * è possibile passare dalle [informazioni generali](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md) ai [modulatori predefiniti](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) del soundfont quando è selezionata l'intestazione :guilabel:`Generale`,
 * negli altri casi non viene mostrato nulla.
@@ -342,7 +342,8 @@ Soundfont
 Preset
 : Con :guilabel:`Auto`, i preset vengono scelti dai cambi di programma del file (banco 128 sul canale 10, per le percussioni) e il preset corrente viene mostrato tra parentesi.
   Altrimenti viene suonato il preset scelto nell'elenco, qualunque cosa richieda il file.
-  Se il soundfont non contiene il preset richiesto dal file, viene mostrata un'icona di avviso e le note del canale non vengono suonate.
+  Se il file richiede un LSB di banco (controller 32) che il soundfont non contiene, viene suonato il preset dello stesso banco senza LSB.
+  Se nemmeno questo preset esiste, viene mostrata un'icona di avviso e le note del canale non vengono suonate.
 
 Volume
 : Il LED si accende quando iniziano delle note, e il cursore modifica il volume del canale da -40 a +10 dB (un doppio clic lo riporta a 0 dB).

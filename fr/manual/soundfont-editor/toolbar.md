@@ -47,7 +47,7 @@ Les éléments dans la partie gauche de la barre d'outils présentent des foncti
 
 Dans la partie droite de la barre d'outils, certaines icônes peuvent apparaître selon l'[éditeur](manual/soundfont-editor/editing-pages/index.md) affiché&nbsp;:
 
-* il est possible de basculer entre la [table](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table) ![table](images/toolbar_table.png "table"){.inline}, l'[éditeur d'étendues](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range) ![étendues](images/toolbar_range.png "étendues"){.inline}, l'[éditeur d'enveloppes](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) ![enveloppe](images/toolbar_adsr.png "enveloppe"){.inline} et la [vue du timbre](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) ![timbre](images/toolbar_timbre.png "timbre"){.inline} lors de l'édition d'un instrument,
+* il est possible de basculer entre la [table](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_table) ![table](images/toolbar_table.png "table"){.inline}, l'[éditeur d'étendues](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_range) ![étendues](images/toolbar_range.png "étendues"){.inline}, la page des [enveloppes, LFOs et filtre](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_envelope) ![enveloppe](images/toolbar_adsr.png "enveloppe"){.inline} et la [vue du timbre](manual/soundfont-editor/editing-pages/instrument-editor.md#doc_timbre) ![timbre](images/toolbar_timbre.png "timbre"){.inline} lors de l'édition d'un instrument,
 * il est possible de basculer entre la table ![table](images/toolbar_table.png "table"){.inline} et l'éditeur d'étendues ![étendues](images/toolbar_range.png "étendues"){.inline} lors de l'édition d'un ensemble,
 * il est possible de basculer entre les [informations générales](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md) et les [modulateurs par défaut](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) de la banque de sons lorsque l'entête :guilabel:`Général` est sélectionné,
 * rien n'est affiché dans les autres cas.
@@ -342,7 +342,8 @@ Banque de sons
 Ensemble
 : Avec :guilabel:`Auto`, les ensembles sont choisis par les changements de programme du fichier (banque 128 sur le canal 10, pour les percussions) et l'ensemble en cours est affiché entre parenthèses.
   Sinon, l'ensemble choisi dans la liste est joué, quoi que demande le fichier.
-  Si la banque de sons ne contient pas l'ensemble demandé par le fichier, une icône d'avertissement est affichée et les notes du canal ne sont pas jouées.
+  Si le fichier demande un LSB de banque (contrôleur 32) que la banque de sons ne contient pas, l'ensemble de la même banque sans LSB est joué.
+  Si cet ensemble n'existe pas non plus, une icône d'avertissement est affichée et les notes du canal ne sont pas jouées.
 
 Volume
 : La led s'allume lorsque des notes démarrent, et le curseur modifie le volume du canal de -40 à +10 dB (un double-clic le remet à 0 dB).

@@ -32,6 +32,20 @@ sf2の仕様書は、バージョン2.01が[こちら](files/sf_specifications_v
 SoundFontの[デフォルトモジュレーター](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod)は、DMODチャンクに保存される独自のリストで置き換えることができます。この拡張は<a href="https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md" target="_blank">2024年に提案</a>されたもので、FluidSynth 2.5以降、SpessaSynth、Polyphone 2.7以降が読み込み、その他のシンセサイザーは無視します。
 
 
+### 大きなSoundFont（xdta拡張） {#doc_xdta}
+
+
+sf2ファイルやsf3ファイルでは、インストゥルメント全体のディビジョン、パラメーター、モジュレーターはそれぞれ65535個までに制限され、プリセットについても同様です。
+Polyphone 2.8以降では、<a href="https://github.com/spessasus/soundfont-proposals/blob/main/extended_limits.md" target="_blank">xdta拡張</a>によってこの制限を超えることができます。この拡張は必要な場合にのみ、警告を表示したうえで使われます。対応していないソフトウェアは、ファイルを正しく読み込めません。
+サンプルの数とインストゥルメントの数は、引き続き65536個までに制限されます。
+
+
+### SFe形式
+
+
+sf2形式を発展させたSFe形式には、Polyphone 2.8は対応していません。SFeファイルにはPolyphone 3.0以降が必要で、開こうとするとその旨のメッセージが表示されます。
+
+
 ## Sf3形式のSoundFont {#doc_sf3}
 
 
@@ -112,7 +126,7 @@ Polyphoneは両方のレベルのDLSファイルをインポートし（.dlsフ�
 
 * 一部のパラメーターはsf2形式に相当するものがないため無視されます。ボリュームエンベロープのシャットダウン時間、ステレオのパン以外の出力（センター、リア、LFEチャンネル）、音量やフィルターに送られるビブラートLFO、音量に送られるモジュレーションエンベロープです。
 * DLSシンセサイザーでは同じノートをもう一度弾くと前のノートが止まりますが、sf2シンセサイザーでは両方のノートが聞こえます。
-* バンクのMSB（CC0）のみが保持され、MSBが0の場合はバンクのLSB（CC32）が使われます。複数のインストゥルメントが同じバンクとプログラム番号を持つ場合は、そのうち1つのプログラム番号が変更されます。
+* バンクのMSB（CC0）とLSB（CC32）は両方とも保持されます。ただし、MSBが0の場合は、LSBがバンク番号になります。複数のインストゥルメントが同じバンクとプログラム番号を持つ場合は、そのうち1つのプログラム番号が変更されます。
 
 
 ### DLSエクスポートの制限

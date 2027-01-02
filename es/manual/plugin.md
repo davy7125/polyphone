@@ -69,6 +69,7 @@ Tres botones encima de la lista de instrumentos (los conjuntos del soundfont) el
 : Cada canal MIDI toca su propio instrumento, elegido en su fila.
   La opción :guilabel:`Cambio de programa` toca el instrumento indicado por los mensajes de selección de banco y de cambio de programa que recibe el canal, como hace un sintetizador General MIDI: el banco 128 se usa entonces en el canal 10, para la percusión.
   El instrumento que se toca se muestra a la derecha de cada fila.
+  Si el soundfont no tiene el LSB de banco pedido (controlador 32), se toca el instrumento del mismo banco sin LSB.
   Este modo es práctico para tocar un archivo MIDI arreglado para varios instrumentos.
 
 :guilabel:`MPE`

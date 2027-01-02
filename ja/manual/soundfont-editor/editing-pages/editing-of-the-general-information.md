@@ -34,14 +34,14 @@
 コメント
 : 上記のどの項目にも当てはまらない情報です（テキストには任意のUTF-8文字を使用できます）。
 
-ビット深度
-: サンプルを16ビットと24ビットのどちらの解像度で保存するかを示します（24ビットの場合、圧縮は使用できません）。
-  一部のシンセサイザーは24ビットのサンプルに対応していない場合がありますのでご注意ください。
+形式
+: SoundFontを保存する形式です。:guilabel:`標準 (.sf2)` は、すべてのプレーヤーで読み込めます。
+  :guilabel:`圧縮 (.sf3)` は[sf3形式](manual/annexes/the-different-soundfont-formats.md#doc_sf3)で、読み込めるのは一部のプレーヤーだけです。サンプルを1つずつ圧縮できるため、ファイルがはるかに小さくなります。この場合、[サンプルエディター](manual/soundfont-editor/editing-pages/sample-editor.md)に圧縮ボタンが表示されます。
+  保存時には、必要に応じてPolyphoneがファイルの拡張子を .sf2 / .sf3 に変更します。
 
-圧縮
-: サンプルの圧縮を有効にします（この場合、ビット深度は16ビットに設定されます）。このオプションを有効にすると、[サンプルエディター](manual/soundfont-editor/editing-pages/sample-editor.md)に圧縮ボタンが表示されます。
-  圧縮は[sf3形式](manual/annexes/the-different-soundfont-formats.md#doc_sf3)で提供される機能で、すべてのシンセサイザーが対応しているわけではありません。
-  このオプションの有効 / 無効によって保存時のファイル形式が決まり、必要に応じてPolyphoneがファイルの拡張子を .sf2 / .sf3 に変更します。
+解像度
+: サンプルを16ビットと24ビットのどちらの解像度で保存するかを示します（圧縮形式では常に16ビットです）。
+  一部のシンセサイザーは24ビットのサンプルに対応していない場合がありますのでご注意ください。
 
 
 ## 一般情報 {#doc_info}
@@ -72,7 +72,7 @@ ROM名とバージョン
 
 次の項目が集計されます。
 
-* [サンプル](manual/soundfont-editor/editing-pages/sample-editor.md)の数、未使用のサンプルの数、重複したサンプルの数
+* [サンプル](manual/soundfont-editor/editing-pages/sample-editor.md)の数、未使用のサンプルの数、重複したサンプルの数、形式が :guilabel:`圧縮 (.sf3)` の場合は圧縮済みサンプルの数
 * [インストゥルメント](manual/soundfont-editor/editing-pages/instrument-editor.md)の数と未使用のインストゥルメントの数
 * [プリセット](manual/soundfont-editor/editing-pages/preset-editor.md)の数
 * インストゥルメントで編集されたパラメーターとモジュレーターの数
@@ -83,8 +83,8 @@ ROM名とバージョン
 未使用のサンプルとインストゥルメントは、「[未使用要素を削除](manual/soundfont-editor/tools/global-tools.md#doc_unused)」ツールで簡単に削除できます。
 重複したサンプルは、「[重複をクリーンアップ](manual/soundfont-editor/tools/global-tools.md#doc_duplicates)」ツールで削除できます。
 
-**注意：**インストゥルメントとプリセットのパラメーター数は65536を超えないようにしてください。
-一部のシンセサイザーでは、すべてを読み込めない場合があります。
+**注意：**sf2形式では、インストゥルメントのパラメーターとモジュレーターはそれぞれ65535個まで、プリセットについても同じ数までに制限されています。
+これを超えると、数の横に警告アイコンが表示されます。超過分は[xdta拡張](manual/annexes/the-different-soundfont-formats.md#doc_xdta)を使って保存されますが、すべてのソフトウェアが対応しているとは限りません。
 
 
 

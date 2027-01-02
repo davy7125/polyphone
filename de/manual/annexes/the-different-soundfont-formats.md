@@ -32,6 +32,20 @@ Die sf2-Spezifikationen sind [hier](files/sf_specifications_v2.01.pdf) für Vers
 Die [Standardmodulatoren](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) eines Soundfonts können durch eine eigene Liste ersetzt werden, die in einem DMOD-Chunk gespeichert wird: Diese <a href="https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md" target="_blank">2024 vorgeschlagene</a> Erweiterung wird von FluidSynth ab Version 2.5, SpessaSynth und Polyphone ab Version 2.7 gelesen und von den anderen Synthesizern ignoriert.
 
 
+### Große Soundfonts (xdta-Erweiterung) {#doc_xdta}
+
+
+In einer sf2- oder sf3-Datei können die Instrumente insgesamt nicht mehr als 65535 Aufteilungen, Parameter oder Modulatoren haben, und die Presets ebenso wenig.
+Polyphone ab Version 2.8 kann diese Grenzen mit der <a href="https://github.com/spessasus/soundfont-proposals/blob/main/extended_limits.md" target="_blank">xdta-Erweiterung</a> überschreiten, die nur bei Bedarf und nach einer Warnung verwendet wird: Software, die diese Erweiterung nicht unterstützt, liest die Datei falsch.
+Die Anzahl der Samples und die Anzahl der Instrumente bleiben auf 65536 begrenzt.
+
+
+### SFe-Format
+
+
+Das SFe-Format, eine Weiterentwicklung des sf2-Formats, wird von Polyphone 2.8 nicht unterstützt: Diese Dateien erfordern Polyphone 3.0 oder neuer, worauf beim Öffnen einer solchen Datei eine Meldung hinweist.
+
+
 ## Sf3-Soundfonts {#doc_sf3}
 
 
@@ -112,7 +126,7 @@ Eine importierte DLS-Datei wird beim Speichern des Soundfonts nicht verändert: 
 
 * Einige Parameter haben keine Entsprechung im sf2-Format und werden ignoriert: die Abschaltzeit der Lautstärke-Hüllkurve, die Ausgänge außer dem Stereo-Panorama (Center-, Surround- und LFE-Kanäle), der Vibrato-LFO, der auf die Lautstärke oder den Filter wirkt, und die Modulationshüllkurve, die auf die Lautstärke wirkt.
 * Eine erneut gespielte Note beendet in einem DLS-Synthesizer die vorherige, während in einem sf2-Synthesizer beide Noten zu hören sind.
-* Nur das Bank-MSB (CC0) wird übernommen, oder das Bank-LSB (CC32), wenn das MSB 0 ist. Haben mehrere Instrumente dieselbe Bank und dieselbe Programmnummer, wird die Programmnummer eines von ihnen geändert.
+* Das Bank-MSB (CC0) und das Bank-LSB (CC32) werden beide übernommen, außer wenn das MSB 0 ist: Dann wird das LSB zur Banknummer. Haben mehrere Instrumente dieselbe Bank und dieselbe Programmnummer, wird die Programmnummer eines von ihnen geändert.
 
 
 ### Einschränkungen beim DLS-Export

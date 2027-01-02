@@ -32,6 +32,20 @@ Le specifiche sf2 sono disponibili [qui](files/sf_specifications_v2.01.pdf) per 
 I [modulatori predefiniti](manual/soundfont-editor/editing-pages/editing-of-the-general-information.md#doc_default_mod) di un soundfont possono essere sostituiti da una sua lista, salvata in un blocco DMOD: questa estensione, <a href="https://github.com/spessasus/soundfont-proposals/blob/main/default_modulators.md" target="_blank">proposta nel 2024</a>, è letta da FluidSynth 2.5 e successivi, SpessaSynth e Polyphone 2.7 e successivi, e ignorata dagli altri sintetizzatori.
 
 
+### Soundfont di grandi dimensioni (estensione xdta) {#doc_xdta}
+
+
+In un file sf2 o sf3, gli strumenti non possono avere più di 65535 divisioni, parametri o modulatori in totale, e nemmeno i preset.
+Polyphone 2.8 e successivi possono superare questi limiti con l'<a href="https://github.com/spessasus/soundfont-proposals/blob/main/extended_limits.md" target="_blank">estensione xdta</a>, usata solo se necessario e dopo un avviso: i software che non la supportano leggeranno il file in modo errato.
+Il numero di campioni e il numero di strumenti restano limitati a 65536.
+
+
+### Formato SFe
+
+
+Il formato SFe, un'evoluzione del formato sf2, non è supportato da Polyphone 2.8: questi file richiedono Polyphone 3.0 o successivo, e un messaggio lo segnala quando se ne apre uno.
+
+
 ## Soundfont sf3 {#doc_sf3}
 
 
@@ -112,7 +126,7 @@ Un file DLS importato non viene modificato quando il soundfont viene salvato: il
 
 * Alcuni parametri non hanno un equivalente nel formato sf2 e vengono ignorati: il tempo di spegnimento dell'inviluppo del volume, le uscite diverse dal pan stereo (canali centrale, posteriori e LFE), l'LFO del vibrato applicato al volume o al filtro e l'inviluppo di modulazione applicato al volume.
 * Una nota suonata di nuovo interrompe la precedente in un sintetizzatore DLS, mentre in un sintetizzatore sf2 si sentono entrambe le note.
-* Viene mantenuto solo l'MSB del banco (CC0), oppure l'LSB del banco (CC32) se l'MSB è 0. Se più strumenti hanno lo stesso banco e lo stesso numero di programma, il numero di programma di uno di essi viene modificato.
+* L'MSB (CC0) e l'LSB (CC32) del banco vengono entrambi mantenuti, a meno che l'MSB sia 0: in tal caso l'LSB diventa il numero di banco. Se più strumenti hanno lo stesso banco e lo stesso numero di programma, il numero di programma di uno di essi viene modificato.
 
 
 ### Limitazioni dell'esportazione DLS
