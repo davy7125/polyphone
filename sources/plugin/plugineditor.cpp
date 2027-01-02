@@ -804,8 +804,14 @@ private:
         float getStageWidth(int stage) const
         {
             float duration = (stage == ENVELOPE_SUSTAIN) ? SUSTAIN_DURATION : juce::jmax(0.0f, durations[stage]);
-            if (stage == ENVELOPE_DECAY) // Duration of a decrease of 96 dB, stopped by the sustain level
-                duration *= juce::jlimit(0.0f, 1.0f, -durations[ENVELOPE_SUSTAIN] / 96.0f);
+
+            // Decay and release: durations of a decrease of 96 dB, the decay being stopped by the sustain level from
+            // which the release begins
+            float decayRatio = juce::jlimit(0.0f, 1.0f, -durations[ENVELOPE_SUSTAIN] / 96.0f);
+            if (stage == ENVELOPE_DECAY)
+                duration *= decayRatio;
+            else if (stage == ENVELOPE_RELEASE)
+                duration *= 1.0f - decayRatio;
             return std::sqrt(duration);
         }
 

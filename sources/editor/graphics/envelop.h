@@ -88,7 +88,7 @@ public:
     // Get the attack duration (delay + attack + hold + decay until the sustain level)
     double getAttackDuration();
 
-    // Get the release duration
+    // Get the release duration (until the silence)
     double getReleaseDuration();
 
     // Compute the points of the envelop
@@ -126,6 +126,9 @@ public:
     // Part of the decay used to reach a sustain level: the decay is the duration of a decrease of 96 dB for the volume,
     // of 100% for the modulation, and its slope doesn't depend on the sustain
     static double getDecayRatio(double sustainLevel, bool isVolume);
+
+    // Part of the release used to reach the silence from a sustain level, its slope being defined in the same way
+    static double getReleaseRatio(double sustainLevel, bool isVolume);
 
 private:
     struct HandleGroup

@@ -36,7 +36,7 @@ static const int EDGE_MARGIN = 10; // Pixels
 static const int LEFT_MARGIN = 12; // Pixels, so that the first points can be grabbed
 static const double MAX_DISPLAYED_SAMPLES = 1 << 24; // The waveform is not displayed after
 static const int AXIS_THRESHOLD = 3; // Pixels
-static const double MIN_DECAY_RATIO = 0.0005; // Below, there is no decay whatever its duration (sustain at the full level)
+static const double MIN_STAGE_RATIO = 0.0005; // Below, there is no decay (sustain at the full level) or no release (silent sustain) to edit
 
 GraphicsViewEnvelop::GraphicsViewEnvelop(QWidget *parent) : QWidget(parent),
     _wavePainter(new GraphicsWavePainter()),
@@ -1099,7 +1099,7 @@ void GraphicsViewEnvelop::editValues()
         values[Envelop::SUSTAIN] = level;
         limitValues(values);
         const double ratio = Envelop::getDecayRatio(values[Envelop::SUSTAIN], isVolume);
-        if (_axisXActive && ratio > MIN_DECAY_RATIO)
+        if (_axisXActive && ratio > MIN_STAGE_RATIO)
             scaleForKey(values, Envelop::DECAY, Envelop::KEYNUM_TO_DECAY, keyCenter, (position - attackEnd -
                         Envelop::getValueForKey(startValues[Envelop::HOLD], startValues[Envelop::KEYNUM_TO_HOLD], keyCenter)) / ratio);
     }
@@ -1107,7 +1107,7 @@ void GraphicsViewEnvelop::editValues()
     case Envelop::HANDLE_DECAY_KEY_MAX: case Envelop::HANDLE_DECAY_KEY_MIN:
     {
         const double ratio = Envelop::getDecayRatio(startValues[Envelop::SUSTAIN], isVolume);
-        if (ratio > MIN_DECAY_RATIO)
+        if (ratio > MIN_STAGE_RATIO)
             solveForKeys(values, Envelop::DECAY, Envelop::KEYNUM_TO_DECAY, key, (position - attackEnd -
                          Envelop::getValueForKey(startValues[Envelop::HOLD], startValues[Envelop::KEYNUM_TO_HOLD], key)) / ratio, pivotKey);
     }
@@ -1116,7 +1116,12 @@ void GraphicsViewEnvelop::editValues()
         values[Envelop::SUSTAIN] = level;
         break;
     case Envelop::HANDLE_RELEASE:
-        values[Envelop::RELEASE] = position - _triggeredKeyDuration;
+    {
+        // The point is where the silence is reached
+        const double ratio = Envelop::getReleaseRatio(startValues[Envelop::SUSTAIN], isVolume);
+        if (_axisXActive && ratio > MIN_STAGE_RATIO)
+            values[Envelop::RELEASE] = (position - _triggeredKeyDuration) / ratio;
+    }
         break;
     default:
         break;

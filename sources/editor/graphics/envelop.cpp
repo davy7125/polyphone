@@ -92,7 +92,7 @@ double Envelop::getAttackDuration()
 
 double Envelop::getReleaseDuration()
 {
-    return _values[RELEASE];
+    return _values[RELEASE] * getReleaseRatio(_values[SUSTAIN], _isVolume);
 }
 
 void Envelop::computePoints(double triggeredKeyDuration, double releasedKeyDuration)
@@ -129,7 +129,7 @@ void Envelop::computePoints(double triggeredKeyDuration, double releasedKeyDurat
     _vect1[5] = _vect2[5] = QPointF(position, _values[SUSTAIN]);
 
     // Seventh point: after release
-    position += _values[RELEASE];
+    position += getReleaseDuration();
     _vect1[6] = _vect2[6] = QPointF(position, 0);
 
     // Heighth point: end
@@ -150,6 +150,12 @@ double Envelop::getDecayRatio(double sustainLevel, bool isVolume)
 {
     // The levels from 0 to 1 are a range of 144 dB for the volume
     return (1. - sustainLevel) * (isVolume ? 144. / 96. : 1.);
+}
+
+double Envelop::getReleaseRatio(double sustainLevel, bool isVolume)
+{
+    // What remains of the decrease of 96 dB or of 100%
+    return qMax(0., 1. - getDecayRatio(sustainLevel, isVolume));
 }
 
 double Envelop::getDecayDuration(double key)

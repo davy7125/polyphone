@@ -31,7 +31,7 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (fix) initial value of the MIDI controllers: 100 for the volume (CC 7) as recommended by the MIDI standard, instead of 127 (the sound is 4 dB quieter as long as no volume is received), 64 (neutral position) for CC 71 to 78, 81 and 83, and 40 for the reverb (CC 91) as in GM2, GS and XG, instead of 0 (a light reverb is present as long as no value is received)
   * (fix) default modulator of the pan (CC 10): amount of 500 instead of 1000, so that the pan follows the whole range of the controller instead of reaching the left and right ends at 32 and 96 (the 1000 of the sf2 specification is the whole width)
   * (fix) volume envelope: the decay is a straight line in dB until the sustain level, as in the sf2 and dls specifications, instead of a curve slowing down when approaching it (the sound decreases faster if the sustain is partial, with a difference up to 6 dB during the decay)
-  * (fix) graphs of the envelopes: the decay ends when the sustain level is reached, instead of always lasting the whole decay duration
+  * (fix) graphs of the envelopes: the decay ends when the sustain level is reached and the release when the silence is reached, instead of always lasting their whole duration
   * (fix) an sf3 file could not be saved after changing a sample without compressing it again ("cannot write file"), and the change could be missing in a file saved afterwards
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100

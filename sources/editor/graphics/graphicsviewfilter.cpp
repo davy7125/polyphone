@@ -179,9 +179,9 @@ double GraphicsViewFilter::getEnvelopeLevel(double time)
     else
         level = m.envelopeSustain;
 
-    // Release
+    // Release, with the same slope for all levels
     if (time > _releaseTime)
-        level = (time - _releaseTime < m.envelopeRelease) ? level * (1. - (time - _releaseTime) / m.envelopeRelease) : 0;
+        level = (time - _releaseTime < m.envelopeRelease) ? qMax(0., level - (time - _releaseTime) / m.envelopeRelease) : 0;
     return level;
 }
 
