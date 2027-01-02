@@ -44,9 +44,9 @@ The [Polyphone plugin](#polyphone-plugin) then plays them in your DAW with the s
 
 ### Editing
 
-- Tables showing all the parameters of samples, instruments and presets, where a value can be changed for several elements at once.
+- Tables showing all the parameters of samples, instruments and presets, or only those having a value, where a value can be changed for several elements at once.
 - Sample editor: waveform with loop points, stereo editing, frequency analysis estimating the pitch and the tuning, 10-band equalizer.
-- Graphical editors for key and velocity ranges and for envelopes, with points that can be dragged with the mouse.
+- Graphical editors for key and velocity ranges, envelopes, LFOs and the filter, with points that can be dragged with the mouse.
 - Timbre view of the instruments: the level of each harmonic heard on every key, revealing the breaks between samples, with corrections of the timbre or the level, computed notes and the removal of redundant samples.
 - Modulator editor, also for the default modulators of a soundfont (DMOD chunk, also read by FluidSynth 2.5 and SpessaSynth), undo / redo, and a search field to find any sample, instrument or preset.
 
@@ -102,6 +102,12 @@ More than 30 tools automate the repetitive work, for example:
     <td width="50%" valign="top">
       <img src="screenshots/Home.png" alt="Home screen">
       <p align="center">Home screen</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img src="screenshots/Envelopes.png" alt="Envelopes, LFOs and filter of an instrument: the envelopes and the LFOs on the same time axis, and the response of the filter">
+      <p align="center">Envelopes, LFOs and filter</p>
     </td>
   </tr>
   <tr>
