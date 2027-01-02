@@ -521,7 +521,8 @@ bool Sound::isRawDataUnchanged()
 
 void Sound::getRawData(char* &rawData, quint32 &rawDataLength)
 {
-    if (_info.rawDataAvailable && _rawData == nullptr)
+    // The compressed data of the file are obsolete if the sample has been changed
+    if (this->isRawDataUnchanged() && _rawData == nullptr)
         _reader->getRawData(_rawData, _rawDataLength);
 
     rawData = _rawData;

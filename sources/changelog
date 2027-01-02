@@ -32,6 +32,7 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (fix) default modulator of the pan (CC 10): amount of 500 instead of 1000, so that the pan follows the whole range of the controller instead of reaching the left and right ends at 32 and 96 (the 1000 of the sf2 specification is the whole width)
   * (fix) volume envelope: the decay is a straight line in dB until the sustain level, as in the sf2 and dls specifications, instead of a curve slowing down when approaching it (the sound decreases faster if the sustain is partial, with a difference up to 6 dB during the decay)
   * (fix) graphs of the envelopes: the decay ends when the sustain level is reached, instead of always lasting the whole decay duration
+  * (fix) an sf3 file could not be saved after changing a sample without compressing it again ("cannot write file"), and the change could be missing in a file saved afterwards
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
 
