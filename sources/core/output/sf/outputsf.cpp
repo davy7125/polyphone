@@ -25,6 +25,7 @@
 #include "outputsf.h"
 #include "sfindexconverter.h"
 #include "sfsize.h"
+#include "sfeconversion.h"
 #include "soundfontmanager.h"
 #include <QSaveFile>
 #include <QStringList>
@@ -38,6 +39,15 @@ OutputSf::OutputSf() : AbstractOutput() {}
 void OutputSf::processInternal(QString fileName, SoundfontManager * sm, bool &success, QString &error, int sf2Index, QMap<QString, QVariant> & options)
 {
     _sm = sm;
+
+    // Normally already done by the caller, which tells what has been lost
+    QStringList losses;
+    if (_sm->getFormat(sf2Index) == FORMAT_SFE)
+    {
+        SfeConversion conversion(_sm);
+        conversion.convertFromSfe(sf2Index, fileName.endsWith(".sf3", Qt::CaseInsensitive));
+        losses = conversion.getLosses();
+    }
 
     // Get the quality value if a compression of all uncompressed samples is required
     EltID id(elementSf2, sf2Index);
@@ -69,6 +79,8 @@ void OutputSf::processInternal(QString fileName, SoundfontManager * sm, bool &su
     this->save(fileName, success, error, sf2Index, qualityValue);
     if (!success)
         return; // Not marked as saved: the changes must not be lost when closing
+    if (!losses.isEmpty())
+        setWarning((QStringList() << getWarning() << losses).join(" ").trimmed());
 
     _sm->clearNewEditing();
     _sm->markAsSaved(sf2Index);

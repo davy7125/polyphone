@@ -27,6 +27,7 @@
 #include <QSaveFile>
 #include "samplecontainer.h"
 #include "samplewriterflac.h"
+#include "sfeconversion.h"
 #include "sferules.h"
 #include "soundfontmanager.h"
 #include "soundfont.h"
@@ -107,6 +108,14 @@ void OutputSfe::processInternal(QString fileName, SoundfontManager * sm, bool &s
             error = QCoreApplication::translate("OutputSf", "please close the file before overriding it");
             return;
         }
+    }
+
+    // Normally already done by the caller, which tells what has been lost
+    if (_sm->getFormat(sf2Index) != FORMAT_SFE)
+    {
+        SfeConversion conversion(_sm);
+        conversion.convertToSfe(sf2Index, false);
+        setWarning(conversion.getLosses().join("; "));
     }
 
     // The sizes have 64 bits only if they are necessary, which is not always known before writing the samples
