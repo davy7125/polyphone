@@ -551,6 +551,21 @@ void Sound::setStored(const Sf2Reader::ContainerInfo &container, quint64 positio
     _isStored = true;
 }
 
+quint16 Sound::getResolution()
+{
+    const quint16 bits = _info.wBpsFile > 0 ? _info.wBpsFile : _info.wBpsSource;
+    if (bits > 0)
+        return bits > 16 ? 24 : 16;
+
+    // Computed data: 24 bits if they are used
+    loadSample();
+    if (_data16 != nullptr && _data24 != nullptr)
+        for (quint32 i = 0; i < _info.dwLength; i++)
+            if (_data24[i] != 0)
+                return 24;
+    return 16;
+}
+
 void Sound::removeContainer()
 {
     if (_info.container.type == Sf2Reader::CONTAINER_NONE)
@@ -635,6 +650,7 @@ void Sound::copyDataFrom(Sound * sourceSound)
     _isStored = false;
     _info.container = Sf2Reader::ContainerInfo();
     _info.isRateMissing = sourceSound->_info.isRateMissing;
+    _info.wBpsSource = sourceSound->_info.wBpsSource;
     if (sourceSound->isRawDataUnchanged())
     {
         // Raw data from source

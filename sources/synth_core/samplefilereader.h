@@ -45,6 +45,7 @@ public:
         uint16_t channels = 0;
         uint32_t sampleRate = 0;
         uint32_t length = 0; // Frames
+        uint16_t bits = 16; // Resolution necessary for the values: 16, or 24 (also for 32 bits and floating point values)
         bool hasInstrument = false; // Root key, fine tune and loops given by the file
         uint32_t rootKey = 60;
         int32_t fineTune = 0; // Cents

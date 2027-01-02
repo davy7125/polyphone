@@ -322,6 +322,38 @@ def test_from_sfe(tester):
               (content["samples"], zones, content["defaultModulators"]))
 
 
+def test_imports(tester):
+    """Audio files imported from an sfz file: FLAC, in 16 or 24 bits"""
+    generator = random.Random(2)
+    sounds = {
+        "8": wav([generator.randint(-128, 127) for _ in range(3000)], 8),
+        "16": wav([generator.randint(-32768, 32767) for _ in range(3000)], 16),
+        "24": wav([generator.randint(-8388608, 8388607) for _ in range(3000)], 24),
+        "float": wav([1.5 * math.sin(i / 20.0) for i in range(3000)], is_float=True),
+    }
+    with open(tester.path("import.sfz"), "w") as sfz:
+        for i, (name, data) in enumerate(sounds.items()):
+            sfz.write("<region> sample=%s.wav key=%d\n" % (name, 60 + i))
+            with open(tester.path(name + ".wav"), "wb") as output:
+                output.write(data)
+    tester.convert(tester.path("import.sfz"), tester.path("import.sfe"))
+    content = tester.read(tester.path("import.sfe"))
+    for sample, values in zip(content["samples"], content["values"]):
+        name = sample["name"]
+        data = sounds[name][44:]
+        if name == "float":
+            expected = [max(-1.0, min(1.0, value)) for value in struct.unpack("<3000f", data)]
+        elif name == "8":
+            expected = [(value - 128) / 128 for value in data]
+        else:
+            size = int(name) // 8
+            expected = [int.from_bytes(data[i:i + size], "little", signed=True) / (1 << (8 * size - 1)) for i in range(0, len(data), size)]
+        difference = max(abs(value1 - value2) for value1, value2 in zip(expected, struct.unpack("<3000f", values)))
+        check("import of a wav file: %s" % name, sample["container"]["type"] == 3 and
+              sample["container"]["bits"] == (24 if name in ("24", "float") else 16) and difference <= (2.5e-7 if name == "float" else 0),
+              (sample, difference))
+
+
 def get_elements(path_content):
     """Generators of each instrument of one division, the global division included"""
     result = {}
@@ -450,6 +482,7 @@ def main():
     test_flac(tester)
     test_to_sfe(tester)
     test_from_sfe(tester)
+    test_imports(tester)
     test_exports(tester)
     test_failures(tester)
     if len(sys.argv) == 5:

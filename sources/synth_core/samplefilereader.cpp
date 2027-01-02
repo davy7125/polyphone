@@ -132,6 +132,16 @@ int64_t SampleFileReader::tellMemory(void * userData)
 
 void SampleFileReader::getInfo(Info &info) const
 {
+    switch (_info->format & SF_FORMAT_SUBMASK)
+    {
+    case SF_FORMAT_PCM_24: case SF_FORMAT_PCM_32: case SF_FORMAT_FLOAT: case SF_FORMAT_DOUBLE: case SF_FORMAT_ALAC_20:
+    case SF_FORMAT_ALAC_24: case SF_FORMAT_ALAC_32:
+        info.bits = 24;
+        break;
+    default: // The compressions with losses included
+        info.bits = 16;
+        break;
+    }
     info.channels = static_cast<uint16_t>(_info->channels);
     info.sampleRate = static_cast<uint32_t>(_info->samplerate);
     info.length = static_cast<uint32_t>(_info->frames);

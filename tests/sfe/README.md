@@ -27,6 +27,10 @@ Results of a test:
 - `to check by hand`: nothing can be heard (CON-20: names of the presets, see `files/TESTS.md` in the working directory);
 - `FAILED`: the measures that are wrong are printed.
 
+The tests of the MIDI behavior are of two levels, as proposed in the ticket 19 of spessasynth_sfe. Required (21 tests): `MID` except the
+ones below, `SEL-01` to `SEL-03`, `SEL-14`, `SEL-20` and `SEL-21`. Recommended (29 tests): `MID-03`, `MID-04`, `MID-11`, `MID-17` to
+`MID-21`, and the other `SEL`.
+
 | Groups | Subject | Tests |
 |---|---|---|
 | 10 to 40 | Generators, modulators, `DMOD`, sends | 146 |
@@ -56,6 +60,7 @@ python3 tests/sfe/run_reader_tests.py build/synth_core_tests/dump_soundfont <wor
 - each bank of the compliance tests is saved twice: same content, same containers, same sound, second file identical to the first one;
 - samples of any length, sample rate and resolution written in FLAC, and decoded by the reference decoder if `flac` is installed;
 - sf2 to SFe (faithful and extended), SFe to sf2 and sf3, with the list of what is lost;
+- wav files imported from an sfz file, parameters exported to sfz and dls files then imported;
 - disk full and writing interrupted: the file replaced is intact (Linux or macOS);
 - with `edit_soundfonts` (`tests/core`): editions, undo, and elements copied between soundfonts of different formats.
 

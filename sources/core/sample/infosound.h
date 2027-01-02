@@ -45,6 +45,7 @@ public:
         dwSampleRate = 0;
         wChannels = 0;
         wBpsFile = 0;
+        wBpsSource = 0;
         loops.clear();
         dwRootKey = 60; // Middle C
         wChannel = 0;
@@ -66,6 +67,7 @@ public:
     quint32 dwSampleRate;
     quint16 wChannels;
     quint16 wBpsFile; // number of bytes for a value
+    quint16 wBpsSource; // Resolution of an audio file (wav, flac...), 0 if the data does not come from such a file
     QList<QPair<quint32, quint32> > loops;
     quint32 dwRootKey;
     quint16 wChannel;

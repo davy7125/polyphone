@@ -86,6 +86,7 @@ SampleReader::SampleReaderResult SampleReaderFile::launchDecoder(qint16* data16,
     _info->wChannels = info.channels;
     _info->dwSampleRate = info.sampleRate;
     _info->dwLength = info.length;
+    _info->wBpsSource = info.bits;
     _info->rawDataAvailable = false; // Maybe later it will be true if we keep OGG data as it it stored
     if (info.hasInstrument)
     {

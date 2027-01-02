@@ -723,7 +723,7 @@ void SfeConversion::convertSamplesFromSfe(bool isSf3)
                 clippedSamples << _sm->getQstr(id, champ_name);
             _sm->setData(id, sound->getDataFloat(false));
         }
-        has24Bits |= sound->getUInt32(champ_bpsFile) > 16;
+        has24Bits |= sound->getResolution() > 16;
     }
     this->set(EltID(elementSf2, _sf2Index), champ_wBpsSave, has24Bits && !isSf3 ? 24 : 16);
     addSampleLoss(tr("samples that cannot be read, replaced by silence: %1"), silentSamples);

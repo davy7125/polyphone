@@ -78,6 +78,10 @@ public:
                                        (_data16 == nullptr || isRawDataUnchanged()));
     }
     bool isRateMissing() { return _info.isRateMissing; }
+
+    // Resolution to keep in an SFe file, where each sample has its own: 16 or 24 bits. The one of an audio file is not in champ_bpsFile,
+    // the resolution being the same for all the samples of an sf2 file.
+    quint16 getResolution();
     quint32 getContainerSize() { return _info.dwContainerSize; }
 
     // Length of the sample written in the file with its container (unchanged raw data), -1 if it is not in a container

@@ -302,7 +302,7 @@ QString OutputSfe::writeSamples(QIODevice &file)
             sound->getData(length, data16, data24, false, false);
             if (length != sample.length || (length > 0 && data16 == nullptr))
                 return QCoreApplication::translate("OutputSf", "cannot read the data of the sample \"%1\"").arg(_sm->getQstr(id, champ_name));
-            data = SampleWriterFlac::encode(data16, data24, length, sampleRate, sound->getUInt32(champ_bpsFile) > 16);
+            data = SampleWriterFlac::encode(data16, data24, length, sampleRate, sound->getResolution() > 16);
         }
         if (data.isEmpty())
             return QCoreApplication::translate("OutputSf", "cannot compress the sample \"%1\"").arg(_sm->getQstr(id, champ_name));
