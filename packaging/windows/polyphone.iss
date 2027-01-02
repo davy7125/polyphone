@@ -1,6 +1,9 @@
 #ifndef MyAppVersion
   #define MyAppVersion "0.0.0"
 #endif
+#ifndef MyAppArch
+  #define MyAppArch "x64"
+#endif
 
 [InstallDelete]
 Type: filesandordirs; Name: "{app}"
@@ -18,13 +21,18 @@ DefaultDirName={autopf}\Polyphone
 DefaultGroupName=Polyphone
 LicenseFile={#SourceDir}\license.txt
 OutputDir=.
-OutputBaseFilename=Polyphone_{#MyAppVersion}-windows_x64-installer
+OutputBaseFilename=Polyphone_{#MyAppVersion}-windows_{#MyAppArch}-installer
 SetupIconFile=polyphone.ico
 Compression=zip
 SolidCompression=no
 UninstallDisplayIcon={app}\polyphone.exe
+#if MyAppArch == "aarch64"
+ArchitecturesAllowed=arm64
+ArchitecturesInstallIn64BitMode=arm64
+#else
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
+#endif
 
 [Languages]
 Name: "catalan"; MessagesFile: "compiler:Languages\Catalan.isl"

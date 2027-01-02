@@ -17,6 +17,13 @@ jobs:
     secrets:
       SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
 
+  build-windows-aarch64:
+    uses: ./.github/workflows/build-windows-aarch64.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+
   build-linux-x64:
     uses: ./.github/workflows/build-linux-x64.yml
     with:
@@ -47,11 +54,18 @@ jobs:
     needs:
       - ci
       - build-windows-x64
+      - build-windows-aarch64
       - build-linux-x64
       - build-linux-aarch64
       - build-macos-x64
       - build-macos-aarch64
       - build-plugin
+    # Everything must succeed, except build-windows-aarch64: a new build has to be added here too
+    if: >-
+      ${{ !cancelled() && needs.ci.result == 'success'
+      && needs.build-windows-x64.result == 'success' && needs.build-linux-x64.result == 'success'
+      && needs.build-linux-aarch64.result == 'success' && needs.build-macos-x64.result == 'success'
+      && needs.build-macos-aarch64.result == 'success' && needs.build-plugin.result == 'success' }}
     uses: ./.github/workflows/create-release.yml
     with:
       tag: ${{ github.ref_name }}
