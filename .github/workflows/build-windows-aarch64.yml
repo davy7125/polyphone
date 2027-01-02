@@ -24,7 +24,6 @@ jobs:
   build-windows-aarch64:
     environment: production
     runs-on: windows-11-arm
-    continue-on-error: true
     
     steps:
       - name: Checkout repository
