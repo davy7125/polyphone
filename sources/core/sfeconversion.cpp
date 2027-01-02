@@ -102,6 +102,43 @@ QList<ModulatorData> SfeConversion::getResult(const ModulatorConversion &convers
     return modulators + conversion.added;
 }
 
+static bool isLink(const SFModulator &source)
+{
+    return !source.CC && source.Index == GC_link;
+}
+
+static void removeUnusedLinks(const QList<ModulatorData> &modulators, QList<bool> &isRemoved)
+{
+    // The modulators that never reach a parameter through their links are removed, then the links that receive nothing
+    auto getTarget = [&](int position) {
+        for (int i = 0; i < modulators.count(); i++)
+            if (modulators[i].index == modulators[position].destOper - 32768)
+                return !isRemoved[i] && isLink(modulators[i].srcOper) ? i : -1;
+        return -1;
+    };
+    bool isChanged;
+    do {
+        isChanged = false;
+        for (int i = 0; i < modulators.count(); i++)
+        {
+            if (isRemoved[i])
+                continue;
+            int current = i;
+            for (int count = 0; current >= 0 && modulators[current].destOper >= 32768; count++)
+                current = count < modulators.count() ? getTarget(current) : -1; // Cycle if there are too many links
+            bool isUsed = (current >= 0);
+            if (isUsed && isLink(modulators[i].srcOper))
+            {
+                isUsed = false;
+                for (int j = 0; j < modulators.count() && !isUsed; j++)
+                    isUsed = !isRemoved[j] && modulators[j].destOper == 32768 + modulators[i].index;
+            }
+            if (!isUsed)
+                isRemoved[i] = isChanged = true;
+        }
+    } while (isChanged);
+}
+
 void SfeConversion::set(EltID id, AttributeType champ, qint16 value)
 {
     AttributeValue attribute;
@@ -141,9 +178,32 @@ void SfeConversion::setDefaultModulators(int sf2Index, const QList<ModulatorData
     EltID id(elementSf2, sf2Index);
     _sm->customizeDefaultModulators(sf2Index, false);
     EltID idMod(elementSf2Mod, sf2Index);
+    QMap<int, int> newIndexes; // Of the modulators that can be the target of a link
+    QList<int> linkedModulators;
     for (const ModulatorData &modulator : modulators)
-        _sm->addModulator(idMod, modulator);
+    {
+        const int newIndex = _sm->addModulator(idMod, modulator);
+        if (isLink(modulator.srcOper))
+            newIndexes[modulator.index] = newIndex;
+        if (modulator.destOper >= 32768)
+            linkedModulators << newIndex;
+    }
+
+    // Adapt the links
     AttributeValue value;
+    for (int newIndex : linkedModulators)
+    {
+        idMod.indexMod = newIndex;
+        const int target = _sm->get(idMod, champ_sfModDestOper).wValue - 32768;
+        if (newIndexes.contains(target))
+        {
+            value.wValue = static_cast<quint16>(32768 + newIndexes[target]);
+            _sm->set(idMod, champ_sfModDestOper, value);
+        }
+        else
+            _sm->disconnectModulator(idMod);
+    }
+
     value.wValue = 1;
     _sm->set(id, champ_customDefaultMods, value);
 }
@@ -869,15 +929,19 @@ SfeConversion::ModulatorConversion SfeConversion::convertModulatorsFromSfe(const
     // Modulators that apply, with the ones of the levels below that are not replaced. The others have no effect: they are removed and
     // nothing is lost.
     ModulatorConversion conversion;
+    for (const ModulatorData &modulator : modulators)
+        conversion.isRemoved << SfeRules::isModulatorIgnored(modulator, isPreset, curves);
+    removeUnusedLinks(modulators, conversion.isRemoved);
+    for (int i = 0; i < modulators.count(); i++)
+        for (int j = i + 1; j < modulators.count() && !conversion.isRemoved[i]; j++)
+            conversion.isRemoved[i] = !conversion.isRemoved[j] && isIdentical(modulators[i], modulators[j]);
+    removeUnusedLinks(modulators, conversion.isRemoved);
+
     conversion.active = inheritedModulators;
     for (int i = 0; i < modulators.count(); i++)
     {
         const ModulatorData &modulator = modulators[i];
-        bool isUsed = !SfeRules::isModulatorIgnored(modulator, isPreset, curves);
-        for (int j = i + 1; j < modulators.count() && isUsed; j++)
-            isUsed = !isIdentical(modulator, modulators[j]) || SfeRules::isModulatorIgnored(modulators[j], isPreset, curves);
-        conversion.isRemoved << !isUsed;
-        if (!isUsed)
+        if (conversion.isRemoved[i])
             continue;
         for (int j = static_cast<int>(conversion.active.count()) - 1; j >= 0; j--)
             if (isIdentical(modulator, conversion.active[j]))
@@ -919,5 +983,8 @@ SfeConversion::ModulatorConversion SfeConversion::convertModulatorsFromSfe(const
         }
         conversion.converted << newModulator;
     }
+
+    // Chains having lost a modulator
+    removeUnusedLinks(modulators, conversion.isRemoved);
     return conversion;
 }

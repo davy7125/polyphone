@@ -87,7 +87,8 @@ bool SfeRules::areModulatorsIdentical(const ModulatorBase &modulator1, const uin
            isSameCurve(modulator1.amtSrcOper, curves1[1], curves2[1]);
 }
 
-// Highest value of a source
+// Highest value of a source. Through a link, the curves are the ones of a 7-bit value: a linear modulator linked to another
+// one then gives the same result as its source used directly.
 static double getSourceMaximum(const SFModulator &source)
 {
     if (source.CC)
@@ -97,7 +98,7 @@ static double getSourceMaximum(const SFModulator &source)
     case GC_pitchWheel: case GC_pitchWheelSensitivity: case GC_modulationDepthRange:
         return 16383.0;
     case GC_link:
-        return 16384.0;
+        return source.Type == typeLinear ? 16384.0 : 16256.0;
     default:
         return 16256.0;
     }
@@ -144,6 +145,7 @@ double SfeRules::getSourceOutput(const SFModulator &source, double value, const 
     // 7 bits), except the bipolar curves which reach both ends as in the sf2 files.
     const double maximum = getSourceMaximum(source);
     auto applyCurve = [&source](double position, double limit) {
+        position = std::max(0.0, position); // Possibly outside the range through a link
         if (source.Type == typeConcave)
             return position >= 1.0 ? limit : std::min(limit, -5.0 / 12.0 * std::log10(1.0 - position));
         return position <= 0.0 ? 0.0 : std::max(0.0, std::min(limit, 1.0 + 5.0 / 12.0 * std::log10(position)));

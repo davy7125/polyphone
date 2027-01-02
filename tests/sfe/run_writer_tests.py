@@ -512,6 +512,56 @@ def test_copies(tester, edit_soundfonts):
                       render(tester.path("edit/copy_%s_%d.%s" % (source, i, destination)), case) == expected)
 
 
+def test_links(tester):
+    """Linked modulators kept by the conversions, with the right positions, and removed if they have no effect anymore"""
+    first, second, link, curve, pitch, gain = 0x94, 0x95, 0x7F, 0x1000, 52, 86
+
+    def to(position):
+        return 0x8000 | position
+
+    def custom(source, destination, amount):
+        return modulator(source | curve, destination, amount, record=(0, 0))
+
+    plain = modulator(second, pitch, 600)
+    chain = [modulator(first, to(1), 100), modulator(link, pitch, 1200)]
+    cases = [
+        # Name, modulators in the SFe file, then in the sf2 file
+        ("chain kept", chain, chain),
+        ("receiving modulator first", [modulator(link, pitch, 1200), modulator(first, to(0), 100)], None),
+        ("amount 0 kept", [modulator(first, to(1), 0), chain[1]], None),
+        ("positions updated", [custom(first, pitch, 50), modulator(first, to(3), 100), modulator(first, gain, 50), chain[1]], chain),
+        ("end removed", [modulator(first, to(1), 100), modulator(link, gain, 100), plain], [plain]),
+        ("end removed, two links", [modulator(first, to(1), 100), modulator(link, to(2), 100), modulator(link, gain, 100), plain], [plain]),
+        ("only input removed", [custom(first, to(1), 100), chain[1], plain], [plain]),
+        ("only input removed, two links", [custom(first, to(1), 100), modulator(link, to(2), 100), chain[1], plain], [plain]),
+        ("one of two inputs removed", [custom(second, to(2), 100), modulator(first, to(2), 100), chain[1]], chain),
+        ("identical ends", chain + [modulator(second, to(3), 100), modulator(link, pitch, 600)],
+         [modulator(second, to(1), 100), modulator(link, pitch, 600)]),
+        ("identical end without input", chain + [modulator(link, pitch, 600)], chain),
+        ("cycle", [modulator(first, to(1), 100), modulator(link, to(2), 5), modulator(link, to(1), 5), plain], [plain]),
+        ("link to itself", [modulator(link, to(0), 5), plain], [plain]),
+        ("missing target", [modulator(first, to(50), 100), plain], [plain]),
+        ("target that is not a link", [modulator(first, to(1), 100), plain], [plain]),
+    ]
+    cases = [(name, source, source if result is None else result) for name, source, result in cases]
+    for name, source, result in cases:
+        file = SfeFile()
+        sample = file.add_sample("sine", wav([round(20000 * math.sin(i / 20.0)) for i in range(1000)]), 1000)
+        file.curves = [("curve", [(0, 0), (16384, 16384)])]
+        file.default_modulators = source
+        file.add_simple(sample, 0)
+        file.instruments[0][-1][0].modulators = source
+        file.write(tester.path("links.sfe"))
+        tester.convert(tester.path("links.sfe"), tester.path("links.sf2"))
+        tester.convert(tester.path("links.sf2"), tester.path("links-2.sfe"))
+        expected = [item[:4] for item in result]
+        for path, conversion in (("links.sf2", "SFe to sf2"), ("links-2.sfe", "then to SFe")):
+            content = tester.read(tester.path(path))
+            lists = [[(item["source"], item["destination"], item["amount"], item["amountSource"]) for item in part["modulators"]]
+                     for part in (content["instruments"][0]["zones"][0], content["defaultModulators"])]
+            check("links, %s: %s" % (conversion, name), lists == [expected, expected], (lists, expected))
+
+
 def main():
     if len(sys.argv) not in (4, 5):
         print("Usage: %s <polyphone executable> <directory of dump_soundfont and render_midi> <working directory> [<edit_soundfonts>]" % sys.argv[0])
@@ -523,6 +573,7 @@ def main():
     test_to_sfe(tester)
     test_from_sfe(tester)
     test_removed_elements(tester)
+    test_links(tester)
     test_imports(tester)
     test_exports(tester)
     test_failures(tester)

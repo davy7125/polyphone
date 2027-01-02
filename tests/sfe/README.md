@@ -55,7 +55,9 @@ python3 tests/sfe/run_reader_tests.py build/synth_core_tests/dump_soundfont <wor
 ## Sound
 
 `run_synth_tests.py` checks the synth on what the compliance tests do not cover: pitch wheel and its sensitivity changed during a note,
-and offsets of the generators given by the non-registered parameters of the sf2 format (sf2 section 9.6, which applies to SFe).
+offsets of the generators given by the non-registered parameters of the sf2 format (sf2 section 9.6, which applies to SFe), and linked
+modulators: same result with a source used directly and through a linear modulator linked to another one, for each curve, then
+value of the input, identical modulators and ignored modulators.
 
 ```bash
 python3 tests/sfe/run_synth_tests.py <polyphone executable or build/synth_core_tests/render_midi> <working directory>
@@ -69,6 +71,8 @@ python3 tests/sfe/run_synth_tests.py <polyphone executable or build/synth_core_t
 - samples of any length, sample rate and resolution written in FLAC, and decoded by the reference decoder if `flac` is installed;
 - sf2 to SFe (preserving and extended conversions), SFe to sf2 and sf3, with the list of what is lost, including the instruments and the
   presets that an unknown parameter makes silent;
+- linked modulators converted to sf2, then back to SFe, in an instrument and in the default modulators: links with the right
+  positions, chains without effect removed;
 - wav files imported from an sfz file, parameters exported to sfz and dls files then imported;
 - disk full and writing interrupted: the file replaced is intact (Linux or macOS);
 - with `edit_soundfonts` (`tests/core`): editions, undo, and elements copied between soundfonts of different formats.

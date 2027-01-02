@@ -94,12 +94,13 @@ def measure(data, start, end):
     return level, 1200 * math.log2(RATE / period / FREQUENCY)
 
 
-def make_file(generators=(), default_modulators=()):
+def make_file(generators=(), default_modulators=(), modulators=()):
     file = SfeFile()
+    file.curves = [("curve", [(0, 1000), (5000, 15000), (12000, 3000), (16256, 16000)])]
     values = [round(12000 * math.sin(2 * math.pi * FREQUENCY * i / RATE)) for i in range(RATE)]
     file.default_modulators = list(default_modulators)
     sample = file.add_sample("sine", wav(values), RATE, loop=(0, RATE))
-    file.instruments.append(("sine", [Zone(sorted(generators) + [(53, sample)])]))
+    file.instruments.append(("sine", [Zone(sorted(generators) + [(53, sample)], modulators)]))
     file.presets.append(("sine", 0, 0, [Zone([(41, 0)])]))
     return file
 
@@ -182,6 +183,129 @@ def test_scales(synth):
     check("offset of each generator (%d)" % len(base), all(results.values()), [generator for generator, result in results.items() if not result])
 
 
+def test_links(synth):
+    """Linked modulators: through a linear modulator, same sound as with the source used directly"""
+    values = (0, 1, 16, 64, 65, 100, 126, 127)
+    steps = [(0.1 + 0.2 * i, 0.3 + 0.2 * i) for i in range(len(values))]
+    # Not compared: the linear, unipolar and descending shape, 1/128 higher through a link because the input goes up to 1
+    shapes = [(name, kind | polarity | direction) for name, kind in (("linear", 0), ("concave", 0x400), ("convex", 0x800), ("switch", 0xC00), ("custom", 0x1000))
+              for polarity in (0, 0x200) for direction in (0, 0x100) if kind | polarity != 0 or direction == 0]
+    sources = [("controller", 0x94, lambda time, value: cc(time, 20, value)), ("pressure", 0x0D, lambda time, value: [(time, bytes([0xD0, value]))])]
+
+    def play(case):
+        number, (source, shape, isLinked) = case
+        record = (0, 0) if shape & 0x1000 else None
+        if isLinked:
+            modulators = [modulator(source[1], 0x8001, 30), modulator(0x7F | shape, 52, 1200, 0, 0, record)]
+        else:
+            modulators = [modulator(source[1] | shape, 52, 1200, 0, 0, record)]
+        events = [event for (time, _), value in zip(steps, values) for event in source[2](time, value)]
+        data = synth.play("link_%d" % number, make_file([(54, 1)], (), modulators), events + note(0, 0.1, steps[-1][1] + 0.1))
+        return [measure(data, start + 0.06, end - 0.01)[1] for start, end in steps]
+
+    cases = [(source, shape, isLinked) for source in sources for _, shape in shapes for isLinked in (False, True)]
+    with ThreadPoolExecutor(12) as executor:
+        results = list(executor.map(play, enumerate(cases)))
+    for i in range(0, len(cases), 2):
+        name = next(name for name, shape in shapes if shape == cases[i][1])
+        isRight = all(None not in pair and abs(pair[0] - pair[1]) < 0.3 for pair in zip(results[i], results[i + 1]))
+        check("link, %s, %s%s%s" % (cases[i][0][0], name, ", bipolar" * (cases[i][1] & 0x200 != 0), ", descending" * (cases[i][1] & 0x100 != 0)), isRight,
+              [[pitch and round(pitch, 1) for pitch in result] for result in results[i:i + 2]])
+
+
+def test_link_rules(synth):
+    """Linked modulators: input, identical and ignored modulators, for the values of two controllers"""
+    first, second, link, constant = 0x94, 0x95, 0x7F, 0
+    descending, bipolar, concave, convex, switch, custom = 0x100, 0x200, 0x400, 0x800, 0xC00, 0x1000
+
+    def to(position, source, amount, *others):
+        return modulator(source, 0x8000 | position, amount, *others)
+
+    def end(source, amount, amount_source=0, transform=0):
+        return modulator(source, 52, amount, amount_source, transform, (0, 0) if source & custom else None)
+
+    def curve(x):  # See make_file
+        points = [(0, 1000), (5000, 15000), (12000, 3000), (16256, 16000)]
+        following = next((i for i, point in enumerate(points) if point[0] > x), None)
+        if following is None:
+            return points[-1][1] / 16384
+        (x1, y1), (x2, y2) = points[following - 1], points[following]
+        return (y1 + (y2 - y1) * (x - x1) / (x2 - x1)) / 16384
+
+    top = 1200 * 127 / 128
+    chain = [to(1, first, 100), end(link, 1200)]
+    cases = [
+        # Name, lists of modulators (default, global zone, zone, preset), then values of the controllers and pitch
+        ("amount without effect on the range", ([], [], [to(1, first, 1), end(link, 1200)], []), [(64, 0, 600), (127, 0, top)]),
+        ("negative amount", ([], [], [to(1, first, -100), end(link, 1200)], []), [(0, 0, 1200), (64, 0, 600), (127, 0, 1200 - top)]),
+        ("linear, descending", ([], [], [to(1, first, 100), end(link | descending, 1200)], []), [(0, 0, 1200), (127, 0, 1200 - top)]),
+        ("linear, bipolar", ([], [], [to(1, first, 100), end(link | bipolar, 1200)], []), [(0, 0, -1200), (64, 0, 0), (96, 0, 600)]),
+        ("constant input, linear", ([], [], [to(1, constant, 100), end(link, 1200)], []), [(0, 0, 1200)]),
+        ("constant input, concave", ([], [], [to(1, constant, 100), end(link | concave, 1200)], []), [(0, 0, top)]),
+        ("constant input, convex", ([], [], [to(1, constant, 100), end(link | convex, 1200)], []), [(0, 0, top)]),
+        ("constant input, concave, bipolar", ([], [], [to(1, constant, 100), end(link | concave | bipolar, 1200)], []), [(0, 0, 1200)]),
+        ("constant input, custom", ([], [], [to(1, constant, 100), end(link | custom, 1200)], []), [(0, 0, 1200 * 16000 / 16384)]),
+        ("switch", ([], [], [to(1, first, 100), end(link | switch, 1200)], []), [(63, 0, 0), (64, 0, 1200)]),
+        ("switch, descending", ([], [], [to(1, first, 100), end(link | switch | descending, 1200)], []), [(63, 0, 1200), (64, 0, 0)]),
+        ("weighted sum", ([], [], [to(2, first, 100), to(2, second, 300), end(link, 1200)], []),
+         [(64, 0, 150), (0, 64, 450), (64, 64, 600), (127, 127, top)]),
+        ("weighted sum, custom", ([], [], [to(2, first, 100), to(2, second, 300), end(link | custom, 1200)], []),
+         [(64, 0, 1200 * curve(2048)), (50, 37, 1200 * curve(16384 * (50 + 3 * 37) / 512))]),
+        ("bipolar and unipolar inputs", ([], [], [to(2, first | bipolar, 100), to(2, second, 100), end(link, 1200)], []),
+         [(0, 0, 0), (64, 0, 400), (64, 64, 600)]),
+        ("bipolar amount source", ([], [], [to(1, first, 100, second | bipolar), end(link, 1200)], []),
+         [(0, 0, 600), (64, 0, 300), (64, 64, 600), (64, 96, 750)]),
+        ("constant with the bipolar flag", ([], [], [to(2, constant | bipolar, 100), to(2, first, 100), end(link, 1200)], []),
+         [(0, 0, 800), (64, 0, 1000)]),
+        ("absolute value", ([], [], [to(1, first | bipolar, 100, 0, 2), end(link, 1200)], []), [(0, 0, 1200), (64, 0, 0), (96, 0, 600)]),
+        ("absolute value, negative amount", ([], [], [to(1, first, -100, 0, 2), end(link, 1200)], []), [(0, 0, 0), (64, 0, 600)]),
+        ("two links in a row", ([], [], [to(1, first, 100), to(2, link, 50), end(link | descending, 1200)], []), [(0, 0, 1200), (64, 0, 600)]),
+        ("links in reverse order", ([], [], [end(link | descending, 1200), to(0, link, 50), to(1, first, 100)], []), [(0, 0, 1200), (64, 0, 600)]),
+        ("positions with ignored modulators", ([], [], [modulator(first, 99, 50), to(3, first, 100), modulator(first, 52, 50, 0, 1), end(link, 1200)], []),
+         [(64, 0, 600)]),
+        ("default modulators", ([modulator(first, 99, 50)] + [to(2, first, 100), end(link, 1200)], [], [], []), [(64, 0, 600)]),
+        ("default modulators, superseded", (chain, [], [to(1, second, 100), end(link, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("default modulators, global zone and zone", (chain, [end(link, 300)], [to(1, second, 100), end(link, 600, 0, 2)], []), [(64, 0, 600), (64, 64, 900)]),
+        ("identical ends", ([], [], chain + [to(3, second, 100), end(link, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("identical inputs", ([], [], [to(2, first, 100), to(2, first, 300), end(link, 1200), to(4, first, 100), end(link, 600, second)], []),
+         [(64, 0, 600), (64, 64, 750)]),
+        ("identical inputs, the last one being 0", ([], [], [to(3, first, 100), to(3, first, 0), to(3, second, 100), end(link, 1200)], []),
+         [(127, 0, 0), (0, 64, 600)]),
+        ("global zone, same end", ([], chain, [to(1, second, 100), end(link, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("global zone, other end", ([], chain, [to(1, first, 100), end(link, 1200, second)], []), [(64, 0, 600), (64, 64, 900)]),
+        ("global zone, end repeated without input", ([], chain, [end(link, 600)], []), [(64, 0, 600)]),
+        ("global zone, chain turned off by its end", ([], chain, [to(1, first, 100), end(link, 0)], []), [(64, 64, 0)]),
+        ("global zone, chain turned off by its input", ([], chain, [to(1, first, 0), end(link, 1200)], []), [(64, 64, 0)]),
+        ("link to the global zone", ([], [end(link, 1200)], [to(0, first, 100)], []), [(64, 0, 0)]),
+        ("instrument and preset", ([], [], chain, [to(1, second, 100), end(link, 600)]), [(64, 0, 600), (0, 64, 300), (64, 64, 900)]),
+        ("target that is not a link", ([], [], [to(1, first, 100), end(second, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("target that is ignored", ([], [], [to(1, first, 100), modulator(link, 99, 1200), end(second, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("target that does not exist", ([], [], [to(50, first, 100), end(second, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("cycle", ([], [], [to(1, first, 100), to(2, link, 100), to(1, link, 100), end(second, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("link to itself", ([], [], [to(1, first, 100), to(1, link, 100), end(second, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("link without input", ([], [], [end(link | descending, 1200), end(second, 600)], []), [(64, 0, 0), (64, 64, 300)]),
+        ("link as the amount source", ([], [], [to(1, first, 100), end(link, 1200), modulator(second, 52, 600, link), end(second, 100)], []),
+         [(64, 0, 600), (64, 64, 650)]),
+        ("ignored input not counted", ([], [], [to(2, first, 300, 0, 1), to(2, second, 100), end(link, 1200)], []), [(127, 64, 600)]),
+        ("input of amount 0 not counted", ([], [], [to(2, first | bipolar, 0), to(2, second, 100), end(link, 1200)], []), [(0, 64, 600)]),
+        ("inputs of amount 0 only", ([], [], [to(1, first, 0), to(3, link | descending, 300), to(3, second, 100), end(link, 1200)], []), [(0, 0, 0), (0, 64, 600)]),
+    ]
+
+    def play(case):
+        number, (_, lists, checks) = case
+        file = make_file([(54, 1)], lists[0], lists[2])
+        file.instruments[0][1].insert(0, Zone([(54, 1)], lists[1]))
+        file.presets[0][-1][0].modulators = list(lists[3])
+        events = [event for i, values in enumerate(checks) for event in cc(0.1 + 0.2 * i, 20, values[0], 21, values[1])]
+        data = synth.play("rule_%d" % number, file, events + note(0, 0.1, 0.2 + 0.2 * len(checks)))
+        return [measure(data, 0.16 + 0.2 * i, 0.29 + 0.2 * i)[1] for i in range(len(checks))]
+
+    with ThreadPoolExecutor(12) as executor:
+        for (name, _, checks), pitches in zip(cases, executor.map(play, enumerate(cases))):
+            isRight = all(pitch is not None and abs(pitch - values[2]) < 0.3 for pitch, values in zip(pitches, checks))
+            check("links: " + name, isRight, ([pitch and round(pitch, 1) for pitch in pitches], [round(values[2], 1) for values in checks]))
+
+
 def main():
     if len(sys.argv) != 3:
         print("Usage: %s <polyphone executable or render_midi> <working directory>" % sys.argv[0])
@@ -189,6 +313,8 @@ def main():
     synth = Synth(*sys.argv[1:])
     test_changes(synth)
     test_scales(synth)
+    test_links(synth)
+    test_link_rules(synth)
     print("%d failure(s)" % failures)
     return 1 if failures else 0
 

@@ -216,8 +216,8 @@ bool ParameterModulator::computeOutput(SfeParameters * sfeParameters, const std:
     if (_inputNumber > 0)
     {
         // Sum of the outputs of the linked modulators, rescaled from its whole possible range to the input range of the
-        // shapes (0 to 128, the end that the shapes turn into 1): the source then gives a value from 0 to 1 or from -1
-        // to 1 according to its polarity. No modulation if the range is empty (amounts of 0).
+        // shapes (0 to 128, or 0 to 16384 with the SFe rules, the end that the shapes turn into 1): the source then gives
+        // a value from 0 to 1 or from -1 to 1 according to its polarity. No modulation if the range is empty (amounts of 0).
         noRange = (_maxSum <= _minSum);
         input1 = noRange ? 0 : (_isSfe ? 16384.0 : 128.0) * (_input1 - _minSum) / (_maxSum - _minSum);
     }
