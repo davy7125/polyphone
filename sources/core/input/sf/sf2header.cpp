@@ -36,7 +36,7 @@ Sf2Header::Sf2Header() :
 
 }
 
-void Sf2Header::prepareBeforeWritingData(Sf2SdtaPart * sdtaPart, Sf2PdtaPart * pdtaPart, bool isSf3, double qualityValue)
+bool Sf2Header::prepareBeforeWritingData(Sf2SdtaPart * sdtaPart, Sf2PdtaPart * pdtaPart, bool isSf3, double qualityValue)
 {
     // Constant strings
     memcpy(_RIFF, "RIFF", 4);
@@ -48,7 +48,7 @@ void Sf2Header::prepareBeforeWritingData(Sf2SdtaPart * sdtaPart, Sf2PdtaPart * p
     _infoSize.value = 4;
     foreach (QString block, _infos.keys())
     {
-        QByteArray data = block == "ICMT" ? _infos[block].toUtf8() : _infos[block].toLatin1();
+        QByteArray data = block == "ICMT" ? _infos[block].toUtf8() : Sf2PdtaPart::encode(_infos[block], 255);
         _infoSize.value += 8 + data.size() + 1; // Extra zero
         _infoSize.value += _infoSize.value % 2; // Even size: another zero
     }
@@ -58,10 +58,11 @@ void Sf2Header::prepareBeforeWritingData(Sf2SdtaPart * sdtaPart, Sf2PdtaPart * p
     if (!_xdta.isEmpty())
         _infoSize.value += 8 + _xdta.size(); // Always even
 
-    _size = 12 + _infoSize.value +
-            sdtaPart->prepareBeforeWritingData(isSf3, qualityValue) +
-            pdtaPart->prepareBeforeWritingData(sdtaPart, isSf3);
+    const quint64 size = sdtaPart->prepareBeforeWritingData(isSf3, qualityValue) + 12 + _infoSize.value +
+                         pdtaPart->prepareBeforeWritingData(sdtaPart, isSf3);
+    _size = static_cast<quint32>(size);
     sdtaPart->_position = 20 + _infoSize.value;
+    return size + 8 <= 0xFFFFFFFF;
 }
 
 QDataStream & operator << (QDataStream &out, Sf2Header &header)
@@ -102,7 +103,7 @@ QDataStream & operator << (QDataStream &out, Sf2Header &header)
     }
     foreach (QString block, header._infos.keys())
     {
-        QByteArray data = block == "ICMT" ? header._infos[block].toUtf8() : header._infos[block].toLatin1();
+        QByteArray data = block == "ICMT" ? header._infos[block].toUtf8() : Sf2PdtaPart::encode(header._infos[block], 255);
 
         out.writeRawData(block.toStdString().c_str(), 4);
         val32Tmp.value = data.size() + 1;

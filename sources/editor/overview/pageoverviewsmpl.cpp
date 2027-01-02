@@ -322,7 +322,7 @@ void PageOverviewSmpl::findLinkedSample(EltID id)
 
 QString PageOverviewSmpl::compression(EltID id, int &status)
 {
-    if (_sf2->getFormat(id.indexSf2) == FORMAT_SF3 && _sf2->getSound(id)->isRawDataUnchanged())
+    if (_sf2->getFormat(id.indexSf2) == FORMAT_SF3 && _sf2->getSound(id)->isVorbis())
     {
         status = 1;
         return tr("yes");

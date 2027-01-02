@@ -42,7 +42,7 @@ Sf2PdtaPart_shdr::Sf2PdtaPart_shdr() :
 QDataStream & operator << (QDataStream &out, Sf2PdtaPart_shdr &shdr)
 {
     // Name
-    QByteArray data = shdr._name.toLatin1().left(20);
+    QByteArray data = shdr._name.left(20);
     if (out.writeRawData(data.constData(), data.length()) != data.length())
         return out;
     for (int i = 0; i < 20 - data.length(); i++)

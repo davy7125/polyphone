@@ -47,7 +47,8 @@ public:
         MODE_CONVERSION_TO_SFZ = 102,
         MODE_CONVERSION_TO_CSV = 103,
         MODE_RENDER = 104,
-        MODE_CONVERSION_TO_DLS = 105
+        MODE_CONVERSION_TO_DLS = 105,
+        MODE_CONVERSION_TO_SFE = 106
     };
 
     /// Parse the arguments of QCoreApplication::arguments(), the first one being the executable
@@ -83,6 +84,7 @@ public:
 
     /// Sf3 option: compression quality (0 is low, 1 is medium, 2 is high);
     int sf3Quality() { return _sf3Quality; }
+    bool sfeExtended() { return _sfeExtended; }
 
     /// Csv option: write raw values
     bool csvRawValues() { return _csvRawValues; }
@@ -138,6 +140,7 @@ private:
 
     // Sf3 option
     int _sf3Quality;
+    bool _sfeExtended;
 
     // Sfz options
     bool _sfzPresetPrefix;

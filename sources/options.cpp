@@ -50,7 +50,7 @@ static QList<OptionDefinition> getDefinitions()
                 << OptionDefinition{QStringList() << "v" << "version", "",
                                     Options::tr("Display the version.")}
                 << OptionDefinition{QStringList() << "convert", "format",
-                                    Options::tr("Convert the files into sf2, sf3, sfz, csv or dls. Without this option, the format is the extension of the output file if given.")}
+                                    Options::tr("Convert the files into sf2, sf3, sfe, sfz, csv or dls. Without this option, the format is the extension of the output file if given.")}
                 << OptionDefinition{QStringList() << "render", "MIDI file",
                                     Options::tr("Play a MIDI file with the soundfont and write the result in a wav file.")}
                 << OptionDefinition{QStringList() << "s" << "synth", "",
@@ -65,6 +65,8 @@ static QList<OptionDefinition> getDefinitions()
                                     Options::tr("Replace an existing output file.")}
                 << OptionDefinition{QStringList() << "quality", "quality",
                                     Options::tr("Conversion to sf3: compression quality, \"low\", \"medium\" (default) or \"high\".")}
+                << OptionDefinition{QStringList() << "extended", "",
+                                    Options::tr("Conversion of an sf2 or sf3 file to sfe: default modulators of the SFe format instead of the ones of the sf2 format (more controllers, louder reverb and chorus).")}
                 << OptionDefinition{QStringList() << "preset-prefix", "",
                                     Options::tr("Conversion to sfz: prefix each preset with its number.")}
                 << OptionDefinition{QStringList() << "bank-dir", "",
@@ -94,6 +96,8 @@ static Options::Mode getConversionMode(QString format)
         return Options::MODE_CONVERSION_TO_SF2;
     if (format == "sf3")
         return Options::MODE_CONVERSION_TO_SF3;
+    if (format == "sfe")
+        return Options::MODE_CONVERSION_TO_SFE;
     if (format == "sfz")
         return Options::MODE_CONVERSION_TO_SFZ;
     if (format == "csv")
@@ -123,6 +127,7 @@ Options::Options(QStringList arguments) :
     _force(false),
     _errorSource(nullptr),
     _sf3Quality(1),
+    _sfeExtended(false),
     _sfzPresetPrefix(false),
     _sfzOneDirPerBank(false),
     _sfzGeneralMidi(false),
@@ -257,7 +262,7 @@ bool Options::checkOptions(QCommandLineParser &parser)
 {
     // Options used only in some modes
     QList<Mode> conversionModes = QList<Mode>() << MODE_CONVERSION_TO_SF2 << MODE_CONVERSION_TO_SF3 << MODE_CONVERSION_TO_SFZ
-                                                << MODE_CONVERSION_TO_CSV << MODE_CONVERSION_TO_DLS;
+                                                << MODE_CONVERSION_TO_CSV << MODE_CONVERSION_TO_DLS << MODE_CONVERSION_TO_SFE;
     QList<Mode> outputModes = conversionModes;
     outputModes << MODE_RENDER;
 
@@ -266,6 +271,7 @@ bool Options::checkOptions(QCommandLineParser &parser)
            << qMakePair(QString("output-dir"), outputModes)
            << qMakePair(QString("force"), outputModes)
            << qMakePair(QString("quality"), QList<Mode>() << MODE_CONVERSION_TO_SF3)
+           << qMakePair(QString("extended"), QList<Mode>() << MODE_CONVERSION_TO_SFE)
            << qMakePair(QString("preset-prefix"), QList<Mode>() << MODE_CONVERSION_TO_SFZ)
            << qMakePair(QString("bank-dir"), QList<Mode>() << MODE_CONVERSION_TO_SFZ)
            << qMakePair(QString("gm-sort"), QList<Mode>() << MODE_CONVERSION_TO_SFZ)
@@ -345,6 +351,9 @@ void Options::readModeOptions(QCommandLineParser &parser)
             if (_sf3Quality == -1)
                 setError(INVALID_VALUE, QStringList() << parser.value("quality") << "--quality");
         }
+        break;
+    case MODE_CONVERSION_TO_SFE:
+        _sfeExtended = parser.isSet("extended");
         break;
     case MODE_CONVERSION_TO_SFZ:
         _sfzPresetPrefix |= parser.isSet("preset-prefix");
@@ -465,7 +474,7 @@ void Options::readLegacyConfiguration(QString configuration, QString optionName)
 bool Options::isConversion()
 {
     return _mode == MODE_CONVERSION_TO_SF2 || _mode == MODE_CONVERSION_TO_SF3 || _mode == MODE_CONVERSION_TO_SFZ ||
-           _mode == MODE_CONVERSION_TO_CSV || _mode == MODE_CONVERSION_TO_DLS;
+           _mode == MODE_CONVERSION_TO_CSV || _mode == MODE_CONVERSION_TO_DLS || _mode == MODE_CONVERSION_TO_SFE;
 }
 
 bool Options::renderMidiFile()
@@ -499,6 +508,8 @@ QString Options::getExtension()
         return "sf2";
     case MODE_CONVERSION_TO_SF3:
         return "sf3";
+    case MODE_CONVERSION_TO_SFE:
+        return "sfe";
     case MODE_CONVERSION_TO_SFZ:
         return "sfz";
     case MODE_CONVERSION_TO_CSV:

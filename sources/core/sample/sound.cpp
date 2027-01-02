@@ -28,6 +28,7 @@
 #include "samplereader.h"
 #include "samplereaderfactory.h"
 #include "sampleutils.h"
+#include "samplecontainer.h"
 
 Sound::Sound() :
     _fileName(""),
@@ -35,6 +36,7 @@ Sound::Sound() :
     _data24(nullptr),
     _rawData(nullptr),
     _rawDataLength(0),
+    _isStored(false),
     _reader(nullptr),
     _scale(1.0f),
     _peak(-1.0f)
@@ -266,6 +268,7 @@ void Sound::setData(qint16* data16, quint8* data24, quint32 length)
     // Delete possible existing raw data since there are now obsolete
     delete [] _rawData;
     _rawData = nullptr;
+    _isStored = false;
     _scale = 1.0f;
     _peak = -1.0f;
     _dataHash.clear();
@@ -530,24 +533,76 @@ void Sound::setContainer(const Sf2Reader::ContainerInfo &container, quint32 size
     _info.dwContainerLength = _info.dwLength;
     _info.isRateMissing = isRateMissing;
     _info.rawDataAvailable = (size > 0);
+    _info.wBpsFile = container.isPlayable() && container.bits > 16 ? 24 : 16;
+}
+
+void Sound::setStored(const Sf2Reader::ContainerInfo &container, quint64 position, quint32 size, quint32 length)
+{
+    if (!this->isRawDataUnchanged())
+    {
+        delete [] _rawData;
+        _rawData = nullptr;
+        _dataHash.clear();
+    }
+    _info.isRom = false;
+    _info.dwLength = length;
+    this->setContainer(container, size, _info.isRateMissing);
+    this->setFilePosition(position, 0);
+    _isStored = true;
+}
+
+void Sound::removeContainer()
+{
+    if (_info.container.type == Sf2Reader::CONTAINER_NONE)
+        return;
+    const bool isSilent = this->isSilent();
+    if (isSilent)
+        this->setDataFloat(QVector<float>(qMin(_info.dwLength, 28800000u), 0.0f));
+    else if (this->getScale() > 1.0f)
+        this->setDataFloat(this->getDataFloat(false));
+    else if (this->isVorbis())
+        return;
+    delete [] _rawData;
+    _rawData = nullptr;
+    _info.rawDataAvailable = false;
+    _info.container = Sf2Reader::ContainerInfo();
+    _info.isRateMissing = false;
+    _isStored = false;
+    _dataHash.clear();
 }
 
 bool Sound::isRawDataUnchanged()
 {
-    return _info.rawDataAvailable && (_data16 == nullptr || _rawData != nullptr);
+    return _info.rawDataAvailable && (_data16 == nullptr || _rawData != nullptr || _isStored);
 }
 
 void Sound::getRawData(char* &rawData, quint32 &rawDataLength)
 {
     // The compressed data of the file are obsolete if the sample has been changed
-    if (this->isRawDataUnchanged() && _rawData == nullptr)
+    if (this->isRawDataUnchanged() && _rawData == nullptr && _reader != nullptr)
         _reader->getRawData(_rawData, _rawDataLength);
 
     rawData = _rawData;
     rawDataLength = (rawData == nullptr) ? 0 : _rawDataLength;
 }
 
-void Sound::setRawData(const char * rawData, quint32 rawDataLength)
+QByteArray Sound::readRawData()
+{
+    if (!this->isRawDataUnchanged())
+        return QByteArray();
+    if (_rawData != nullptr)
+        return QByteArray(_rawData, _rawDataLength);
+
+    QByteArray result;
+    char * rawData = nullptr;
+    quint32 rawDataLength = 0;
+    if (_reader != nullptr && _reader->getRawData(rawData, rawDataLength) == SampleReader::FILE_OK && rawData != nullptr)
+        result = QByteArray(rawData, rawDataLength);
+    delete [] rawData;
+    return result;
+}
+
+void Sound::setRawData(const char * rawData, quint32 rawDataLength, qint64 containerLength)
 {
     delete [] _data16;
     _data16 = nullptr;
@@ -561,16 +616,23 @@ void Sound::setRawData(const char * rawData, quint32 rawDataLength)
     _scale = 1.0f;
     _peak = -1.0f;
     _dataHash.clear();
+    _isStored = false;
 
-    // Back to the original container (undo)
-    if (_info.container.type != Sf2Reader::CONTAINER_NONE)
-        _info.dwLength = _info.dwContainerLength;
+    // Data of an sf3 file, or container: the file may have been saved since with another one (undo)
+    _info.container = Sf2Reader::ContainerInfo();
+    if (containerLength >= 0)
+    {
+        Sf2Reader::MemorySource source(rawData, rawDataLength);
+        _info.dwLength = static_cast<quint32>(containerLength);
+        this->setContainer(SampleContainer::readInfo(source, 0, rawDataLength), rawDataLength, _info.isRateMissing);
+    }
 }
 
 void Sound::copyDataFrom(Sound * sourceSound)
 {
     // Copying raw data if possible
     _info.rawDataAvailable = false;
+    _isStored = false;
     _info.container = Sf2Reader::ContainerInfo();
     _info.isRateMissing = sourceSound->_info.isRateMissing;
     if (sourceSound->isRawDataUnchanged())

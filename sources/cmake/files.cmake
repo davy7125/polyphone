@@ -128,6 +128,8 @@ set(POLYPHONE_CORE_FILES
     core/output/sf/sfindexconverter.h
     core/output/sf/sfsize.cpp
     core/output/sf/sfsize.h
+    core/output/sfe/outputsfe.cpp
+    core/output/sfe/outputsfe.h
     core/output/sfz/balanceparameters.cpp
     core/output/sfz/balanceparameters.h
     core/output/sfz/conversion_sfz.cpp
@@ -156,6 +158,8 @@ set(POLYPHONE_CORE_FILES
     core/sample/sampletrimming.h
     core/sample/sampleutils.cpp
     core/sample/sampleutils.h
+    core/sample/samplewriterflac.cpp
+    core/sample/samplewriterflac.h
     core/sample/samplewriterwav.cpp
     core/sample/samplewriterwav.h
     core/sample/sf2filesource.h
@@ -165,6 +169,8 @@ set(POLYPHONE_CORE_FILES
     core/sample/soundanalyzer.h
     core/solomanager.cpp
     core/solomanager.h
+    core/sfeconversion.cpp
+    core/sfeconversion.h
     core/soundfontmanager.cpp
     core/soundfontmanager.h
     core/types/attribute.cpp

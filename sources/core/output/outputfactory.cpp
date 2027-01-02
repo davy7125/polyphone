@@ -27,6 +27,7 @@
 #include "soundfontmanager.h"
 #include "abstractoutput.h"
 #include "sf/outputsf.h"
+#include "sfe/outputsfe.h"
 #include "sfz/outputsfz.h"
 #include "dls/outputdls.h"
 #include "not_supported/outputnotsupported.h"
@@ -50,6 +51,11 @@ AbstractOutput * OutputFactory::getOutput(QString fileName)
         {
             // Format sf2 / sf3
             output = new OutputSf();
+        }
+        else if (extension == "sfe")
+        {
+            // Format SFe
+            output = new OutputSfe();
         }
         else if (extension == "sfz")
         {

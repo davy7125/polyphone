@@ -35,7 +35,7 @@ public:
 
     bool _isValid;
 
-    QString _name;
+    QByteArray _name; // See Sf2PdtaPart::encode: the bytes after the 20 first ones are in the xdta list
     quint32 _iBagIndex; // Only the lower 16 bits are in pdta, the upper ones being in xdta
 };
 

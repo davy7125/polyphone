@@ -42,8 +42,15 @@ public:
 
     quint32 prepareBeforeWritingData(Sf2SdtaPart* sdtaPart, bool isSf3);
 
-    // Content of the xdta list: same chunks as pdta with the upper 16 bits of the indexes, everything else being 0
+    // Content of the xdta list: same chunks as pdta with the upper 16 bits of the indexes and the end of the names, everything else
+    // being 0
     QByteArray getXdta() const;
+
+    // True if a name does not fit in the 20 bytes of its field
+    bool hasLongName() const;
+
+    // Bytes of a text: Latin-1 if possible, otherwise UTF-8 without cutting a character
+    static QByteArray encode(QString text, int maxSize);
 
     bool _isValid;
 

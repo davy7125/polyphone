@@ -59,7 +59,7 @@ public:
     int set(EltID id, AttributeType champ, AttributeValue value);
     int set(EltID id, AttributeType champ, QString qStr);
     int setData(EltID idSmpl, QVector<float> data);
-    int setRawData(EltID idSmpl, QByteArray data);
+    int setRawData(EltID idSmpl, QByteArray data, qint64 containerLength = -1); // See Sound::getContainerLength
     void reset(EltID id, AttributeType champ);
     void simplify(EltID id, AttributeType champ);
 
@@ -163,6 +163,10 @@ public:
     // Copy all modulators of an element after the ones of another element (same types as above), the links being adapted
     // to the new indexes. A modulator linked to a missing modulator has no effect in the copy (see disconnectModulator).
     void copyModulators(EltID idModFrom, EltID idModTo);
+
+    // Adapt the curves of a modulator coming from another soundfont, both being in the SFe format: same curves in the destination, that
+    // are possibly added
+    void copyCurves(int sf2Source, int sf2Dest, ModulatorData &modulator);
 
     // Remove the link of a modulator, its target being not available anymore: the destination is the first one and the
     // amount is 0, so that another parameter is not modulated instead

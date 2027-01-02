@@ -25,6 +25,7 @@
 #include "sf2pdtapart.h"
 #include "sf2sdtapart.h"
 #include <QDataStream>
+#include <algorithm>
 #include "sound.h"
 
 Sf2PdtaPart::Sf2PdtaPart() :
@@ -71,7 +72,7 @@ quint32 Sf2PdtaPart::prepareBeforeWritingData(Sf2SdtaPart* sdtaPart, bool isSf3)
 
         char* rawData = nullptr;
         quint32 rawDataLength = 0;
-        if (isSf3)
+        if (isSf3 && sound->isVorbis())
             sound->getRawData(rawData, rawDataLength);
 
         _shdrs[i]._start.value = position;
@@ -117,6 +118,23 @@ quint32 Sf2PdtaPart::prepareBeforeWritingData(Sf2SdtaPart* sdtaPart, bool isSf3)
     return 8 + _pdtaSize.value;
 }
 
+QByteArray Sf2PdtaPart::encode(QString text, int maxSize)
+{
+    QByteArray data = text.toLatin1();
+    if (QString::fromLatin1(data) == text)
+        return data.left(maxSize);
+    for (data = text.toUtf8(); data.size() > maxSize; data = text.toUtf8())
+        text.chop(text.size() > 1 && text.at(text.size() - 1).isLowSurrogate() ? 2 : 1);
+    return data;
+}
+
+bool Sf2PdtaPart::hasLongName() const
+{
+    auto isLong = [](const auto &header) { return header._name.size() > 20; };
+    return std::any_of(_phdrs.begin(), _phdrs.end(), isLong) || std::any_of(_insts.begin(), _insts.end(), isLong) ||
+           std::any_of(_shdrs.begin(), _shdrs.end(), isLong);
+}
+
 QByteArray Sf2PdtaPart::getXdta() const
 {
     QByteArray xdta("xdta");
@@ -130,6 +148,11 @@ QByteArray Sf2PdtaPart::getXdta() const
         addUInt16(static_cast<quint32>(size) >> 16);
     };
     auto addZeros = [&xdta](int size) { xdta.append(QByteArray(size, '\0')); };
+    auto addName = [&xdta, &addZeros](const QByteArray &name) {
+        const QByteArray end = name.mid(20, 20);
+        xdta.append(end);
+        addZeros(20 - static_cast<int>(end.size()));
+    };
     auto addBags = [&](const char * name, const QVector<Sf2PdtaPart_bag> &bags) {
         addHeader(name, 4 * bags.count());
         for (const Sf2PdtaPart_bag &bag : bags)
@@ -142,7 +165,8 @@ QByteArray Sf2PdtaPart::getXdta() const
     addHeader("phdr", 38 * _phdrs.count());
     for (const Sf2PdtaPart_phdr &phdr : _phdrs)
     {
-        addZeros(24); // End of the name (never longer than 20 characters), preset and bank
+        addName(phdr._name);
+        addZeros(4); // Preset and bank
         addUInt16(phdr._pBagIndex >> 16);
         addZeros(12);
     }
@@ -155,7 +179,7 @@ QByteArray Sf2PdtaPart::getXdta() const
     addHeader("inst", 22 * _insts.count());
     for (const Sf2PdtaPart_inst &inst : _insts)
     {
-        addZeros(20);
+        addName(inst._name);
         addUInt16(inst._iBagIndex >> 16);
     }
     addBags("ibag", _ibags);
@@ -165,7 +189,11 @@ QByteArray Sf2PdtaPart::getXdta() const
     addZeros(4);
 
     addHeader("shdr", 46 * _shdrs.count()); // The index of the linked sample always has 16 bits
-    addZeros(46 * _shdrs.count());
+    for (const Sf2PdtaPart_shdr &shdr : _shdrs)
+    {
+        addName(shdr._name);
+        addZeros(26);
+    }
     return xdta;
 }
 

@@ -107,6 +107,7 @@ private:
     void reset(EltID idDest);
     bool isGlobalEmpty(EltID id);
     QString adaptName(QString name, EltID idDest);
+    QString limitName(QString name, EltID idDest); // Maximum length of the names in the destination
     static QString getName(QString name, int maxCharacters, int suffixNumber);
 };
 

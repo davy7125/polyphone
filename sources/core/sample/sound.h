@@ -56,10 +56,13 @@ public:
     void loadSample(bool forceReload = false);
     void copyDataFrom(Sound * sourceSound);
 
-    // Raw data management
+    // Raw data management: data as they are in the file (compressed data of an sf3 file, container of an SFe file)
     bool isRawDataUnchanged();
-    void getRawData(char *& rawData, quint32 &rawDataLength);
-    void setRawData(const char *rawData, quint32 rawDataLength);
+    void getRawData(char *& rawData, quint32 &rawDataLength); // Nothing if the data have been changed
+    QByteArray readRawData(); // Same, without keeping them in memory if they are not already there
+    void setRawData(const char *rawData, quint32 rawDataLength, qint64 containerLength); // See getContainerLength
+    bool isVorbis() { return isRawDataUnchanged() && (_info.container.type == Sf2Reader::CONTAINER_NONE ||
+                                                      (_info.container.type == Sf2Reader::CONTAINER_VORBIS && _info.container.isPlayable())); }
 
     // Sample in the ROM of a sound card (sf2): no data, thus silent, until other data are set
     void setRom(quint32 start, quint32 length);
@@ -69,7 +72,23 @@ public:
     void setContainer(const Sf2Reader::ContainerInfo &container, quint32 size, bool isRateMissing);
     const Sf2Reader::ContainerInfo &getContainer() { return _info.container; }
     bool isInContainer() { return _info.container.type != Sf2Reader::CONTAINER_NONE && isRawDataUnchanged(); }
-    bool isSilent() { return _info.isRateMissing || (isInContainer() && !_info.container.isPlayable()); }
+    bool isSilent()
+    {
+        return _info.isRateMissing || (_info.container.type != Sf2Reader::CONTAINER_NONE && !_info.container.isPlayable() &&
+                                       (_data16 == nullptr || isRawDataUnchanged()));
+    }
+    bool isRateMissing() { return _info.isRateMissing; }
+    quint32 getContainerSize() { return _info.dwContainerSize; }
+
+    // Length of the sample written in the file with its container (unchanged raw data), -1 if it is not in a container
+    qint64 getContainerLength() { return isInContainer() ? static_cast<qint64>(_info.dwContainerLength) : -1; }
+
+    // Keep the audio only, from -1 to 1, if the raw data is not in Ogg Vorbis (sample copied in an sf2 or sf3 soundfont). Silence if the
+    // container cannot be read.
+    void removeContainer();
+
+    // The current data has been written in a container of an SFe file, which is the file of the sample from now on
+    void setStored(const Sf2Reader::ContainerInfo &container, quint64 position, quint32 size, quint32 length);
 
     // Position of the data in the file: 16 bits or compressed data, and the 8 least significant bits of 24-bit data
     quint64 getFilePosition16() { return _info.qwStart; }
@@ -86,6 +105,7 @@ private:
     quint8* _data24;
     char* _rawData;
     quint32 _rawDataLength;
+    bool _isStored; // The data in memory is the one of the file, even if it has been changed since the opening
     SampleReader* _reader;
     float _scale;
     float _peak; // Negative if not computed for the current data

@@ -60,16 +60,17 @@ static std::string latin1ToUtf8(const std::string &text)
     return result;
 }
 
-// Name of 20 characters in Latin-1, until the first '\0' and without the spaces around (as QString::trimmed). If it has no
-// '\0', it continues with 20 more characters if there is an xdta list.
+// Name of 20 bytes in Latin-1 (or UTF-8 if it is valid), until the first '\0' and without the spaces around (as QString::trimmed).
+// If it has no '\0', it continues with 20 more bytes if there is an xdta list.
 static std::string readName(const uint8_t * data, const uint8_t * extendedData = nullptr)
 {
     std::string name(data, std::find(data, data + 20, 0));
     if (name.size() == 20 && extendedData != nullptr)
         name.append(extendedData, std::find(extendedData, extendedData + 20, 0));
-    auto isSpace = [](char c) {
+    const bool isUtf8 = Sf2Reader::isValidUtf8(name.data(), name.size());
+    auto isSpace = [isUtf8](char c) {
         unsigned char u = static_cast<unsigned char>(c);
-        return (u >= 0x09 && u <= 0x0D) || u == 0x20 || u == 0x85 || u == 0xA0;
+        return (u >= 0x09 && u <= 0x0D) || u == 0x20 || (!isUtf8 && (u == 0x85 || u == 0xA0));
     };
     size_t first = 0;
     while (first < name.size() && isSpace(name[first]))
@@ -77,7 +78,8 @@ static std::string readName(const uint8_t * data, const uint8_t * extendedData =
     size_t last = name.size();
     while (last > first && isSpace(name[last - 1]))
         last--;
-    return latin1ToUtf8(name.substr(first, last - first));
+    name = name.substr(first, last - first);
+    return isUtf8 ? name : latin1ToUtf8(name);
 }
 
 /// Sources
@@ -599,12 +601,12 @@ bool Sf2Reader::readInfo(Cursor &cursor)
         }
         else
         {
-            // Text until the first '\0' (at most 2 GB), in UTF-8 for the comment if it is valid, in Latin-1 otherwise
+            // Text until the first '\0' (at most 2 GB), in UTF-8 if it is valid, in Latin-1 otherwise
             std::vector<uint8_t> buffer;
             if (blockSize > INT32_MAX || !cursor.read(buffer, blockSize))
                 return false;
             std::string text(buffer.begin(), std::find(buffer.begin(), buffer.end(), 0));
-            _infos[key] = (key == "ICMT" && isValidUtf8(text.data(), text.size())) ? text : latin1ToUtf8(text);
+            _infos[key] = isValidUtf8(text.data(), text.size()) ? text : latin1ToUtf8(text);
         }
 
         position += 8 + static_cast<uint64_t>(blockSize);

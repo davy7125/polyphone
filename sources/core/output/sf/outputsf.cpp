@@ -96,10 +96,16 @@ void OutputSf::save(QString fileName, bool &success, QString &error, int sf2Inde
         success = false;
         return;
     }
-    if (size.isExtended())
+    const bool hasXdta = size.isExtended() || pdtaPart.hasLongName(); // The software ignoring it reads the beginning of the names
+    if (hasXdta)
         header._xdta = pdtaPart.getXdta();
 
-    header.prepareBeforeWritingData(&sdtaPart, &pdtaPart, isSf3, qualityValue);
+    if (!header.prepareBeforeWritingData(&sdtaPart, &pdtaPart, isSf3, qualityValue))
+    {
+        success = false;
+        error = tr("the soundfont exceeds the limits of the sf2 format: %1").arg(tr("more than 4 GB"));
+        return;
+    }
 
     // Write everything in a temporary file, which replaces the destination only if it is complete: the samples may be read
     // in the file replaced, and it must not be lost if the writing fails
@@ -145,7 +151,7 @@ void OutputSf::save(QString fileName, bool &success, QString &error, int sf2Inde
     // Extended limits
     id.typeElement = elementSf2;
     AttributeValue extended;
-    extended.wValue = size.isExtended() ? 1 : 0;
+    extended.wValue = hasXdta ? 1 : 0;
     _sm->set(id, champ_extendedLimits, extended);
     setWarning(size.getWarning());
 
@@ -264,9 +270,9 @@ void OutputSf::fillSf2(int sf2Index, Sf2Header * header, Sf2SdtaPart * sdtaPart,
         id.indexElt = indexes[i];
 
         // Name
-        pdtaPart->_phdrs[i]._name = _sm->getQstr(id, champ_name).left(20);
+        pdtaPart->_phdrs[i]._name = Sf2PdtaPart::encode(_sm->getQstr(id, champ_name), 40);
         if (pdtaPart->_phdrs[i]._name.isEmpty())
-            pdtaPart->_phdrs[i]._name = QString("preset %1").arg(i + 1);
+            pdtaPart->_phdrs[i]._name = QString("preset %1").arg(i + 1).toLatin1();
 
         // Properties
         pdtaPart->_phdrs[i]._preset = _sm->get(id, champ_wPreset).wValue;
@@ -376,9 +382,9 @@ void OutputSf::fillSf2(int sf2Index, Sf2Header * header, Sf2SdtaPart * sdtaPart,
         id.indexElt = indexes[i];
 
         // Name
-        pdtaPart->_insts[i]._name = _sm->getQstr(id, champ_name).left(20);
+        pdtaPart->_insts[i]._name = Sf2PdtaPart::encode(_sm->getQstr(id, champ_name), 40);
         if (pdtaPart->_insts[i]._name.isEmpty())
-            pdtaPart->_insts[i]._name = QString("instrument %1").arg(i + 1);
+            pdtaPart->_insts[i]._name = QString("instrument %1").arg(i + 1).toLatin1();
 
         // Properties
         pdtaPart->_insts[i]._iBagIndex = dwTmp;
@@ -482,9 +488,9 @@ void OutputSf::fillSf2(int sf2Index, Sf2Header * header, Sf2SdtaPart * sdtaPart,
         id.indexElt = indexes[i];
 
         // Name
-        pdtaPart->_shdrs[i]._name = _sm->getQstr(id, champ_name).left(20);
+        pdtaPart->_shdrs[i]._name = Sf2PdtaPart::encode(_sm->getQstr(id, champ_name), 40);
         if (pdtaPart->_shdrs[i]._name.isEmpty())
-            pdtaPart->_shdrs[i]._name = QString("sample %1").arg(i + 1);
+            pdtaPart->_shdrs[i]._name = QString("sample %1").arg(i + 1).toLatin1();
 
         // Properties
         // dwStart, dwEnd, dwStartLoop, dwEndLoop => initiliazed later

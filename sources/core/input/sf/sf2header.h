@@ -35,7 +35,8 @@ class Sf2Header
 public:
     Sf2Header();
 
-    void prepareBeforeWritingData(Sf2SdtaPart * sdtaPart, Sf2PdtaPart * pdtaPart, bool isSf3, double qualityValue);
+    // False if the file cannot be written: more than 4 GB
+    bool prepareBeforeWritingData(Sf2SdtaPart * sdtaPart, Sf2PdtaPart * pdtaPart, bool isSf3, double qualityValue);
 
     bool _isValid;
 

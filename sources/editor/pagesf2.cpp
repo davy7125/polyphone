@@ -489,7 +489,7 @@ void PageSf2::updateSampleFormat()
         foreach (int i, sampleIndexes)
         {
             idSmpl.indexElt = i;
-            if (_sf2->getSound(idSmpl)->isRawDataUnchanged())
+            if (_sf2->getSound(idSmpl)->isVorbis())
                 compressedCount++;
         }
         ui->label_nbCompressed->setText(tr("%1 of %2").arg(compressedCount).arg(sampleIndexes.count()));

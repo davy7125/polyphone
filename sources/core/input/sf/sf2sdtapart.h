@@ -32,7 +32,7 @@ class Sf2SdtaPart
 {
 public:
     Sf2SdtaPart();
-    quint32 prepareBeforeWritingData(bool isSf3, double qualityValue);
+    quint64 prepareBeforeWritingData(bool isSf3, double qualityValue);
 
     bool _isValid;
 

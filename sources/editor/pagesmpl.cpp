@@ -126,7 +126,7 @@ void PageSmpl::updateInterface(QString editingSource)
         endLoop = 0;
     quint32 length = _sf2->get(id, champ_dwLength).dwValue;
     SFSampleLink typeLink = _sf2->get(id, champ_sfSampleType).sfLinkValue;
-    bool unCompressed = !_sf2->getSound(id)->isRawDataUnchanged();
+    bool unCompressed = !_sf2->getSound(id)->isVorbis();
     for (int i = 1; i < ids.count(); i++)
     {
         EltID idTmp = ids[i];
@@ -143,7 +143,7 @@ void PageSmpl::updateInterface(QString editingSource)
         length = qMin(length, _sf2->get(idTmp, champ_dwLength).dwValue);
         if (typeLink != _sf2->get(idTmp, champ_sfSampleType).sfLinkValue)
             typeLink = linkInvalid;
-        unCompressed |= !_sf2->getSound(idTmp)->isRawDataUnchanged();
+        unCompressed |= !_sf2->getSound(idTmp)->isVorbis();
     }
 
     // Fill details
@@ -1367,14 +1367,14 @@ void PageSmpl::onCompress(double oggQuality)
         if (!_sf2->isValid(id))
             continue;
 
-        if (!_sf2->getSound(id)->isRawDataUnchanged())
+        if (!_sf2->getSound(id)->isVorbis())
             compressElt(id, oggQuality);
 
         // Linked sample?
         EltID id2 = getRepercussionID(id);
         if (id2.indexElt != -1 && _sf2->isValid(id2))
         {
-            if (!_sf2->getSound(id2)->isRawDataUnchanged())
+            if (!_sf2->getSound(id2)->isVorbis())
                 compressElt(id2, oggQuality);
         }
     }

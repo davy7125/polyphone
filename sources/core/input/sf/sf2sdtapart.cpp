@@ -39,7 +39,7 @@ Sf2SdtaPart::Sf2SdtaPart() :
 
 }
 
-quint32 Sf2SdtaPart::prepareBeforeWritingData(bool isSf3, double qualityValue)
+quint64 Sf2SdtaPart::prepareBeforeWritingData(bool isSf3, double qualityValue)
 {
     _isSf3 = isSf3;
 
@@ -47,8 +47,8 @@ quint32 Sf2SdtaPart::prepareBeforeWritingData(bool isSf3, double qualityValue)
     memcpy(_LIST, "LIST", 4);
     memcpy(_sdta, "sdta", 4);
 
-    // Sizes
-    _smplSize.value = 0;
+    // Sizes, the ones of the file being right up to 4 GB
+    quint64 smplSize = 0;
     _sm24Size.value = 0;
     foreach (Sound * sound, _sounds)
     {
@@ -56,9 +56,9 @@ quint32 Sf2SdtaPart::prepareBeforeWritingData(bool isSf3, double qualityValue)
         if (sound->isRom())
             continue;
 
-        if (_isSf3 && (qualityValue > 0 || sound->isRawDataUnchanged()))
+        if (_isSf3 && (qualityValue > 0 || sound->isVorbis()))
         {
-            if (!sound->isRawDataUnchanged())
+            if (!sound->isVorbis())
             {
                 // Compress data for knowing the size
                 if (!compressSample(sound, qualityValue))
@@ -69,28 +69,30 @@ quint32 Sf2SdtaPart::prepareBeforeWritingData(bool isSf3, double qualityValue)
             char * rawData;
             quint32 rawDataLength;
             sound->getRawData(rawData, rawDataLength);
-            _smplSize.value += rawDataLength;
+            smplSize += rawDataLength;
 
             // Possible padding
             if (rawDataLength % 4 != 0)
             {
                 int padNumber = 4 - (rawDataLength % 4);
-                _smplSize.value += padNumber;
+                smplSize += padNumber;
             }
         }
         else
-            _smplSize.value += 2 * (sound->getUInt32(champ_dwLength) + 46); // Extra '0' required by the format
+            smplSize += 2 * (static_cast<quint64>(sound->getUInt32(champ_dwLength)) + 46); // Extra '0' required by the format
     }
-    _sdtaSize.value = _smplSize.value + 12;
+    _smplSize.value = static_cast<quint32>(smplSize);
+    quint64 sdtaSize = smplSize + 12;
 
     if (_sample24bits && !isSf3)
     {
-        _sm24Size.value = _smplSize.value / 2;
+        _sm24Size.value = static_cast<quint32>(smplSize / 2);
         _sm24Size.value += (_sm24Size.value % 2); // Even size
-        _sdtaSize.value += _sm24Size.value + 8;
+        sdtaSize += _sm24Size.value + 8;
     }
 
-    return 8 + _sdtaSize.value;
+    _sdtaSize.value = static_cast<quint32>(sdtaSize);
+    return 8 + sdtaSize;
 }
 
 QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
@@ -124,8 +126,9 @@ QDataStream & operator << (QDataStream &out, Sf2SdtaPart &sdta)
         // Raw data is preferred if available (compressed sf3 data)
         char * rawData = nullptr;
         quint32 rawDataLength = 0;
-        sound->getRawData(rawData, rawDataLength);
-        if (sdta._isSf3 && rawDataLength > 0)
+        if (sdta._isSf3 && sound->isVorbis())
+            sound->getRawData(rawData, rawDataLength);
+        if (rawDataLength > 0)
         {
             if (out.writeRawData(rawData, rawDataLength) != (int)rawDataLength)
                 return out;
@@ -210,6 +213,6 @@ bool Sf2SdtaPart::compressSample(Sound* sound, double quality)
     if (compressedData.isEmpty())
         return false;
 
-    sound->setRawData(compressedData.data(), compressedData.size());
+    sound->setRawData(compressedData.data(), compressedData.size(), -1);
     return true;
 }

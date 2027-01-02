@@ -23,6 +23,7 @@
 ***************************************************************************/
 
 #include "soundfontmanager.h"
+#include "sfeconversion.h"
 #include "soundfontbuilder.h"
 #include "actionmanager.h"
 #include "soundfonts.h"
@@ -750,7 +751,7 @@ QList<int> SoundfontManager::undo(QList<Action *> actions)
                 this->setData(action->id, fOldValue);
             }
             else if (action->champ == champ_sampleRawData)
-                this->setRawData(action->id, action->bOldValue);
+                this->setRawData(action->id, action->bOldValue, action->qOldValue.toLongLong());
             else
                 this->set(action->id, action->champ, action->vOldValue); // Valeur
             break;
@@ -805,7 +806,7 @@ void SoundfontManager::redo(int indexSf2)
                 this->setData(action->id, fNewValue);
             }
             else if (action->champ == champ_sampleRawData)
-                this->setRawData(action->id, action->bNewValue);
+                this->setRawData(action->id, action->bNewValue, action->qNewValue.toLongLong());
             else
                 this->set(action->id, action->champ, action->vNewValue); // Valeur
             break;
@@ -1675,6 +1676,7 @@ int SoundfontManager::setData(EltID idSmpl, QVector<float> data)
         action2->id = idSmpl;
         action2->champ = champ_sampleRawData;
         action2->bOldValue = QByteArray(rawData, rawDataLength);
+        action2->qOldValue = QString::number(sound->getContainerLength());
         // action2->bNewValue remains empty
         this->_undoRedo->add(action2);
     }
@@ -1697,7 +1699,7 @@ int SoundfontManager::setData(EltID idSmpl, QVector<float> data)
     return 0;
 }
 
-int SoundfontManager::setRawData(EltID idSmpl, QByteArray data)
+int SoundfontManager::setRawData(EltID idSmpl, QByteArray data, qint64 containerLength)
 {
     QMutexLocker locker(&_mutex);
     if (!this->isValid(idSmpl))
@@ -1715,6 +1717,7 @@ int SoundfontManager::setRawData(EltID idSmpl, QByteArray data)
         quint32 rawDataLength;
         sound->getRawData(rawData, rawDataLength);
         action->bOldValue = QByteArray(rawData, rawDataLength);
+        action->qOldValue = QString::number(sound->getContainerLength());
     }
     else
     {
@@ -1735,7 +1738,8 @@ int SoundfontManager::setRawData(EltID idSmpl, QByteArray data)
 
     // Update sample raw data
     action->bNewValue = data;
-    sound->setRawData(data.constData(), data.size());
+    action->qNewValue = QString::number(containerLength);
+    sound->setRawData(data.constData(), data.size(), containerLength);
     this->_undoRedo->add(action);
 
     return 0;
@@ -2195,6 +2199,8 @@ void SoundfontManager::loadAllSamples(int sf2Index)
 void SoundfontManager::setSoundfontVersion(int sf2Index, bool isSf3)
 {
     EltID id(elementSf2, sf2Index);
+    if (this->getFormat(sf2Index) == FORMAT_SFE)
+        SfeConversion(this).convertFromSfe(sf2Index, isSf3);
     if (isSf3 == (this->getFormat(sf2Index) == FORMAT_SF3))
         return;
 
@@ -2554,6 +2560,34 @@ int SoundfontManager::addModulator(EltID idMod, const ModulatorData &modulator)
     return idMod.indexMod;
 }
 
+void SoundfontManager::copyCurves(int sf2Source, int sf2Dest, ModulatorData &modulator)
+{
+    QMutexLocker locker(&_mutex);
+    if (sf2Source == sf2Dest || !modulator.extension.isSet)
+        return;
+    const std::vector<SfeCurve> sourceCurves = _soundfonts->getSoundfont(sf2Source)->getCurves();
+    std::vector<SfeCurve> curves = _soundfonts->getSoundfont(sf2Dest)->getCurves();
+    const size_t initialCount = curves.size();
+    auto copyCurve = [&](const SFModulator &source, uint32_t &index) {
+        if (source.Type != typeCustom)
+            return;
+        if (index >= sourceCurves.size())
+        {
+            index = ModulatorData::Extension::NO_CURVE;
+            return;
+        }
+        const SfeCurve &curve = sourceCurves[index];
+        for (index = 0; index < curves.size(); index++)
+            if (curves[index].points == curve.points)
+                return;
+        curves.push_back(curve);
+    };
+    copyCurve(modulator.srcOper, modulator.extension.srcCurve);
+    copyCurve(modulator.amtSrcOper, modulator.extension.amtSrcCurve);
+    if (curves.size() > initialCount)
+        this->set(EltID(elementSf2, sf2Dest), champ_curves, Soundfont::curvesToString(curves));
+}
+
 void SoundfontManager::copyModulators(EltID idModFrom, EltID idModTo)
 {
     QMutexLocker locker(&_mutex);
@@ -2563,7 +2597,10 @@ void SoundfontManager::copyModulators(EltID idModFrom, EltID idModTo)
     foreach (int i, this->getSiblings(idModFrom))
     {
         idModFrom.indexMod = i;
-        newIndexes[i] = this->addModulator(idModTo, this->getModulator(idModFrom));
+        ModulatorData modulator = this->getModulator(idModFrom);
+        if (this->getFormat(idModFrom.indexSf2) == FORMAT_SFE && this->getFormat(idModTo.indexSf2) == FORMAT_SFE)
+            this->copyCurves(idModFrom.indexSf2, idModTo.indexSf2, modulator);
+        newIndexes[i] = this->addModulator(idModTo, modulator);
     }
 
     // Adapt the links

@@ -35,7 +35,7 @@ public:
 
     bool _isValid;
 
-    QString _name;
+    QByteArray _name; // See Sf2PdtaPart::encode: the bytes after the 20 first ones are in the xdta list
     quint32Reversed _start;
     quint32Reversed _end;
     quint32Reversed _startLoop;

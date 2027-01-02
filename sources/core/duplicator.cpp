@@ -23,6 +23,9 @@
 ***************************************************************************/
 
 #include "duplicator.h"
+#include "sfeconversion.h"
+#include "soundfont.h"
+#include "soundfonts.h"
 #include "soundfontmanager.h"
 
 Duplicator::Duplicator() :
@@ -287,13 +290,13 @@ EltID Duplicator::copySmpl(EltID idSource, EltID idDest)
         foreach (int j, _initialSmplIndexes[idDest.indexSf2])
         {
             idDest.indexElt = j;
-            if (_sm->getQstr(idDest, champ_name).compare(nom.left(20)) == 0)
+            if (_sm->getQstr(idDest, champ_name).compare(limitName(nom, idDest)) == 0)
                 index = j;
         }
 
         // Replacement?
         if (_copieSmpl != REMPLACER_TOUT && _copieSmpl != IGNORER_TOUT && index != -1)
-            _copieSmpl = askReplacement(tr("The sample \"%1\" already exists.<br />Replace?").arg(nom.left(20)));
+            _copieSmpl = askReplacement(tr("The sample \"%1\" already exists.<br />Replace?").arg(limitName(nom, idDest)));
     }
     if (index != -1 && _copieSmpl != DUPLIQUER_TOUT && _copieSmpl != DUPLIQUER)
     {
@@ -312,10 +315,12 @@ EltID Duplicator::copySmpl(EltID idSource, EltID idDest)
 
     if (index == -1 || (_copieSmpl != IGNORER && _copieSmpl != IGNORER_TOUT))
     {
-        // Sample data
+        // Sample data, in a container only in an SFe soundfont
         Sound * soundSource = _sm->getSound(idSource);
         Sound * soundDest = _sm->getSound(idDest);
         soundDest->copyDataFrom(soundSource);
+        if (_sm->getFormat(idDest.indexSf2) != FORMAT_SFE)
+            soundDest->removeContainer();
 
         // Sample properties
         _sm->set(idDest, champ_dwSampleRate, _sm->get(idSource, champ_dwSampleRate));
@@ -435,13 +440,13 @@ EltID Duplicator::copyInst(EltID idSource, EltID idDest, bool withSmpl)
         foreach (int j, _initialInstIndexes[idDest.indexSf2])
         {
             idDest.indexElt = j;
-            if (_sm->getQstr(idDest, champ_name).compare(nom.left(20)) == 0)
+            if (_sm->getQstr(idDest, champ_name).compare(limitName(nom, idDest)) == 0)
                 index = j;
         }
 
         // Remplacement ?
         if (_copieInst != REMPLACER_TOUT && _copieInst != IGNORER_TOUT && (index != -1))
-            _copieInst = askReplacement(tr("The instrument \"%1\" already exists.<br />Replace?").arg(nom.left(20)));
+            _copieInst = askReplacement(tr("The instrument \"%1\" already exists.<br />Replace?").arg(limitName(nom, idDest)));
     }
     if (index != -1 && _copieInst != DUPLIQUER_TOUT && _copieInst != DUPLIQUER)
     {
@@ -466,16 +471,13 @@ EltID Duplicator::copyInst(EltID idSource, EltID idDest, bool withSmpl)
     if (index == -1 || (_copieInst != IGNORER && _copieInst != IGNORER_TOUT))
     {
         // Info
-        _sm->set(idDest, champ_name, nom.left(20));
+        _sm->set(idDest, champ_name, limitName(nom, idDest));
 
         // Gen globaux
         copyGen(idSource, idDest);
 
         // Mod globaux
         copyMod(idSource, idDest);
-
-        // Same sound with the default modulators of the destination
-        compensateDefaultModulators(idSource, idDest);
 
         // Copie des InstSmpl
         idSource.typeElement = elementInstSmpl;
@@ -494,6 +496,10 @@ EltID Duplicator::copyInst(EltID idSource, EltID idDest, bool withSmpl)
         }
         idSource.typeElement = elementInst;
         idDest.typeElement = elementInst;
+
+        // Parameters and modulators in the format of the destination, then same sound with its default modulators
+        SfeConversion(_sm).convertCopy(idDest, idSource.indexSf2);
+        compensateDefaultModulators(idSource, idDest);
     }
 
     // Enregistrement de l'élément copié, avec sa correspondance
@@ -533,13 +539,13 @@ EltID Duplicator::copyPrst(EltID idSource, EltID idDest, bool withInst)
         foreach (int j, _initialPrstIndexes[idDest.indexSf2])
         {
             idDest.indexElt = j;
-            if (_sm->getQstr(idDest, champ_name).compare(nom.left(20)) == 0)
+            if (_sm->getQstr(idDest, champ_name).compare(limitName(nom, idDest)) == 0)
                 index = j;
         }
 
         // Remplacement ?
         if (_copiePrst != REMPLACER_TOUT && _copiePrst != IGNORER_TOUT && (index != -1))
-            _copiePrst = askReplacement(tr("The preset \"%1\" already exists.<br/>Replace?").arg(nom.left(20)));
+            _copiePrst = askReplacement(tr("The preset \"%1\" already exists.<br/>Replace?").arg(limitName(nom, idDest)));
     }
     if (index != -1 && _copiePrst != DUPLIQUER_TOUT && _copiePrst != DUPLIQUER)
     {
@@ -554,7 +560,8 @@ EltID Duplicator::copyPrst(EltID idSource, EltID idDest, bool withInst)
     {
         // Vérification qu'un emplacement dans la banque est disponible
         int numPreset = _sm->get(idSource, champ_wPreset).wValue;
-        int numBank = _sm->get(idSource, champ_wBank).wValue;
+        int numBank = SfeConversion::convertBank(_sm->get(idSource, champ_wBank).wValue, _sm->getFormat(idSource.indexSf2),
+                                                 _sm->getFormat(idDest.indexSf2));
         _sm->firstAvailablePresetBank(idDest, numBank, numPreset);
         if (numPreset == -1)
         {
@@ -586,7 +593,7 @@ EltID Duplicator::copyPrst(EltID idSource, EltID idDest, bool withInst)
     if (idDest.indexElt != -1 && (index == -1 || (_copiePrst != IGNORER && _copiePrst != IGNORER_TOUT)))
     {
         // Info
-        _sm->set(idDest, champ_name, nom.left(20));
+        _sm->set(idDest, champ_name, limitName(nom, idDest));
 
         // Gen globaux
         copyGen(idSource, idDest);
@@ -612,6 +619,7 @@ EltID Duplicator::copyPrst(EltID idSource, EltID idDest, bool withInst)
         }
         idSource.typeElement = elementPrst;
         idDest.typeElement = elementPrst;
+        SfeConversion(_sm).convertCopy(idDest, idSource.indexSf2);
     }
 
     // Enregistrement de l'élément copié, avec sa correspondance
@@ -683,12 +691,9 @@ void Duplicator::copyGen(EltID idSource, EltID idDest)
     }
 
     // Generators of an SFe file that are kept but not used
-    if (_sm->getFormat(idSource.indexSf2) == FORMAT_SFE && _sm->getFormat(idDest.indexSf2) == FORMAT_SFE)
-    {
-        QString generators = _sm->getQstr(idSource, champ_unusedGenerators);
-        if (!generators.isEmpty())
-            _sm->set(idDest, champ_unusedGenerators, generators);
-    }
+    QString generators = _sm->getQstr(idSource, champ_unusedGenerators);
+    if (!generators.isEmpty())
+        _sm->set(idDest, champ_unusedGenerators, generators);
 }
 
 // Copie de tous les mod d'un élément dans un autre
@@ -740,6 +745,15 @@ void Duplicator::copyMod(EltID idSource, EltID idDest)
 
 void Duplicator::copyDefaultModulators(int sf2Source, int sf2Dest)
 {
+    // Another format: list converted
+    const SoundfontFormat format = _sm->getFormat(sf2Dest);
+    if ((_sm->getFormat(sf2Source) == FORMAT_SFE) != (format == FORMAT_SFE))
+    {
+        SfeConversion conversion(_sm);
+        conversion.setDefaultModulators(sf2Dest, conversion.getDefaultModulators(sf2Source, format));
+        return;
+    }
+
     // Back to the default modulators of the sf2 format, then possibly the same list as the source
     _sm->customizeDefaultModulators(sf2Dest, false);
     if (_sm->get(EltID(elementSf2, sf2Source), champ_customDefaultMods).wValue == 0)
@@ -768,8 +782,12 @@ void Duplicator::compensateDefaultModulators(EltID idSource, EltID idDest)
         idDest.indexMod = i;
         globalModulators << _sm->getModulator(idDest);
     }
+    QList<ModulatorData> sourceModulators = SfeConversion(_sm).getDefaultModulators(idSource.indexSf2, _sm->getFormat(idDest.indexSf2));
+    if (_sm->getFormat(idSource.indexSf2) == FORMAT_SFE && _sm->getFormat(idDest.indexSf2) == FORMAT_SFE)
+        for (ModulatorData &modulator : sourceModulators)
+            _sm->copyCurves(idSource.indexSf2, idDest.indexSf2, modulator);
     QList<ModulatorData> modulators = SoundfontManager::getDefaultModulatorCompensation(
-        _sm->getDefaultModulators(idSource.indexSf2), _sm->getDefaultModulators(idDest.indexSf2), globalModulators);
+        sourceModulators, _sm->getDefaultModulators(idDest.indexSf2), globalModulators);
     foreach (const ModulatorData &modulator, modulators)
         _sm->addModulator(idDest, modulator);
 }
@@ -833,8 +851,15 @@ bool Duplicator::isGlobalEmpty(EltID id)
     return isEmpty;
 }
 
+QString Duplicator::limitName(QString name, EltID idDest)
+{
+    return _sm->getSoundfonts()->getSoundfont(idDest.indexSf2)->limitName(name);
+}
+
 QString Duplicator::adaptName(QString name, EltID idDest)
 {
+    const int maxLength = _sm->getFormat(idDest.indexSf2) == FORMAT_SFE ? 40 : 20;
+
     // List of all existing names
     QStringList listName;
     QList<int> nbElt;
@@ -862,11 +887,11 @@ QString Duplicator::adaptName(QString name, EltID idDest)
     }
 
     int suffixNumber = 0;
-    while (listName.contains(getName(name, 20, suffixNumber), Qt::CaseInsensitive) && suffixNumber < 100)
+    while (listName.contains(getName(name, maxLength, suffixNumber), Qt::CaseInsensitive) && suffixNumber < 100)
     {
         suffixNumber++;
     }
-    name = getName(name, 20, suffixNumber);
+    name = getName(name, maxLength, suffixNumber);
 
     return name;
 }

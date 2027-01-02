@@ -28,6 +28,7 @@
 #include <QItemSelection>
 #include <QDir>
 #include <QScreen>
+#include "sfeconversion.h"
 #include "soundfontmanager.h"
 #include "utils.h"
 #include "soundfonts.h"
@@ -185,16 +186,27 @@ int convertFile(Options &options, QString inputPath)
     writeLine(QObject::tr("File successfully loaded!"));
 
     // Prepare the output with the respective options
-    // A file replaced is first written in a temporary file: the input file, possibly the same, is read during the writing
+    // A file replaced is first written in a temporary file: the input file, possibly the same, is read during the writing. This is
+    // already what the outputs in the formats sf2, sf3 and SFe do, the file being then replaced at once.
+    if (options.mode() == Options::MODE_CONVERSION_TO_SF2 || options.mode() == Options::MODE_CONVERSION_TO_SF3 ||
+        options.mode() == Options::MODE_CONVERSION_TO_SFE)
+        replace = false;
     QString writtenPath = replace ? getTemporaryPath(outputPath) : outputPath;
     AbstractOutput * output = OutputFactory::getOutput(writtenPath);
+    SfeConversion conversion(SoundfontManager::getInstance());
     switch (options.mode())
     {
+    case Options::MODE_CONVERSION_TO_SFE:
+        conversion.convertToSfe(sf2Index, options.sfeExtended());
+        writeLine(QObject::tr("Writing file \"%1\"...").arg(outputPath));
+        break;
     case Options::MODE_CONVERSION_TO_SF2:
+        conversion.convertFromSfe(sf2Index, false);
         SoundfontManager::getInstance()->setSoundfontVersion(sf2Index, false);
         writeLine(QObject::tr("Writing file \"%1\"...").arg(outputPath));
         break;
     case Options::MODE_CONVERSION_TO_SF3:
+        conversion.convertFromSfe(sf2Index, true);
         SoundfontManager::getInstance()->setSoundfontVersion(sf2Index, true);
         output->setOption("quality", options.sf3Quality());
         writeLine(QObject::tr("Writing file \"%1\"...").arg(outputPath));
@@ -251,6 +263,8 @@ int convertFile(Options &options, QString inputPath)
     }
     if (!warning.isEmpty())
         writeError(QObject::tr("Warning") + ": " + warning);
+    foreach (QString loss, conversion.getLosses())
+        writeError(QObject::tr("Warning") + ": " + loss);
     writeLine(QObject::tr("File successfully converted!"));
     return EXIT_CODE_SUCCESS;
 }

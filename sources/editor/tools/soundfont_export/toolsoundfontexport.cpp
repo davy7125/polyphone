@@ -26,6 +26,7 @@
 #include "toolsoundfontexport_gui.h"
 #include "toolsoundfontexport_parameters.h"
 #include "soundfontmanager.h"
+#include "sfeconversion.h"
 #include "interactiveduplicator.h"
 #include "outputfactory.h"
 #include "abstractoutput.h"
@@ -139,6 +140,11 @@ EltID ToolSoundfontExport::mergeSoundfonts(SoundfontManager * sm, QMap<int,  QLi
     // Merge all data in a new soundfont
     EltID idDest(elementSf2);
     idDest.indexSf2 = sm->add(idDest);
+
+    // In the SFe format if it is the one of a soundfont, so that nothing is lost before the export
+    foreach (int sf2Index, presets.keys())
+        if (sm->getFormat(sf2Index) == FORMAT_SFE)
+            SfeConversion(sm).convertToSfe(idDest.indexSf2, false);
 
     // Infos du nouvel sf2
     QString name, comment;
