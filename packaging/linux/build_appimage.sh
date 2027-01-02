@@ -1,5 +1,6 @@
 #!/bin/bash
-# AppImage of the editor, Polyphone_<tag>-linux_<x64|aarch64>.AppImage in the current directory.
+# AppImage of the editor, Polyphone_<tag>-linux_<x64|aarch64>.AppImage in the current directory, with the .zsync file
+# published next to it (used by AppImageUpdate to download only what changed).
 # Usage, from the root of the repository, as root in Debian 12 (build-linux-*.yml, or by hand):
 #   docker run --rm -v "$PWD:/src" -w /src debian:12 packaging/linux/build_appimage.sh <tag>
 #
@@ -34,6 +35,9 @@ appdir=build/AppDir
 rm -rf "$appdir"
 install -D build/appimage/bin/polyphone "$appdir/usr/bin/polyphone"
 install -Dm644 packaging/io.polyphone.polyphone.desktop "$appdir/usr/share/applications/io.polyphone.polyphone.desktop"
+# Description and screenshots, shown by the catalog of AppImages (https://appimage.github.io)
+install -Dm644 packaging/io.polyphone.polyphone.metainfo.xml \
+    "$appdir/usr/share/metainfo/io.polyphone.polyphone.metainfo.xml"
 install -Dm644 sources/resources/polyphone.png "$appdir/usr/share/icons/hicolor/512x512/apps/polyphone.png"
 
 # libssl is loaded by Qt when a connection opens: linuxdeploy does not see it (it only follows libcrypto, linked)
@@ -63,6 +67,8 @@ export PATH="$PWD/$tools:$PATH"
 QMAKE=$(command -v qmake6)
 export QMAKE
 export OUTPUT="Polyphone_$tag-linux_$suffix.AppImage"
+# Where the next versions are: the latest release on GitHub, pre-releases excluded. Creates $OUTPUT.zsync
+export LDAI_UPDATE_INFORMATION="gh-releases-zsync|davy7125|polyphone|latest|Polyphone_*-linux_$suffix.AppImage.zsync"
 install -m755 packaging/linux/AppRun "$tools/AppRun" # Executable whatever the checkout
 linuxdeploy-$arch.AppImage --appdir "$appdir" --plugin qt --custom-apprun "$tools/AppRun" --output appimage
 
@@ -71,4 +77,4 @@ echo "Most recent versions of glibc and libstdc++ needed:"
 { find "$appdir/usr" -type f \( -name '*.so*' -o -path "$appdir/usr/bin/*" \) -exec readelf -V {} + 2>/dev/null || true; } |
     grep -oE '(GLIBC|GLIBCXX)_[0-9.]+' | sort -u -t_ -k1,1 -k2,2V |
     awk -F_ '{last[$1] = $0} END {for (name in last) print "  " last[name]}' || true
-ls -l "$OUTPUT"
+ls -l "$OUTPUT" "$OUTPUT.zsync"
