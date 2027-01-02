@@ -27,6 +27,9 @@
 #include "voiceparam.h"
 #include "fastmaths.h"
 
+// Level at the end of a decrease of 96 dB, the duration of the decay and of the release of the volume envelope
+static const double LEVEL_96_DB = 0.00001585;
+
 // Convex attack of the modulation envelope
 static const float STIFFNESS = 0.000001f;
 static const float s_attackCorrection = static_cast<float>(std::pow(static_cast<double>(STIFFNESS), 0.4));
@@ -44,7 +47,7 @@ void EnveloppeVol::initialize(float chunkRate, bool isMod)
     _parameterVersion = 0; // The versions of VoiceParam start at 1
     _parameterNote = 0;
     _timeQuick = static_cast<uint32_t>(0.04f * _chunkRate);
-    _releaseCoefQuick = static_cast<float>(std::pow(0.00001585, 1. / _timeQuick));
+    _releaseCoefQuick = static_cast<float>(std::pow(LEVEL_96_DB, 1. / _timeQuick));
 }
 
 void EnveloppeVol::updateParameters(uint32_t version, int note, VoiceParam * voiceParam)
@@ -87,13 +90,15 @@ void EnveloppeVol::updateParameters(uint32_t version, int note, VoiceParam * voi
     _timeHold = static_cast<uint32_t>(v_timeHold * FastMaths::fastPow2(v_noteToHold * static_cast<float>(60 - note)));
     _timeDecay = static_cast<uint32_t>(v_timeDecay * FastMaths::fastPow2(v_noteToDecay * static_cast<float>(60 - note)));
 
-    // Coefficients of the convex attack (mod), of the exponential decay and of the exponential release (vol)
+    // Coefficients of the convex attack (mod), of the decay and of the release (vol)
+    // Decay and release: straight lines in dB, their durations being the ones of a decrease of 96 dB. The sustain level
+    // is thus reached before the end of the decay duration.
     if (_isMod)
         _attackCoef = static_cast<float>(std::pow(static_cast<double>(STIFFNESS), 0.4 / _timeAttack));
     else
     {
-        _decayCoef = static_cast<float>(std::pow(0.00001585 / (1. - static_cast<double>(_levelSustain) + 0.00001585), 1. / _timeDecay));
-        _releaseCoef = static_cast<float>(std::pow(0.00001585, 1. / _timeRelease));
+        _decayCoef = _timeDecay > 0 ? static_cast<float>(std::pow(LEVEL_96_DB, 1. / _timeDecay)) : 0.0f;
+        _releaseCoef = static_cast<float>(std::pow(LEVEL_96_DB, 1. / _timeRelease));
     }
 
     _parameterVersion = version;
@@ -209,6 +214,13 @@ bool EnveloppeVol::getEnvelope(float * data, uint32_t chunkCount, bool release, 
                 data[chunk++] = gain;
             break;
         case phase4decay:
+            if (!_isMod)
+            {
+                // Straight line in dB until the sustain level
+                chunk = applyDecay(data, chunk, chunkCount, gain);
+                break;
+            }
+
             // Number of remaining points in the phase
             duration = _currentChunk < timeDecay ? timeDecay - _currentChunk : 0;
             if (duration <= chunkCount - chunk)
@@ -222,27 +234,14 @@ bool EnveloppeVol::getEnvelope(float * data, uint32_t chunkCount, bool release, 
                 _currentChunk += duration;
             }
 
-            if (_isMod)
+            // Linear decay
+            coef = -1.f / timeDecay;
+            for (uint32_t i = 0; i < duration; i++)
             {
-                // Linear decay
-                coef = -1.f / timeDecay;
-                for (uint32_t i = 0; i < duration; i++)
-                {
-                    _lastValue += coef;
-                    if (_lastValue < levelSustain)
-                        _lastValue = levelSustain;
-                    data[chunk++] = gain * _lastValue;
-                }
-            }
-            else
-            {
-                // Exponential decay
-                coef = _decayCoef;
-                for (uint32_t i = 0; i < duration; i++)
-                {
-                    _lastValue = (_lastValue - levelSustain) * coef + levelSustain;
-                    data[chunk++] = gain * _lastValue;
-                }
+                _lastValue += coef;
+                if (_lastValue < levelSustain)
+                    _lastValue = levelSustain;
+                data[chunk++] = gain * _lastValue;
             }
             break;
         case phase5sustain:
@@ -324,6 +323,30 @@ bool EnveloppeVol::getEnvelope(float * data, uint32_t chunkCount, bool release, 
     return end;
 }
 
+uint32_t EnveloppeVol::applyDecay(float * data, uint32_t chunk, uint32_t chunkCount, float gain)
+{
+    // Rising if the level is under the sustain (note continuing another one, or sustain changed), with the same slope
+    const bool isRising = _lastValue < _levelSustain;
+    if (isRising && _lastValue < static_cast<float>(LEVEL_96_DB))
+        _lastValue = static_cast<float>(LEVEL_96_DB);
+    const float coef = !isRising ? _decayCoef : (_decayCoef > 0.0f ? 1.0f / _decayCoef : 0.0f);
+
+    while (chunk < chunkCount)
+    {
+        _lastValue *= coef;
+        if (coef == 0.0f || (isRising ? _lastValue >= _levelSustain : _lastValue <= _levelSustain))
+        {
+            // The sustain level is reached
+            _lastValue = _levelSustain;
+            _currentPhase = phase5sustain;
+            _currentChunk = 0;
+            break;
+        }
+        data[chunk++] = gain * _lastValue;
+    }
+    return chunk;
+}
+
 void EnveloppeVol::quickRelease()
 {
     // Stopped by an exclusive class: very short release
@@ -334,7 +357,7 @@ void EnveloppeVol::quickRelease()
 
 void EnveloppeVol::startFrom(float level)
 {
-    // The decay goes from this level to the sustain (rising if the level is under it)
+    // The decay goes from this level to the sustain (rising if the level is under it, see applyDecay for the volume)
     _currentPhase = phase4decay;
     _currentChunk = 0;
     _lastValue = level < 0.0f ? 0.0f : (level > 1.0f ? 1.0f : level);

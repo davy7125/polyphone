@@ -85,7 +85,7 @@ public:
     void setName(QString name) { _name = name; }
     QString getName() { return _name; }
 
-    // Get the attack duration (delay + attack + hold + decay)
+    // Get the attack duration (delay + attack + hold + decay until the sustain level)
     double getAttackDuration();
 
     // Get the release duration
@@ -123,6 +123,10 @@ public:
     // Value of hold or decay for a key, depending on the key modifier
     static double getValueForKey(double value, double keyModifier, double key);
 
+    // Part of the decay used to reach a sustain level: the decay is the duration of a decrease of 96 dB for the volume,
+    // of 100% for the modulation, and its slope doesn't depend on the sustain
+    static double getDecayRatio(double sustainLevel, bool isVolume);
+
 private:
     struct HandleGroup
     {
@@ -133,6 +137,7 @@ private:
 
     QPointF coordToPixels(QPointF pointF);
     double getKeyCenter();
+    double getDecayDuration(double key); // Until the sustain level
     bool hasRulers();
     QPolygonF computeRuler(ValueType type, double y);
     void updateHandleGroups();

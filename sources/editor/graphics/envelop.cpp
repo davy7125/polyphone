@@ -87,8 +87,7 @@ double Envelop::getAttackDuration()
     return _values[DELAY] + _values[ATTACK] +
             qMax(getValueForKey(_values[HOLD], _values[KEYNUM_TO_HOLD], _values[KEY_MIN]),
                  getValueForKey(_values[HOLD], _values[KEYNUM_TO_HOLD], _values[KEY_MAX])) +
-            qMax(getValueForKey(_values[DECAY], _values[KEYNUM_TO_DECAY], _values[KEY_MIN]),
-                 getValueForKey(_values[DECAY], _values[KEYNUM_TO_DECAY], _values[KEY_MAX]));
+            qMax(getDecayDuration(_values[KEY_MIN]), getDecayDuration(_values[KEY_MAX]));
 }
 
 double Envelop::getReleaseDuration()
@@ -120,8 +119,8 @@ void Envelop::computePoints(double triggeredKeyDuration, double releasedKeyDurat
     _vect2[3] = QPointF(position2, 1);
 
     // Fifth point: after decay
-    position += getValueForKey(_values[DECAY], _values[KEYNUM_TO_DECAY], _values[KEY_MIN]);
-    position2 += getValueForKey(_values[DECAY], _values[KEYNUM_TO_DECAY], _values[KEY_MAX]);
+    position += getDecayDuration(_values[KEY_MIN]);
+    position2 += getDecayDuration(_values[KEY_MAX]);
     _vect1[4] = QPointF(position, _values[SUSTAIN]);
     _vect2[4] = QPointF(position2, _values[SUSTAIN]);
 
@@ -145,6 +144,17 @@ void Envelop::computePoints(double triggeredKeyDuration, double releasedKeyDurat
 double Envelop::getValueForKey(double value, double keyModifier, double key)
 {
     return value * pow(2, (double)(keyModifier / 100) * ((60. - key) / 12));
+}
+
+double Envelop::getDecayRatio(double sustainLevel, bool isVolume)
+{
+    // The levels from 0 to 1 are a range of 144 dB for the volume
+    return (1. - sustainLevel) * (isVolume ? 144. / 96. : 1.);
+}
+
+double Envelop::getDecayDuration(double key)
+{
+    return getValueForKey(_values[DECAY], _values[KEYNUM_TO_DECAY], key) * getDecayRatio(_values[SUSTAIN], _isVolume);
 }
 
 double Envelop::getKeyCenter()
@@ -175,7 +185,7 @@ QPointF Envelop::getHandleCoordinates(HandleType handle)
     case HANDLE_HOLD: case HANDLE_HOLD_KEY_MAX: case HANDLE_HOLD_KEY_MIN:
         return QPointF(holdEnd, 1);
     case HANDLE_DECAY: case HANDLE_DECAY_KEY_MAX: case HANDLE_DECAY_KEY_MIN:
-        return QPointF(holdEnd + getValueForKey(_values[DECAY], _values[KEYNUM_TO_DECAY], key), _values[SUSTAIN]);
+        return QPointF(holdEnd + getDecayDuration(key), _values[SUSTAIN]);
     case HANDLE_SUSTAIN:
         return _vect1[5];
     case HANDLE_RELEASE:
@@ -231,7 +241,7 @@ QPolygonF Envelop::computeRuler(ValueType type, double y)
         double key = _values[KEY_MAX] - (_values[KEY_MAX] - _values[KEY_MIN]) * i / RULER_SAMPLES;
         double position = _values[DELAY] + _values[ATTACK] + getValueForKey(_values[HOLD], _values[KEYNUM_TO_HOLD], key);
         if (type == DECAY)
-            position += getValueForKey(_values[DECAY], _values[KEYNUM_TO_DECAY], key);
+            position += getDecayDuration(key);
         ruler << QPointF(coordToPixels(QPointF(position, 0)).x(), top + (bottom - top) * i / RULER_SAMPLES);
     }
     return ruler;

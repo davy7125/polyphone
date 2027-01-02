@@ -120,6 +120,9 @@ jobs:
           setarch "$(uname -m)" -R build/synth_core/check_formats \
             soundfonts/polyphone-test.sf2 soundfonts/VintageDreamsWaves-v2.sf3 soundfonts/FluidR3_GM.sf2
 
+      - name: Volume envelope
+        run: setarch "$(uname -m)" -R build/synth_core/check_envelope
+
       - name: Stress test of the threads
         # Without address randomization: ThreadSanitizer does not support the mappings of recent kernels
         run: |

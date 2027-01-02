@@ -27,3 +27,6 @@ target_link_libraries(stress_threads PRIVATE polyphone_synth_core Threads::Threa
 
 add_executable(check_formats check_formats.cpp)
 target_link_libraries(check_formats PRIVATE polyphone_synth_core)
+
+add_executable(check_envelope check_envelope.cpp)
+target_link_libraries(check_envelope PRIVATE polyphone_synth_core)

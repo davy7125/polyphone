@@ -48,3 +48,13 @@ Checks that `Sf2Reader` refuses the SFe files (form type beginning with `SFe` wh
 ```bash
 build/synth_core_tests/check_formats [<soundfont>...]
 ```
+
+## check_envelope
+
+Checks that the decay of the volume envelope is a straight line in dB, as in the sf2 and DLS specifications: a slope of 96 dB during
+the decay time whatever the sustain, until the sustain level. A note continuing another one (legato) goes from its level to the
+sustain with the same slope.
+
+```bash
+build/synth_core_tests/check_envelope
+```

@@ -803,7 +803,10 @@ private:
 
         float getStageWidth(int stage) const
         {
-            return std::sqrt(stage == ENVELOPE_SUSTAIN ? SUSTAIN_DURATION : juce::jmax(0.0f, durations[stage]));
+            float duration = (stage == ENVELOPE_SUSTAIN) ? SUSTAIN_DURATION : juce::jmax(0.0f, durations[stage]);
+            if (stage == ENVELOPE_DECAY) // Duration of a decrease of 96 dB, stopped by the sustain level
+                duration *= juce::jlimit(0.0f, 1.0f, -durations[ENVELOPE_SUSTAIN] / 96.0f);
+            return std::sqrt(duration);
         }
 
         float getWidth() const
@@ -814,7 +817,8 @@ private:
             return width;
         }
 
-        // A path for each stage: linear attack, decay and release reaching their levels exponentially
+        // A path for each stage: linear attack, decay being a straight line in dB until the sustain level (the levels
+        // drawn are not in dB), release reaching the silence exponentially
         void getPaths(juce::Rectangle<float> plot, float scale, juce::Path paths[ENVELOPE_STAGE_COUNT]) const
         {
             float sustain = std::pow(10.0f, 0.05f * durations[ENVELOPE_SUSTAIN]);
@@ -838,8 +842,7 @@ private:
                     for (int i = 0; i <= pointCount; i++)
                     {
                         float position = static_cast<float>(i) / pointCount;
-                        float level = (stage == ENVELOPE_DECAY) ? sustain + (1.0f - sustain) * getCurve(position) :
-                                                                  sustain * getCurve(position);
+                        float level = (stage == ENVELOPE_DECAY) ? std::pow(sustain, position) : sustain * getCurve(position);
                         juce::Point<float> point(x + stageWidth * position, getY(level));
                         if (i == 0)
                             path.startNewSubPath(point);

@@ -175,7 +175,7 @@ double GraphicsViewFilter::getEnvelopeLevel(double time)
     else if (t < decayStart)
         level = 1;
     else if (t < decayEnd)
-        level = 1. - (1. - m.envelopeSustain) * (t - decayStart) / m.envelopeDecay;
+        level = qMax(m.envelopeSustain, 1. - (t - decayStart) / m.envelopeDecay); // The slope doesn't depend on the sustain
     else
         level = m.envelopeSustain;
 

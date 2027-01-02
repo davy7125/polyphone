@@ -36,6 +36,7 @@ static const int EDGE_MARGIN = 10; // Pixels
 static const int LEFT_MARGIN = 12; // Pixels, so that the first points can be grabbed
 static const double MAX_DISPLAYED_SAMPLES = 1 << 24; // The waveform is not displayed after
 static const int AXIS_THRESHOLD = 3; // Pixels
+static const double MIN_DECAY_RATIO = 0.0005; // Below, there is no decay whatever its duration (sustain at the full level)
 
 GraphicsViewEnvelop::GraphicsViewEnvelop(QWidget *parent) : QWidget(parent),
     _wavePainter(new GraphicsWavePainter()),
@@ -1075,6 +1076,7 @@ void GraphicsViewEnvelop::editValues()
     const double attackEnd = startValues[Envelop::DELAY] + startValues[Envelop::ATTACK];
     const bool isKeyMax = (_editedHandle == Envelop::HANDLE_HOLD_KEY_MAX || _editedHandle == Envelop::HANDLE_DECAY_KEY_MAX);
     const double key = isKeyMax ? keyMax : keyMin;
+    const bool isVolume = _envelops[_editedEnvelop]->isVolume();
     const double pivotKey = _pivotOnCenter ? keyCenter : (isKeyMax ? keyMin : keyMax);
 
     switch (_editedHandle)
@@ -1092,13 +1094,23 @@ void GraphicsViewEnvelop::editValues()
         solveForKeys(values, Envelop::HOLD, Envelop::KEYNUM_TO_HOLD, key, position - attackEnd, pivotKey);
         break;
     case Envelop::HANDLE_DECAY:
-        scaleForKey(values, Envelop::DECAY, Envelop::KEYNUM_TO_DECAY, keyCenter, position - attackEnd -
-                    Envelop::getValueForKey(startValues[Envelop::HOLD], startValues[Envelop::KEYNUM_TO_HOLD], keyCenter));
+    {
+        // The point is where the sustain level is reached: its position gives the slope, unchanged by a vertical move
         values[Envelop::SUSTAIN] = level;
+        limitValues(values);
+        const double ratio = Envelop::getDecayRatio(values[Envelop::SUSTAIN], isVolume);
+        if (_axisXActive && ratio > MIN_DECAY_RATIO)
+            scaleForKey(values, Envelop::DECAY, Envelop::KEYNUM_TO_DECAY, keyCenter, (position - attackEnd -
+                        Envelop::getValueForKey(startValues[Envelop::HOLD], startValues[Envelop::KEYNUM_TO_HOLD], keyCenter)) / ratio);
+    }
         break;
     case Envelop::HANDLE_DECAY_KEY_MAX: case Envelop::HANDLE_DECAY_KEY_MIN:
-        solveForKeys(values, Envelop::DECAY, Envelop::KEYNUM_TO_DECAY, key, position - attackEnd -
-                     Envelop::getValueForKey(startValues[Envelop::HOLD], startValues[Envelop::KEYNUM_TO_HOLD], key), pivotKey);
+    {
+        const double ratio = Envelop::getDecayRatio(startValues[Envelop::SUSTAIN], isVolume);
+        if (ratio > MIN_DECAY_RATIO)
+            solveForKeys(values, Envelop::DECAY, Envelop::KEYNUM_TO_DECAY, key, (position - attackEnd -
+                         Envelop::getValueForKey(startValues[Envelop::HOLD], startValues[Envelop::KEYNUM_TO_HOLD], key)) / ratio, pivotKey);
+    }
         break;
     case Envelop::HANDLE_SUSTAIN:
         values[Envelop::SUSTAIN] = level;

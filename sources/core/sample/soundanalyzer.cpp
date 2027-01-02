@@ -1753,7 +1753,7 @@ QJsonObject SoundAnalyzer::getEnvelope()
         if (slope < -1)
         {
             result["t60_s"] = roundDecimals(-60 / slope, 3);
-            result["equivalent_vol_env_decay_s"] = roundDecimals(-100 / slope, 3);
+            result["equivalent_vol_env_decay_s"] = roundDecimals(-96 / slope, 3);
         }
     }
 
@@ -1801,7 +1801,7 @@ QJsonObject SoundAnalyzer::getEnvelope()
         curve.append(QJsonArray({ roundDecimals((i * hop10 + window50 / 2) / sr, 3), roundDecimals(qMax(-120.0, SampleUtils::toDb(env[i]) - maxDb), 1) }));
     result["curve"] = curve;
     result["note"] = "curve: [time in s, RMS level in dB relative to the maximum], 50 ms windows; "
-                     "equivalent_vol_env_decay_s: decay setting of the soundfont giving the same decrease (100 dB in this time)";
+                     "equivalent_vol_env_decay_s: decay setting of the soundfont giving the same decrease (96 dB in this time)";
     return result;
 }
 

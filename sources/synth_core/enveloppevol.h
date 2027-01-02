@@ -80,6 +80,10 @@ private:
 
     // Durations (in chunks) and coefficients for a version of the parameters and a note
     void updateParameters(uint32_t version, int note, VoiceParam * voiceParam);
+
+    // Decay of the volume envelope until the sustain level, return the next chunk
+    uint32_t applyDecay(float * data, uint32_t chunk, uint32_t chunkCount, float gain);
+
     uint32_t _parameterVersion;
     int _parameterNote;
     uint32_t _timeDelay, _timeAttack, _timeHold, _timeDecay, _timeRelease, _timeQuick;
