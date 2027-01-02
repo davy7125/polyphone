@@ -1,6 +1,6 @@
 # SFe compliance tests
 
-The 234 tests of [spessasynth_sfe](https://github.com/spessasus/spessasynth_sfe) (45 banks with their MIDI files), played by
+The 237 tests of [spessasynth_sfe](https://github.com/spessasus/spessasynth_sfe) (47 banks with their MIDI files), played by
 Polyphone and measured. Each test has a criterion (level, pitch, duration): the renderings are not compared with the ones of
 spessasynth_core, whose filter and interpolation are different.
 
@@ -21,22 +21,21 @@ Results of a test:
 
 - `passed`: every measure is right, or the bank is refused as it must be (groups 74, 75, 81, 82, 83, 87 and 94);
 - `known difference`: the only wrong measures are in `known_differences.json`:
-  - CON-15: Polyphone follows the tickets of spessasynth_sfe instead of the draft 3,
   - SND-05 and SND-06: optional, there is no third effect,
   - MOD-26: variation of a noise at the limit of the measure (1.53 dB for 1.5 dB, and 1.48 dB in the reference);
-- `to check by hand`: nothing can be heard (CON-20: names of the presets, see `files/TESTS.md` in the working directory);
+- `to check by hand`: nothing can be heard (CON-20 and CON-34: names of the presets, see `files/TESTS.md` in the working directory);
 - `FAILED`: the measures that are wrong are printed.
 
-The tests of the MIDI behavior are of two levels, as proposed in the ticket 19 of spessasynth_sfe. Required (21 tests): `MID` except the
-ones below, `SEL-01` to `SEL-03`, `SEL-14`, `SEL-20` and `SEL-21`. Recommended (29 tests): `MID-03`, `MID-04`, `MID-11`, `MID-17` to
-`MID-21`, and the other `SEL`.
+The MIDI behavior has a required part and a recommended one (section 11 of the specification). Required (21 tests): `MID` except the
+ones below, `SEL-01` to `SEL-03`, `SEL-14`, `SEL-20` and `SEL-21`. Recommended (30 tests): `MID-03`, `MID-04`, `MID-11`, `MID-17` to
+`MID-21`, `MID-25`, and the other `SEL`.
 
 | Groups | Subject | Tests |
 |---|---|---|
-| 10 to 40 | Generators, modulators, `DMOD`, sends | 146 |
-| 50 to 52 | MIDI behavior | 23 |
+| 10 to 40 | Generators, modulators, `DMOD`, sends | 145 |
+| 50 to 52 | MIDI behavior | 24 |
 | 60 to 65 | Choice of the presets | 27 |
-| 70 to 99 | Reading of the files | 38 |
+| 70 to 101 | Reading of the files | 41 |
 
 The last 10 ms of each measure are ignored: a player may send the MIDI events at the beginning of an audio block, hence a little
 earlier than their time, whereas the original measures expect an event to have no effect before.
@@ -53,13 +52,23 @@ cmake -S tests/synth_core -B build/synth_core_tests && cmake --build build/synth
 python3 tests/sfe/run_reader_tests.py build/synth_core_tests/dump_soundfont <working directory>
 ```
 
+## Sound
+
+`run_synth_tests.py` checks the synth on what the compliance tests do not cover: pitch wheel and its sensitivity changed during a note,
+and offsets of the generators given by the non-registered parameters of the sf2 format (sf2 section 9.6, which applies to SFe).
+
+```bash
+python3 tests/sfe/run_synth_tests.py <polyphone executable or build/synth_core_tests/render_midi> <working directory>
+```
+
 ## Writing of the files
 
 `run_writer_tests.py` checks the files written by Polyphone and the conversions:
 
 - each bank of the compliance tests is saved twice: same content, same containers, same sound, second file identical to the first one;
 - samples of any length, sample rate and resolution written in FLAC, and decoded by the reference decoder if `flac` is installed;
-- sf2 to SFe (faithful and extended), SFe to sf2 and sf3, with the list of what is lost;
+- sf2 to SFe (preserving and extended conversions), SFe to sf2 and sf3, with the list of what is lost, including the instruments and the
+  presets that an unknown parameter makes silent;
 - wav files imported from an sfz file, parameters exported to sfz and dls files then imported;
 - disk full and writing interrupted: the file replaced is intact (Linux or macOS);
 - with `edit_soundfonts` (`tests/core`): editions, undo, and elements copied between soundfonts of different formats.
@@ -69,15 +78,16 @@ python3 tests/sfe/run_writer_tests.py <polyphone executable> build/synth_core_te
 ```
 
 A soundfont converted from sf2 to SFe does not sound exactly the same, the rules of both formats being different. Measured with the
-cases of `tests/render`: 0.1 dB quieter most of the time (a controller reaches its maximum at 127 in SFe, hence the curve of the
-volume). The decay of the volume envelope is the same in both formats, a straight line in decibels.
+cases of `tests/render`: the level differs by 0.1 dB at most on average (FluidR3, TimGM6mb, VintageDreams and the test soundfont).
+The decay of the volume envelope is the same in both formats, a straight line in decibels.
 
 ## Files
 
 `sfe4-tests.tar.xz` is a copy of the tests, because the files of the release `latest` of spessasynth_sfe change. Version: commit
-`3cbef41` (draft 3), release of 2026-11-20. It contains the banks, the MIDI files, `TESTS.md` (description of each test) and
-`measure.mjs`. The latter is `measure.ts` bundled with the sources of spessasynth_sfe (CC0) and spessasynth_core 4.4.16
-(Apache 2.0): the measures are the functions `verify` used by the author of the tests for the reference renderings.
+`9992e07` (draft 4), release of 2027-01-02. It contains the banks, the MIDI files, `TESTS.md` (description of each test) and
+`measure.mjs`. The latter is `measure.ts` bundled with the sources of spessasynth_sfe (CC0) and spessasynth_core 4.5.0
+(Apache 2.0): the measures are the functions `verify` used by the author of the tests for the reference renderings. The FLAC encoder
+writing the banks is not needed for the measures: `no_flac.ts` replaces it.
 
 To change the version, run `make_archive.sh` with the new sources and the new release, then check the measures themselves on the
 reference renderings (`*-reference.flac` of the release, `flac` being needed), which must all pass:

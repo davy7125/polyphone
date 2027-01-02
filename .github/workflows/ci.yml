@@ -259,6 +259,7 @@ jobs:
           status=0
           python3 tests/sfe/run_tests.py build/editor/bin/polyphone renders/sfe || status=1
           python3 tests/sfe/run_reader_tests.py build/synth_core_tests/dump_soundfont renders/sfe_reader || status=1
+          python3 tests/sfe/run_synth_tests.py build/synth_core_tests/render_midi renders/sfe_synth || status=1
           python3 tests/sfe/run_writer_tests.py build/editor/bin/polyphone build/synth_core_tests renders/sfe_writer \
             build/core_tests/edit_soundfonts || status=1
           exit $status

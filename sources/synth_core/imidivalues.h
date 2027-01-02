@@ -44,6 +44,7 @@ public:
     virtual float getBendValue(int channel) = 0;
     virtual float getBendSensitivityValue(int channel) = 0;
     virtual int getModulationDepthRange(int channel) = 0; // RPN 5 (SFe): semitones * 128, 64 by default (50 cents)
+    virtual int getGeneratorOffset(int channel, int generator) = 0; // NRPN of the sf2 format (SFe): in the unit of the generator
     virtual MidiMode getMidiMode() = 0;
     virtual int getMonoPressure(int channel) = 0;
     virtual int getPolyPressure(int channel, int key) = 0;
@@ -60,6 +61,7 @@ public:
     float getBendValue(int) override { return 0.f; }
     float getBendSensitivityValue(int) override { return 0.f; }
     int getModulationDepthRange(int) override { return 64; }
+    int getGeneratorOffset(int, int) override { return 0; }
     MidiMode getMidiMode() override { return MIDI_MODE_GS; }
     int getMonoPressure(int) override { return 0; }
     int getPolyPressure(int, int) override { return 0; }

@@ -139,6 +139,7 @@ private:
         float getBendValue(int channel) override;
         float getBendSensitivityValue(int channel) override;
         int getModulationDepthRange(int channel) override;
+        int getGeneratorOffset(int channel, int generator) override;
         MidiMode getMidiMode() override;
         int getMonoPressure(int channel) override;
         int getPolyPressure(int channel, int key) override;

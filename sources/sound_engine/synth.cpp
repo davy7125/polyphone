@@ -326,6 +326,11 @@ int Synth::MidiValues::getModulationDepthRange(int channel)
     return getValues(channel)->getModulationDepthRange(channel);
 }
 
+int Synth::MidiValues::getGeneratorOffset(int channel, int generator)
+{
+    return getValues(channel)->getGeneratorOffset(channel, generator);
+}
+
 MidiMode Synth::MidiValues::getMidiMode()
 {
     // Only used with the instruments of the editor: the MIDI file player chooses its presets

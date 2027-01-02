@@ -19,8 +19,10 @@ cp "$release"/*.sf4 "$release"/*.mid "$release/TESTS.md" "$work"
 cp "$sources/LICENSE" "$work/LICENSE-spessasynth_sfe.txt"
 cp "$sources/node_modules/spessasynth_core/LICENSE" "$work/LICENSE-spessasynth_core.txt"
 cp "$testsDir/measure.ts" "$sources/src/polyphone_measure.ts"
+cp "$testsDir/no_flac.ts" "$sources/src/polyphone_no_flac.ts"
 (cd "$sources" && npx --no-install esbuild src/polyphone_measure.ts --bundle --platform=node --format=esm \
-    --target=node20 --minify --legal-comments=eof --outfile="$work/measure.mjs")
+    --target=node20 --alias:libflacjs=./src/polyphone_no_flac.ts --alias:libflacjs/lib/encoder=./src/polyphone_no_flac.ts \
+    --alias:libflacjs/lib/utils/flac-utils=./src/polyphone_no_flac.ts --minify --legal-comments=eof --outfile="$work/measure.mjs")
 
 # The measures rely on the times of the notes: the sources must give the MIDI files of the release
 different=$(node "$work/measure.mjs" midi "$work")

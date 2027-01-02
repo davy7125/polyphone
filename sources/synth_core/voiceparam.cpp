@@ -101,6 +101,8 @@ void VoiceParam::initialize(int sf2Id, ISynthSoundfont * soundfont, ISynthInstPr
     if (_isSfe)
     {
         _sfeParameters.initialize(instGlobalZone, instZone, prstGlobalZone, prstZone);
+        for (int i = 0; i < SfeParameters::COUNT; i++)
+            _sfeParameters.setOffset(i, _context->getMidiValues()->getGeneratorOffset(_channel, i));
         sfeParameters = &_sfeParameters;
     }
     if (instZone)
@@ -568,6 +570,14 @@ void VoiceParam::processBendSensitivityChanged(float semitones)
     bool prstChanged = _modulatorGroupPrst.processBendSensitivityChanged(semitones);
     if (instChanged || prstChanged)
         _modulationsChanged.store(1, std::memory_order_release);
+}
+
+void VoiceParam::processGeneratorOffsetChanged(int generator)
+{
+    if (!_isSfe)
+        return;
+    _sfeParameters.setOffset(generator, _context->getMidiValues()->getGeneratorOffset(_channel, generator));
+    _modulationsChanged.store(1, std::memory_order_release);
 }
 
 void VoiceParam::processModulationDepthRangeChanged(int value)

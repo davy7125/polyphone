@@ -61,6 +61,8 @@ void MidiProcessor::resetChannels()
         midiState->_bendValue = 0.0f;
         midiState->_bendSensitivityValue = 2.0f;
         midiState->_modulationDepthRange = 64;
+        for (volatile int &offset : midiState->_generatorOffsets)
+            offset = 0;
         midiState->_monoPressureValue = 0;
         midiState->_rpnMSBparameter = 0;
         midiState->_rpnLSBparameter = 0;
@@ -705,6 +707,11 @@ float MidiProcessor::getBendSensitivityValue(int channel)
 int MidiProcessor::getModulationDepthRange(int channel)
 {
     return _midiStates[channel + 1]._modulationDepthRange;
+}
+
+int MidiProcessor::getGeneratorOffset(int channel, int generator)
+{
+    return generator >= 0 && generator <= champ_variationEffectsSend ? _midiStates[channel + 1]._generatorOffsets[generator] : 0;
 }
 
 int MidiProcessor::getMonoPressure(int channel)

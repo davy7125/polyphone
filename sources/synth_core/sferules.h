@@ -80,9 +80,14 @@ public:
     // Output of a source (from 0 or -1 to 1) for a value from 0 to 16384, the curve being used if its type is custom
     static double getSourceOutput(const SFModulator &source, double value, const SfeCurve * curve);
 
-    // Value of a source from 0 to 16384, for a 7-bit and a 14-bit MIDI value: the center and the maximum are exact
-    static double fromMidi7(int value);
-    static double fromMidi14(int value);
+    // Value of a source from 0 to 16384, for a 7-bit (at most 16256) and a 14-bit (at most 16383) MIDI value: the scale
+    // is the one of the sf2 files, the center being exact
+    static double fromMidi7(int value) { return 128.0 * std::max(0, std::min(127, value)); }
+    static double fromMidi14(int value) { return std::max(0, std::min(16383, value)); }
+
+    // Offset added to a generator by the non-registered parameters of the sf2 format (sf2 section 9.6), for a value from
+    // 0 to 16383: 0 if the generator cannot be changed that way
+    static int getGeneratorOffset(int champ, int value);
 
     // Initial attenuation: true centibels in an SFe file, multiplied by 0.4 by the synthesizers in an sf2 file. The soundfonts
     // are always in the unit of sf2 once read: a value written again is the one of the file.

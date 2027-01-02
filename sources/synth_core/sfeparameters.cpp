@@ -134,6 +134,7 @@ SfeParameters::SfeParameters()
     for (int i = 0; i < COUNT; i++)
     {
         _baseValues[i] = LIMITS[i].defaultValue;
+        _offsets[i].store(0.0f, std::memory_order_relaxed);
         _modulations[i] = 0.0f;
         _values[i] = LIMITS[i].defaultValue;
     }
@@ -176,8 +177,8 @@ void SfeParameters::initialize(ISynthZone * instGlobalZone, ISynthZone * instZon
 
 void SfeParameters::clearModulations()
 {
-    for (float &modulation : _modulations)
-        modulation = 0.0f;
+    for (int i = 0; i < COUNT; i++)
+        _modulations[i] = _offsets[i].load(std::memory_order_relaxed);
 }
 
 void SfeParameters::update()

@@ -875,6 +875,19 @@ void SynthCore::processRPNChanged(int channel, int parameter, int value, bool is
                 voiceParam->processModulationDepthRangeChanged(value);
         }
     }
+    else if (!isRegistered && (parameter >> 7) == 120)
+    {
+        // Offset of a generator changed, for the SFe soundfonts
+        Voice ** voices1, ** voices2;
+        int count1, count2;
+        _voices.getVoices(voices1, count1, voices2, count2);
+        for (int i = 0; i < count1 + count2; ++i)
+        {
+            VoiceParam * voiceParam = i < count1 ? voices1[i]->getParam() : voices2[i - count1]->getParam();
+            if (voiceParam->getChannel() == channel)
+                voiceParam->processGeneratorOffsetChanged(parameter & 0x7F);
+        }
+    }
 }
 
 MidiMode SynthCore::getMidiMode() const

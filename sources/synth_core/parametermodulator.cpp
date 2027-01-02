@@ -147,12 +147,12 @@ bool ParameterModulator::processBendChanged(float value)
     bool change = false;
     if (!_data.srcOper.CC && _data.srcOper.Index == GC_pitchWheel)
     {
-        _input1 = 64.0f * (value + 1.0f);
+        _input1 = fromBend(value);
         change = true;
     }
     if (!_data.amtSrcOper.CC && _data.amtSrcOper.Index == GC_pitchWheel)
     {
-        _input2 = 64.0f * (value + 1.0f);
+        _input2 = fromBend(value);
         change = true;
     }
     return change;

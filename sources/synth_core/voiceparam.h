@@ -109,6 +109,7 @@ public:
     void processBendChanged(float value);
     void processBendSensitivityChanged(float semitones);
     void processModulationDepthRangeChanged(int value);
+    void processGeneratorOffsetChanged(int generator);
 
     // The settings of the context changing the parameters (global envelope) changed: the modulations are computed again
     // by the thread computing the voice

@@ -24,6 +24,14 @@ UNSUPPORTED = ("SFe files require Polyphone", "--help\" to show usage")
 PASSED, DIFFERENT, FAILED, MANUAL = "passed", "known difference", "FAILED", "to check by hand"
 
 
+def write_settings(output):
+    for name, state in (("effects", "true"), ("dry", "false")):
+        directory = os.path.join(output, "config_" + name, "polyphone")
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, "Polyphone.conf"), "w") as file:
+            file.write(SETTINGS.format(state))
+
+
 def measure(files, *args):
     result = subprocess.run(["node", os.path.join(files, "measure.mjs"), *args], stdout=subprocess.PIPE, check=True)
     return json.loads(result.stdout)
@@ -103,11 +111,7 @@ def main():
     os.makedirs(files, exist_ok=True)
     with tarfile.open(os.path.join(DIRECTORY, "sfe4-tests.tar.xz")) as archive:
         archive.extractall(files, filter="data")
-    for name, state in (("effects", "true"), ("dry", "false")):
-        directory = os.path.join(arguments.output, "config_" + name, "polyphone")
-        os.makedirs(directory, exist_ok=True)
-        with open(os.path.join(directory, "Polyphone.conf"), "w") as file:
-            file.write(SETTINGS.format(state))
+    write_settings(arguments.output)
 
     groups = measure(files, "list")
     if arguments.groups:

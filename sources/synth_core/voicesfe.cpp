@@ -51,6 +51,7 @@ void Voice::initializeSfe()
     _sfe.delayChunks = static_cast<uint32_t>(parameters.getTime(champ_delayVoice) * chunkRate + 0.5f);
     _sfe.hasStarted = false;
     _sfe.isReleasedBeforeStart = false;
+    _sfe.scaleTuning = parameters.get(champ_scaleTuning);
     _sfe.modLfo.initialize(parameters.get(champ_modLfoStartPhase) / 360.0f);
     _sfe.vibLfo.initialize(parameters.get(champ_vibLfoStartPhase) / 360.0f);
 
@@ -186,9 +187,8 @@ bool Voice::generateSfeData(float * data, uint32_t len)
 
     // Pitch without the modulations of the envelopes and of the LFOs
     const int32_t playedNote = _voiceParam->getInteger(champ_keynum);
-    const float scaleTuning = parameters.get(champ_scaleTuning);
     const float temperamentFineTune = _voiceParam->getKey() < 0 ? 0.0f : _context->getTemperamentFineTune(playedNote);
-    const float pitchShift = static_cast<float>(playedNote - _voiceParam->getInteger(champ_overridingRootKey)) * scaleTuning +
+    const float pitchShift = static_cast<float>(playedNote - _voiceParam->getInteger(champ_overridingRootKey)) * _sfe.scaleTuning +
                              temperamentFineTune + static_cast<float>(_voiceParam->getSampleFineTune()) +
                              parameters.get(champ_fineTune) + 100.0f * parameters.get(champ_coarseTune);
     const double tuningRatio = static_cast<double>(_smplRate) * _context->getReferencePitch() / (static_cast<double>(_audioSmplRate) * 4400.0);
@@ -287,7 +287,7 @@ bool Voice::generateSfeData(float * data, uint32_t len)
         if (_glideOffset != 0.0f || _glideTarget != 0.0f)
         {
             // Glide of a note played legato, the offset reaching its target
-            pitch += getGlideCents(playedNote, SynthMath::round32(scaleTuning));
+            pitch += getGlideCents(playedNote, SynthMath::round32(_sfe.scaleTuning));
             if (_glideOffset < _glideTarget)
                 _glideOffset = std::min(_glideTarget, _glideOffset + _glideStep);
             else if (_glideOffset > _glideTarget)

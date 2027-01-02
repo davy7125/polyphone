@@ -58,6 +58,7 @@ public:
     float getBendValue(int channel) override { return get(channel)->getBendValue(channel); }
     float getBendSensitivityValue(int channel) override { return get(channel)->getBendSensitivityValue(channel); }
     int getModulationDepthRange(int channel) override { return get(channel)->getModulationDepthRange(channel); }
+    int getGeneratorOffset(int channel, int generator) override { return get(channel)->getGeneratorOffset(channel, generator); }
     MidiMode getMidiMode() override { return _processors[0]->getMidiMode(); }
     int getMonoPressure(int channel) override { return get(channel)->getMonoPressure(channel); }
     int getPolyPressure(int channel, int key) override { return get(channel)->getPolyPressure(channel, key); }

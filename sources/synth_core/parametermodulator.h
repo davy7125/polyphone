@@ -39,7 +39,7 @@ public:
     ParameterModulator() {}
 
     // Initialize a modulator, the context giving the values of the MIDI controllers
-    // The curves are null for the sf2 rules. With the SFe rules, a source has a value from 0 to 16384 (SfeRules).
+    // The curves are null for the sf2 rules. With the SFe rules, a source has a value from 0 to 16383 (SfeRules).
     void initialize(const ModulatorData &modData, bool isPrst, const VoiceContext * context,
                     int channel, int initialKey, int keyForComputation, int velForComputation,
                     const std::vector<SfeCurve> * curves);

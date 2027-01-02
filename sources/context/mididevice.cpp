@@ -304,6 +304,11 @@ int MidiDevice::getModulationDepthRange(int channel)
     return _processor.getModulationDepthRange(channel);
 }
 
+int MidiDevice::getGeneratorOffset(int channel, int generator)
+{
+    return _processor.getGeneratorOffset(channel, generator);
+}
+
 MidiMode MidiDevice::getMidiMode()
 {
     return _processor.getMidiMode();

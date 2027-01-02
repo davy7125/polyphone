@@ -525,7 +525,7 @@ void SfeReader::createElements(const Level &level, bool isPreset)
                         zone->isIgnored = true;
                 }
                 else if (isPreset && SfeRules::isInstrumentOnly(oper))
-                    zone->unusedGenerators.push_back(generator);
+                    zone->unusedGenerators.push_back({ static_cast<uint16_t>(oper), generator.amount }); // The flag has no effect
                 else if (oper == champ_initialAttenuation)
                     zone->setGenerator(static_cast<uint16_t>(oper),
                                        static_cast<uint16_t>(SfeRules::attenuationFromSfe(static_cast<int16_t>(generator.amount))));

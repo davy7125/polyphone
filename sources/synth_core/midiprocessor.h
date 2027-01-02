@@ -26,6 +26,7 @@
 #define MIDIPROCESSOR_H
 
 #include <cstddef>
+#include "attributetypes.h"
 #include "imidivalues.h"
 #include "imidilistener.h"
 
@@ -95,6 +96,7 @@ public:
     float getBendValue(int channel) override;
     float getBendSensitivityValue(int channel) override;
     int getModulationDepthRange(int channel) override;
+    int getGeneratorOffset(int channel, int generator) override;
     MidiMode getMidiMode() override { return _midiMode; }
     int getMonoPressure(int channel) override;
     int getPolyPressure(int channel, int key) override;
@@ -131,6 +133,7 @@ private:
         volatile float _bendValue;
         volatile float _bendSensitivityValue;
         volatile int _modulationDepthRange; // RPN 5
+        volatile int _generatorOffsets[champ_variationEffectsSend + 1]; // NRPN of the sf2 format
         volatile int _monoPressureValue;
         volatile int _polyPressureValues[128];
         volatile int _noteOffVelocities[128];
@@ -156,16 +159,20 @@ private:
     struct SfeState
     {
         uint8_t bankMsb, bankLsb, program;
-        bool isDrum;       // Flag of the drums
-        uint8_t partMode;  // 0 for a melodic channel
+        bool isDrum; // Flag of the drums
         uint8_t parameterMsb, parameterLsb; // RPN or NRPN selected
         bool isRegistered;
         uint8_t dataMsb, dataLsb;
+        int generator;            // Selected by the NRPN of the sf2 format (sf2 section 9.6), possibly with several messages
+        bool isGeneratorComplete;
     };
     void resetSfeState(int channel);
     void resetSfeChannels(MidiMode mode);
     bool processSfeController(int channel, int num, int value); // False if the controller is only a source of the modulators
-    void processSfeData(int channel);
+    void processSfeData(int channel, bool isMsb);
+    void setBank(int channel, bool isMsb, int value);
+    void resetSfeParameter(int channel);
+    void selectSfeGenerator(int channel, int value);
     void setBendSensitivity(int channel, int semitones, int cents);
     void setModulationDepthRange(int channel, int value);
     void setPartMode(int channel, int value);

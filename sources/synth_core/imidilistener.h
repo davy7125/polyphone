@@ -116,6 +116,8 @@ public:
     // 5 - increment (96)
     // 6 - decrement (97)
     // Depending on the parameter type, we may have to wait for a specific trigger for having a complete command
+    // The non-registered parameter (120 << 7) | generator is a complete command: offset of a generator (sf2 section 9.6), for the
+    // channels playing an SFe soundfont
     virtual bool processRPNChanged(int channel, int parameter, int value, bool isRegistered, int trigger)
     {
         (void)channel;

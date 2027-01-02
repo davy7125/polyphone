@@ -27,9 +27,11 @@
 #include "midiprocessor.h"
 #include <algorithm>
 #include <cstring>
+#include "sferules.h"
 
 static const int DRUM_CHANNEL = 9;
 static const uint8_t NULL_PARAMETER = 127;
+static const uint8_t SF2_PARAMETER_MSB = 120; // NRPN of the sf2 format
 
 static bool isDrumBankMsb(int msb)
 {
@@ -54,10 +56,18 @@ void MidiProcessor::resetSfeState(int channel)
     state.isDrum = isDrumChannel && isGs;
     if (isDrumChannel && !isGs)
         state.bankMsb = _midiMode == MIDI_MODE_XG ? 127 : 120;
-    state.partMode = isDrumChannel ? (_midiMode == MIDI_MODE_XG ? 2 : 1) : 0;
+    resetSfeParameter(channel);
+}
+
+void MidiProcessor::resetSfeParameter(int channel)
+{
+    // No parameter selected
+    SfeState &state = _sfeStates[channel];
     state.parameterMsb = state.parameterLsb = NULL_PARAMETER;
     state.isRegistered = true;
     state.dataMsb = state.dataLsb = 0;
+    state.generator = 0;
+    state.isGeneratorComplete = false;
 }
 
 void MidiProcessor::resetSfeChannels(MidiMode mode)
@@ -81,6 +91,8 @@ void MidiProcessor::resetSfeChannels(MidiMode mode)
         midiState._bendValue = 0.0f;
         midiState._bendSensitivityValue = 2.0f;
         midiState._modulationDepthRange = 64;
+        for (volatile int &offset : midiState._generatorOffsets)
+            offset = 0;
         midiState._monoPressureValue = 0;
         resetSfeState(channel);
         selectSfePreset(channel);
@@ -108,15 +120,10 @@ bool MidiProcessor::processSfeController(int channel, int num, int value)
     SfeState &state = _sfeStates[channel];
     switch (num)
     {
-    case 0:
-        // Bank MSB, kept in the banks of the drums on the channel 10 in XG
-        if (_midiMode != MIDI_MODE_GM &&
-            !(_midiMode == MIDI_MODE_XG && channel == DRUM_CHANNEL && !isDrumBankMsb(value) && value != 126))
-            state.bankMsb = static_cast<uint8_t>(value);
-        return true;
-    case 32:
+    case 0: case 32:
+        // Bank
         if (_midiMode != MIDI_MODE_GM)
-            state.bankLsb = static_cast<uint8_t>(value);
+            setBank(channel, num == 0, value);
         return true;
 
     // Registered (100, 101) and non-registered (98, 99) parameters
@@ -126,15 +133,27 @@ bool MidiProcessor::processSfeController(int channel, int num, int value)
             state.parameterMsb = static_cast<uint8_t>(value);
         else
             state.parameterLsb = static_cast<uint8_t>(value);
-        state.dataMsb = state.dataLsb = 0;
+        if (!state.isRegistered && state.parameterMsb == SF2_PARAMETER_MSB)
+        {
+            // NRPN of the sf2 format: the data entry LSB is kept
+            if (num == 98)
+                selectSfeGenerator(channel, value);
+            else
+            {
+                state.generator = 0;
+                state.isGeneratorComplete = false;
+            }
+        }
+        else
+            state.dataMsb = state.dataLsb = 0;
         return true;
     case 6:
         state.dataMsb = static_cast<uint8_t>(value);
-        processSfeData(channel);
+        processSfeData(channel, true);
         return true;
     case 38:
         state.dataLsb = static_cast<uint8_t>(value);
-        processSfeData(channel);
+        processSfeData(channel, false);
         return true;
     case 96: case 97:
         return true; // Not defined
@@ -151,13 +170,11 @@ bool MidiProcessor::processSfeController(int channel, int num, int value)
         for (int key = 0; key < 128; key++)
             if (_midiStates[channel + 1]._polyPressureValues[key] != 0)
                 processPolyPressureChanged(channel, key, 0);
-        static const int ZERO_CONTROLLERS[] = { 1, 33, 43, 64, 65, 66, 67 };
+        static const int ZERO_CONTROLLERS[] = { 1, 64, 65, 66, 67 };
         for (int controller : ZERO_CONTROLLERS)
             processControllerChanged(false, channel, controller, 0);
         processControllerChanged(false, channel, 11, 127);
-        state.parameterMsb = state.parameterLsb = NULL_PARAMETER;
-        state.isRegistered = true;
-        state.dataMsb = state.dataLsb = 0;
+        resetSfeParameter(channel);
         return true;
     }
     case 123: case 124: case 125: case 126: case 127: {
@@ -177,7 +194,30 @@ bool MidiProcessor::processSfeController(int channel, int num, int value)
     }
 }
 
-void MidiProcessor::processSfeData(int channel)
+void MidiProcessor::setBank(int channel, bool isMsb, int value)
+{
+    // The channel 10 is kept in the banks of the drums in XG
+    SfeState &state = _sfeStates[channel];
+    if (!isMsb)
+        state.bankLsb = static_cast<uint8_t>(value);
+    else if (_midiMode != MIDI_MODE_XG || channel != DRUM_CHANNEL || isDrumBankMsb(value) || value == 126)
+        state.bankMsb = static_cast<uint8_t>(value);
+}
+
+void MidiProcessor::selectSfeGenerator(int channel, int value)
+{
+    // A value from 0 to 99 is the end of a number, after the possible hundreds, thousands and tens of thousands
+    SfeState &state = _sfeStates[channel];
+    if (value > 102)
+        return;
+    if (state.isGeneratorComplete)
+        state.generator = 0;
+    state.isGeneratorComplete = (value < 100);
+    state.generator += value < 100 ? value : (value == 100 ? 100 : (value == 101 ? 1000 : 10000));
+    state.generator = std::min(state.generator, 0xFFFF);
+}
+
+void MidiProcessor::processSfeData(int channel, bool isMsb)
 {
     const SfeState state = _sfeStates[channel];
     if (state.isRegistered)
@@ -191,8 +231,23 @@ void MidiProcessor::processSfeData(int channel)
         return;
     }
 
-    // Non-registered parameters setting a controller
-    if (_midiMode == MIDI_MODE_GM || state.parameterMsb != 1)
+    // Non-registered parameters: applied when the MSB is received
+    if (_midiMode == MIDI_MODE_GM || !isMsb)
+        return;
+    if (state.parameterMsb == SF2_PARAMETER_MSB)
+    {
+        // Offset of a generator, with the last LSB received
+        if (state.isGeneratorComplete && state.generator <= champ_variationEffectsSend)
+        {
+            const int value = (state.dataMsb << 7) | state.dataLsb;
+            _midiStates[channel + 1]._generatorOffsets[state.generator] = SfeRules::getGeneratorOffset(state.generator, value);
+            _listener->processRPNChanged(channel, (SF2_PARAMETER_MSB << 7) | state.generator, value, false, 4);
+        }
+        return;
+    }
+
+    // Value of a controller
+    if (state.parameterMsb != 1)
         return;
     static const uint8_t CONTROLLERS[][2] = {
         { 0x08, 76 }, { 0x09, 77 }, { 0x0A, 78 }, { 0x20, 74 }, { 0x21, 71 }, { 0x63, 73 }, { 0x64, 75 }, { 0x66, 72 }
@@ -220,18 +275,12 @@ void MidiProcessor::setPartMode(int channel, int value)
 {
     // Channel for the drums or not
     SfeState &state = _sfeStates[channel];
-    if (_midiMode == MIDI_MODE_GS)
+    if (_midiMode == MIDI_MODE_GM || _midiMode == MIDI_MODE_GS)
     {
-        const bool isDrum = (value != 0);
-        const bool isChanged = (value != state.partMode || isDrum != state.isDrum);
-        state.partMode = static_cast<uint8_t>(value);
-        if (isChanged)
-        {
-            state.isDrum = isDrum;
-            state.bankMsb = state.bankLsb = 0;
-            state.program = 0;
-            selectSfePreset(channel);
-        }
+        state.isDrum = (value != 0);
+        state.bankMsb = 0;
+        state.program = 0;
+        selectSfePreset(channel);
         return;
     }
 
@@ -239,7 +288,6 @@ void MidiProcessor::setPartMode(int channel, int value)
         return; // Always for the drums
     const bool wasDrum = _listener->isDrumChannel(channel);
     const bool hadDrumBank = isDrumBankMsb(state.bankMsb);
-    state.partMode = static_cast<uint8_t>(value);
     state.isDrum = false;
     if (value == 0)
         state.bankMsb = _midiMode == MIDI_MODE_GM2 ? 121 : 0;
@@ -291,7 +339,7 @@ void MidiProcessor::processSystemExclusive(const unsigned char * message, size_t
         if (address[1] == 0 && address[2] == 0x7F && valueCount == 1)
         {
             if (address[0] == 0x40 && (value == 0 || value == 0x7F))
-                resetSfeChannels(value == 0 ? MIDI_MODE_GS : MIDI_MODE_GM);
+                resetSfeChannels(MIDI_MODE_GS); // Also for the end of GS
             else if (address[0] == 0 && value <= 1)
                 resetSfeChannels(MIDI_MODE_GS);
             return;
@@ -300,14 +348,14 @@ void MidiProcessor::processSystemExclusive(const unsigned char * message, size_t
         // Parameter of a part: 0 for the channel 10, then the other channels
         const int part = address[1] & 0x0F;
         const int channel = part == 0 ? DRUM_CHANNEL : (part <= DRUM_CHANNEL ? part - 1 : part);
-        if (address[0] != 0x40 + 0x10 * _channelGroup || _midiMode == MIDI_MODE_GM || !usesSfeRules(channel))
+        if (address[0] != 0x40 + 0x10 * _channelGroup || !usesSfeRules(channel))
             return;
         const int parameter = ((address[1] & 0xF0) << 8) | address[2];
         if (parameter == 0x1000)
         {
             if (valueCount == 2)
             {
-                processControllerChanged(false, channel, 0, value);
+                setBank(channel, true, value);
                 processProgramChanged(channel, data[8]);
             }
             return;
@@ -332,7 +380,7 @@ void MidiProcessor::processSystemExclusive(const unsigned char * message, size_t
         case 0x1037: processPartParameter(channel, 78, value); break;
         case 0x2004: setModulationDepthRange(channel, (64 * value + 5) / 10); break;
         case 0x2010: setBendSensitivity(channel, std::max(0, std::min(24, value - 64)), 0); break;
-        case 0x4000: processPartParameter(channel, 32, value); break;
+        case 0x4000: setBank(channel, false, value); break;
         default: break;
         }
         return;
@@ -350,12 +398,12 @@ void MidiProcessor::processSystemExclusive(const unsigned char * message, size_t
             return;
         }
         const int channel = address[1] - 16 * _channelGroup;
-        if (address[0] != 0x08 || _midiMode == MIDI_MODE_GM || !usesSfeRules(channel))
+        if (address[0] != 0x08 || !usesSfeRules(channel))
             return;
         switch (address[2])
         {
-        case 0x01: processPartParameter(channel, 0, value); break;
-        case 0x02: processPartParameter(channel, 32, value); break;
+        case 0x01: setBank(channel, true, value); break;
+        case 0x02: setBank(channel, false, value); break;
         case 0x03: processProgramChanged(channel, static_cast<uint8_t>(value)); break;
         case 0x07: setPartMode(channel, value); break;
         case 0x0B: processPartParameter(channel, 7, value); break;

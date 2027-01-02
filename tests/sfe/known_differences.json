@@ -1,21 +1,11 @@
 {
     "comment": [
-        "Cases where Polyphone follows a ticket of spessasynth_sfe instead of the draft 3 (CON-15: linked modulators, generator 92 and",
-        "source 20), that are optional (SND-05 and SND-06: no third effect), or that are at the limit of a measure (MOD-26: variation of a noise,",
+        "Cases that are optional (SND-05 and SND-06: no third effect), or at the limit of a measure (MOD-26: variation of a noise,",
         "1.53 dB for a limit of 1.5 dB and 1.48 dB in the reference, depending on the audio block where the note starts; once aligned the",
         "difference with the reference is under -55 dB). For each test, regular expressions of the measures that can differ: any other",
         "failure is an error."
     ],
     "tests": {
-        "CON-15": [
-            "^the Link source,",
-            "^the Link amount source,",
-            "^a destination with bit 15,",
-            "^a destination with bit 15 on the number of fineTune,",
-            "^the destination 92,",
-            "^the reserved general controller 20 as the source,",
-            "^the reserved general controller 20 as the amount source,"
-        ],
         "MOD-26": [
             "^vibLfoToFilterFc: still before"
         ],

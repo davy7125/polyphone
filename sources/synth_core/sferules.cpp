@@ -30,8 +30,8 @@ static bool isSourceIgnored(const SFModulator &source, uint32_t curve, bool isAm
         return true;
     if (source.CC)
     {
-        // Controllers that are not allowed
-        return source.Index == 0 || source.Index == 6 || source.Index == 32 || source.Index == 38 ||
+        // Controllers that are not allowed: bank, data entry, LSB of other controllers, (N)RPN and channel modes
+        return source.Index == 0 || source.Index == 6 || (source.Index >= 32 && source.Index <= 63) ||
                (source.Index >= 98 && source.Index <= 101) || source.Index >= 120;
     }
     switch (source.Index)
@@ -87,8 +87,28 @@ bool SfeRules::areModulatorsIdentical(const ModulatorBase &modulator1, const uin
            isSameCurve(modulator1.amtSrcOper, curves1[1], curves2[1]);
 }
 
+// Highest value of a source
+static double getSourceMaximum(const SFModulator &source)
+{
+    if (source.CC)
+        return 16256.0;
+    switch (source.Index)
+    {
+    case GC_pitchWheel: case GC_pitchWheelSensitivity: case GC_modulationDepthRange:
+        return 16383.0;
+    case GC_link:
+        return 16384.0;
+    default:
+        return 16256.0;
+    }
+}
+
 double SfeRules::getSourceOutput(const SFModulator &source, double value, const SfeCurve * curve)
 {
+    // No controller: always 1, except with a custom curve
+    if (!source.CC && source.Index == GC_noController && source.Type != typeCustom)
+        return 1.0;
+
     // The switch does not reverse its value
     if (source.Type == typeSwitch)
     {
@@ -96,13 +116,13 @@ double SfeRules::getSourceOutput(const SFModulator &source, double value, const 
         return isOn ? 1.0 : (source.isBipolar ? -1.0 : 0.0);
     }
 
-    const double x = source.isDescending ? 16384.0 - value : value;
     if (source.Type == typeCustom)
     {
         if (curve == nullptr || curve->points.empty())
             return 0.0;
 
         // Linear interpolation, the last point being used among the ones having the same x
+        const double x = source.isDescending ? 16384.0 - value : value;
         const std::vector<SfeCurve::Point> &points = curve->points;
         double y;
         if (x < points.front().x)
@@ -120,23 +140,56 @@ double SfeRules::getSourceOutput(const SFModulator &source, double value, const 
         return source.isBipolar ? (y - 8192.0) / 8192.0 : y / 16384.0;
     }
 
-    // Curves of the sf2 format, mirrored around the center if the source is bipolar
-    const double signedValue = source.isBipolar ? (x - 8192.0) / 8192.0 : x / 16384.0;
-    const double absoluteValue = std::fabs(signedValue);
-    double output = absoluteValue;
-    if (source.Type == typeConcave)
-        output = absoluteValue >= 1.0 ? 1.0 : std::min(1.0, -5.0 / 12.0 * std::log10(1.0 - absoluteValue));
-    else if (source.Type == typeConvex)
-        output = absoluteValue <= 0.0 ? 0.0 : std::max(0.0, 1.0 + 5.0 / 12.0 * std::log10(absoluteValue));
-    return signedValue < 0.0 ? -output : output;
+    // Curves of the sf2 format, for a position from 0 to 1. The highest value of a source gives less than 1 (127 / 128 for
+    // 7 bits), except the bipolar curves which reach both ends as in the sf2 files.
+    const double maximum = getSourceMaximum(source);
+    auto applyCurve = [&source](double position, double limit) {
+        if (source.Type == typeConcave)
+            return position >= 1.0 ? limit : std::min(limit, -5.0 / 12.0 * std::log10(1.0 - position));
+        return position <= 0.0 ? 0.0 : std::max(0.0, std::min(limit, 1.0 + 5.0 / 12.0 * std::log10(position)));
+    };
+    if (source.isBipolar)
+    {
+        // Mirrored around the center
+        const double distance = source.isDescending ? 8192.0 - value : value - 8192.0;
+        if (source.Type == typeLinear)
+            return distance / 8192.0;
+        const double output = applyCurve(std::min(1.0, 2.0 * std::fabs(distance) / maximum), 1.0);
+        return distance < 0.0 ? -output : output;
+    }
+    const double x = source.isDescending ? maximum - value : value;
+    return source.Type == typeLinear ? x / 16384.0 : applyCurve(x / maximum, maximum / 16384.0);
 }
 
-double SfeRules::fromMidi7(int value)
+int SfeRules::getGeneratorOffset(int champ, int value)
 {
-    return value <= 64 ? 128.0 * std::max(0, value) : std::floor(8192.0 + 8192.0 * (std::min(value, 127) - 64) / 63.0 + 0.5);
-}
-
-double SfeRules::fromMidi14(int value)
-{
-    return value <= 8192 ? std::max(0, value) : std::floor(8192.0 + 8192.0 * (std::min(value, 16383) - 8192) / 8191.0 + 0.5);
+    // The range of the values is the one of the generator, or a half or a quarter of it if it exceeds 8192 units: the
+    // scales are the ones of the other synthesizers
+    int scale;
+    switch (champ)
+    {
+    case champ_modLfoToPitch: case champ_vibLfoToPitch: case champ_modEnvToPitch: case champ_modEnv2ToPitch:
+    case champ_initialFilterFc: case champ_maxFilterFc:
+    case champ_modLfoToFilterFc: case champ_vibLfoToFilterFc: case champ_modEnvToFilterFc: case champ_modEnv2ToFilterFc:
+    case champ_delayModLFO: case champ_fadeModLFO: case champ_delayVibLFO: case champ_fadeVibLFO:
+    case champ_delayModEnv: case champ_attackModEnv: case champ_holdModEnv: case champ_decayModEnv: case champ_releaseModEnv:
+    case champ_delayVolEnv: case champ_attackVolEnv: case champ_holdVolEnv: case champ_decayVolEnv: case champ_releaseVolEnv:
+    case champ_delayModEnv2: case champ_attackModEnv2: case champ_holdModEnv2: case champ_decayModEnv2: case champ_releaseModEnv2:
+    case champ_decay2VolEnv: case champ_delayVoice:
+        scale = 2;
+        break;
+    case champ_freqModLFO: case champ_freqVibLFO:
+        scale = 4;
+        break;
+    case champ_keyRange: case champ_velRange: case champ_keynum: case champ_velocity: case champ_overridingRootKey:
+    case champ_exclusiveClass: case champ_sampleModes:
+    case champ_filterType: case champ_modLfoWaveform: case champ_vibLfoWaveform: case champ_ignoreNoteOff:
+        return 0; // Not a value, or not modified during a note
+    default:
+        if (!isGenerator(champ))
+            return 0;
+        scale = 1;
+        break;
+    }
+    return scale * (value - 8192);
 }

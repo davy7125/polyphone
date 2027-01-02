@@ -158,7 +158,7 @@ def test_required_generators(reader):
     check("unknown generators kept", [zone["unused"] for zone in zones] == [[[150, 7]], [[0x8000 | 150, 8]], [[14, 3]], [[0x8000 | 14, 3]]])
     check("flag of a known generator", zones[2]["generators"]["48"] == 50, zones[2])
     check("required flag in a global zone", all(zone["ignored"] for zone in content["instruments"][1]["zones"]))
-    check("generator of the instruments in a preset", content["presets"][0]["zones"][0]["unused"] == [[0x8000 | 61, 1]] and
+    check("generator of the instruments in a preset, its flag having no effect", content["presets"][0]["zones"][0]["unused"] == [[61, 1]] and
           not content["presets"][0]["zones"][0]["ignored"])
     check("number of ignored zones", content["warnings"][0] == 4, content["warnings"])
 

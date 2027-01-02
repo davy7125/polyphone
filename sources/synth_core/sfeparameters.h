@@ -25,6 +25,7 @@
 #ifndef SFEPARAMETERS_H
 #define SFEPARAMETERS_H
 
+#include <atomic>
 #include "attributetypes.h"
 class ISynthZone;
 
@@ -34,10 +35,19 @@ class ISynthZone;
 class SfeParameters
 {
 public:
+    // Generators until variationEffectsSend
+    static const int COUNT = champ_variationEffectsSend + 1;
+
     SfeParameters();
 
-    // Values of the zones (possibly null for the preset), then the modulations are added and the final values computed
+    // Values of the zones (possibly null for the preset), then the modulations are added and the final values computed.
+    // An offset is a modulation that is always present, for any generator (0 by default).
     void initialize(ISynthZone * instGlobalZone, ISynthZone * instZone, ISynthZone * prstGlobalZone, ISynthZone * prstZone);
+    void setOffset(int champ, int value)
+    {
+        if (champ >= 0 && champ < COUNT)
+            _offsets[champ].store(static_cast<float>(value), std::memory_order_relaxed);
+    }
     void clearModulations();
     void addModulation(int champ, float value) { _modulations[champ] += value; }
     void update();
@@ -56,9 +66,6 @@ public:
     float getRealValue(AttributeType champ) const;
 
 private:
-    // Generators until variationEffectsSend
-    static const int COUNT = champ_variationEffectsSend + 1;
-
     struct Limits
     {
         int16_t defaultValue;
@@ -68,6 +75,7 @@ private:
     static const Limits LIMITS[COUNT];
 
     int16_t _baseValues[COUNT];
+    std::atomic<float> _offsets[COUNT]; // Written by the thread receiving the MIDI events
     float _modulations[COUNT];
     float _values[COUNT];
 };

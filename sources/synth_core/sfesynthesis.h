@@ -183,6 +183,7 @@ struct SfeVoiceState
     uint32_t start, end, loopStart, loopEnd;
     bool hasStarted;
     bool isReleasedBeforeStart;
+    float scaleTuning; // Cents per key
 
     // Values for a version of the parameters
     uint32_t parameterVersion;
