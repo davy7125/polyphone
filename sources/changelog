@@ -1,11 +1,3 @@
-polyphone (3.0) UNRELEASED; urgency=low
-
-  * (fix) initial value of the MIDI controllers: 100 for the volume (CC 7) as recommended by the MIDI standard, instead of 127 (the sound is 4 dB quieter as long as no volume is received), 64 (neutral position) for CC 71 to 78, 81 and 83, and 40 for the reverb (CC 91) as in GM2, GS and XG, instead of 0 (a light reverb is present as long as no value is received)
-  * (fix) default modulator of the pan (CC 10): amount of 500 instead of 1000, so that the pan follows the whole range of the controller instead of reaching the left and right ends at 32 and 96 (the 1000 of the sf2 specification is the whole width)
-
- -- Davy Triponney <contact@polyphone.io>  Fri, 01 Jan 2027 21:00:00 +0100
-
-
 polyphone (2.8) UNRELEASED; urgency=low
 
   * (new) bank LSB of the presets (MIDI controller 32), shown when it is used or requested, and kept during the import and export of dls and sfz files
@@ -36,6 +28,8 @@ polyphone (2.8) UNRELEASED; urgency=low
   * (fix) sfz import: the opcodes of <master> were ignored, and those of several <global> were mixed
   * (fix) sfz import: several #define or #include on the same line were not understood, and variables were not replaced in the path of an #include
   * (fix) sfz import: a variable was badly replaced if its name began with the name of another one ($KEY with $K)
+  * (fix) initial value of the MIDI controllers: 100 for the volume (CC 7) as recommended by the MIDI standard, instead of 127 (the sound is 4 dB quieter as long as no volume is received), 64 (neutral position) for CC 71 to 78, 81 and 83, and 40 for the reverb (CC 91) as in GM2, GS and XG, instead of 0 (a light reverb is present as long as no value is received)
+  * (fix) default modulator of the pan (CC 10): amount of 500 instead of 1000, so that the pan follows the whole range of the controller instead of reaching the left and right ends at 32 and 96 (the 1000 of the sf2 specification is the whole width)
 
  -- Davy Triponney <contact@polyphone.io>  Tue, 15 Dec 2026 09:22:15 +0100
 
